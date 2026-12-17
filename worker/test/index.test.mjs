@@ -56,12 +56,19 @@ function pdp({ len = 256, magic = 'LPDP', ver = 5, hdr = 144, fsize = len } = {}
   return u;
 }
 
-const META = { slug: 'demo-tet', title: 'Chúc mừng năm mới', description: 'Pháo hoa đỏ vàng', tags: ['lpdp-v5', 'tet'], size: '2x3', w: 192, h: 64, compiler: 'abc123', publisher: 'lumix', runtime: 'flux-1.7.4' };
+const chunk = (type, len = 0) => { const u = new Uint8Array(12 + len); new DataView(u.buffer).setUint32(0, len); for (let i = 0; i < 4; i++) u[4 + i] = type.charCodeAt(i); return u; };
+const cat = (...a) => { const u = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let o = 0; for (const x of a) { u.set(x, o); o += x.length; } return u; };
+const SIG = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
+const png = (tag = 0) => cat(SIG, chunk('IHDR', 13), chunk('IDAT', 1 + tag), chunk('IEND'));
+const apng = () => cat(SIG, chunk('IHDR', 13), chunk('acTL', 8), chunk('IDAT', 1), chunk('IEND'));
+const IMGS = { 'preview.png': png(), 'clip.png': apng(), 'shot-1.png': png(1), 'shot-2.png': png(2), 'shot-3.png': png(3) };
+const SECTIONS = ['Dùng cho ai', 'Nội dung từng cảnh', 'Tuỳ biến', 'Thông số & lưu ý'].map((title) => ({ title, body: title + ': chi tiết.' }));
+const META = { slug: 'demo-tet', title: 'Chúc mừng năm mới', description: 'Pháo hoa đỏ vàng', about: 'Đoạn một.\n\nĐoạn hai.', sections: SECTIONS, tags: ['lpdp-v5', 'tet'], size: '2x3', w: 192, h: 64, compiler: 'abc123', publisher: 'lumix', runtime: 'flux-1.7.4' };
 
 function pushReq({ meta = META, token = TOKEN, files = {}, omit = [] } = {}) {
   const fd = new FormData();
   if (meta !== undefined) fd.set('meta', typeof meta === 'string' ? meta : JSON.stringify(meta));
-  const all = { 'scene.dom': new TextEncoder().encode('<div>x</div>'), 'scene.pdp': pdp(), ...files };
+  const all = { 'scene.dom': new TextEncoder().encode('<div>x</div>'), 'scene.pdp': pdp(), ...IMGS, ...files };
   for (const [k, v] of Object.entries(all)) if (!omit.includes(k)) fd.set(k, new Blob([v]), k);
   const headers = token === null ? {} : { Authorization: 'Bearer ' + token };
   return new Request(BASE + '/v1/push', { method: 'POST', body: fd, headers });
@@ -100,6 +107,29 @@ test('push validation errors', async () => {
     [pushReq({ files: { 'scene.pdp': pdp({ fsize: 140 }) } }), 400],
     [pushReq({ files: { 'scene.pdp': pdp({ len: 100 }) } }), 400],
     [pushReq({ files: { 'scene.dpv': new Uint8Array(2 * 1024 * 1024 + 1) } }), 413],
+    // full-template contract: description, about, 4 sections, fixed 2x3 192x64, images
+    [pushReq({ meta: { ...META, description: '' } }), 400],
+    [pushReq({ meta: { ...META, description: 'd'.repeat(201) } }), 400],
+    [pushReq({ meta: { ...META, about: undefined } }), 400],
+    [pushReq({ meta: { ...META, about: '  ' } }), 400],
+    [pushReq({ meta: { ...META, about: 'a'.repeat(4001) } }), 400],
+    [pushReq({ meta: { ...META, sections: undefined } }), 400],
+    [pushReq({ meta: { ...META, sections: SECTIONS.slice(0, 3) } }), 400],
+    [pushReq({ meta: { ...META, sections: [...SECTIONS, SECTIONS[0]] } }), 400],
+    [pushReq({ meta: { ...META, sections: [...SECTIONS.slice(0, 3), { title: '', body: 'x' }] } }), 400],
+    [pushReq({ meta: { ...META, sections: [...SECTIONS.slice(0, 3), { title: 't'.repeat(61), body: 'x' }] } }), 400],
+    [pushReq({ meta: { ...META, sections: [...SECTIONS.slice(0, 3), { title: 't', body: 'b'.repeat(1201) }] } }), 400],
+    [pushReq({ meta: { ...META, sections: [...SECTIONS.slice(0, 3), { title: 't' }] } }), 400],
+    [pushReq({ meta: { ...META, sections: [...SECTIONS.slice(0, 3), null] } }), 400],
+    [pushReq({ meta: { ...META, size: '1x2', w: 128, h: 32 } }), 400],
+    [pushReq({ meta: { ...META, w: 128 } }), 400],
+    [pushReq({ omit: ['preview.png'] }), 400],
+    [pushReq({ omit: ['clip.png'] }), 400],
+    [pushReq({ omit: ['shot-3.png'] }), 400],
+    [pushReq({ omit: ['shot-2.png'], files: { 'shot-4.png': png() } }), 400],
+    [pushReq({ files: { 'preview.png': new Uint8Array([137, 80, 78, 71]) } }), 400],
+    [pushReq({ files: { 'shot-2.png': new TextEncoder().encode('GIF89a......') } }), 400],
+    [pushReq({ files: { 'clip.png': png() } }), 400],
   ];
   for (const [req, want] of cases) {
     const r = await call(env, req);
@@ -118,7 +148,13 @@ test('push, versions, get, file, search', async () => {
   assert.match(e.files['scene.pdp'].sha256, /^[0-9a-f]{64}$/);
   assert.equal(e.files['scene.pdp'].url, BASE + '/f/demo-tet/1.0.0/scene.pdp');
 
-  r = await call(env, pushReq({ files: { 'preview.png': new Uint8Array([137, 80, 78, 71]) } }));
+  assert.equal(e.about, META.about);
+  assert.deepEqual(e.sections, SECTIONS);
+  assert.deepEqual(e.images, ['preview.png', 'shot-1.png', 'shot-2.png', 'shot-3.png'].map((f) => BASE + '/f/demo-tet/1.0.0/' + f));
+  assert.equal(e.clip, BASE + '/f/demo-tet/1.0.0/clip.png');
+
+  const SIX = { 'shot-4.png': png(4), 'shot-5.png': png(5), 'shot-6.png': png(6) };
+  r = await call(env, pushReq({ files: SIX }));
   assert.equal(r.status, 201);
   assert.equal((await body(r)).version, '1.0.1');
   r = await call(env, pushReq({ meta: { ...META, version: '1.0.1' } }));
@@ -127,7 +163,7 @@ test('push, versions, get, file, search', async () => {
   assert.equal(r.status, 201);
   r = await call(env, pushReq({ meta: { ...META, version: '1.5.0', title: 'Older' } }));
   assert.equal(r.status, 201);
-  r = await call(env, pushReq({ meta: { ...META, slug: 'menu-cafe', title: 'Menu cà phê', description: 'Bảng giá', tags: ['lpdp-v5', 'menu'], size: '1x2', w: 128, h: 32 } }));
+  r = await call(env, pushReq({ meta: { ...META, slug: 'menu-cafe', title: 'Menu cà phê', description: 'Bảng giá', tags: ['lpdp-v5', 'menu'] } }));
   assert.equal(r.status, 201);
 
   r = await call(env, '/v1/t/demo-tet');
@@ -140,7 +176,8 @@ test('push, versions, get, file, search', async () => {
   assert.equal(e.compiler, 'abc123');
   e = await body(await call(env, '/v1/t/demo-tet@1.0.1'));
   assert.equal(e.version, '1.0.1');
-  assert.ok(e.files['preview.png']);
+  assert.equal(e.images.length, 7);
+  assert.ok(e.files['shot-6.png']);
   for (const p of ['/v1/t/nope', '/v1/t/demo-tet@9.9.9', '/v1/t/demo-tet@x', '/v1/t/BAD']) {
     r = await call(env, p);
     assert.equal(r.status, 404, p);
@@ -152,13 +189,17 @@ test('push, versions, get, file, search', async () => {
   assert.equal(r.headers.get('Content-Type'), 'image/png');
   assert.equal(r.headers.get('Cache-Control'), 'public, max-age=31536000, immutable');
   assert.equal(r.headers.get('Access-Control-Allow-Origin'), '*');
-  assert.deepEqual(new Uint8Array(await r.arrayBuffer()), new Uint8Array([137, 80, 78, 71]));
+  assert.deepEqual(new Uint8Array(await r.arrayBuffer()), png());
+  r = await call(env, '/f/demo-tet/1.0.1/shot-6.png');
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get('Content-Type'), 'image/png');
   r = await call(env, '/f/demo-tet/1.0.0/scene.dom');
   assert.equal(r.headers.get('Content-Type'), 'text/plain; charset=utf-8');
   assert.equal(await r.text(), '<div>x</div>');
   r = await call(env, '/f/demo-tet/1.0.0/scene.pdp');
   assert.equal(r.headers.get('Content-Type'), 'application/octet-stream');
-  assert.equal((await call(env, '/f/demo-tet/1.0.0/preview.png')).status, 404);
+  assert.equal((await call(env, '/f/demo-tet/1.0.0/shot-6.png')).status, 404);
+  assert.equal((await call(env, '/f/demo-tet/1.0.0/shot-7.png')).status, 404);
   assert.equal((await call(env, '/f/demo-tet/1.0.0/meta.json')).status, 404);
   assert.equal((await call(env, '/f/demo-tet/1.0.0/..%2Fx')).status, 404);
 
@@ -166,7 +207,10 @@ test('push, versions, get, file, search', async () => {
   assert.equal(s.total, 2);
   assert.equal(s.per, 48);
   assert.deepEqual(s.items.map((i) => i.slug), ['menu-cafe', 'demo-tet']);
-  assert.equal(s.items[0].preview, null);
+  assert.equal(s.items[0].preview, BASE + '/f/menu-cafe/1.0.0/preview.png');
+  assert.deepEqual(s.items[0].images, ['preview.png', 'shot-1.png', 'shot-2.png', 'shot-3.png'].map((f) => BASE + '/f/menu-cafe/1.0.0/' + f));
+  assert.equal(s.items[0].clip, BASE + '/f/menu-cafe/1.0.0/clip.png');
+  assert.equal(s.items[0].about, undefined);
   s = await body(await call(env, '/v1/search?q=tet'));
   assert.deepEqual(s.items.map((i) => i.slug), ['demo-tet']);
   assert.equal(s.items[0].version, '2.0.0');
@@ -180,7 +224,9 @@ test('push, versions, get, file, search', async () => {
   s = await body(await call(env, '/v1/search?tags=lpdp-v5,menu'));
   assert.deepEqual(s.items.map((i) => i.slug), ['menu-cafe']);
   s = await body(await call(env, '/v1/search?size=2x3'));
-  assert.deepEqual(s.items.map((i) => i.slug), ['demo-tet']);
+  assert.equal(s.total, 2);
+  s = await body(await call(env, '/v1/search?size=1x2'));
+  assert.equal(s.total, 0);
   s = await body(await call(env, '/v1/search?per=1&page=2'));
   assert.equal(s.total, 2);
   assert.deepEqual(s.items.map((i) => i.slug), ['demo-tet']);
@@ -191,10 +237,13 @@ test('push, versions, get, file, search', async () => {
   assert.equal(r.status, 204);
   assert.equal(r.headers.get('Access-Control-Allow-Origin'), '*');
   assert.equal((await call(env, '/nope')).status, 404);
-  // preview URL for latest version with preview
-  await call(env, pushReq({ meta: { ...META, version: '2.1.0' }, files: { 'preview.png': new Uint8Array([1]) } }));
+  // search follows the latest version; images capped at 4 (preview + 3 shots)
+  assert.equal((await call(env, pushReq({ meta: { ...META, version: '2.1.0' }, files: SIX }))).status, 201);
   s = await body(await call(env, '/v1/search?q=tet'));
   assert.equal(s.items[0].preview, BASE + '/f/demo-tet/2.1.0/preview.png');
+  assert.deepEqual(s.items[0].images, ['preview.png', 'shot-1.png', 'shot-2.png', 'shot-3.png'].map((f) => BASE + '/f/demo-tet/2.1.0/' + f));
+  assert.equal(s.items[0].clip, BASE + '/f/demo-tet/2.1.0/clip.png');
+  assert.equal((await body(await call(env, '/v1/t/demo-tet'))).images.length, 7);
 });
 
 const pubReq = (b, token = TOKEN) => new Request(BASE + '/v1/publishers', {

@@ -1,6 +1,10 @@
 // template.lumix.vn: template catalog (D1) + files (R2). Flux 1.7.4, LPDP v5 only.
 const MAX_FILE = 2 * 1024 * 1024;
-const FILES = ['scene.pdp', 'scene.dpv', 'scene.dom', 'preview.png'];
+const MAX_SHOTS = 6;
+const SHOTS = Array.from({ length: MAX_SHOTS }, (_, i) => 'shot-' + (i + 1) + '.png');
+const FILES = ['scene.pdp', 'scene.dpv', 'scene.dom', 'preview.png', 'clip.png', ...SHOTS];
+const MIN_SHOTS = 3;
+const PNG_SIG = [137, 80, 78, 71, 13, 10, 26, 10];
 const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
 const PUB = /^[a-z0-9][a-z0-9-]{1,31}$/;
@@ -44,6 +48,25 @@ export function checkLpdp(buf) {
   return null;
 }
 
+// PNG signature; animated = an acTL chunk before the first IDAT (APNG).
+export function checkPng(buf, animated) {
+  const u = new Uint8Array(buf);
+  if (u.length < 8 || PNG_SIG.some((b, i) => u[i] !== b)) return 'not a PNG';
+  if (!animated) return null;
+  const dv = new DataView(u.buffer, u.byteOffset, u.byteLength);
+  for (let o = 8; o + 8 <= u.length; o += 12 + dv.getUint32(o, false)) {
+    const t = String.fromCharCode(...u.subarray(o + 4, o + 8));
+    if (t === 'acTL') return null;
+    if (t === 'IDAT' || t === 'IEND') break;
+  }
+  return 'not an animated PNG (APNG, acTL before IDAT)';
+}
+
+const nchars = (s) => [...s].length;
+const shotNames = (files) => SHOTS.filter((f) => files[f]);
+// Gallery: preview first, then the shots in order.
+const images = (origin, slug, ver, files) => ['preview.png', ...shotNames(files)].filter((f) => files[f]).map((f) => fileUrl(origin, slug, ver, f));
+
 function ftsQuery(q) {
   const toks = q.split(/\s+/).filter(Boolean).slice(0, 16);
   return toks.length ? toks.map((t) => '"' + t.replace(/"/g, '""') + '"*').join(' ') : null;
@@ -71,12 +94,17 @@ async function search(env, url) {
     ' ORDER BY t.updated DESC, t.slug LIMIT ? OFFSET ?').bind(...args, per, (page - 1) * per).all();
   return json({
     total, page, per,
-    items: results.map((r) => ({
-      slug: r.slug, version: r.latest, title: r.title, description: r.description, tags: JSON.parse(r.tags),
-      size: r.size, w: r.w, h: r.h, publisher: { id: r.publisher, name: r.pname },
-      preview: JSON.parse(r.files)['preview.png'] ? fileUrl(url.origin, r.slug, r.latest, 'preview.png') : null,
-      created: r.created,
-    })),
+    items: results.map((r) => {
+      const files = JSON.parse(r.files);
+      return {
+        slug: r.slug, version: r.latest, title: r.title, description: r.description, tags: JSON.parse(r.tags),
+        size: r.size, w: r.w, h: r.h, publisher: { id: r.publisher, name: r.pname },
+        preview: files['preview.png'] ? fileUrl(url.origin, r.slug, r.latest, 'preview.png') : null,
+        images: images(url.origin, r.slug, r.latest, files).slice(0, 4),
+        clip: files['clip.png'] ? fileUrl(url.origin, r.slug, r.latest, 'clip.png') : null,
+        created: r.created,
+      };
+    }),
   });
 }
 
@@ -90,9 +118,12 @@ async function entry(env, origin, slug, version) {
   const m = JSON.parse(v.meta), files = JSON.parse(v.files);
   for (const f in files) files[f].url = fileUrl(origin, slug, ver, f);
   return {
-    slug, version: ver, title: m.title, description: m.description, tags: m.tags, size: m.size, w: m.w, h: m.h,
+    slug, version: ver, title: m.title, description: m.description, about: m.about, sections: m.sections,
+    tags: m.tags, size: m.size, w: m.w, h: m.h,
     publisher: { id: t.publisher, name: t.pname }, compiler: v.compiler, verified: m.verified || null, created: v.created,
     versions: results.map((r) => r.version).sort(cmpVer).reverse(),
+    images: images(origin, slug, ver, files),
+    clip: files['clip.png'] ? files['clip.png'].url : null,
     files,
   };
 }
@@ -122,15 +153,20 @@ async function push(env, request, url) {
   let meta;
   try { meta = JSON.parse(form.get('meta')); } catch { return err(400, 'meta: invalid JSON', false); }
   if (!meta || typeof meta !== 'object') return err(400, 'meta: object required', false);
-  const { slug, title, description = '', tags, size, w, h, compiler, publisher, runtime, checked_at } = meta;
+  const { slug, title, description, about, sections, tags, size, w, h, compiler, publisher, runtime, checked_at } = meta;
   if (typeof publisher !== 'string' || !PUB.test(publisher)) return err(400, 'meta.publisher invalid', false);
   if (typeof slug !== 'string' || !SLUG.test(slug)) return err(400, 'meta.slug invalid', false);
   if (typeof title !== 'string' || !title.trim()) return err(400, 'meta.title required', false);
-  if (typeof description !== 'string') return err(400, 'meta.description must be a string', false);
+  if (typeof description !== 'string' || !description.trim() || nchars(description) > 200) return err(400, 'meta.description: 1..200 characters', false);
+  if (typeof about !== 'string' || !about.trim() || nchars(about) > 4000) return err(400, 'meta.about: 1..4000 characters', false);
+  if (!Array.isArray(sections) || sections.length !== 4) return err(400, 'meta.sections: exactly 4 blocks', false);
+  for (const [i, s] of sections.entries()) {
+    if (!s || typeof s.title !== 'string' || !s.title.trim() || nchars(s.title) > 60) return err(400, 'meta.sections[' + i + '].title: 1..60 characters', false);
+    if (typeof s.body !== 'string' || !s.body.trim() || nchars(s.body) > 1200) return err(400, 'meta.sections[' + i + '].body: 1..1200 characters', false);
+  }
   if (!Array.isArray(tags) || !tags.every((t) => typeof t === 'string' && SLUG.test(t))) return err(400, 'meta.tags must be slug strings', false);
   if (!tags.includes('lpdp-v5')) return err(400, 'meta.tags must include lpdp-v5', false);
-  if (typeof size !== 'string' || !/^\d{1,2}x\d{1,2}$/.test(size)) return err(400, 'meta.size invalid (e.g. 2x3)', false);
-  if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || w > 4096 || h > 4096) return err(400, 'meta.w/h invalid', false);
+  if (size !== '2x3' || w !== 192 || h !== 64) return err(400, 'meta.size/w/h must be 2x3, 192, 64', false);
   if (typeof compiler !== 'string' || !compiler) return err(400, 'meta.compiler required', false);
   if (runtime !== RUNTIME) return err(400, 'meta.runtime must be ' + RUNTIME, false);
   if (checked_at !== undefined && (typeof checked_at !== 'string' || isNaN(Date.parse(checked_at)))) return err(400, 'meta.checked_at must be an ISO date', false);
@@ -145,10 +181,15 @@ async function push(env, request, url) {
     if (v.size > MAX_FILE) return err(413, f + ': larger than 2 MiB', false);
     bufs[f] = await v.arrayBuffer();
   }
-  if (!bufs['scene.dom']) return err(400, 'scene.dom required', false);
-  if (!bufs['scene.pdp']) return err(400, 'scene.pdp required', false);
+  for (const f of ['scene.dom', 'scene.pdp', 'preview.png', 'clip.png']) if (!bufs[f]) return err(400, f + ' required', false);
+  const nshots = shotNames(bufs).length;
+  if (nshots < MIN_SHOTS || !SHOTS.slice(0, nshots).every((f) => bufs[f])) return err(400, 'shot-1.png..shot-N.png required, N >= ' + MIN_SHOTS + ', no gaps', false);
   const bad = checkLpdp(bufs['scene.pdp']);
   if (bad) return err(400, bad, false);
+  for (const f of Object.keys(bufs).filter((f) => f.endsWith('.png'))) {
+    const b = checkPng(bufs[f], f === 'clip.png');
+    if (b) return err(400, f + ': ' + b, false);
+  }
 
   const cur = await env.DB.prepare('SELECT latest, created, publisher FROM templates WHERE slug = ?').bind(slug).first();
   if (cur && cur.publisher !== publisher) return err(403, slug + ' belongs to publisher ' + cur.publisher, false);
@@ -166,7 +207,7 @@ async function push(env, request, url) {
   }
   const now = new Date().toISOString();
   // The Lumix server's signature: this version passed our compiler and the card runtime (verified by the pusher).
-  const m = { title, description, tags, size, w, h, verified: { compiler, runtime, checked_at: checked_at || now } };
+  const m = { title, description, about, sections: sections.map((s) => ({ title: s.title, body: s.body })), tags, size, w, h, verified: { compiler, runtime, checked_at: checked_at || now } };
   const tagsJ = JSON.stringify(tags);
   const stmts = [env.DB.prepare('INSERT INTO versions (slug, version, files, compiler, meta, created, publisher) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .bind(slug, version, JSON.stringify(files), compiler, JSON.stringify(m), now, publisher)];
