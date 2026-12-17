@@ -1,0 +1,52 @@
+<!-- dom 2.0 -->
+<!-- Menu quán cà phê / trà sữa: hai trang đổi mỗi 5 s (mờ chéo), viền góc thở. -->
+<description>
+template: {id: tpl-menu-ca-phe, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<scene size="192x64">
+<div id="vien" rect="0,0,192,64"><canvas id="bd"></canvas></div>
+<div id="d_tt" rect="0,3,192,13"><text id="tt" max="24" style="font-family: pixel8; color: #ffd040; text-align: center">MENU CÀ PHÊ</text></div>
+<div id="d_a1" rect="10,18,120,13"><text id="a1" max="30" style="font-family: pixel8; color: #ffffff">Cà phê sữa đá</text></div>
+<div id="d_a2" rect="10,32,120,13"><text id="a2" max="30" style="font-family: pixel8; color: #ffffff">Bạc xỉu</text></div>
+<div id="d_a3" rect="10,46,120,13"><text id="a3" max="30" style="font-family: pixel8; color: #ffffff">Cà phê muối</text></div>
+<div id="d_p1" rect="140,18,44,13"><text id="p1" max="10" style="font-family: pixel8; color: #80ff80">25K</text></div>
+<div id="d_p2" rect="140,32,44,13"><text id="p2" max="10" style="font-family: pixel8; color: #80ff80">29K</text></div>
+<div id="d_p3" rect="140,46,44,13"><text id="p3" max="10" style="font-family: pixel8; color: #80ff80">35K</text></div>
+<script for="bd">
+import { setup, step, paint } from "border/corners";
+function init() { setup(bd.w, bd.h, 0, 2, 12, 0, 1600); }
+function update(dt: time) { step(dt); }
+function draw() { paint(); }
+</script>
+</scene>
+<script>
+let t = 0;
+let page = 0;
+let ph = 0;
+function setp(p: int) {
+  if (p == 0) {
+    #tt.text = "MENU CÀ PHÊ";
+    #a1.text = "Cà phê sữa đá"; #a2.text = "Bạc xỉu"; #a3.text = "Cà phê muối";
+    #p1.text = "25K"; #p2.text = "29K"; #p3.text = "35K";
+  } else {
+    #tt.text = "MENU TRÀ SỮA";
+    #a1.text = "Trà sữa trân châu"; #a2.text = "Trà đào cam sả"; #a3.text = "Hồng trà macchiato";
+    #p1.text = "32K"; #p2.text = "35K"; #p3.text = "39K";
+  }
+}
+function update(dt: time) {
+  t += int(dt);
+  if (t >= 5000) { t -= 5000; ph = 1; }
+  let a = 255;
+  if (ph == 1) {
+    // fade out 0..250 ms of the new period, swap, fade in
+    a = 0;
+    page = 1 - page;
+    setp(page);
+    ph = 0;
+  } else if (t < 400) { a = t * 255 / 400; }
+  #tt.alpha = a; #a1.alpha = a; #a2.alpha = a; #a3.alpha = a; #p1.alpha = a; #p2.alpha = a; #p3.alpha = a;
+}
+</script>

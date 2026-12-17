@@ -1,0 +1,14 @@
+{
+ "slug": "thong-bao-chay-chu",
+ "title": "Thông báo chạy chữ",
+ "description": "Thông báo cửa hàng: tiêu đề nhấp nháy và dòng chữ chạy ngang trên viền chạy.",
+ "tags": [
+  "lpdp-v5",
+  "thong-bao",
+  "chay-chu"
+ ],
+ "size": "2x3",
+ "w": 192,
+ "h": 64,
+ "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+ "slug": "ty-gia",
+ "title": "Tỷ giá ngoại tệ",
+ "description": "Tỷ giá USD, EUR, JPY, GBP luân phiên 3 giây, mũi tên tăng giảm, nền gradient đại dương.",
+ "tags": [
+  "lpdp-v5",
+  "ty-gia",
+  "tai-chinh"
+ ],
+ "size": "2x3",
+ "w": 192,
+ "h": 64,
+ "version": "1.0.0"
+}

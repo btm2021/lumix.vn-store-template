@@ -1,0 +1,56 @@
+<!-- dom 2.0 -->
+<!-- Tỷ giá ngoại tệ: mỗi 3 s đổi một đồng (USD, EUR, JPY, GBP), mũi tên tăng/giảm. -->
+<description>
+template: {id: tpl-ty-gia, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="bg"></canvas></div>
+<div id="d_ma" rect="6,5,70,26"><text id="ma" style="font-family: pixel16; color: #ffffff">USD</text></div>
+<div id="d_tn" rect="6,34,70,13"><text id="tn" max="24" style="font-family: pixel8; color: #80d0ff">Đô la Mỹ</text></div>
+<div id="d_l1" rect="84,4,50,13"><text id="l1" style="font-family: pixel8; color: #c0c0c0">Mua</text></div>
+<div id="d_v1" rect="84,17,100,13"><text id="v1" max="12" style="font-family: pixel8; color: #ffd040">00.000</text></div>
+<div id="d_l2" rect="84,32,50,13"><text id="l2" style="font-family: pixel8; color: #c0c0c0">Bán</text></div>
+<div id="d_v2" rect="84,45,100,13"><text id="v2" max="12" style="font-family: pixel8; color: #ffd040">00.000</text></div>
+<div id="mt" rect="160,4,24,24"><canvas id="ar"></canvas></div>
+<div id="d_nh" rect="6,49,70,13"><text id="nh" style="font-family: pixel8; color: #808080">Vietcombank</text></div>
+<script for="bg">
+import { setup, step, paint } from "bg/gradient-shift";
+function init() { setup(bg.w, bg.h, 1, 12, 8000, true); }
+function update(dt: time) { step(dt); }
+function draw() { paint(); }
+</script>
+<script for="ar">
+import { Icon, icon16 } from "lumix/icon";
+import { Ink } from "lumix/shape";
+let dir = 1;
+let t = 3000;
+function update(dt: time) { t += int(dt); if (t >= 3000) { dir = -dir; t -= 3000; } }
+function draw() {
+  clear(#000000);
+  if (dir > 0) { icon16(4, 4, Icon.up, Ink.green, Ink.green); } else { icon16(4, 4, Icon.down, Ink.red, Ink.red); }
+}
+</script>
+</scene>
+<script>
+let mua: int[4] = [25100, 29350, 163, 33400];
+let ban: int[4] = [25470, 30900, 173, 34800];
+let t = 3000;
+let k = -1;
+function update(dt: time) {
+  t += int(dt);
+  if (t >= 3000) {
+    t -= 3000;
+    k = (k + 1) % 4;
+    switch (k) {
+      case 0: #ma.text = "USD"; #tn.text = "Đô la Mỹ";
+      case 1: #ma.text = "EUR"; #tn.text = "Euro";
+      case 2: #ma.text = "JPY"; #tn.text = "Yên Nhật";
+      default: #ma.text = "GBP"; #tn.text = "Bảng Anh";
+    }
+    #v1.text = vnd(mua[k]);
+    #v2.text = vnd(ban[k]);
+  }
+}
+</script>

@@ -1,0 +1,59 @@
+<!-- dom 2.0 -->
+<!-- Đồng hồ kim bên trái, giờ số 7 đoạn, thứ, ngày dương và âm lịch bên phải. -->
+<description>
+template: {id: tpl-dong-ho-lich-am, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<scene size="192x64">
+<particles id="sao" preset="stars" rect="0,0,192,64" count="30" seed="4"/>
+<div id="dh" rect="0,0,64,64"><canvas id="ck"></canvas></div>
+<div id="dg" rect="68,2,124,24"><canvas id="gs"></canvas></div>
+<div id="r1" rect="68,26,124,13"><text id="thu" max="16" style="font-family: pixel8; color: #ffffff">Thứ Hai</text></div>
+<div id="r2" rect="68,39,124,13"><text id="duong" style="font-family: pixel8; color: #ffd040">00/00/0000</text></div>
+<div id="r3" rect="68,51,124,13"><text id="am" max="24" style="font-family: pixel8; color: #ff8060">Âm lịch --</text></div>
+<script for="ck" budget="12000">
+import { clk_tick, clk_analog } from "lumix/clock";
+function update(dt: time) { clk_tick(dt); }
+function draw() {
+  clear(#000000);
+  clk_analog(32, 32, 29, true, #ffd040, #ffffff, #ff4040);
+}
+</script>
+<script for="gs" budget="6000">
+import { clk_tick, clk_h, clk_m, clk_s, clk_blink, clk_seg2, clk_colon } from "lumix/clock";
+function update(dt: time) { clk_tick(dt); }
+function draw() {
+  clear(#000000);
+  clk_seg2(0, 2, clk_h(), 14, 22, 3, 3, #ffffff);
+  if (clk_blink()) { clk_colon(34, 2, 3, 22, #ffd040); }
+  clk_seg2(42, 2, clk_m(), 14, 22, 3, 3, #ffffff);
+  clk_seg2(84, 10, clk_s(), 8, 14, 2, 2, #ffd040);
+}
+</script>
+</scene>
+<script>
+import { cal_tick, cal_changed, cal_ok, cal_y, cal_m, cal_d, cal_wd, cal_ld, cal_lm, cal_leap } from "lumix/calendar";
+function update(dt: time) {
+  cal_tick();
+  if (cal_changed()) {
+    if (cal_ok()) {
+      switch (cal_wd()) {
+        case 0: #thu.text = "Thứ Hai";
+        case 1: #thu.text = "Thứ Ba";
+        case 2: #thu.text = "Thứ Tư";
+        case 3: #thu.text = "Thứ Năm";
+        case 4: #thu.text = "Thứ Sáu";
+        case 5: #thu.text = "Thứ Bảy";
+        default: #thu.text = "Chủ Nhật";
+      }
+      #duong.text = pad(cal_d(), 2) + "/" + pad(cal_m(), 2) + "/" + str(cal_y());
+      #am.text = cal_lm() > 0 ? "Âm lịch " + pad(cal_ld(), 2) + "/" + pad(cal_lm(), 2) + (cal_leap() ? "N" : "") : "Âm lịch --";
+    } else {
+      #thu.text = "--";
+      #duong.text = "--/--/----";
+      #am.text = "Âm lịch --";
+    }
+  }
+}
+</script>

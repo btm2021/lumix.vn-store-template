@@ -1,0 +1,14 @@
+{
+ "slug": "giam-gia-sale",
+ "title": "Giảm giá Sale",
+ "description": "Bảng sale: nền gradient lửa, số phần trăm đếm lên 50%, chữ SALE thở sáng.",
+ "tags": [
+  "lpdp-v5",
+  "sale",
+  "ads"
+ ],
+ "size": "2x3",
+ "w": 192,
+ "h": 64,
+ "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+ "slug": "gia-vang",
+ "title": "Giá vàng",
+ "description": "Bảng giá vàng SJC, PNJ, DOJI: viền vàng chạy, giá đổi màu theo chiều tăng giảm.",
+ "tags": [
+  "lpdp-v5",
+  "gia-vang",
+  "tai-chinh"
+ ],
+ "size": "2x3",
+ "w": 192,
+ "h": 64,
+ "version": "1.0.0"
+}

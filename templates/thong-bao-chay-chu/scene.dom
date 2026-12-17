@@ -1,0 +1,35 @@
+<!-- dom 2.0 -->
+<!-- Thông báo chạy chữ: tiêu đề tiếng Việt nhấp nháy, dòng chạy ngang trên canvas (ASCII 5x7). -->
+<description>
+template: {id: tpl-thong-bao-chay-chu, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="bd"></canvas></div>
+<div id="d_tb" rect="0,4,192,26"><text id="tb" style="font-family: pixel16; color: #ff4040; text-align: center">THÔNG BÁO</text></div>
+<div id="ch" rect="4,36,184,10"><canvas id="mq"></canvas></div>
+<div id="d_ft" rect="0,49,192,13"><text id="ft" style="font-family: pixel8; color: #80d0ff; text-align: center">Cảm ơn quý khách</text></div>
+<script for="bd">
+import { setup, step, paint } from "border/chase";
+function init() { setup(bd.w, bd.h, 1, 2, 10, 10); }
+function update(dt: time) { step(dt); }
+function draw() { paint(); }
+</script>
+<script for="mq">
+let s: str(80) = "CUA HANG NGHI LE 30/04 VA 01/05 - MO CUA LAI TU NGAY 02/05 - XIN CAM ON";
+let x = 184;
+let w = 0;
+function init() { w = text_width(s); }
+function update(dt: time) { x -= 1; if (x < -w) { x = 184; } }
+function draw() {
+  clear(#000000);
+  text(x, 1, s, #ffd040);
+}
+</script>
+</scene>
+<script>
+import { tx_start, tx_step, tx_breathe_a, TX_NONE, TX_BREATHE } from "lumix/text";
+function init() { tx_start(1, TX_NONE, TX_BREATHE, 0ms, 40ms); }
+function update(dt: time) { tx_step(dt); #tb.alpha = tx_breathe_a(60); }
+</script>

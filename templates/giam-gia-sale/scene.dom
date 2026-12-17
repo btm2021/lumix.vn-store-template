@@ -1,0 +1,34 @@
+<!-- dom 2.0 -->
+<!-- Giảm giá: nền gradient lửa, số phần trăm đếm lên 50%, chữ SALE nhấp nháy. -->
+<description>
+template: {id: tpl-giam-gia-sale, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="bg"></canvas></div>
+<div id="d_sl" rect="0,3,192,26"><text id="sl" style="font-family: pixel16; color: #ffffff; text-align: center">SALE SỐC</text></div>
+<div id="d_pc" rect="0,27,192,26"><text id="pc" max="14" style="font-family: pixel16; color: #ffff40; text-align: center">GIẢM 0%</text></div>
+<div id="d_ct" rect="0,50,192,13"><text id="ct" style="font-family: pixel8; color: #ffffff; text-align: center">Toàn bộ cửa hàng - đến 31/12</text></div>
+<script for="bg">
+import { setup, step, paint } from "bg/gradient-shift";
+function init() { setup(bg.w, bg.h, 2, 8, 3000, false); }
+function update(dt: time) { step(dt); }
+function draw() { paint(); }
+</script>
+</scene>
+<script>
+import { tx_start, tx_step, tx_breathe_a, tx_blend, tx_count_start, tx_count, tx_count_done, TX_NONE, TX_BREATHE } from "lumix/text";
+let t = 0;
+let last = -1;
+function init() { tx_start(1, TX_NONE, TX_BREATHE, 0ms, 40ms); tx_count_start(0, 50, 2000ms); }
+function update(dt: time) {
+  tx_step(dt);
+  t += int(dt);
+  if (t >= 6000) { t -= 6000; tx_count_start(0, 50, 2000ms); }
+  let v = tx_count();
+  if (v != last) { last = v; #pc.text = "GIẢM " + str(v) + "%"; }
+  #sl.alpha = tx_breathe_a(90);
+  #pc.color = tx_blend(#ffff40, #ffffff);
+}
+</script>

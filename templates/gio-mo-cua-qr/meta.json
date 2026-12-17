@@ -1,0 +1,14 @@
+{
+ "slug": "gio-mo-cua-qr",
+ "title": "Giờ mở cửa và QR",
+ "description": "Giờ mở cửa cửa hàng kèm mã QR đặt bàn, ngoặc góc thở và đèn chạy quanh mã.",
+ "tags": [
+  "lpdp-v5",
+  "gio-mo-cua",
+  "qr"
+ ],
+ "size": "2x3",
+ "w": 192,
+ "h": 64,
+ "version": "1.0.0"
+}

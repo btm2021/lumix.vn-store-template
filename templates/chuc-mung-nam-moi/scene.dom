@@ -1,0 +1,25 @@
+<!-- dom 2.0 -->
+<!-- Chúc mừng năm mới: pháo hoa và lì xì, chữ chạy gradient từng chữ. -->
+<description>
+template: {id: tpl-chuc-mung-nam-moi, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<scene size="192x64">
+<particles id="phao" preset="fireworks" rect="0,0,192,64" seed="12"/>
+<particles id="lx1" preset="lixi" rect="0,0,24,64" count="6" seed="31"/>
+<particles id="lx2" preset="lixi" rect="168,0,24,64" count="6" seed="32"/>
+<div id="d_c1" rect="24,8,144,26"><text id="c1" style="font-family: pixel16; color: #ffd040; text-align: center">NĂM MỚI</text></div>
+<div id="d_c2" rect="24,34,144,13"><text id="c2" style="font-family: pixel8; color: #ff6060; text-align: center">Chúc mừng năm mới 2027</text></div>
+<div id="d_c3" rect="24,48,144,13"><text id="c3" style="font-family: pixel8; color: #ffffff; text-align: center">Vạn sự như ý</text></div>
+</scene>
+<script>
+import { tx_start, tx_step, tx_breathe_a, tx_blend, TX_NONE, TX_BREATHE } from "lumix/text";
+function init() { tx_start(1, TX_NONE, TX_BREATHE, 0ms, 50ms); }
+function update(dt: time) {
+  tx_step(dt);
+  #c1.alpha = tx_breathe_a(120);
+  #c1.color = tx_blend(#ffd040, #ff3030);
+  #c2.color = tx_blend(#ff6060, #ffd040);
+}
+</script>
