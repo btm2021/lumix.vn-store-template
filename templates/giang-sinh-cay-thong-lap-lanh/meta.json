@@ -1,0 +1,65 @@
+{
+ "slug": "giang-sinh-cay-thong-lap-lanh",
+ "version": "1.0.0",
+ "title": "Giáng sinh cây thông lấp lánh",
+ "description": "Sáu cảnh Giáng sinh: cây thông bóng đèn nhấp nháy, đêm Noel, ba hộp quà giảm giá, combo tiệc và QR đặt tiệc.",
+ "industry": "le-tet",
+ "tags": [
+  "giang-sinh",
+  "noel",
+  "cay-thong",
+  "qua-tang",
+  "combo-tiec"
+ ],
+ "about": "Giáng sinh cây thông lấp lánh dựng một cây thông bằng các khối xanh, bóng đèn nhiều màu nhấp nháy và ngôi sao vàng, tuyết rơi bên cạnh chữ Merry Christmas. Cảnh 2 là ảnh đèn trang trí đêm Noel kèm giờ thắp sáng đại lộ.\n\nCảnh 3 xếp ba hộp quà đỏ, xanh lá, xanh dương có nơ vàng, mỗi hộp một mức giảm 20%, 30%, 50%. Cảnh 4 là ảnh bokeh đèn cây thông với dải chữ thư pháp, cảnh 5 chuyển sang nền sọc kẹo đỏ trắng cho combo tiệc Noel 599.000Đ, cảnh 6 chốt QR đặt tiệc.",
+ "scenes": [
+  {
+   "title": "Cây thông bóng đèn",
+   "body": "Cây thông khối, bóng đèn nhấp nháy, tuyết rơi, chữ Merry Christmas.",
+   "ms": 5000
+  },
+  {
+   "title": "Đêm Noel 24/12",
+   "body": "Ảnh đèn Giáng sinh kèm giờ thắp sáng 19:00.",
+   "ms": 5000
+  },
+  {
+   "title": "Ba hộp quà giảm giá",
+   "body": "Ba hộp quà có nơ vàng: đỏ giảm 20%, xanh lá 30%, xanh dương 50%.",
+   "ms": 5000
+  },
+  {
+   "title": "Cây thông, quà tặng, bánh",
+   "body": "Ảnh bokeh cây thông kèm dải chữ thư pháp.",
+   "ms": 5000
+  },
+  {
+   "title": "Combo tiệc Noel",
+   "body": "Nền sọc kẹo đỏ trắng, combo 599.000Đ, pháo giấy.",
+   "ms": 5000
+  },
+  {
+   "title": "Đặt tiệc, QR",
+   "body": "Mã QR, lời mời ĐẶT TIỆC NGAY và số điện thoại đặt chỗ.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Nhà hàng, quán cà phê, tiệm bánh, cửa hàng quà tặng và trung tâm thương mại cần bảng Giáng sinh rực rỡ."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Sửa ngày giờ ở cảnh 2, mức giảm ở cảnh 3, giá combo ở cảnh 5, số điện thoại và QR ở cảnh 6. Thay hai ảnh bằng ảnh trang trí thật của địa điểm."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Bảng 192×64, vòng lặp 6 cảnh × 5 giây = 30 giây, nhịp đổi cảnh bằng dải màu quét. Font Pacifico và Coiny (Google Fonts, OFL, đủ dấu tiếng Việt) nằm trong assets/fonts/. Cây thông và hộp quà vẽ bằng khối; hai ảnh Wikimedia Commons (CC BY-SA 4.0, CC BY-SA 2.0). Chữ tiếng Việt có dấu, mọi dòng đã đo để không tràn khỏi 192×64."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Ảnh CC BY-SA cần ghi tác giả, xem CREDITS.md. Ngày giờ, giá và mức giảm là ví dụ."
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "slug": "an-vat-cho-dem-nong-hoi",
+ "version": "1.0.0",
+ "title": "Ăn vặt chợ đêm nóng hổi",
+ "description": "Sáu cảnh cho xe ăn vặt chợ đêm: bảng hiệu truyện tranh, menu giá, tem combo bát giác, xe giao hàng và QR đặt món.",
+ "industry": "nha-hang",
+ "tags": [
+  "an-vat",
+  "cho-dem",
+  "takoyaki",
+  "combo",
+  "freeship",
+  "giao-hang"
+ ],
+ "about": "Ăn vặt chợ đêm nóng hổi lấy cảm hứng từ biển hiệu chợ đêm: tia nắng xoay sau tấm bảng ĂN VẶT, rồi menu bốn món có giá kèm ảnh. Cảnh 3 phủ ảnh takoyaki toàn khung với tem COMBO 79K hình bát giác nhấp nháy.\n\nCảnh 4 dán thanh MỞ CỬA bên cạnh ảnh quầy đêm và giờ 18H-23H, cảnh 5 có chiếc xe giao hàng vẽ bằng các khối chạy ngang báo FREESHIP 3KM, cảnh 6 là QR đặt món cùng pháo giấy. Mọi cảnh đều đổi cấu trúc, màu đỏ vàng nóng như bếp lửa.",
+ "scenes": [
+  {
+   "title": "Bảng hiệu ĂN VẶT",
+   "body": "Tia nắng xoay sau bảng hiệu truyện tranh ĂN VẶT.",
+   "ms": 5000
+  },
+  {
+   "title": "Menu bốn món",
+   "body": "Takoyaki 25K, bánh tráng 20K, xúc xích 15K, trà đào 18K và ảnh minh hoạ.",
+   "ms": 5000
+  },
+  {
+   "title": "Tem COMBO 79K",
+   "body": "Ảnh takoyaki toàn khung với tem bát giác COMBO 79K.",
+   "ms": 5000
+  },
+  {
+   "title": "MỞ CỬA 18H-23H",
+   "body": "Thanh MỞ CỬA dọc bên cạnh ảnh quầy ăn đêm và giờ bán 18H-23H.",
+   "ms": 5000
+  },
+  {
+   "title": "Xe FREESHIP 3KM",
+   "body": "Xe giao hàng chạy ngang kèm FREESHIP 3KM.",
+   "ms": 5000
+  },
+  {
+   "title": "Đặt món, QR",
+   "body": "ĐẶT MÓN NGAY, số điện thoại, mã QR và pháo giấy.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Xe đẩy ăn vặt, quán ăn đêm, khu chợ đêm, gian hàng hội chợ và cửa hàng giao đồ ăn nhanh cần bảng bắt mắt, đọc rõ khi trời tối."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Sửa tên món và giá ở cảnh 2, giá combo ở cảnh 3, giờ mở cửa ở cảnh 4, bán kính giao ở cảnh 5 và số điện thoại, QR ở cảnh 6."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Bảng 192×64, vòng lặp 6 cảnh × 5 giây = 30 giây, nhịp đổi cảnh bằng dải màu quét. Font Bangers và Kanit ExtraBold (Google Fonts, OFL, đủ dấu tiếng Việt) nằm trong assets/fonts/. Gói bg/rays, ba ảnh takoyaki Wikimedia Commons (CC0 và CC BY 2.0). Chữ tiếng Việt có dấu, mọi dòng đã đo để không tràn khỏi 192×64."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Giá, giờ, bán kính giao và số điện thoại trong mẫu là ví dụ. Ảnh CC BY 2.0 cần ghi tác giả, xem CREDITS.md."
+  }
+ ]
+}
