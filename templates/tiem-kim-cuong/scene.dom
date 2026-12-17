@@ -1,0 +1,297 @@
+<!-- dom 2.0 -->
+<!-- Tiệm kim cương 192x64, 6 cảnh (30,5 s): viên kim cương vẽ bằng canvas từng dải mặt cắt đổi sắc kèm tia lấp lánh; tiêu chuẩn 4C trong bốn vòng vẽ dần; nhẫn solitaire trên nhung đen; câu chữ nghiêng cạnh nhẫn lớn; dấu ấn chứng nhận quay với ba dấu tích; QR đối xứng. Màu bạch kim xanh băng thay cho vàng, viền vàng mảnh làm điểm nhấn. -->
+<description>
+template: {id: tpl-tiem-kim-cuong, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template; photos Wikimedia Commons (CREDITS.md); fonts Google Fonts (OFL)"
+</description>
+<style>
+@font-face { font-family: "PFS"; src: url("assets/fonts/PlayfairDisplay-SemiBold.ttf"); unicode-range: U+0020; }
+@font-face { font-family: "PFI"; src: url("assets/fonts/PlayfairDisplay-Italic.ttf"); unicode-range: U+0020; }
+@font-face { font-family: "CGI"; src: url("assets/fonts/CormorantGaramond-SemiBoldItalic.ttf"); unicode-range: U+0020; }
+@font-face { font-family: "JS"; src: url("assets/fonts/JosefinSans-SemiBold.ttf"); unicode-range: U+0020; }
+@font-face { font-family: "MS"; src: url("assets/fonts/Montserrat-Medium.ttf"); unicode-range: U+0020; }
+.tb { }
+.th { }
+.c0 { font-family: PFS; font-size: 15px; color: #dcecff; text-align: center; }
+.c1 { font-family: CGI; font-size: 12px; color: #9cc0f0; text-align: left; }
+.c2 { font-family: PFI; font-size: 16px; color: #dcecff; text-align: left; }
+.c3 { font-family: PFI; font-size: 16px; color: #ffffff; text-align: left; }
+.c4 { font-family: CGI; font-size: 13px; color: #dcecff; text-align: left; }
+.c5 { font-family: CGI; font-size: 11px; color: #9cc0f0; text-align: center; }
+.c6 { font-family: PFS; font-size: 11px; color: #dcecff; text-align: center; }
+.c7 { font-family: MS; font-size: 8px; color: #9cc0f0; text-align: center; }
+.w0 { font-family: PFS; font-size: 18px; color: #dcecff; }
+.w1 { font-family: JS; font-size: 9px; color: #9cc0f0; }
+.w2 { font-family: JS; font-size: 8px; color: #a8b8d0; }
+.w3 { font-family: JS; font-size: 8px; color: #9cc0f0; }
+.w4 { font-family: PFS; font-size: 12px; color: #dcecff; }
+.w5 { font-family: PFS; font-size: 9px; color: #dcecff; }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<program id="pg0" dur="5500ms">
+<div rect="99,6,15,38"><text class="w0">É</text></div>
+<div rect="114,6,15,38"><text class="w0">T</text></div>
+<div rect="130,6,17,38"><text class="w0">O</text></div>
+<div rect="148,6,10,38"><text class="w0">I</text></div>
+<div rect="158,6,14,38"><text class="w0">L</text></div>
+<div rect="173,6,15,38"><text class="w0">E</text></div>
+<div rect="99,34,10,19"><text class="w1">K</text></div>
+<div rect="109,34,6,19"><text class="w1">I</text></div>
+<div rect="116,34,12,19"><text class="w1">M</text></div>
+<div rect="135,34,10,19"><text class="w1">C</text></div>
+<div rect="146,34,10,19"><text class="w1">Ư</text></div>
+<div rect="156,34,11,19"><text class="w1">Ơ</text></div>
+<div rect="168,34,11,19"><text class="w1">N</text></div>
+<div rect="180,34,10,19"><text class="w1">G</text></div>
+<particles id="pa3" preset="sparkles" rect="20,6,60,50" count="10" colors="#ffffff,#9cc0f0" seed="7" />
+</program>
+<program id="pg1" dur="5s">
+<div rect="39,0,8,16"><text class="w2">T</text></div>
+<div rect="48,0,6,16"><text class="w2">I</text></div>
+<div rect="54,0,9,16"><text class="w2">Ê</text></div>
+<div rect="64,0,9,16"><text class="w2">U</text></div>
+<div rect="80,0,9,16"><text class="w2">C</text></div>
+<div rect="90,0,10,16"><text class="w2">H</text></div>
+<div rect="100,0,9,16"><text class="w2">U</text></div>
+<div rect="110,0,9,16"><text class="w2">Ẩ</text></div>
+<div rect="120,0,10,16"><text class="w2">N</text></div>
+<div rect="137,0,8,16"><text class="w2">4</text></div>
+<div rect="145,0,9,16"><text class="w2">C</text></div>
+<div rect="11,17,26,32"><text id="t5" class="c0">EX</text></div>
+<div rect="13,50,9,16"><text class="w3">C</text></div>
+<div rect="21,50,9,16"><text class="w3">Ắ</text></div>
+<div rect="28,50,8,16"><text class="w3">T</text></div>
+<div rect="63,17,18,32"><text id="t7" class="c0">D</text></div>
+<div rect="59,50,11,16"><text class="w3">M</text></div>
+<div rect="69,50,9,16"><text class="w3">À</text></div>
+<div rect="77,50,9,16"><text class="w3">U</text></div>
+<div rect="100,17,40,32"><text id="t9" class="c0">VVS1</text></div>
+<div rect="105,50,8,16"><text class="w3">S</text></div>
+<div rect="112,50,9,16"><text class="w3">Ạ</text></div>
+<div rect="119,50,9,16"><text class="w3">C</text></div>
+<div rect="127,50,10,16"><text class="w3">H</text></div>
+<div rect="151,17,34,32"><text id="t11" class="c0">2,01</text></div>
+<div rect="150,50,9,16"><text class="w3">C</text></div>
+<div rect="157,50,9,16"><text class="w3">A</text></div>
+<div rect="165,50,9,16"><text class="w3">R</text></div>
+<div rect="172,50,9,16"><text class="w3">A</text></div>
+<div rect="180,50,8,16"><text class="w3">T</text></div>
+</program>
+<program id="pg2" dur="5s">
+<div rect="100,0,92,64"><img id="im13" src="assets/nhan" width="92" height="64"/></div>
+<particles id="pa14" preset="sparkles" rect="100,0,92,64" count="12" colors="#ffffff,#9cc0f0" seed="3" />
+<div rect="11,9,10,28"><text class="w4">S</text></div>
+<div rect="20,9,13,28"><text class="w4">O</text></div>
+<div rect="31,9,11,28"><text class="w4">L</text></div>
+<div rect="40,9,8,28"><text class="w4">I</text></div>
+<div rect="47,9,11,28"><text class="w4">T</text></div>
+<div rect="57,9,11,28"><text class="w4">A</text></div>
+<div rect="66,9,8,28"><text class="w4">I</text></div>
+<div rect="73,9,12,28"><text class="w4">R</text></div>
+<div rect="83,9,11,28"><text class="w4">E</text></div>
+<div rect="12,26,89,27"><text id="t16" class="c1">Nhẫn một viên chủ</text></div>
+<div rect="12,38,64,27"><text id="t17" class="c1">bạch kim 950</text></div>
+</program>
+<program id="pg3" dur="5s">
+<div rect="0,0,100,64"><img id="im18" src="assets/lon" width="100" height="64"/></div>
+<div id="sh19" rect="-10,0,10,64" style="background: #ffffff"></div>
+<div rect="108,-3,69,36"><text id="t20" class="c2">Vĩnh cửu</text></div>
+<div rect="108,13,54,36"><text id="t21" class="c2">hơn lời</text></div>
+<div rect="108,29,32,36"><text id="t22" class="c3">thề.</text></div>
+</program>
+<program id="pg4" dur="5s">
+<div rect="92,-1,100,28"><text id="t23" class="c4">Chứng nhận quốc tế</text></div>
+<div rect="92,18,86,28"><text id="t24" class="c4">Khắc laser mã số</text></div>
+<div rect="92,37,91,28"><text id="t25" class="c4">Bảo hành trọn đời</text></div>
+</program>
+<program id="pg5" dur="5500ms">
+<div id="qd26" rect="66,2,60,60"><qr value="HTTPS://LUMIX.VN" style="color: #03050a; background: #dcecff"/></div>
+<div rect="5,9,10,22"><text class="w5">Đ</text></div>
+<div rect="13,9,9,22"><text class="w5">Ặ</text></div>
+<div rect="20,9,9,22"><text class="w5">T</text></div>
+<div rect="30,9,9,22"><text class="w5">L</text></div>
+<div rect="36,9,7,22"><text class="w5">Ị</text></div>
+<div rect="41,9,10,22"><text class="w5">C</text></div>
+<div rect="48,9,11,22"><text class="w5">H</text></div>
+<div rect="4,22,55,24"><text id="t28" class="c5">tư vấn riêng</text></div>
+<div rect="135,6,10,16"><text class="w2">H</text></div>
+<div rect="144,6,10,16"><text class="w2">O</text></div>
+<div rect="152,6,8,16"><text class="w2">T</text></div>
+<div rect="159,6,9,16"><text class="w2">L</text></div>
+<div rect="166,6,6,16"><text class="w2">I</text></div>
+<div rect="171,6,10,16"><text class="w2">N</text></div>
+<div rect="179,6,9,16"><text class="w2">E</text></div>
+<div rect="131,17,60,25"><text id="t30" class="c6">1900 6868</text></div>
+<div rect="134,36,54,18"><text id="t31" class="c7">Q.1, TP.HCM</text></div>
+</program>
+<div id="tcl" rect="-96,0,96,64" style="background: #000000"></div><div id="tcr" rect="192,0,96,64" style="background: #000000"></div><div id="tgl" rect="-2,0,1,64" style="background: #d4a84a"></div><div id="tgr" rect="192,0,1,64" style="background: #d4a84a"></div>
+<script for="cv" budget="40000">
+const TOT = 31000;
+const NP = 6;
+const EXD = 380;
+let st: int[6] = [0, 5500, 10500, 15500, 20500, 25500];
+let du: int[6] = [5500, 5000, 5000, 5000, 5000, 5500];
+let bd: int[6] = [5500, 10500, 15500, 20500, 25500, 31000];
+let tt = 0;
+let pg = 0;
+let ph = 0;
+function oc(ms: int, d: int): int { let t = clamp(ms * 1000 / d, 0, 1000); let u = 1000 - t; return 1000 - u * u / 1000 * u / 1000; }
+function oq(ms: int, d: int): int { let t = clamp(ms * 1000 / d, 0, 1000); if (t < 500) { return 4 * t * t / 1000 * t / 1000; } let u = 1000 - t; return 1000 - 4 * u * u / 1000 * u / 1000; }
+function sl(off: int, p: int): int { return muldiv(off, 1000 - p, 1000); }
+function fa(ms: int, d: int): int { return clamp(ms * 255 / d, 0, 255); }
+function gem(cx: int, cy: int, p: int) {
+  for (r in 0..45) {
+    let hw = r < 15 ? 16 + r : 30 - (r - 15);
+    let x0 = cx - hw;
+    let n = hw * 2;
+    for (s in 0..9) {
+      let sx = x0 + s * n / 9;
+      let ex = x0 + (s + 1) * n / 9;
+      let k = s == p % 11 ? 0 : (s * 2 + (r < 15 ? 0 : 1) + p / 4) % 4 + 1;
+      let c = k == 0 ? #ffffff : (k == 1 ? #dcecff : (k == 2 ? #9cc0f0 : (k == 3 ? #4a6fb0 : #26407a)));
+      fill(sx, cy + r, ex - sx, 1, c);
+    }
+  }
+  fill(cx - 16, cy, 33, 1, #ffffff);
+}
+let ckx: int[7] = [0, 1, 2, 3, 4, 5, 6];
+let cky: int[7] = [3, 4, 5, 4, 3, 2, 1];
+function update(dt: time) {
+  tt = (tt + int(dt)) % TOT;
+  pg = 0;
+  for (i in 0..NP) { if (tt >= st[i]) { pg = i; } }
+  ph = tt - st[pg];
+}
+function d0() {
+  clear(#03050a);
+  gem(44, 10, ph / 110);
+  let sg = (ph / 400) % 4; if (sg == 0) { fill(20, 18, 7, 1, #ffffff); fill(23, 15, 1, 7, #ffffff); } if (sg == 2) { fill(66, 26, 7, 1, #ffffff); fill(69, 23, 1, 7, #ffffff); }
+  fill(100, 36, clamp((ph - 900) * 80 / 800, 0, 80), 1, #d4a84a);
+}
+function d1() {
+  clear(#03050a);
+  let ra0 = clamp((ph - 200) * 360 / 800, 0, 360); for (k in 0..90) { if (k * 4 < ra0) { let a = fix(k * 4 - 90); fill(24 + int(cos(a) * 19), 33 + int(sin(a) * 19), 1, 1, #9cc0f0); } }
+  let ra1 = clamp((ph - 550) * 360 / 800, 0, 360); for (k in 0..90) { if (k * 4 < ra1) { let a = fix(k * 4 - 90); fill(72 + int(cos(a) * 19), 33 + int(sin(a) * 19), 1, 1, #9cc0f0); } }
+  let ra2 = clamp((ph - 900) * 360 / 800, 0, 360); for (k in 0..90) { if (k * 4 < ra2) { let a = fix(k * 4 - 90); fill(120 + int(cos(a) * 19), 33 + int(sin(a) * 19), 1, 1, #9cc0f0); } }
+  let ra3 = clamp((ph - 1250) * 360 / 800, 0, 360); for (k in 0..90) { if (k * 4 < ra3) { let a = fix(k * 4 - 90); fill(168 + int(cos(a) * 19), 33 + int(sin(a) * 19), 1, 1, #9cc0f0); } }
+}
+function d2() {
+  clear(#03050a);
+  fill(12, 34, clamp((ph - 600) * 70 / 700, 0, 70), 1, #4a6fb0);
+}
+function d3() {
+  clear(#03050a);
+  fill(108, 5, clamp((ph - 300) * 70 / 700, 0, 70), 1, #d4a84a);
+}
+function d4() {
+  clear(#03050a);
+  let sa = ph / 12; for (k in 0..24) { let a = fix(k * 15 + sa); fill(40 + int(cos(a) * 28), 32 + int(sin(a) * 28), 2, 2, k % 2 == 0 ? #dcecff : #4a6fb0); fill(40 + int(cos(a) * 22), 32 + int(sin(a) * 22), 1, 1, #9cc0f0); }
+  gem(40, 14, ph / 160);
+  for (i in 0..3) { let u = clamp((ph - 700 - i * 600) * 7 / 350, 0, 7); for (j in 0..7) { if (j < u) { fill(78 + ckx[j], 8 + i * 19 + cky[j], 1, 2, #d4a84a); } } }
+}
+function d5() {
+  clear(#03050a);
+  let L1 = (264) * (clamp((ph - 200) * 1000 / 1300, 0, 1000)) / 1000; fill(62, 0, min(68, L1), 1, #d4a84a); if (L1 > 68) { fill(129, 0, 1, min(64, L1 - 68), #d4a84a); } if (L1 > 132) { let q1 = min(68, L1 - 132); fill(130 - q1, 63, q1, 1, #d4a84a); } if (L1 > 200) { let r1 = min(64, L1 - 200); fill(62, 64 - r1, 1, r1, #d4a84a); }
+}
+function draw() {
+  if (pg == 0) { d0(); }
+  else if (pg == 1) { d1(); }
+  else if (pg == 2) { d2(); }
+  else if (pg == 3) { d3(); }
+  else if (pg == 4) { d4(); }
+  else if (pg == 5) { d5(); }
+}
+</script>
+</scene>
+<script budget="40000">
+const TOT = 31000;
+const NP = 6;
+const EXD = 380;
+let st: int[6] = [0, 5500, 10500, 15500, 20500, 25500];
+let du: int[6] = [5500, 5000, 5000, 5000, 5000, 5500];
+let bd: int[6] = [5500, 10500, 15500, 20500, 25500, 31000];
+let tt = 0;
+let pg = 0;
+let ph = 0;
+function oc(ms: int, d: int): int { let t = clamp(ms * 1000 / d, 0, 1000); let u = 1000 - t; return 1000 - u * u / 1000 * u / 1000; }
+function oq(ms: int, d: int): int { let t = clamp(ms * 1000 / d, 0, 1000); if (t < 500) { return 4 * t * t / 1000 * t / 1000; } let u = 1000 - t; return 1000 - 4 * u * u / 1000 * u / 1000; }
+function sl(off: int, p: int): int { return muldiv(off, 1000 - p, 1000); }
+function fa(ms: int, d: int): int { return clamp(ms * 255 / d, 0, 255); }
+let cx1: int[6] = [106, 121, 138, 152, 165, 180];
+let cx2: int[8] = [103, 112, 121, 139, 150, 161, 173, 184];
+let cx4: int[11] = [43, 50, 58, 68, 84, 94, 104, 114, 124, 140, 149];
+let cx6: int[3] = [17, 24, 32];
+let cx8: int[3] = [64, 73, 81];
+let cx10: int[4] = [108, 115, 123, 131];
+let cx12: int[5] = [153, 161, 168, 176, 183];
+let cx15: int[9] = [15, 25, 36, 44, 52, 61, 70, 78, 88];
+let cx27: int[7] = [10, 17, 24, 34, 39, 45, 52];
+let cx29: int[7] = [139, 148, 156, 163, 168, 175, 183];
+
+function u0(ex: int) {
+  for (e, i in all(".w0")) { let k = ph - 500 - i * 100; e.alpha = min(fa(k, 800), ex); e.y = 6 + sl(5, oc(k, 800)); let sp = 100 - 20 + (ph - 2000) % 3000 * 80 / 1000; let kk = clamp(1000 - abs(cx1[i] - sp) * 1000 / 20, 0, 1000); e.color = mix(#dcecff, #ffffff, fix(kk) / 1000); }
+  for (e, i in all(".w1")) { let k = ph - 1500 - i * 50; e.alpha = min(fa(k, 700), ex); }
+}
+function u1(ex: int) {
+  for (e, i in all(".w2")) { let k = ph - 200 - i * 40; e.alpha = min(fa(k, 600), ex); }
+  #t5.alpha = min(fa(ph - 300, 600), ex);
+  for (e, i in all(".w3")) { let k = ph - 550 - i * 30; e.alpha = min(fa(k, 500), ex); }
+  #t7.alpha = min(fa(ph - 650, 600), ex);
+  for (e, i in all(".w3")) { let k = ph - 900 - i * 30; e.alpha = min(fa(k, 500), ex); }
+  #t9.alpha = min(fa(ph - 1000, 600), ex);
+  for (e, i in all(".w3")) { let k = ph - 1250 - i * 30; e.alpha = min(fa(k, 500), ex); }
+  #t11.alpha = min(fa(ph - 1350, 600), ex);
+  for (e, i in all(".w3")) { let k = ph - 1600 - i * 30; e.alpha = min(fa(k, 500), ex); }
+}
+function u2(ex: int) {
+  #im13.alpha = min(fa(ph - 0, 1100), ex);
+  for (e, i in all(".w4")) { let k = ph - 400 - i * 70; e.alpha = min(fa(k, 700), ex); e.y = 9 + sl(5, oc(k, 700)); let sp = 12 - 18 + (ph - 1800) % 3000 * 70 / 1000; let kk = clamp(1000 - abs(cx15[i] - sp) * 1000 / 18, 0, 1000); e.color = mix(#dcecff, #ffffff, fix(kk) / 1000); }
+  #t16.alpha = min(fa(ph - 1100, 700), ex);
+  #t17.alpha = min(fa(ph - 1400, 700), ex);
+}
+function u3(ex: int) {
+  #im18.alpha = min(fa(ph - 0, 1000), ex);
+  sh19.x = -10 + muldiv(110, oq(ph - 1800, 1500), 1000); sh19.alpha = (ph > 1800 && ph < 3300) ? 60 : 0;
+  #t20.alpha = min(fa(ph - 500, 800), ex);
+  #t21.alpha = min(fa(ph - 1100, 800), ex);
+  #t22.alpha = min(fa(ph - 1700, 800), ex);
+}
+function u4(ex: int) {
+  #t23.alpha = min(fa(ph - 800, 700), ex);
+  #t24.alpha = min(fa(ph - 1400, 700), ex);
+  #t25.alpha = min(fa(ph - 2000, 700), ex);
+}
+function u5(ex: int) {
+  #qd26.alpha = min(fa(ph - 300, 700), ex);
+  for (e, i in all(".w5")) { let k = ph - 600 - i * 60; e.alpha = min(fa(k, 700), ex); e.y = 9 + sl(4, oc(k, 700)); }
+  #t28.alpha = min(fa(ph - 1100, 700), ex);
+  for (e, i in all(".w2")) { let k = ph - 700 - i * 40; e.alpha = min(fa(k, 600), ex); }
+  #t30.alpha = min(fa(ph - 1200, 700), ex);
+  #t31.alpha = min(fa(ph - 1600, 700), ex);
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % TOT;
+  pg = 0;
+  for (i in 0..NP) { if (tt >= st[i]) { pg = i; } }
+  ph = tt - st[pg];
+  let ex = clamp((du[pg] - ph) * 255 / EXD, 0, 255);
+  if (pg == 0) { u0(ex); }
+  else if (pg == 1) { u1(ex); }
+  else if (pg == 2) { u2(ex); }
+  else if (pg == 3) { u3(ex); }
+  else if (pg == 4) { u4(ex); }
+  else if (pg == 5) { u5(ex); }
+  let u = 9999;
+  for (i in 0..NP) { let d = tt - bd[i]; if (d >= 0 - 450 && d < 450) { u = d; } }
+  if (tt < 450) { u = tt; }
+  let cv_ = 0;
+  let pr = 0;
+  let lv = 0;
+  if (u < 0 && u >= 0 - 450) { pr = oq(u + 450, 450); cv_ = pr; }
+  if (u >= 0 && u < 450) { pr = oq(u, 450); cv_ = 1000 - pr; lv = 1; }
+tcl.x = 0 - 96 + muldiv(96, cv_, 1000); tcr.x = 192 - muldiv(96, cv_, 1000);
+  tgl.x = tcl.x + 95; tgr.x = tcr.x; tgl.alpha = cv_ > 0 ? 255 : 0; tgr.alpha = cv_ > 0 ? 255 : 0;
+}
+</script>

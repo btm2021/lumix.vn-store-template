@@ -1,0 +1,65 @@
+{
+ "slug": "du-thuyen-vip",
+ "version": "1.0.0",
+ "title": "Du thuyền VIP: hải trình Orion",
+ "description": "Sáu cảnh navy chữ vàng cho dịch vụ thuê du thuyền VIP: đường chân trời sóng nước, chiều dài đếm lên, la bàn toạ độ, hải trình ba cảng, thông số và mã QR.",
+ "industry": "khac",
+ "tags": [
+  "du-thuyen",
+  "yacht",
+  "du-lich",
+  "sang-trong",
+  "luxury"
+ ],
+ "about": "Du thuyền VIP: hải trình Orion là kịch bản quảng cáo cho dịch vụ cho thuê du thuyền, tour biển riêng và bến du thuyền, dựng cho bảng LED 192×64 đặt ở quầy tiếp đón hoặc sảnh khách sạn ven biển. Sáu cảnh nối nhau thành vòng 30,5 giây, nền xanh navy sâu với chữ vàng kim, đổi cảnh bằng vạch vàng quét ngang.\n\nCảnh đầu là đường chân trời vàng với các lớp sóng vẽ bằng điểm ảnh trôi chậm bên dưới tên ORION. Tiếp theo là ảnh du thuyền khổ rộng với con số chiều dài đếm lên tới 62 mét, la bàn vẽ bằng điểm ảnh với kim quay chậm kèm toạ độ, hải trình nét đứt chạy qua ba cảng và bảng ba thông số cạnh ảnh mũi tàu.\n\nCảnh cuối nêu giá thuê, địa chỉ bến và mã QR đặt chuyến. Chữ tiếng Việt có dấu, font Playfair Display, Cormorant Garamond, Josefin Sans, Montserrat (OFL); ảnh thật từ Wikimedia Commons, ghi nguồn trong CREDITS.md.",
+ "scenes": [
+  {
+   "title": "Đường chân trời",
+   "body": "Đường chân trời vàng chạy ngang, bên dưới bốn lớp sóng xanh vẽ bằng điểm ảnh trôi với tốc độ khác nhau; tên ORION nảy từng ký tự có vệt sáng quét, dòng YACHT CHARTER giãn cách hiện dưới.",
+   "ms": 5500
+  },
+  {
+   "title": "Du thuyền 62 mét",
+   "body": "Ảnh du thuyền khổ rộng với một vệt sáng mờ lướt qua; con số chiều dài đếm từ 0 lên 62 ở góc phải dưới, chữ M nghiêng bên cạnh.",
+   "ms": 5000
+  },
+  {
+   "title": "La bàn và toạ độ",
+   "body": "La bàn vẽ bằng điểm ảnh với 72 vạch, kim vàng quay chậm quanh tâm; bên phải toạ độ vĩ độ, kinh độ và tên vịnh hiện lần lượt, một kẻ dọc ngăn hai bên.",
+   "ms": 5000
+  },
+  {
+   "title": "Hải trình ba cảng",
+   "body": "Đường nét đứt vàng vẽ dần từ cảng này sang cảng kia qua ba chấm cảng, tên ba cảng hiện lần lượt dưới các chấm; tiêu đề HẢI TRÌNH 7 NGÀY ở trên.",
+   "ms": 5000
+  },
+  {
+   "title": "Thông số",
+   "body": "Ảnh mũi tàu ở bên phải mờ dần vào nền tối; bên trái ba thông số chiều dài, số khách, số thuỷ thủ trượt vào từ trái, mỗi mục có đường kẻ chạy dưới.",
+   "ms": 5000
+  },
+  {
+   "title": "Giá thuê và đặt chuyến",
+   "body": "Tên THUÊ ORION nảy từng ký tự có vệt sáng quét, giá thuê chữ nghiêng, địa chỉ bến và hotline hiện dần; mã QR bên phải trong ô champagne có khung vàng vẽ dần.",
+   "ms": 5500
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Công ty cho thuê du thuyền, tour biển riêng, bến du thuyền, resort ven biển có dịch vụ tàu. Hợp bảng LED 192×64 đặt ở quầy tiếp đón hoặc sảnh khách sạn, nhìn từ 2–4 mét."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên tàu và dòng phụ ở cảnh 1; chiều dài tối đa (hằng 62 trong hàm đếm) ở cảnh 2; toạ độ và tên vịnh ở cảnh 3; tên ba cảng trong mảng ports ở cảnh 4; ba thông số trong mảng rows ở cảnh 5; giá, địa chỉ, hotline và đường dẫn QR (thuộc tính value của qr) ở cảnh 6. Ảnh thay bằng file .bin cùng kích thước."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Playfair Display, Cormorant Garamond, Josefin Sans, Montserrat (OFL, có dấu tiếng Việt). Sóng, la bàn và hải trình vẽ bằng canvas; số chiều dài là chữ động chỉ gồm chữ số. Vòng lặp 30,5 giây; dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Tên tàu dưới 6 chữ cái; tên cảng dưới 10 ký tự để không chạm nhau; hải trình vẽ cố định ba điểm, đổi số cảng phải sửa các lệnh fill canvas cảnh 4. Ảnh tàu nên chụp ban ngày, nền trời xanh. Ảnh mẫu là bản chỉnh sửa từ Wikimedia Commons, xem CREDITS.md; thay bằng ảnh tàu của đơn vị khi dùng thật."
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "slug": "ham-ruou-vang",
+ "version": "1.0.0",
+ "title": "Hầm rượu vang: Grand Cru",
+ "description": "Sáu cảnh đen vàng điểm đỏ rượu vang cho hầm rượu và nhà hàng: nhãn chai viền kép, hầm ủ, công tơ niên vụ, ghi chú nếm, điểm 96/100 và mã QR mời thử.",
+ "industry": "nha-hang",
+ "tags": [
+  "ruou-vang",
+  "ham-ruou",
+  "cao-cap",
+  "sang-trong",
+  "luxury"
+ ],
+ "about": "Hầm rượu vang: Grand Cru là kịch bản quảng cáo cho hầm rượu, cửa hàng rượu vang và nhà hàng có tủ rượu, dựng cho bảng LED 192×64. Sáu cảnh nối nhau thành vòng 31 giây trên nền đen với chữ vàng kim, điểm nhấn đỏ rượu vang và đổi cảnh bằng các thanh dọc kéo xuống như màn chớp.\n\nCảnh đầu là nhãn chai: khung viền kép vẽ dần quanh tên ROYALE nảy từng ký tự, hai dải đỏ buông xuống hai bên. Tiếp theo là ảnh hầm ủ trôi chậm với câu chữ nghiêng, bốn cột số niên vụ quay như công tơ rồi dừng lần lượt ở 2015, chai Cask 23 cạnh ba dòng ghi chú nếm.\n\nCảnh điểm chuyên gia có vòng cung 96/100 sáng dần theo con số đếm lên; cảnh cuối mời khách thử rượu bằng mã QR. Chữ tiếng Việt có dấu, font Playfair Display, Cormorant Garamond, Josefin Sans (OFL); ảnh thật từ Wikimedia Commons, ghi nguồn trong CREDITS.md.",
+ "scenes": [
+  {
+   "title": "Nhãn chai",
+   "body": "Khung viền kép vẽ dần quanh bốn cạnh nhãn, tên ROYALE nảy từng ký tự có vệt sáng quét; CAVE và GRAND CRU 2015 hiện dần, hai dải đỏ rượu vang buông xuống hai bên.",
+   "ms": 5500
+  },
+  {
+   "title": "Hầm ủ",
+   "body": "Ảnh hầm rượu dưới lòng đất trôi chậm sang trái, đáy ảnh tối dần để chữ nổi; hai dòng chữ nghiêng hiện lần lượt, một vệt sáng mờ lướt ngang ảnh.",
+   "ms": 5000
+  },
+  {
+   "title": "Niên vụ",
+   "body": "Bốn cột số quay như công tơ rồi dừng lần lượt thành 2015, mỗi số chớp sáng lúc dừng; hai đường chỉ vàng và hai dải đỏ vẽ dần quanh dãy số.",
+   "ms": 5000
+  },
+  {
+   "title": "Ghi chú nếm",
+   "body": "Ảnh hai chai Cask 23 trong khung vàng vẽ dần ở bên trái; ba dòng ghi chú hương vị hiện lần lượt bên phải, mỗi dòng có chấm đỏ và một đường chỉ phía trên.",
+   "ms": 5000
+  },
+  {
+   "title": "Điểm chuyên gia",
+   "body": "Vòng cung 270 độ sáng dần từ vàng đến trắng ngà theo số điểm 96 đếm lên ở giữa; bên phải nhãn CHUYÊN GIA, tên loại vang và niên vụ hiện dần.",
+   "ms": 5000
+  },
+  {
+   "title": "Mời thử rượu",
+   "body": "Mã QR trong ô champagne có khung đỏ vẽ dần; bên phải lời mời thử rượu, giờ thử mỗi tối thứ Sáu và địa chỉ hiện lần lượt trên đường chỉ đỏ.",
+   "ms": 5500
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Hầm rượu, cửa hàng rượu vang nhập khẩu, nhà hàng có tủ rượu, khách sạn và câu lạc bộ rượu. Hợp bảng LED 192×64 đặt ở cửa vào hoặc quầy tư vấn, nhìn từ 2–4 mét, ánh sáng trong nhà dịu."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên hầm và hạng rượu ở cảnh 1; câu chữ ở cảnh 2; bốn chữ số niên vụ trong mảng fin của script cảnh 3 (hằng 2, 0, 1, 5); ba dòng ghi chú ở cảnh 4; điểm 96 trong hàm đếm và nhãn ở cảnh 5; giờ thử, địa chỉ và đường dẫn QR (thuộc tính value của qr) ở cảnh 6."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Playfair Display, Cormorant Garamond, Josefin Sans, Montserrat (OFL, có dấu tiếng Việt, số ngang hàng). Số niên vụ và số điểm là chữ động dùng bảng ký tự chỉ có chữ số. Khung, vòng cung và đường kẻ vẽ bằng canvas. Vòng lặp 31,5 giây; dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Số niên vụ chỉ có bốn chữ số và điểm chỉ hai chữ số; muốn chữ khác phải thêm ký tự vào unicode-range của font động. Tên hầm nên dưới 8 chữ cái. Ảnh mẫu là bản chỉnh sửa từ Wikimedia Commons, xem CREDITS.md; thay bằng ảnh hầm của cửa hàng khi dùng thật."
+  }
+ ]
+}
