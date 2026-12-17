@@ -1,0 +1,67 @@
+{
+ "slug": "tiem-xam-net-muc",
+ "version": "1.0.0",
+ "title": "Tiệm xăm nét mực",
+ "description": "Tiệm xăm phá cách: kim quét lộ chữ XĂM khổng lồ, chữ in lệch màu, thước đo bảng giá, mosaic ảnh lệch nhịp và mã QR đặt lịch.",
+ "industry": "khac",
+ "tags": [
+  "tiem-xam",
+  "tattoo",
+  "nghe-thuat",
+  "bang-gia",
+  "dat-lich",
+  "qr",
+  "sang-tao"
+ ],
+ "about": "Tiệm xăm nét mực là kịch bản quảng cáo 30 giây cho bảng LED 192×64 đặt ở mặt tiền tiệm xăm, studio nghệ thuật cơ thể hoặc tiệm xăm henna. Màn hình chỉ dùng ba màu đen, đỏ máu và trắng ngà cho cảm giác mực in thật, chữ khổng lồ làm nhân vật chính, ảnh thật là ảnh người thợ đang làm việc.\n\nCảnh đầu là chiếc kim: một vạch trắng chạy ngang quét lộ chữ XĂM khổng lồ rồi ảnh máy xăm trượt vào. Cảnh hai in chữ MỰC lệch màu như bản in chưa khớp, cạnh ảnh hình xăm trên bắp chân. Cảnh ba là thước đo kẻ vạch với thanh đỏ chạy qua các cỡ 5CM, 10CM, 20CM, tay kèm giá. Cảnh bốn xếp ba ảnh thợ xăm lệch nhau, cảnh năm là ba bước chăm sóc sau xăm.\n\nCảnh cuối mời đặt lịch vẽ mẫu miễn phí kèm mã QR trên nền ảnh tiệm đen trắng. Mỗi lần đổi cảnh, tám vạch đỏ quét ngang như vệt mực. Chữ tiếng Việt đủ dấu, ảnh thật từ Wikimedia Commons ghi nguồn trong CREDITS.md.",
+ "scenes": [
+  {
+   "title": "Kim quét lộ chữ",
+   "body": "Một vạch trắng như mũi kim quét từ trái sang phải để lộ chữ XĂM khổng lồ màu trắng ngà, dòng NÉT MỰC SỐNG MÃI màu đỏ trượt lên, ảnh máy xăm găng hồng trượt vào từ phải.",
+   "ms": 5000
+  },
+  {
+   "title": "Chữ MỰC in lệch",
+   "body": "Chữ MỰC trắng ngà trượt vào từ phải, bản in đỏ lệch bên cạnh trượt từ trái rồi rung nhẹ một nhịp như in chưa khớp, ảnh hình xăm trên bắp chân trượt vào.",
+   "ms": 5000
+  },
+  {
+   "title": "Thước đo bảng giá",
+   "body": "Thước kẻ vạch chạy ngang màn hình với thanh đỏ quét qua, mỗi lần qua bốn cỡ 5CM 300K, 10CM 800K, 20CM 1,8TR, TAY 5TR lại bật chữ, dưới thước ghi giá theo kích thước đã gồm mực vô trùng.",
+   "ms": 5000
+  },
+  {
+   "title": "Ba ảnh nghệ nhân",
+   "body": "Ba ảnh thợ xăm thật trượt từ trái, dưới và trên xuống, ghép lệch nhau, dải đỏ NGHỆ NHÂN 10 NĂM, dải trắng VÔ TRÙNG, dải đỏ ĐEN TRẮNG trượt lên chú thích từng ảnh.",
+   "ms": 5000
+  },
+  {
+   "title": "Ba bước sau xăm",
+   "body": "Ba ô đỏ số 1, 2, 3 trượt từ trái kèm RỬA SẠCH, BÔI KEM, TRÁNH NẮNG, bên phải chữ SAU rơi từ trên xuống, chữ XĂM đỏ nảy từ dưới lên, nhãn 3 BƯỚC trượt vào.",
+   "ms": 5000
+  },
+  {
+   "title": "Đặt lịch vẽ mẫu",
+   "body": "Nền ảnh tiệm xăm đen trắng tối đi, chữ ĐẶT LỊCH trắng ngà, dòng VẼ MẪU MIỄN PHÍ đỏ nhấp nháy và số điện thoại trượt từ trái, mã QR hiện bên phải.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Tiệm xăm, studio nghệ thuật cơ thể, tiệm xăm henna và phòng vẽ hình xăm tạm thời. Hợp để đặt ngoài mặt tiền hoặc trong sảnh chờ, giúp khách mới thấy ngay phong cách, bảng giá theo kích thước, tay nghề của thợ và cách đặt lịch vẽ mẫu."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: chữ XĂM và dòng khẩu hiệu ở cảnh 1; chữ MỰC ở cảnh 2 (hai phần tử sa và sb); bốn cỡ và giá rs0 đến rs3, rp0 đến rp3 ở cảnh 3 cùng hai dòng chú thích cp1, cp2; ba dải chú thích lt1, lt2, lt3 ở cảnh 4; ba bước nt0 đến nt2 ở cảnh 5; chữ mời, số điện thoại và đường dẫn QR trong thuộc tính value của qr. Thước kẻ do canvas vẽ."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Anton, Prata và Barlow Condensed Bold (OFL), có dấu tiếng Việt. Không dùng gói thư viện: lộ chữ bằng tấm che trượt, thước kẻ bằng canvas, đổi cảnh bằng tám vạch đỏ do script tự viết, 12000 bước mỗi khung. Năm ảnh thật 6 bit màu từ Wikimedia Commons (CC BY, CC BY-SA, phạm vi công cộng). Vòng 30 giây, sáu cảnh mỗi cảnh 5 giây."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Ảnh có hình xăm và người thật chỉ dùng minh hoạ, hãy thay bằng ảnh tác phẩm của tiệm bạn và xin phép người trong ảnh. Giữ cỡ và giá trong mỗi ô dưới 5 ký tự để không chạm ô bên cạnh. Ảnh CC BY và CC BY-SA cần ghi tác giả khi phát hành, xem CREDITS.md."
+  }
+ ]
+}

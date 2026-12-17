@@ -1,0 +1,67 @@
+{
+ "slug": "hang-bay-gia-re-bang-chuyen-bay",
+ "version": "1.0.0",
+ "title": "Hãng bay giá rẻ bảng chuyến bay",
+ "description": "Hãng bay giá rẻ phá cách: bảng chuyến bay lật chữ, giá vé giảm tốc, thẻ lên máy bay, đường bay chấm chấm và đồng hồ săn vé.",
+ "industry": "khac",
+ "tags": [
+  "hang-bay",
+  "ve-may-bay",
+  "gia-re",
+  "du-lich",
+  "khuyen-mai",
+  "qr",
+  "sang-tao"
+ ],
+ "about": "Hãng bay giá rẻ bảng chuyến bay là kịch bản quảng cáo 30 giây cho bảng LED 192×64 đặt ở phòng vé, đại lý du lịch hoặc sảnh trung tâm thương mại. Mỗi cảnh mượn một hình ảnh của sân bay: bảng chuyến bay lật chữ, bảng giá nhảy số, thẻ lên máy bay, đường bay trên bản đồ và đồng hồ đếm ngược săn vé.\n\nCảnh đầu là bốn dòng chuyến bay HAN, SGN, DAD, PQC, DLI cuộn chữ ngẫu nhiên rồi chốt từng ký tự như bảng lật cơ khí. Cảnh hai là giá vé khổng lồ chạy ngược từ 999K xuống 99K cạnh ảnh máy bay cất cánh. Cảnh ba là thẻ lên máy bay trắng kèm tem GIÁ SỐC đóng dấu. Cảnh bốn vẽ đường bay chấm chấm với chiếc máy bay chạy từ Hà Nội đến Sài Gòn.\n\nCảnh năm xếp ba điểm đến Đà Nẵng, Phú Quốc, Đà Lạt cạnh ảnh cánh máy bay lúc hoàng hôn, cảnh cuối là đồng hồ săn vé và mã QR đặt vé. Đổi cảnh bằng sáu cột màu đỏ vàng rơi xuống. Chữ tiếng Việt có dấu, ảnh thật từ Wikimedia Commons.",
+ "scenes": [
+  {
+   "title": "Bảng chuyến bay lật chữ",
+   "body": "Bốn dòng chuyến bay HAN SGN DAD PQC DLI cuộn chữ ngẫu nhiên rồi chốt dần từng ký tự như bảng lật, mỗi dòng một vạch màu bên trái, dòng đầu nhấp nháy đỏ trắng ở cuối cảnh.",
+   "ms": 5000
+  },
+  {
+   "title": "Giá vé giảm tốc",
+   "body": "Giá vé khổng lồ chạy ngược từ 999K xuống 99K trên nền đen, VÉ TỪ trượt từ trên xuống, MỘT CHIỀU 7KG trượt từ dưới lên, ảnh máy bay cất cánh trượt vào từ phải, giá nhấp nháy trắng vàng.",
+   "ms": 5000
+  },
+  {
+   "title": "Thẻ lên máy bay",
+   "body": "Thẻ lên máy bay trắng thanh đỏ, mã HAN và SGN, mã vạch rơi lên từ dưới, tem đỏ GIÁ SỐC đóng xuống rồi rung nhẹ một nhịp.",
+   "ms": 5000
+  },
+  {
+   "title": "Đường bay Hà Nội Sài Gòn",
+   "body": "Mười bảy chấm trắng vẽ đường bay vòng cung, hai nhãn HÀ NỘI và SÀI GÒN, chiếc máy bay hình chữ thập bay từng chặng, dòng 1.150 KM 2H05 899K trượt vào, điểm đến nháy vàng.",
+   "ms": 5000
+  },
+  {
+   "title": "Ba điểm đến giá sốc",
+   "body": "Ảnh cánh máy bay hoàng hôn trượt từ trái, ba thanh đỏ, xanh, cam mang tên Đà Nẵng, Phú Quốc, Đà Lạt trượt xen kẽ trái phải, ô giá vàng 199K, 249K, 149K, một ô giá nhấp nháy.",
+   "ms": 5000
+  },
+  {
+   "title": "Săn vé đếm ngược",
+   "body": "Ảnh bảng chuyến bay thật bên trái, khối đỏ ĐẶT VÉ vàng và đồng hồ đếm ngược 00:59, mã QR trắng hiện bên phải để quét đặt vé.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Hãng bay giá rẻ, phòng vé, đại lý du lịch, quầy bán vé tại sân bay và trung tâm thương mại muốn tạo cảm giác săn vé gấp ngay trên màn hình. Hợp để đặt ở cửa văn phòng, sảnh hoặc quầy tư vấn, thu hút khách trẻ và du khách đi chơi cuối tuần."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: bốn dòng chuyến bay trong hàm flap của scene0 (chuỗi ASCII 21 ký tự); khoảng giá 999K và 99K trong scene1; mã chặng HAN, SGN và dòng HÀ NỘI - TP.HCM ở cảnh 3; các điểm trên đường bay do mảng toạ độ dt0 đến dt16; ba điểm đến dc0 đến dc2 và giá dq0 đến dq2; ngưỡng đếm ngược c3; đường dẫn QR trong thuộc tính value của qr."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font VT323 (bảng chuyến bay), Anton (số lớn), đều OFL và có dấu tiếng Việt; chữ động chỉ dùng ASCII, số và chữ K. Không dùng gói thư viện: lật chữ bằng hàm sub và rand có hạt, đường bay bằng 17 chấm và hai thanh máy bay, đổi cảnh bằng sáu cột màu, 12000 bước mỗi khung. Ba ảnh thật 6 bit từ Wikimedia Commons (CC0, CC BY-SA 4.0)."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Giá và chuyến bay chỉ là minh hoạ, hãy thay bằng chuyến thật rồi giữ đúng độ dài chuỗi 21 ký tự của bảng lật. Chữ có dấu trong font VT323 khá nhỏ, nên dùng cho dòng phụ chứ không cho giá. Ảnh CC BY-SA cần ghi tác giả khi phát hành, xem CREDITS.md."
+  }
+ ]
+}

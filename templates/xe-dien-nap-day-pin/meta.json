@@ -1,0 +1,66 @@
+{
+ "slug": "xe-dien-nap-day-pin",
+ "version": "1.0.0",
+ "title": "Xe điện nạp đầy pin",
+ "description": "Cửa hàng xe điện phá cách: cả khung là cục pin đang sạc, xăng bị gạch thành điện, thanh so sánh chi phí và mã QR thử xe.",
+ "industry": "ban-le",
+ "tags": [
+  "xe-dien",
+  "xe-may-dien",
+  "chu-khong-lo",
+  "so-sanh-gia",
+  "qr",
+  "sang-tao"
+ ],
+ "about": "Xe điện nạp đầy pin là kịch bản quảng cáo 30 giây cho bảng LED 192×64 đặt trước cửa hàng xe điện, dành cho chủ tiệm muốn khung hình không giống bảng giá thông thường. Sáu cảnh nối nhau bằng rèm bốn dải ngang chớp qua màn hình, mỗi cảnh một ý tưởng bố cục riêng và đều dùng chữ khổng lồ làm nhân vật chính.\n\nCảnh đầu biến cả tấm bảng thành cục pin: con số phần trăm cỡ lớn đếm từ 0 đến 100 trong khi tám ô pin đổi màu từ đỏ sang xanh. Cảnh hai là phép đo tốc độ 0 đến 60 với vệt gió chạy ngang và ảnh xe thật trượt vào. Cảnh ba gạch chữ XĂNG rồi đập chữ ĐIỆN xuống, cảnh bốn là hai thanh so sánh chi phí đi lại hàng tháng.\n\nHai cảnh cuối xếp ảnh ba mẫu xe lệch nhau như tem giá và kết bằng lời mời thử xe miễn phí kèm mã QR. Mọi chữ là tiếng Việt có dấu, ảnh chụp thật từ Wikimedia Commons, ghi nguồn trong CREDITS.md.",
+ "scenes": [
+  {
+   "title": "Pin đang sạc",
+   "body": "Số phần trăm khổng lồ đếm từ 0 đến 100 trên nền đen, tám ô pin đỏ cam vàng xanh bật lần lượt dưới đáy, chữ XE ĐIỆN ĐẦY PIN trượt vào ở mép phải, chữ chuyển sang xanh chanh khi đầy, lấp lánh.",
+   "ms": 5000
+  },
+  {
+   "title": "Từ 0 lên 60",
+   "body": "Bốn vệt gió màu xanh chanh, xanh lơ, trắng chạy ngang liên tục, số 60 cỡ lớn nảy lên cắt mép, KM/H và 3 GIÂY trượt vào, ảnh xe điện thật lao vào từ mép phải kèm vạch xanh chanh.",
+   "ms": 5000
+  },
+  {
+   "title": "Xăng thành điện",
+   "body": "Ảnh xe điện đứng dọc ở mép trái, chữ XĂNG lao vào từ phải bị vạch đỏ gạch ngang rồi rơi mất, chữ ĐIỆN xanh chanh đập từ trên xuống rồi rung nhẹ, dòng KHÔNG KHÓI KHÔNG ỒN trượt vào.",
+   "ms": 5000
+  },
+  {
+   "title": "Chi phí mỗi tháng",
+   "body": "Thanh đỏ XĂNG 1,2TR mọc cao, thanh xanh ĐIỆN 150K thấp lè tè bên cạnh, chữ TIẾT KIỆM và -85% khổng lồ trượt vào từ phải, dòng MỖI THÁNG ĐI LẠI hiện cuối.",
+   "ms": 5000
+  },
+  {
+   "title": "Bảng giá xếp lệch",
+   "body": "Ba ảnh xe thật trượt vào từ ba hướng, xen với ba khối màu xanh chanh, xanh lơ, cam trượt vào mang tên xe và giá 24 TR, 17,9 TR, 12,5 TR, giá chớp trắng một nhịp.",
+   "ms": 5000
+  },
+  {
+   "title": "Mời thử xe",
+   "body": "Chữ THỬ XE xanh chanh nảy từ trái, MIỄN PHÍ trượt từ phải, số điện thoại trượt lên, mã QR hiện bên phải, chữ THỬ XE nhấp nháy xanh chanh và trắng, hạt lấp lánh.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Cửa hàng xe máy điện, xe đạp điện, xe điện đô thị, đại lý xe điện nhỏ cần một bảng LED ngoài mặt tiền gây chú ý bằng bố cục lạ thay vì bảng giá phẳng. Hợp với cửa hàng hướng tới khách trẻ, người đi làm và học sinh sinh viên muốn tiết kiệm xăng."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: số đếm pin ở cảnh 1 (phần tử cnt), nhãn x0a, x0b, x0c; số 60 và 3 GIÂY ở cảnh 2; hai từ XĂNG và ĐIỆN ở cảnh 3; chữ trên hai thanh và các số 1,2TR, 150K, -85% ở cảnh 4; tên xe và giá trong ba khối màu ở cảnh 5; chữ mời, số điện thoại và đường dẫn QR (thuộc tính value của qr) ở cảnh 6. Thay ảnh bằng file bin cùng kích thước trong assets."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Kanit ExtraBold và Barlow Condensed Bold (OFL), có dấu tiếng Việt. Không dùng gói thư viện: rèm bốn dải, vệt gió, đếm số và đổi cảnh do script tự viết, 12000 bước mỗi khung. Bốn ảnh xe thật 6 bit màu từ Wikimedia Commons. Một vòng 30 giây gồm sáu cảnh, mỗi cảnh 5 giây; build kiểm 0 lần cắt ngân sách."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Chữ động chỉ gồm số, dấu phần trăm và khoảng trắng; đổi sang chữ khác thì sửa unicode-range của họ KNd. Giữ tên xe dưới 12 ký tự và giá dưới 8 ký tự để không tràn khối màu. Ảnh CC BY-SA cần ghi tác giả khi phát hành, xem CREDITS.md. Đổi giá nên đổi cả bảng so sánh ở cảnh 4 cho khớp."
+  }
+ ]
+}
