@@ -1,12 +1,12 @@
 {
  "version": 1,
- "compiler": "8d68f2d35e05e96de7839f71392b3fc3854e87a1",
+ "compiler": "83520b67c3db9080b22103cfef8b9582a81c4241",
  "runtime": "flux-1.7.4",
  "templates": [
   {
    "slug": "chuc-mung-nam-moi",
-   "version": "1.0.0",
-   "tag": "chuc-mung-nam-moi@1.0.0",
+   "version": "1.0.1",
+   "tag": "chuc-mung-nam-moi@1.0.1",
    "title": "Chúc mừng năm mới",
    "description": "Chúc mừng năm mới: pháo hoa, lì xì rơi hai bên, chữ đổi màu vàng đỏ.",
    "tags": [
@@ -19,6 +19,10 @@
    "h": 64,
    "path": "templates/chuc-mung-nam-moi",
    "files": {
+    "preview.png": {
+     "sha256": "06477706bad6bb851be89a69b9c76119ea559b97c922a3d08b6056d6303f62ea",
+     "bytes": 4234
+    },
     "scene.dom": {
      "sha256": "a3a17ec8f4ba986a0d974aeb8c5a311a240348ba75188b0cdb29be03c1accc9e",
      "bytes": 1284
@@ -35,8 +39,8 @@
   },
   {
    "slug": "dem-nguoc-tet",
-   "version": "1.0.0",
-   "tag": "dem-nguoc-tet@1.0.0",
+   "version": "1.0.1",
+   "tag": "dem-nguoc-tet@1.0.1",
    "title": "Đếm ngược Tết",
    "description": "Đếm ngược tới mùng 1 Tết Đinh Mùi 2027, số ngày chấm ma trận, pháo hoa nền.",
    "tags": [
@@ -49,6 +53,10 @@
    "h": 64,
    "path": "templates/dem-nguoc-tet",
    "files": {
+    "preview.png": {
+     "sha256": "ad123e88fa6d55ba7e5e767a1a22a8e6efc26b76f6e2e319e9717e1caca92f60",
+     "bytes": 3505
+    },
     "scene.dom": {
      "sha256": "a6fa4f20c5622fdda82e3dd893487a1c4448a328b0e5bb0281684d7e45257bb0",
      "bytes": 2262
@@ -65,8 +73,8 @@
   },
   {
    "slug": "dong-ho-lich-am",
-   "version": "1.0.0",
-   "tag": "dong-ho-lich-am@1.0.0",
+   "version": "1.0.1",
+   "tag": "dong-ho-lich-am@1.0.1",
    "title": "Đồng hồ và lịch âm",
    "description": "Đồng hồ kim, giờ 7 đoạn, thứ, ngày dương và ngày âm lịch trên nền sao.",
    "tags": [
@@ -79,6 +87,10 @@
    "h": 64,
    "path": "templates/dong-ho-lich-am",
    "files": {
+    "preview.png": {
+     "sha256": "aab4bdb56ab322dcfd0671dc524de4c44b329e245484e51c15ee051ff25e768e",
+     "bytes": 3293
+    },
     "scene.dom": {
      "sha256": "9ea306678ca57faaa6df9d85662ba1883a265c33a3f0e85820005a16a54a2d3b",
      "bytes": 2421
@@ -95,8 +107,8 @@
   },
   {
    "slug": "gia-vang",
-   "version": "1.0.0",
-   "tag": "gia-vang@1.0.0",
+   "version": "1.0.1",
+   "tag": "gia-vang@1.0.1",
    "title": "Giá vàng",
    "description": "Bảng giá vàng SJC, PNJ, DOJI: viền vàng chạy, giá đổi màu theo chiều tăng giảm.",
    "tags": [
@@ -109,6 +121,10 @@
    "h": 64,
    "path": "templates/gia-vang",
    "files": {
+    "preview.png": {
+     "sha256": "7105d250dba8ca4d4d02faa836532429144598c8e2a104002376aabfab8dbdc5",
+     "bytes": 4361
+    },
     "scene.dom": {
      "sha256": "7f44f0299347735a5df2b96c590910930be0882fb17491fe6d048e9005b8a1cc",
      "bytes": 2829
@@ -125,8 +141,8 @@
   },
   {
    "slug": "giam-gia-sale",
-   "version": "1.0.0",
-   "tag": "giam-gia-sale@1.0.0",
+   "version": "1.0.1",
+   "tag": "giam-gia-sale@1.0.1",
    "title": "Giảm giá Sale",
    "description": "Bảng sale: nền gradient lửa, số phần trăm đếm lên 50%, chữ SALE thở sáng.",
    "tags": [
@@ -139,6 +155,10 @@
    "h": 64,
    "path": "templates/giam-gia-sale",
    "files": {
+    "preview.png": {
+     "sha256": "f9f5de0c75cf95360eee666568a100ed33513d2238423ec67813fc12396c3fe9",
+     "bytes": 4044
+    },
     "scene.dom": {
      "sha256": "21041d56044a857ec5093f3035fbc6d355d097116222f6ee417837a3604db69d",
      "bytes": 1579
@@ -155,8 +175,8 @@
   },
   {
    "slug": "gio-mo-cua-qr",
-   "version": "1.0.0",
-   "tag": "gio-mo-cua-qr@1.0.0",
+   "version": "1.0.1",
+   "tag": "gio-mo-cua-qr@1.0.1",
    "title": "Giờ mở cửa và QR",
    "description": "Giờ mở cửa cửa hàng kèm mã QR đặt bàn, ngoặc góc thở và đèn chạy quanh mã.",
    "tags": [
@@ -169,6 +189,10 @@
    "h": 64,
    "path": "templates/gio-mo-cua-qr",
    "files": {
+    "preview.png": {
+     "sha256": "5a2000469216827a43ebca4fb8b361f2a7579d6028b0b887d19b62954454f6db",
+     "bytes": 4545
+    },
     "scene.dom": {
      "sha256": "0fbfd88f2b73398a337cf7a50cffebb59484ca578a5bd8b198e3d29fc1968bde",
      "bytes": 1436
@@ -185,8 +209,8 @@
   },
   {
    "slug": "khai-truong",
-   "version": "1.0.0",
-   "tag": "khai-truong@1.0.0",
+   "version": "1.0.1",
+   "tag": "khai-truong@1.0.1",
    "title": "Khai trương",
    "description": "Quảng cáo khai trương: viền đèn đuổi, pháo giấy confetti, tiêu đề thở sáng.",
    "tags": [
@@ -199,6 +223,10 @@
    "h": 64,
    "path": "templates/khai-truong",
    "files": {
+    "preview.png": {
+     "sha256": "61a176c9055940477d2187ea39d8097f362fc845625600b48174cf1c398e6978",
+     "bytes": 4220
+    },
     "scene.dom": {
      "sha256": "3e63155082fc9c3ed4eab3e295c542fdfe06c46da66f822840cb52fe27c53eb0",
      "bytes": 1431
@@ -215,8 +243,8 @@
   },
   {
    "slug": "menu-ca-phe",
-   "version": "1.0.0",
-   "tag": "menu-ca-phe@1.0.0",
+   "version": "1.0.1",
+   "tag": "menu-ca-phe@1.0.1",
    "title": "Menu cà phê, trà sữa",
    "description": "Menu quán cà phê và trà sữa hai trang đổi mỗi 5 giây, mờ dần vào, viền góc thở.",
    "tags": [
@@ -229,6 +257,10 @@
    "h": 64,
    "path": "templates/menu-ca-phe",
    "files": {
+    "preview.png": {
+     "sha256": "b6b1a7c7ed87ba1a0a9d571d3aebf68e63520f949370b865721ddc34e5134ca2",
+     "bytes": 2942
+    },
     "scene.dom": {
      "sha256": "4cb9d335d50d998d3d7bbc2d641d03ede0843f941091b8bfec613261eba6b246",
      "bytes": 2353
@@ -245,8 +277,8 @@
   },
   {
    "slug": "thong-bao-chay-chu",
-   "version": "1.0.0",
-   "tag": "thong-bao-chay-chu@1.0.0",
+   "version": "1.0.1",
+   "tag": "thong-bao-chay-chu@1.0.1",
    "title": "Thông báo chạy chữ",
    "description": "Thông báo cửa hàng: tiêu đề nhấp nháy và dòng chữ chạy ngang trên viền chạy.",
    "tags": [
@@ -259,6 +291,10 @@
    "h": 64,
    "path": "templates/thong-bao-chay-chu",
    "files": {
+    "preview.png": {
+     "sha256": "b80f23f3d6b0f370dad173e402c177107e334e43b598ab548718a3799933497c",
+     "bytes": 3327
+    },
     "scene.dom": {
      "sha256": "0dc7b80b16270f1bd4386ba0d0fa2a4fed36aacbfab42ae4a28d1ba69d29fdae",
      "bytes": 1482
@@ -275,8 +311,8 @@
   },
   {
    "slug": "ty-gia",
-   "version": "1.0.0",
-   "tag": "ty-gia@1.0.0",
+   "version": "1.0.1",
+   "tag": "ty-gia@1.0.1",
    "title": "Tỷ giá ngoại tệ",
    "description": "Tỷ giá USD, EUR, JPY, GBP luân phiên 3 giây, mũi tên tăng giảm, nền gradient đại dương.",
    "tags": [
@@ -289,6 +325,10 @@
    "h": 64,
    "path": "templates/ty-gia",
    "files": {
+    "preview.png": {
+     "sha256": "c495ee363870c944dccd0571ac86a8dea51ad1c75deb5fd417a597483c9ca322",
+     "bytes": 5420
+    },
     "scene.dom": {
      "sha256": "ab4ec65905d0c64a9599aeee498df75afed96e65c90b11f79ce4dafdd0ae1661",
      "bytes": 2367
