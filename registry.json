@@ -1,6 +1,6 @@
 {
  "version": 1,
- "compiler": "83520b67c3db9080b22103cfef8b9582a81c4241",
+ "compiler": "103e3fdb0c16b98415a7180aef0c8a642cfb7f22",
  "runtime": "flux-1.7.4",
  "templates": [
   {
@@ -34,6 +34,42 @@
     "scene.pdp": {
      "sha256": "4970fd66712cb51c834c03a1f25f9198f3bac844a7a80946ca7923b8542f3ae7",
      "bytes": 11648
+    }
+   }
+  },
+  {
+   "slug": "cua-hang-dien-thoai",
+   "version": "1.0.0",
+   "tag": "cua-hang-dien-thoai@1.0.0",
+   "title": "Cửa hàng điện thoại, điện máy",
+   "description": "Bộ 6 cảnh cho cửa hàng điện thoại: logo, hai sản phẩm có giá gạch ngang, trả góp 0%, đếm ngược flash sale và liên hệ kèm QR.",
+   "tags": [
+    "lpdp-v5",
+    "dien-thoai",
+    "dien-may",
+    "ads",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "path": "templates/cua-hang-dien-thoai",
+   "files": {
+    "preview.png": {
+     "sha256": "0410137e37b419f127c4eb0fa96ca543840235f672a2e8c454a5cd7ff184e116",
+     "bytes": 3623
+    },
+    "scene.dom": {
+     "sha256": "0fb972a86d7dfd9274264f76a49f745d66e6e2f2558c2394b98425115e5da6d6",
+     "bytes": 9681
+    },
+    "scene.dpv": {
+     "sha256": "5345ecfb5823fcdacc3d41bd6d31ba37a790ec06a34e120eadc957fcfdae895e",
+     "bytes": 11688
+    },
+    "scene.pdp": {
+     "sha256": "99f0994d98f69d5cd4223cff0b27786d3380ac5df1782fb833b825bb91a4557b",
+     "bytes": 51872
     }
    }
   },
@@ -272,6 +308,42 @@
     "scene.pdp": {
      "sha256": "a3e39f486cac895b045c70a7cec9fec75c4591b87e8ea2c8248ab8d29eb5b419",
      "bytes": 8000
+    }
+   }
+  },
+  {
+   "slug": "quan-ca-phe-tron-goi",
+   "version": "1.0.0",
+   "tag": "quan-ca-phe-tron-goi@1.0.0",
+   "title": "Quán cà phê trọn gói",
+   "description": "Bộ 6 cảnh cho quán cà phê: chào khách, ba trang menu có giá, món nổi bật giảm giá và giờ mở cửa kèm mã QR.",
+   "tags": [
+    "lpdp-v5",
+    "fnb",
+    "ca-phe",
+    "menu",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "path": "templates/quan-ca-phe-tron-goi",
+   "files": {
+    "preview.png": {
+     "sha256": "ce5f999ae7fd146ed1c4b371ef4330592113b334f8b19d9a3ab8efb68bc850fc",
+     "bytes": 3721
+    },
+    "scene.dom": {
+     "sha256": "16776b8f5cc4e670d9ff9bf12fc8026dc2f15e03285255bf1126ee918f8d7b8e",
+     "bytes": 9312
+    },
+    "scene.dpv": {
+     "sha256": "0f43a51d07f5c765694e5a6be8ad5523bb3aec285499740f5063924e4eeb96c5",
+     "bytes": 9096
+    },
+    "scene.pdp": {
+     "sha256": "76f42eca871e3cf0cc1634728ee952ec468341b1599351b82c42a0bb0d1b29ac",
+     "bytes": 37280
     }
    }
   },

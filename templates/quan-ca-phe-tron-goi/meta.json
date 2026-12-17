@@ -1,0 +1,38 @@
+{
+ "slug": "quan-ca-phe-tron-goi",
+ "version": "1.0.0",
+ "title": "Quán cà phê trọn gói",
+ "description": "Bộ 6 cảnh cho quán cà phê: chào khách, ba trang menu có giá, món nổi bật giảm giá và giờ mở cửa kèm mã QR.",
+ "about": "Quán cà phê trọn gói là một kịch bản quảng cáo hoàn chỉnh cho bảng LED 192×64 đặt trước quầy hoặc ngoài mặt tiền. Sáu cảnh nối nhau thành một vòng 30 giây, mỗi cảnh 5 giây, chuyển cảnh bằng rèm kéo, quét ngang và vòng tròn mở để khách đi ngang luôn thấy bảng đang \"sống\".\n\nCảnh đầu chào khách bằng tách cà phê bốc khói vẽ từng điểm ảnh, chữ WELCOME nảy vào từng ký tự và tên quán đổi màu nhẹ, xung quanh lấp lánh. Ba cảnh tiếp theo là menu: cà phê, trà và trà sữa, bánh và đồ ăn nhẹ, mỗi trang ba món kèm giá, từng dòng hiện dần, có chấm báo trang đang xem.\n\nCảnh thứ năm làm nổi bật một món mới: nhãn MOI và -20%, giá cũ bị gạch ngang rồi giá mới hiện ra và thở màu, pháo giấy rơi. Cảnh cuối ghi giờ mở cửa theo ngày trong tuần và mã QR có ngoặc góc thở, đèn chạy quanh mã, nhãn \"Quét mã xem menu\" nhấp nháy để mời khách quét.\n\nToàn bộ nội dung là chữ tiếng Việt có dấu, đổi tên món, giá, giờ và đường dẫn QR trong Studio là xong, không cần vẽ lại. Cảnh đã chạy thử trên runtime của card flux 1.7.4, không vượt ngân sách khung hình.",
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Quán cà phê, trà sữa, tiệm bánh, kiosk đồ uống mang đi cần một bảng LED 192×64 (khổ 2x3) vừa chào khách, vừa giới thiệu menu, vừa kéo khách quét mã. Hợp đặt trên quầy order, cửa kính hoặc biển mặt tiền; chữ đủ lớn để đọc từ 3–5 mét."
+  },
+  {
+   "title": "Nội dung từng cảnh",
+   "body": "1. Chào khách: tách cà phê bốc khói, chữ WELCOME nảy vào, tên quán và câu chào.\n2. Menu cà phê: 3 món, giá bên phải.\n3. Trà và trà sữa: 3 món.\n4. Bánh và ăn nhẹ: 3 món.\n5. Món nổi bật: nhãn MOI, -20%, giá cũ gạch ngang, giá mới thở màu, pháo giấy.\n6. Giờ mở cửa T2–T6 và T7–CN, mã QR có đèn chạy, nhãn \"Quét mã xem menu\" nhấp nháy.\nMỗi cảnh 5 giây, cả vòng 30 giây lặp mãi, thanh tiến độ mảnh ở đáy."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên quán và câu chào (w1, w2, w3); tên món và giá của ba trang menu nằm trong hàm setmenu(); món nổi bật ở h1–h4 (giá cũ, giá mới); giờ mở cửa ở o2, o4; đường dẫn QR ở thuộc tính value của <qr>. Muốn cảnh dài hơn thì đổi hằng PG (ms) ở cả hai script. Tên món dài tối đa khoảng 22 ký tự để không chạm cột giá."
+  },
+  {
+   "title": "Thông số & lưu ý",
+   "body": "Tấm 192×64, card flux 1.7.4 (LPDP v5: scene.pdp + scene.dpv). Thư viện: lumix/transition, lumix/text, lumix/shape, lumix/qr, hạt sparkles và confetti. Đã kiểm bằng dpv_play: 0 lần cắt ngân sách trong cả vòng 30 giây, hai lần chạy cùng kết quả. Mã QR là ảnh tĩnh lúc dịch: đổi đường dẫn thì dịch lại cảnh."
+  }
+ ],
+ "tags": [
+  "lpdp-v5",
+  "fnb",
+  "ca-phe",
+  "menu",
+  "qr"
+ ],
+ "size": "2x3",
+ "w": 192,
+ "h": 64,
+ "publisher": "lumix",
+ "compiler": "103e3fdb0c16b98415a7180aef0c8a642cfb7f22",
+ "runtime": "flux-1.7.4"
+}

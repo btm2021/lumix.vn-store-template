@@ -1,0 +1,38 @@
+{
+ "slug": "cua-hang-dien-thoai",
+ "version": "1.0.0",
+ "title": "Cửa hàng điện thoại, điện máy",
+ "description": "Bộ 6 cảnh cho cửa hàng điện thoại: logo, hai sản phẩm có giá gạch ngang, trả góp 0%, đếm ngược flash sale và liên hệ kèm QR.",
+ "about": "Cửa hàng điện thoại, điện máy là kịch bản quảng cáo sáu cảnh cho bảng LED 192×64 trước cửa hàng. Mỗi cảnh 5 giây, cả vòng 30 giây, chuyển cảnh bằng vòng tròn mở, rèm kéo và quét ngang; một thanh tiến độ mảnh chạy ở đáy cho biết cảnh sắp đổi.\n\nMở đầu là hình điện thoại có vạch sáng quét qua màn hình, chữ MOBILE STORE rơi vào từng ký tự rồi chạy cầu vồng, tên cửa hàng lớn đổi màu, sao băng lướt qua. Hai cảnh sản phẩm hiện tên máy, giá niêm yết bị gạch ngang bằng vạch đỏ, nhãn HOT và phần trăm giảm, rồi giá bán mới cỡ chữ lớn thở màu vàng cam.\n\nCảnh trả góp 0% có số tiền mỗi tháng đếm nhảy lên tới 1.250.000đ, xu vàng rơi bên phải. Cảnh flash sale đếm ngược tới 22:00 mỗi ngày bằng số 7 đoạn lớn cùng thanh tiến độ, giờ lấy từ đồng hồ của card nên tự chạy lại mỗi ngày. Cảnh cuối là hotline, địa chỉ và mã QR có đèn chạy quanh.\n\nMọi chữ tiếng Việt đều có dấu; tên máy, giá, phần trăm, số tiền góp, giờ kết thúc sale, hotline và đường dẫn QR đổi trong Studio. Cảnh đã chạy thử trên runtime của card flux 1.7.4, không vượt ngân sách khung hình.",
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Cửa hàng điện thoại, máy tính bảng, điện máy, phụ kiện và các chuỗi bán lẻ công nghệ cần bảng LED 192×64 (khổ 2x3) đặt trước cửa hoặc trên kệ trưng bày để đẩy sản phẩm chủ lực, chương trình trả góp và flash sale trong ngày."
+  },
+  {
+   "title": "Nội dung từng cảnh",
+   "body": "1. Logo: hình điện thoại có vạch sáng, chữ MOBILE STORE rơi vào, tên cửa hàng, sao băng.\n2. Sản phẩm 1: tên máy, giá cũ gạch ngang, nhãn HOT, -14%, giá mới lớn.\n3. Sản phẩm 2: như cảnh 2, -18%.\n4. Trả góp 0%: số tiền mỗi tháng đếm lên, xu rơi.\n5. Flash sale: đếm ngược HH:MM:SS tới 22:00, thanh tiến độ, -50%.\n6. Liên hệ: hotline, địa chỉ, mã QR có đèn chạy, nhãn \"Quét mã xem giá\" nhấp nháy.\nMỗi cảnh 5 giây, vòng 30 giây lặp mãi."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên cửa hàng ở l1–l3; hai sản phẩm (tên, phần trăm, giá cũ, giá mới) trong hàm setprod(); số tiền góp ở tx_count_start(0, 1250000, …); giờ kết thúc sale ở cd_daily(22 * 3600) (giây trong ngày); hotline, địa chỉ ở c2, c3; đường dẫn QR ở value của <qr>. Giá cũ và giá mới nên cùng số chữ số để vạch gạch ngang vừa khít."
+  },
+  {
+   "title": "Thông số & lưu ý",
+   "body": "Tấm 192×64, card flux 1.7.4 (LPDP v5: scene.pdp + scene.dpv). Thư viện: lumix/transition, lumix/text, lumix/shape, lumix/qr, lumix/countdown, lumix/format, lumix/clock, hạt meteors và coins. Đếm ngược cần card đã có giờ (NTP); chưa có giờ thì hiện 00:00:00. Đã kiểm bằng dpv_play: 0 lần cắt ngân sách trong cả vòng 30 giây, hai lần chạy cùng kết quả."
+  }
+ ],
+ "tags": [
+  "lpdp-v5",
+  "dien-thoai",
+  "dien-may",
+  "ads",
+  "qr"
+ ],
+ "size": "2x3",
+ "w": 192,
+ "h": 64,
+ "publisher": "lumix",
+ "compiler": "103e3fdb0c16b98415a7180aef0c8a642cfb7f22",
+ "runtime": "flux-1.7.4"
+}
