@@ -1,0 +1,182 @@
+<!-- dom 2.0 -->
+<description>
+template: {id: tpl-an-vat-cho-dem-nong-hoi, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "BA"; src: url("assets/fonts/Bangers-Regular.ttf"); }
+@font-face { font-family: "KA"; src: url("assets/fonts/Kanit-ExtraBold.ttf"); }
+.p { }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<div id="bk1" class="p" rect="0,0,192,64" style="background: #1b1b1b"></div>
+<div id="bk4" class="p" rect="0,0,192,64" style="background: #ff7a00"></div>
+<div id="bk5" class="p" rect="0,0,192,64" style="background: #8a0c1f"></div>
+<div id="pl0" class="p" rect="16,6,160,52" style="background: #ffd60a"></div>
+<div id="pl1" class="p" rect="20,10,152,44" style="background: #e8112d"></div>
+<div id="d_s1" rect="20,-1,152,61"><text id="s1" class="p" style="font-family: BA; font-size: 30px; color: #ffffff; text-align: center">ĂN VẶT</text></div>
+<div id="d_s2" rect="20,37,152,19"><text id="s2" class="p" style="font-family: KA; font-size: 9px; color: #ffd60a; text-align: center">CHỢ ĐÊM · NGON BỔ RẺ</text></div>
+<particles id="em0" class="p" preset="embers" rect="0,0,192,64" count="16" seed="6"/>
+<div id="f1" class="p" rect="0,0,70,64"><img id="i_f1" src="assets/an1" width="70" height="64"/></div>
+<div id="rw0" class="p" rect="74,2,116,14" style="background: #3a3a3a"></div>
+<div id="rt0" class="p" rect="74,2,5,14" style="background: #e8112d"></div>
+<div id="d_rn0" rect="84,-1,68,20"><text id="rn0" class="p" style="font-family: KA; font-size: 10px; color: #ffffff">TAKOYAKI</text></div>
+<div id="d_rp0" rect="140,-6,48,31"><text id="rp0" class="p" style="font-family: BA; font-size: 15px; color: #ffd60a; text-align: right">25K</text></div>
+<div id="rw1" class="p" rect="74,18,116,14" style="background: #2e2e2e"></div>
+<div id="rt1" class="p" rect="74,18,5,14" style="background: #e8112d"></div>
+<div id="d_rn1" rect="84,15,68,20"><text id="rn1" class="p" style="font-family: KA; font-size: 10px; color: #ffffff">BÁNH TRÁNG</text></div>
+<div id="d_rp1" rect="140,10,48,31"><text id="rp1" class="p" style="font-family: BA; font-size: 15px; color: #ffd60a; text-align: right">20K</text></div>
+<div id="rw2" class="p" rect="74,34,116,14" style="background: #3a3a3a"></div>
+<div id="rt2" class="p" rect="74,34,5,14" style="background: #e8112d"></div>
+<div id="d_rn2" rect="84,31,68,20"><text id="rn2" class="p" style="font-family: KA; font-size: 10px; color: #ffffff">XÚC XÍCH</text></div>
+<div id="d_rp2" rect="140,26,48,31"><text id="rp2" class="p" style="font-family: BA; font-size: 15px; color: #ffd60a; text-align: right">15K</text></div>
+<div id="rw3" class="p" rect="74,50,116,14" style="background: #2e2e2e"></div>
+<div id="rt3" class="p" rect="74,50,5,14" style="background: #e8112d"></div>
+<div id="d_rn3" rect="84,47,68,20"><text id="rn3" class="p" style="font-family: KA; font-size: 10px; color: #ffffff">TRÀ ĐÀO</text></div>
+<div id="d_rp3" rect="140,42,48,31"><text id="rp3" class="p" style="font-family: BA; font-size: 15px; color: #ffd60a; text-align: right">18K</text></div>
+<div id="f2" class="p" rect="0,0,192,64"><img id="i_f2" src="assets/an2" width="192" height="64"/></div>
+<div id="sa" class="p" rect="108,4,72,56" style="background: #ffd60a"></div>
+<div id="sb" class="p" rect="100,12,88,40" style="background: #ffd60a"></div>
+<div id="sc" class="p" rect="112,8,64,48" style="background: #e8112d"></div>
+<div id="sd" class="p" rect="104,16,80,32" style="background: #e8112d"></div>
+<div id="d_c1" rect="104,2,80,37"><text id="c1" class="p" style="font-family: BA; font-size: 18px; color: #ffd60a; text-align: center">COMBO</text></div>
+<div id="d_c2" rect="104,9,80,57"><text id="c2" class="p" style="font-family: BA; font-size: 28px; color: #ffffff; text-align: center">79K</text></div>
+<div id="d_c3" rect="104,43,80,19"><text id="c3" class="p" style="font-family: KA; font-size: 9px; color: #ffd60a; text-align: center">4 MÓN NGON</text></div>
+<div id="f3" class="p" rect="42,0,150,64"><img id="i_f3" src="assets/an3" width="150" height="64"/></div>
+<div id="vb" class="p" rect="0,0,42,64" style="background: #e8112d"></div>
+<div id="d_v0" rect="0,-3,42,46"><text id="v0" class="p" style="font-family: BA; font-size: 22px; color: #ffffff; text-align: center">MỞ</text></div>
+<div id="d_v1" rect="0,23,42,46"><text id="v1" class="p" style="font-family: BA; font-size: 22px; color: #ffd60a; text-align: center">CỬA</text></div>
+<div id="hb" class="p" rect="100,40,92,24" style="background: #ffd60a"></div>
+<div id="d_h1" rect="100,31,92,46"><text id="h1" class="p" style="font-family: BA; font-size: 22px; color: #e8112d; text-align: center">18H - 23H</text></div>
+<div id="hc" class="p" rect="42,0,80,14" style="background: #000000"></div>
+<div id="d_h2" rect="42,-1,80,19"><text id="h2" class="p" style="font-family: KA; font-size: 9px; color: #ffffff; text-align: center">MỖI NGÀY</text></div>
+<div id="d_d1" rect="0,-13,192,57"><text id="d1" class="p" style="font-family: BA; font-size: 28px; color: #ffffff; text-align: center">FREESHIP 3KM</text></div>
+<div id="d_d2" rect="0,20,192,20"><text id="d2" class="p" style="font-family: KA; font-size: 10px; color: #000000; text-align: center">Đặt qua Zalo · giao trong 15 phút</text></div>
+<div id="rd" class="p" rect="0,52,192,12" style="background: #222222"></div>
+<div id="ds0" class="p" rect="0,57,20,2" style="background: #ffffff"></div>
+<div id="ds1" class="p" rect="40,57,20,2" style="background: #ffffff"></div>
+<div id="ds2" class="p" rect="80,57,20,2" style="background: #ffffff"></div>
+<div id="ds3" class="p" rect="120,57,20,2" style="background: #ffffff"></div>
+<div id="ds4" class="p" rect="160,57,20,2" style="background: #ffffff"></div>
+<div id="ds5" class="p" rect="200,57,20,2" style="background: #ffffff"></div>
+<div id="tb" class="p" rect="0,38,34,14" style="background: #ffffff"></div>
+<div id="ts" class="p" rect="0,43,34,3" style="background: #e8112d"></div>
+<div id="tc" class="p" rect="34,41,12,11" style="background: #ffd60a"></div>
+<div id="tw" class="p" rect="38,43,5,4" style="background: #19c3ff"></div>
+<div id="t1" class="p" rect="5,47,7,7" style="background: #111111"></div>
+<div id="t2" class="p" rect="33,47,7,7" style="background: #111111"></div>
+<div id="d_g1" rect="0,-5,138,50"><text id="g1" class="p" style="font-family: BA; font-size: 24px; color: #ffd60a; text-align: center">ĐẶT MÓN NGAY</text></div>
+<div id="d_g2" rect="0,14,138,56"><text id="g2" class="p" style="font-family: BA; font-size: 27px; color: #ffffff; text-align: center">0909 123 456</text></div>
+<div id="qf" class="p" rect="142,8,46,46" style="background: #ffffff"></div>
+<div id="q6" class="p" rect="144,10,42,42"><qr id="qr" value="HTTPS://LUMIX.VN" style="color: #000000; background: #ffffff"/></div>
+<particles id="cf5" class="p" preset="confetti" rect="0,0,192,64" count="24" seed="8"/>
+  <div id="wt" rect="0,-64,192,32" style="background: #e8112d"></div>
+  <div id="wb" rect="0,64,192,32" style="background: #ffd60a"></div>
+<script for="cv" budget="12000">
+import { setup, step, paint } from "bg/rays";
+const LOOP = 30000;
+let tt = 0;
+let pg = 0;
+function init() { setup(cv.w, cv.h, 0, 9000); }
+function update(dt: time) { tt = (tt + int(dt)) % LOOP; pg = tt / 5000; step(dt); }
+function draw() { if (pg == 0) { paint(); } else { clear(#1b1b1b); } }
+</script>
+</scene>
+<script budget="12000">
+const PG = 5000;
+const LOOP = 30000;
+let tt = 0;
+let page = -1;
+let ph = 0;
+let pph = 0;
+let nk = 0;
+function ev(t: int): bool { return pph < t && ph >= t; }
+function sx(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.x, a, b, ms, 1); }
+function sy(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.y, a, b, ms, 1); }
+function vis(e: el) { e.alpha = 255; }
+function gone(e: el) { e.alpha = 0; }
+
+
+function wipe(k: int) { }
+function scene0() {
+  if (ev(120)) { sy(#pl0, -52, 6, 300ms); sy(#pl1, -52, 10, 300ms); sy(#s1, -52, -1, 300ms); sy(#s2, -52, 37, 300ms); }
+  if (ev(420)) { tween(#pl0.y, 6, 2, 120ms, 1); }
+  if (ev(540)) { tween(#pl0.y, 2, 6, 120ms, 1); }
+  if (ev(900)) { vis(#em0); }
+  if (ph >= 900) { #s1.color = (ph / 250) % 2 == 0 ? #ffffff : #ffd60a; #pl0.color = (ph / 250) % 2 == 0 ? #ffd60a : #ff7a00; }
+}
+function scene1() {
+  if (ev(0)) { vis(#bk1); sx(#f1, -70, 0, 300ms); }
+  if (ev(250)) { sx(#rw0, 192, 74, 280ms); sx(#rt0, 192, 74, 280ms); sx(#rn0, 192, 84, 280ms); sx(#rp0, 192, 140, 280ms); }
+  if (ev(430)) { sx(#rw1, 192, 74, 280ms); sx(#rt1, 192, 74, 280ms); sx(#rn1, 192, 84, 280ms); sx(#rp1, 192, 140, 280ms); }
+  if (ev(610)) { sx(#rw2, 192, 74, 280ms); sx(#rt2, 192, 74, 280ms); sx(#rn2, 192, 84, 280ms); sx(#rp2, 192, 140, 280ms); }
+  if (ev(790)) { sx(#rw3, 192, 74, 280ms); sx(#rt3, 192, 74, 280ms); sx(#rn3, 192, 84, 280ms); sx(#rp3, 192, 140, 280ms); }
+  if (ev(2500)) { #rt0.color = #ffd60a; #rt1.color = #ffd60a; #rt2.color = #ffd60a; #rt3.color = #ffd60a; }
+  if (ev(3000)) { #rt0.color = #e8112d; #rt1.color = #e8112d; #rt2.color = #e8112d; #rt3.color = #e8112d; }
+}
+function scene2() {
+  if (ev(0)) { vis(#f2); }
+  if (ev(250)) { sx(#sa, 192, 108, 280ms); sx(#sb, 192, 100, 280ms); sx(#sc, 192, 112, 280ms); sx(#sd, 192, 104, 280ms); sx(#c1, 192, 104, 280ms); sx(#c2, 192, 104, 280ms); sx(#c3, 192, 104, 280ms); }
+  if (ev(2500)) { #sc.color = #a30a1f; #sd.color = #a30a1f; }
+  if (ev(2800)) { #sc.color = #e8112d; #sd.color = #e8112d; }
+  if (ev(3100)) { #sc.color = #a30a1f; #sd.color = #a30a1f; }
+  if (ev(3400)) { #sc.color = #e8112d; #sd.color = #e8112d; }
+}
+function scene3() {
+  if (ev(0)) { sx(#f3, 192, 42, 300ms); sx(#vb, -42, 0, 260ms); }
+  if (ev(200)) { sy(#v0, -30, -3, 260ms); }
+  if (ev(400)) { sy(#v1, 70, 23, 260ms); }
+  if (ev(900)) { sy(#hc, -14, 0, 220ms); sy(#h2, -14, -1, 220ms); }
+  if (ev(1300)) { sy(#hb, 64, 40, 260ms); sy(#h1, 64, 31, 260ms); }
+  if (ph >= 1500) { #hb.color = (ph / 300) % 2 == 0 ? #ffd60a : #ffffff; }
+}
+function scene4() {
+  if (ev(0)) { vis(#bk4); vis(#rd); }
+  if (ev(100)) { sy(#d1, -30, -13, 300ms); }
+  if (ev(400)) { sx(#d2, 192, 0, 300ms); }
+  if (ev(0)) { vis(#ds0); tween(#ds0.x, 0, -240, 2400ms, 6); }
+  if (ev(0)) { vis(#ds1); tween(#ds1.x, 40, -200, 2400ms, 6); }
+  if (ev(0)) { vis(#ds2); tween(#ds2.x, 80, -160, 2400ms, 6); }
+  if (ev(0)) { vis(#ds3); tween(#ds3.x, 120, -120, 2400ms, 6); }
+  if (ev(0)) { vis(#ds4); tween(#ds4.x, 160, -80, 2400ms, 6); }
+  if (ev(0)) { vis(#ds5); tween(#ds5.x, 200, -40, 2400ms, 6); }
+  if (ev(0)) { vis(#tb); tween(#tb.x, -70, 130, 3800ms, 1); }
+  if (ev(0)) { vis(#ts); tween(#ts.x, -70, 130, 3800ms, 1); }
+  if (ev(0)) { vis(#tc); tween(#tc.x, -36, 164, 3800ms, 1); }
+  if (ev(0)) { vis(#tw); tween(#tw.x, -32, 168, 3800ms, 1); }
+  if (ev(0)) { vis(#t1); tween(#t1.x, -65, 135, 3800ms, 1); }
+  if (ev(0)) { vis(#t2); tween(#t2.x, -37, 163, 3800ms, 1); }
+}
+function scene5() {
+  if (ev(0)) { vis(#bk5); vis(#cf5); }
+  if (ev(150)) { sx(#g1, -138, 0, 280ms); }
+  if (ev(400)) { sx(#g2, -138, 0, 280ms); }
+  if (ev(700)) { vis(#qf); vis(#q6); }
+  if (ph >= 900) { #g2.color = (ph / 250) % 2 == 0 ? #ffffff : #ffd60a; #qf.color = (ph / 250) % 2 == 0 ? #ffffff : #ffd60a; }
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % LOOP;
+  let k = ((tt + 200) % LOOP) / PG;
+  if (k != nk) { nk = k; wipe(k); }
+  let p = tt / PG;
+  if (p != page) {
+    page = p; pph = -1;
+    for (e in all(".p")) { e.alpha = 0; }
+    #em0.alpha = 0; #cf5.alpha = 0;
+  }
+  ph = tt % PG;
+  switch (page) {
+    case 0: scene0();
+    case 1: scene1();
+    case 2: scene2();
+    case 3: scene3();
+    case 4: scene4();
+    default: scene5();
+  }
+  if (ev(PG - 230)) { tween(#wt.y, -64, 0, 230ms, 1); tween(#wb.y, 64, 32, 230ms, 1); }
+  if (ev(0)) { tween(#wt.y, 0, -64, 230ms, 1); tween(#wb.y, 32, 64, 230ms, 1); }
+  pph = ph;
+}
+</script>

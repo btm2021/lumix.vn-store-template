@@ -1,0 +1,65 @@
+{
+ "slug": "tiem-keo-mut-ngot-ngao",
+ "version": "1.0.0",
+ "title": "Tiệm kẹo mút ngọt ngào",
+ "description": "Sáu cảnh cho tiệm kẹo: nền sọc cầu vồng chạy, ba hũ kẹo kèm giá, thanh giá bậc thang và ảnh quét rèm.",
+ "industry": "ban-le",
+ "tags": [
+  "keo",
+  "qua-tang",
+  "khuyen-mai",
+  "cau-vong",
+  "tiem-banh"
+ ],
+ "about": "Tiệm kẹo mút ngọt ngào mượn cả bảng làm một chiếc hộp kẹo: nền sọc cầu vồng chuyển động ở cảnh mở đầu với chữ viên thuốc Tiệm Kẹo và nhãn MUA 2 TẶNG 1 dạng tem giảm giá. Cảnh 2 đặt ba hũ kẹo, mỗi hũ là một ảnh cộng nắp màu và giá riêng.\n\nCảnh 3 xếp thanh giá bậc thang 1, 2, 3 hũ, cảnh 4 là chữ GIẢM 30% đè sọc cầu vồng cùng dải chữ chạy, cảnh 5 là ảnh kẹo toàn khung được vén lên bằng các rèm đứng, cảnh 6 là mã QR đặt hàng cùng giờ mở cửa. Mỗi cảnh một bố cục riêng, màu chói đúng chất tiệm kẹo.",
+ "scenes": [
+  {
+   "title": "Sọc cầu vồng, MUA 2 TẶNG 1",
+   "body": "Nền sọc cầu vồng chạy, tên tiệm trên viên thuốc và nhãn MUA 2 TẶNG 1.",
+   "ms": 5000
+  },
+  {
+   "title": "Ba hũ kẹo",
+   "body": "Ba hũ kẹo có ảnh, nắp màu và giá, xuất hiện lần lượt.",
+   "ms": 5000
+  },
+  {
+   "title": "Giá bậc thang",
+   "body": "Ba thanh giá tăng dần: 1 hũ 49K, 2 hũ 89K, 3 hũ 119K.",
+   "ms": 5000
+  },
+  {
+   "title": "GIẢM 30%",
+   "body": "Chữ GIẢM 30% khổng lồ đè lên sọc cầu vồng, dải chữ chạy bên dưới.",
+   "ms": 5000
+  },
+  {
+   "title": "Ảnh kẹo quét rèm",
+   "body": "Ảnh kẹo toàn khung hiện ra qua các rèm đứng rồi chốt lời mời.",
+   "ms": 5000
+  },
+  {
+   "title": "QR đặt kẹo",
+   "body": "Mã QR đặt hàng online cùng giờ mở cửa 9H-22H mỗi ngày.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Tiệm kẹo, bánh ngọt, cửa hàng quà tặng, quầy snack trong trung tâm thương mại và các shop bán lẻ đồ ngọt cần bảng bắt mắt."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Sửa tên tiệm và chương trình ở cảnh 1, giá ba hũ ở cảnh 2, các mốc 49K, 89K, 119K ở cảnh 3, phần trăm giảm ở cảnh 4 và đường dẫn QR ở cảnh 6. Ảnh thay bằng ảnh thật của tiệm."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Bảng 192×64, vòng lặp 6 cảnh × 5 giây = 30 giây, nhịp đổi cảnh bằng dải màu quét. Font Pacifico, Paytone One và Be Vietnam Pro Bold (Google Fonts, OFL, đủ dấu tiếng Việt) nằm trong assets/fonts/. Nền sọc dùng gói bg/stripes, ảnh Wikimedia Commons (CC BY 2.0 và CC BY-SA 4.0). Chữ tiếng Việt có dấu, mọi dòng đã đo để không tràn khỏi 192×64."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Ảnh CC BY và CC BY-SA cần ghi tác giả khi phát hành, xem CREDITS.md. Giá ví dụ, nhớ sửa trước khi dùng."
+  }
+ ]
+}

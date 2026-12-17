@@ -1,0 +1,66 @@
+{
+ "slug": "khai-truong-dien-may-xanh-do",
+ "version": "1.0.0",
+ "title": "Khai trương điện máy xanh đỏ",
+ "description": "Sáu cảnh khai trương điện máy: thanh màu test TV, khung ti vi giảm 50%, bốn ngành hàng, 100 suất quà và QR địa chỉ.",
+ "industry": "ban-le",
+ "tags": [
+  "dien-may",
+  "khai-truong",
+  "tivi",
+  "tra-gop",
+  "doi-cu-lay-moi",
+  "khuyen-mai"
+ ],
+ "about": "Khai trương điện máy xanh đỏ lấy hình ảnh bảng màu test của ti vi làm mở đầu: bảy dải màu đổi chỗ liên tục sau chữ KHAI TRƯƠNG vàng khổng lồ. Cảnh 2 đặt ảnh ti vi trong khung đen cạnh tem giảm 50% cho TV 4K, cảnh 3 là bốn thẻ ngành hàng ti vi, tủ lạnh, máy giặt, điều hòa với biểu tượng vẽ bằng khối.\n\nCảnh 4 là thanh tiến độ 100 khách đầu tiên được tặng loa, cảnh 5 phủ ảnh tường ti vi với dải ĐỔI CŨ LẤY MỚI trợ giá 2.000.000Đ, cảnh 6 chốt ngày giờ khai trương, địa chỉ và QR. Đỏ vàng xanh chói, nhiều hiệu ứng nhưng giá luôn rõ.",
+ "scenes": [
+  {
+   "title": "Thanh màu KHAI TRƯƠNG",
+   "body": "Bảy dải màu đổi chỗ sau chữ KHAI TRƯƠNG và tên cửa hàng.",
+   "ms": 5000
+  },
+  {
+   "title": "Khung ti vi, giảm 50%",
+   "body": "Ảnh ti vi trong khung, tem TV 4K -50% chỉ 4.990K.",
+   "ms": 5000
+  },
+  {
+   "title": "Bốn ngành hàng",
+   "body": "Bốn thẻ: ti vi, tủ lạnh, máy giặt, điều hòa kèm giá từ.",
+   "ms": 5000
+  },
+  {
+   "title": "100 khách đầu tiên",
+   "body": "Thanh tiến độ 100 suất tặng loa Bluetooth đã nhận 87.",
+   "ms": 5000
+  },
+  {
+   "title": "Đổi cũ lấy mới",
+   "body": "Ảnh tường ti vi, dải ĐỔI CŨ LẤY MỚI trợ giá 2.000.000Đ.",
+   "ms": 5000
+  },
+  {
+   "title": "Ngày giờ và địa chỉ",
+   "body": "Ngày khai trương, địa chỉ, hotline và mã QR.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Siêu thị điện máy, cửa hàng ti vi, tủ lạnh, máy giặt, nhà phân phối thiết bị gia dụng và đại lý đang khai trương hay chạy chương trình đổi cũ lấy mới."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Sửa tên cửa hàng và ngày ở cảnh 1 và 6, giá ở cảnh 2 và 3, số suất ở cảnh 4, mức trợ giá ở cảnh 5, địa chỉ và hotline ở cảnh 6."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Bảng 192×64, vòng lặp 6 cảnh × 5 giây = 30 giây, nhịp đổi cảnh bằng dải màu quét. Font Anton, Kanit ExtraBold và Bungee (Google Fonts, OFL, đủ dấu tiếng Việt) nằm trong assets/fonts/. Hai ảnh Wikimedia Commons (CC0, CC BY 2.0); biểu tượng ngành hàng vẽ bằng khối. Chữ tiếng Việt có dấu, mọi dòng đã đo để không tràn khỏi 192×64."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Thanh tiến độ ở cảnh 4 chỉ là hiệu ứng, không đồng bộ số suất thật. Giá, địa chỉ và hotline là ví dụ, cần sửa trước khi phát."
+  }
+ ]
+}

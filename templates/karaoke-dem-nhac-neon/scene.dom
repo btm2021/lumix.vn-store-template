@@ -1,0 +1,184 @@
+<!-- dom 2.0 -->
+<description>
+template: {id: tpl-karaoke-dem-nhac-neon, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "LO"; src: url("assets/fonts/Lobster-Regular.ttf"); }
+@font-face { font-family: "KA"; src: url("assets/fonts/Kanit-ExtraBold.ttf"); }
+.p { }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<div id="bg1" class="p" rect="0,0,192,64" style="background: #1a0533"></div>
+<div id="bg2" class="p" rect="0,0,192,64" style="background: #1a0533"></div>
+<div id="bg4" class="p" rect="0,0,192,64" style="background: #1a0533"></div>
+<div id="bg5b" class="p" rect="0,0,192,64" style="background: #000000"></div>
+<div id="d_n1" rect="0,-4,192,66"><text id="n1" class="p" style="font-family: LO; font-size: 32px; color: #ff2fa0; text-align: center">Karaoke</text></div>
+<div id="d_n2" rect="0,41,192,19"><text id="n2" class="p" style="font-family: KA; font-size: 9px; color: #00e5ff; text-align: center">HÁT CHO NHAU NGHE · MỞ CỬA 10H - 02H</text></div>
+<div id="nh0" class="p" rect="10,60,6,5" style="background: #ffe14d"></div>
+<div id="ns0" class="p" rect="15,48,1,13" style="background: #ffe14d"></div>
+<div id="nh1" class="p" rect="70,60,6,5" style="background: #00e5ff"></div>
+<div id="ns1" class="p" rect="75,48,1,13" style="background: #00e5ff"></div>
+<div id="nh2" class="p" rect="130,60,6,5" style="background: #ffe14d"></div>
+<div id="ns2" class="p" rect="135,48,1,13" style="background: #ffe14d"></div>
+<div id="d_ly0" rect="0,0,192,19"><text id="ly0" class="p" style="font-family: KA; font-size: 9px; color: #00e5ff; text-align: center">BÀI SỐ 0231 · ĐÊM NAY TA CÙNG HÁT</text></div>
+<div id="d_a0" rect="24,11,33,35"><text id="a0" class="p" style="font-family: LO; font-size: 17px; color: #ffffff">Đêm</text></div>
+<div id="d_a1" rect="59,11,28,35"><text id="a1" class="p" style="font-family: LO; font-size: 17px; color: #ffffff">nay</text></div>
+<div id="d_a2" rect="89,11,16,35"><text id="a2" class="p" style="font-family: LO; font-size: 17px; color: #ffffff">ta</text></div>
+<div id="d_a3" rect="107,11,36,35"><text id="a3" class="p" style="font-family: LO; font-size: 17px; color: #ffffff">cùng</text></div>
+<div id="d_a4" rect="145,11,25,35"><text id="a4" class="p" style="font-family: LO; font-size: 17px; color: #ffffff">hát</text></div>
+<div id="d_b0" rect="25,33,26,35"><text id="b0" class="p" style="font-family: LO; font-size: 17px; color: #ffffff">Cho</text></div>
+<div id="d_b1" rect="53,33,29,35"><text id="b1" class="p" style="font-family: LO; font-size: 17px; color: #ffffff">trọn</text></div>
+<div id="d_b2" rect="84,33,31,35"><text id="b2" class="p" style="font-family: LO; font-size: 17px; color: #ffffff">đêm</text></div>
+<div id="d_b3" rect="117,33,23,35"><text id="b3" class="p" style="font-family: LO; font-size: 17px; color: #ffffff">vui</text></div>
+<div id="d_b4" rect="142,33,28,35"><text id="b4" class="p" style="font-family: LO; font-size: 17px; color: #ffffff">này</text></div>
+<div id="rp" class="p" rect="0,0,192,20"><img id="i_rp" src="assets/kr1" width="192" height="20"/></div>
+<div id="rb0" class="p" rect="0,21,100,14" style="background: #ff2fa0"></div>
+<div id="d_rt0" rect="4,19,94,16"><text id="rt0" class="p" style="font-family: KA; font-size: 9px; color: #000000">PHÒNG NHỎ 99K/GIỜ</text></div>
+<div id="rb1" class="p" rect="0,36,146,14" style="background: #00e5ff"></div>
+<div id="d_rt1" rect="4,34,140,16"><text id="rt1" class="p" style="font-family: KA; font-size: 9px; color: #000000">PHÒNG VIP 199K/GIỜ</text></div>
+<div id="rb2" class="p" rect="0,50,190,14" style="background: #ffe14d"></div>
+<div id="d_rt2" rect="4,48,184,16"><text id="rt2" class="p" style="font-family: KA; font-size: 9px; color: #000000">PHÒNG TIỆC 349K/GIỜ</text></div>
+<div id="dk" class="p" rect="0,0,192,64"><img id="i_dk" src="assets/kr2" width="192" height="64"/></div>
+<div id="db" class="p" rect="0,12,192,34" style="background: #000000"></div>
+<div id="d_d1" rect="0,6,192,56"><text id="d1" class="p" style="font-family: LO; font-size: 27px; color: #ffe14d; text-align: center">GIẢM 50%</text></div>
+<div id="dq" class="p" rect="30,50,132,13" style="background: #ff2fa0"></div>
+<div id="d_d2" rect="30,47,132,20"><text id="d2" class="p" style="font-family: KA; font-size: 9px; color: #000000; text-align: center">GIỜ VÀNG 13H - 17H MỖI NGÀY</text></div>
+<div id="cb" class="p" rect="96,0,96,64"><img id="i_cb" src="assets/kr3" width="96" height="64"/></div>
+<div id="cl" class="p" rect="92,0,4,64" style="background: #00e5ff"></div>
+<div id="d_c1" rect="0,2,92,20"><text id="c1" class="p" style="font-family: KA; font-size: 8px; color: #00e5ff; text-align: center">COMBO NHÓM 6 NGƯỜI</text></div>
+<div id="d_c2" rect="0,3,92,66"><text id="c2" class="p" style="font-family: LO; font-size: 32px; color: #ffe14d; text-align: center">399K</text></div>
+<div id="d_c3" rect="0,45,92,19"><text id="c3" class="p" style="font-family: KA; font-size: 8px; color: #ffffff; text-align: center">2 THÁP BIA + TRÁI CÂY</text></div>
+<div id="qf" class="p" rect="10,9,46,46" style="background: #ffffff"></div>
+<div id="q6" class="p" rect="12,11,42,42"><qr id="qr" value="HTTPS://LUMIX.VN" style="color: #1a0533; background: #ffffff"/></div>
+<div id="d_g1" rect="64,-3,124,50"><text id="g1" class="p" style="font-family: LO; font-size: 24px; color: #ff2fa0; text-align: center">Đặt phòng</text></div>
+<div id="d_g2" rect="64,29,124,31"><text id="g2" class="p" style="font-family: KA; font-size: 15px; color: #00e5ff; text-align: center">0909 123 456</text></div>
+<div id="nt0" class="p" rect="20,70,6,4" style="background: #ffe14d"></div>
+<div id="nq0" class="p" rect="25,60,1,11" style="background: #ffe14d"></div>
+<div id="nt1" class="p" rect="90,70,6,4" style="background: #00e5ff"></div>
+<div id="nq1" class="p" rect="95,60,1,11" style="background: #00e5ff"></div>
+<div id="nt2" class="p" rect="160,70,6,4" style="background: #ffe14d"></div>
+<div id="nq2" class="p" rect="165,60,1,11" style="background: #ffe14d"></div>
+<div id="nt3" class="p" rect="130,70,6,4" style="background: #00e5ff"></div>
+<div id="nq3" class="p" rect="135,60,1,11" style="background: #00e5ff"></div>
+<div id="wl" rect="-96,0,96,64" style="background: #ff2fa0"></div>
+<div id="wr" rect="192,0,96,64" style="background: #00e5ff"></div>
+<script for="cv" budget="12000">
+import { setup, step, paint } from "border/neon-tube";
+const LOOP = 30000;
+let tt = 0;
+let pg = 0;
+function init() { setup(cv.w, cv.h, 5, 7000); }
+function update(dt: time) { tt = (tt + int(dt)) % LOOP; pg = tt / 5000; step(dt); }
+function draw() { clear(#000000); if (pg == 0 || pg == 5) { paint(); } }
+</script>
+</scene>
+<script budget="12000">
+import { neonflicker_add, neonflicker_setup, neonflicker_step } from "typo/neon-flicker";
+const PG = 5000;
+const LOOP = 30000;
+let tt = 0;
+let page = -1;
+let ph = 0;
+let pph = 0;
+let nk = 0;
+function ev(t: int): bool { return pph < t && ph >= t; }
+function sx(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.x, a, b, ms, 1); }
+function sy(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.y, a, b, ms, 1); }
+function vis(e: el) { e.alpha = 255; }
+function gone(e: el) { e.alpha = 0; }
+
+
+function init() {
+  neonflicker_add(#n1);
+  neonflicker_setup(2700ms);
+}
+function wipe(k: int) { }
+function scene0() {
+  if (ev(0)) { vis(#n1); }
+  if (ev(500)) { vis(#n2); }
+  if (ev(200)) { vis(#nt0); vis(#nq0); tween(#nt0.y, 70, -14, 3200ms, 2); tween(#nq0.y, 60, -24, 3200ms, 2); }
+  if (ev(350)) { vis(#nt1); vis(#nq1); tween(#nt1.y, 70, -14, 2600ms, 2); tween(#nq1.y, 60, -24, 2600ms, 2); }
+  if (ev(500)) { vis(#nt2); vis(#nq2); tween(#nt2.y, 70, -14, 3600ms, 2); tween(#nq2.y, 60, -24, 3600ms, 2); }
+  if (ev(650)) { vis(#nt3); vis(#nq3); tween(#nt3.y, 70, -14, 2900ms, 2); tween(#nq3.y, 60, -24, 2900ms, 2); }
+  if (ev(2200)) { sx(#nh0, -20, 10, 300ms); sx(#nh1, 200, 70, 300ms); sx(#nh2, -20, 130, 300ms); vis(#ns0); vis(#ns1); vis(#ns2); }
+}
+function scene1() {
+  if (ev(0)) { vis(#bg1); }
+  if (ev(100)) { sy(#ly0, -20, 0, 280ms); }
+  if (ev(0)) { #a0.color = #ffffff; #a1.color = #ffffff; #a2.color = #ffffff; #a3.color = #ffffff; #a4.color = #ffffff; #b0.color = #ffffff; #b1.color = #ffffff; #b2.color = #ffffff; #b3.color = #ffffff; #b4.color = #ffffff; }
+  if (ev(300)) { vis(#a0); }
+  if (ev(340)) { vis(#a1); }
+  if (ev(380)) { vis(#a2); }
+  if (ev(420)) { vis(#a3); }
+  if (ev(460)) { vis(#a4); }
+  if (ev(500)) { vis(#b0); }
+  if (ev(540)) { vis(#b1); }
+  if (ev(580)) { vis(#b2); }
+  if (ev(620)) { vis(#b3); }
+  if (ev(660)) { vis(#b4); }
+  if (ev(900)) { #a0.color = #ffe14d; }
+  if (ev(1220)) { #a1.color = #ffe14d; }
+  if (ev(1540)) { #a2.color = #ffe14d; }
+  if (ev(1860)) { #a3.color = #ffe14d; }
+  if (ev(2180)) { #a4.color = #ffe14d; }
+  if (ev(2500)) { #b0.color = #ffe14d; }
+  if (ev(2820)) { #b1.color = #ffe14d; }
+  if (ev(3140)) { #b2.color = #ffe14d; }
+  if (ev(3460)) { #b3.color = #ffe14d; }
+  if (ev(3780)) { #b4.color = #ffe14d; }
+}
+function scene2() {
+  if (ev(0)) { vis(#bg2); sy(#rp, -20, 0, 300ms); }
+  if (ev(250)) { sx(#rb0, -192, 0, 320ms); sx(#rt0, -192, 4, 320ms); }
+  if (ev(500)) { sx(#rb1, -192, 0, 320ms); sx(#rt1, -192, 4, 320ms); }
+  if (ev(750)) { sx(#rb2, -192, 0, 320ms); sx(#rt2, -192, 4, 320ms); }
+  if (ev(2600)) { #rb0.color = #ffe14d; #rb1.color = #ff2fa0; #rb2.color = #00e5ff; }
+  if (ev(3400)) { #rb0.color = #ff2fa0; #rb1.color = #00e5ff; #rb2.color = #ffe14d; }
+}
+function scene3() {
+  if (ev(0)) { vis(#dk); }
+  if (ev(200)) { sx(#db, -192, 0, 260ms); sx(#d1, 192, 0, 280ms); }
+  if (ev(700)) { sy(#dq, 64, 50, 240ms); sy(#d2, 64, 47, 240ms); }
+  if (ph >= 800) { let c = (ph / 140) % 4; #d1.color = c == 0 ? #ffe14d : (c == 1 ? #ff2fa0 : (c == 2 ? #00e5ff : #ffffff)); }
+}
+function scene4() {
+  if (ev(0)) { vis(#bg4); sx(#cb, 192, 96, 320ms); vis(#cl); tween(#cl.x, -4, 92, 320ms, 1); }
+  if (ev(300)) { sx(#c1, -92, 0, 260ms); }
+  if (ev(500)) { sy(#c2, 64, 3, 300ms); }
+  if (ev(900)) { sx(#c3, -92, 0, 260ms); }
+  if (ph >= 1000) { #c2.color = (ph / 250) % 2 == 0 ? #ffe14d : #ff2fa0; #cl.color = (ph / 250) % 2 == 0 ? #00e5ff : #ff2fa0; }
+}
+function scene5() {
+  if (ev(0)) { vis(#bg5b); }
+  if (ev(300)) { vis(#qf); vis(#q6); }
+  if (ev(500)) { sx(#g1, 192, 64, 300ms); }
+  if (ev(800)) { sx(#g2, 192, 64, 300ms); }
+  if (ph >= 1100) { #g1.color = (ph / 300) % 2 == 0 ? #ff2fa0 : #ffe14d; }
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % LOOP;
+  let k = ((tt + 200) % LOOP) / PG;
+  if (k != nk) { nk = k; wipe(k); }
+  let p = tt / PG;
+  if (p != page) {
+    page = p; pph = -1;
+    for (e in all(".p")) { e.alpha = 0; }
+
+  }
+  ph = tt % PG;
+  switch (page) {
+    case 0: scene0();
+    case 1: scene1();
+    case 2: scene2();
+    case 3: scene3();
+    case 4: scene4();
+    default: scene5();
+  }
+  if (ev(PG - 230)) { tween(#wl.x, -96, 0, 230ms, 1); tween(#wr.x, 192, 96, 230ms, 1); }
+  if (ev(0)) { tween(#wl.x, 0, -96, 230ms, 1); tween(#wr.x, 96, 192, 230ms, 1); }
+  pph = ph;
+}
+</script>
