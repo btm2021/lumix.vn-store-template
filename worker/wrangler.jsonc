@@ -1,0 +1,15 @@
+{
+  "name": "lumix-templates",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    { "binding": "DB", "database_name": "lumix-templates", "database_id": "adeb429c-99b2-4aa4-b8e0-5abd4a996106" }
+  ],
+  "r2_buckets": [
+    { "binding": "FILES", "bucket_name": "lumix-templates" }
+  ],
+  "routes": [
+    { "pattern": "template.lumix.vn", "custom_domain": true }
+  ]
+  // secret: PUSH_TOKEN (wrangler secret put PUSH_TOKEN)
+}
