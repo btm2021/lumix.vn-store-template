@@ -3,6 +3,8 @@ const MAX_FILE = 2 * 1024 * 1024;
 const FILES = ['scene.pdp', 'scene.dpv', 'scene.dom', 'preview.png'];
 const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
+const PUB = /^[a-z0-9][a-z0-9-]{1,31}$/;
+const RUNTIME = 'flux-1.7.4';
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS', 'Access-Control-Allow-Headers': '*' };
 
 const json = (body, status = 200, cors = true) =>
@@ -59,17 +61,19 @@ async function search(env, url) {
   }
   const size = p.get('size');
   if (size) { where.push('t.size = ?'); args.push(size); }
+  const pub = p.get('publisher');
+  if (pub) { where.push('t.publisher = ?'); args.push(pub); }
   const w = where.length ? ' WHERE ' + where.join(' AND ') : '';
   const total = (await env.DB.prepare('SELECT COUNT(*) AS n FROM templates t' + w).bind(...args).first()).n;
   const { results } = await env.DB.prepare(
-    'SELECT t.slug, t.latest, t.title, t.description, t.tags, t.size, t.w, t.h, t.created, v.files FROM templates t ' +
-    'JOIN versions v ON v.slug = t.slug AND v.version = t.latest' + w +
+    'SELECT t.slug, t.latest, t.title, t.description, t.tags, t.size, t.w, t.h, t.created, t.publisher, p.name AS pname, v.files ' +
+    'FROM templates t JOIN versions v ON v.slug = t.slug AND v.version = t.latest JOIN publishers p ON p.id = t.publisher' + w +
     ' ORDER BY t.updated DESC, t.slug LIMIT ? OFFSET ?').bind(...args, per, (page - 1) * per).all();
   return json({
     total, page, per,
     items: results.map((r) => ({
       slug: r.slug, version: r.latest, title: r.title, description: r.description, tags: JSON.parse(r.tags),
-      size: r.size, w: r.w, h: r.h,
+      size: r.size, w: r.w, h: r.h, publisher: { id: r.publisher, name: r.pname },
       preview: JSON.parse(r.files)['preview.png'] ? fileUrl(url.origin, r.slug, r.latest, 'preview.png') : null,
       created: r.created,
     })),
@@ -77,7 +81,7 @@ async function search(env, url) {
 }
 
 async function entry(env, origin, slug, version) {
-  const t = await env.DB.prepare('SELECT latest FROM templates WHERE slug = ?').bind(slug).first();
+  const t = await env.DB.prepare('SELECT t.latest, t.publisher, p.name AS pname FROM templates t JOIN publishers p ON p.id = t.publisher WHERE t.slug = ?').bind(slug).first();
   if (!t) return null;
   const ver = version || t.latest;
   const v = await env.DB.prepare('SELECT * FROM versions WHERE slug = ? AND version = ?').bind(slug, ver).first();
@@ -87,7 +91,7 @@ async function entry(env, origin, slug, version) {
   for (const f in files) files[f].url = fileUrl(origin, slug, ver, f);
   return {
     slug, version: ver, title: m.title, description: m.description, tags: m.tags, size: m.size, w: m.w, h: m.h,
-    compiler: v.compiler, created: v.created,
+    publisher: { id: t.publisher, name: t.pname }, compiler: v.compiler, verified: m.verified || null, created: v.created,
     versions: results.map((r) => r.version).sort(cmpVer).reverse(),
     files,
   };
@@ -118,7 +122,8 @@ async function push(env, request, url) {
   let meta;
   try { meta = JSON.parse(form.get('meta')); } catch { return err(400, 'meta: invalid JSON', false); }
   if (!meta || typeof meta !== 'object') return err(400, 'meta: object required', false);
-  const { slug, title, description = '', tags, size, w, h, compiler } = meta;
+  const { slug, title, description = '', tags, size, w, h, compiler, publisher, runtime, checked_at } = meta;
+  if (typeof publisher !== 'string' || !PUB.test(publisher)) return err(400, 'meta.publisher invalid', false);
   if (typeof slug !== 'string' || !SLUG.test(slug)) return err(400, 'meta.slug invalid', false);
   if (typeof title !== 'string' || !title.trim()) return err(400, 'meta.title required', false);
   if (typeof description !== 'string') return err(400, 'meta.description must be a string', false);
@@ -127,6 +132,10 @@ async function push(env, request, url) {
   if (typeof size !== 'string' || !/^\d{1,2}x\d{1,2}$/.test(size)) return err(400, 'meta.size invalid (e.g. 2x3)', false);
   if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1 || w > 4096 || h > 4096) return err(400, 'meta.w/h invalid', false);
   if (typeof compiler !== 'string' || !compiler) return err(400, 'meta.compiler required', false);
+  if (runtime !== RUNTIME) return err(400, 'meta.runtime must be ' + RUNTIME, false);
+  if (checked_at !== undefined && (typeof checked_at !== 'string' || isNaN(Date.parse(checked_at)))) return err(400, 'meta.checked_at must be an ISO date', false);
+  if (!(await env.DB.prepare('SELECT 1 AS x FROM publishers WHERE id = ?').bind(publisher).first()))
+    return err(404, 'publisher ' + publisher + ' not found', false);
 
   const bufs = {};
   for (const f of FILES) {
@@ -141,7 +150,8 @@ async function push(env, request, url) {
   const bad = checkLpdp(bufs['scene.pdp']);
   if (bad) return err(400, bad, false);
 
-  const cur = await env.DB.prepare('SELECT latest, created FROM templates WHERE slug = ?').bind(slug).first();
+  const cur = await env.DB.prepare('SELECT latest, created, publisher FROM templates WHERE slug = ?').bind(slug).first();
+  if (cur && cur.publisher !== publisher) return err(403, slug + ' belongs to publisher ' + cur.publisher, false);
   let version = meta.version;
   if (version === undefined || version === null || version === '') {
     if (cur) { const [a, b, c] = semv(cur.latest); version = a + '.' + b + '.' + (c + 1); } else version = '1.0.0';
@@ -155,20 +165,50 @@ async function push(env, request, url) {
     await env.FILES.put('templates/' + slug + '/' + version + '/' + f, buf, { httpMetadata: { contentType: contentType(f) } });
   }
   const now = new Date().toISOString();
-  const m = { title, description, tags, size, w, h };
+  // The Lumix server's signature: this version passed our compiler and the card runtime (verified by the pusher).
+  const m = { title, description, tags, size, w, h, verified: { compiler, runtime, checked_at: checked_at || now } };
   const tagsJ = JSON.stringify(tags);
-  const stmts = [env.DB.prepare('INSERT INTO versions (slug, version, files, compiler, meta, created) VALUES (?, ?, ?, ?, ?, ?)')
-    .bind(slug, version, JSON.stringify(files), compiler, JSON.stringify(m), now)];
+  const stmts = [env.DB.prepare('INSERT INTO versions (slug, version, files, compiler, meta, created, publisher) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(slug, version, JSON.stringify(files), compiler, JSON.stringify(m), now, publisher)];
   if (!cur || cmpVer(version, cur.latest) > 0) {
     stmts.push(
-      env.DB.prepare('INSERT OR REPLACE INTO templates (slug, latest, title, description, tags, size, w, h, created, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-        .bind(slug, version, title, description, tagsJ, size, w, h, cur ? cur.created : now, now),
+      env.DB.prepare('INSERT OR REPLACE INTO templates (slug, latest, title, description, tags, size, w, h, created, updated, publisher) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(slug, version, title, description, tagsJ, size, w, h, cur ? cur.created : now, now, publisher),
       env.DB.prepare('DELETE FROM templates_fts WHERE slug = ?').bind(slug),
       env.DB.prepare('INSERT INTO templates_fts (slug, title, description, tags) VALUES (?, ?, ?, ?)').bind(slug, title, description, tags.join(' ')),
     );
   }
   await env.DB.batch(stmts);
   return json(await entry(env, url.origin, slug, version), 201, false);
+}
+
+const PUB_SQL = 'SELECT p.id, p.name, p.bio, p.created, (SELECT COUNT(*) FROM templates t WHERE t.publisher = p.id) AS count FROM publishers p';
+
+async function publishers(env) {
+  const { results } = await env.DB.prepare(PUB_SQL + ' ORDER BY count DESC, p.id').all();
+  return json({ items: results });
+}
+
+async function getPublisher(env, id) {
+  const r = PUB.test(id) && await env.DB.prepare(PUB_SQL + ' WHERE p.id = ?').bind(id).first();
+  return r ? json(r) : err(404, 'not found');
+}
+
+async function createPublisher(env, request) {
+  const auth = request.headers.get('Authorization') || '';
+  if (!(await tokenOk(auth.startsWith('Bearer ') ? auth.slice(7) : '', env.PUSH_TOKEN))) return err(401, 'unauthorized', false);
+  let b;
+  try { b = await request.json(); } catch { return err(400, 'body: invalid JSON', false); }
+  const { id, name, bio = '' } = b || {};
+  if (typeof id !== 'string' || !PUB.test(id)) return err(400, 'id invalid (a-z 0-9 -, 2..32)', false);
+  if (typeof name !== 'string' || !name.trim() || [...name.trim()].length > 48) return err(400, 'name: 1..48 characters', false);
+  if (typeof bio !== 'string' || [...bio].length > 280) return err(400, 'bio: at most 280 characters', false);
+  const nm = name.trim().normalize('NFC'), key = nm.toLowerCase();
+  const dup = await env.DB.prepare('SELECT id FROM publishers WHERE id = ? OR name_key = ?').bind(id, key).first();
+  if (dup) return err(409, dup.id === id ? 'id ' + id + ' exists' : 'name exists', false);
+  const created = new Date().toISOString();
+  await env.DB.prepare('INSERT INTO publishers (id, name, name_key, bio, created) VALUES (?, ?, ?, ?, ?)').bind(id, nm, key, bio, created).run();
+  return json({ id, name: nm, bio, count: 0, created }, 201, false);
 }
 
 export default {
@@ -178,8 +218,12 @@ export default {
     try {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
       if (request.method === 'POST' && path === '/v1/push') return await push(env, request, url);
+      if (request.method === 'POST' && path === '/v1/publishers') return await createPublisher(env, request);
       if (request.method !== 'GET' && request.method !== 'HEAD') return err(405, 'method not allowed');
       if (path === '/v1/search') return await search(env, url);
+      if (path === '/v1/publishers') return await publishers(env);
+      let p = /^\/v1\/p\/([^/]+)$/.exec(path);
+      if (p) return await getPublisher(env, p[1]);
       let m = /^\/v1\/t\/([^/]+)$/.exec(path);
       if (m) return await getTemplate(env, url, m[1]);
       m = /^\/f\/([^/]+)\/([^/]+)\/([^/]+)$/.exec(path);

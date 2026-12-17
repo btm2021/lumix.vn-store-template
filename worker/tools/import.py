@@ -37,6 +37,7 @@ def main():
         if "scene.pdp" not in files or "scene.dom" not in files:
             raise SystemExit(f"{slug}: missing scene.pdp/scene.dom")
         meta = {k: t[k] for k in ("title", "description", "tags", "size", "w", "h")}
+        meta["verified"] = {"compiler": reg["compiler"], "runtime": reg.get("runtime", "flux-1.7.4"), "checked_at": now}
         tags = json.dumps(t["tags"], ensure_ascii=False)
         sql.append("INSERT OR REPLACE INTO templates (slug, latest, title, description, tags, size, w, h, created, updated) VALUES ("
                    + ", ".join(q(v) for v in (slug, ver, t["title"], t["description"], tags, t["size"], t["w"], t["h"], now, now)) + ");")

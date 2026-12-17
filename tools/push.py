@@ -17,6 +17,8 @@ def push(slug, tok, compiler):
     d = ROOT / 'templates' / slug
     meta = json.loads((d / 'meta.json').read_text(encoding='utf-8'))
     meta.setdefault('compiler', compiler)
+    meta.setdefault('publisher', 'lumix')
+    meta.setdefault('runtime', 'flux-1.7.4')
     b = uuid.uuid4().hex
     parts = [f'--{b}\r\nContent-Disposition: form-data; name="meta"\r\n\r\n'.encode() + json.dumps(meta).encode() + b'\r\n']
     for n in ('scene.dom', 'scene.pdp', 'scene.dpv', 'preview.png'):

@@ -56,7 +56,7 @@ function pdp({ len = 256, magic = 'LPDP', ver = 5, hdr = 144, fsize = len } = {}
   return u;
 }
 
-const META = { slug: 'demo-tet', title: 'Chúc mừng năm mới', description: 'Pháo hoa đỏ vàng', tags: ['lpdp-v5', 'tet'], size: '2x3', w: 192, h: 64, compiler: 'abc123' };
+const META = { slug: 'demo-tet', title: 'Chúc mừng năm mới', description: 'Pháo hoa đỏ vàng', tags: ['lpdp-v5', 'tet'], size: '2x3', w: 192, h: 64, compiler: 'abc123', publisher: 'lumix', runtime: 'flux-1.7.4' };
 
 function pushReq({ meta = META, token = TOKEN, files = {}, omit = [] } = {}) {
   const fd = new FormData();
@@ -84,6 +84,12 @@ test('push validation errors', async () => {
     [pushReq({ meta: { ...META, w: 0 } }), 400],
     [pushReq({ meta: { ...META, title: '' } }), 400],
     [pushReq({ meta: { ...META, compiler: undefined } }), 400],
+    [pushReq({ meta: { ...META, publisher: undefined } }), 400],
+    [pushReq({ meta: { ...META, publisher: 'Bad Pub' } }), 400],
+    [pushReq({ meta: { ...META, publisher: 'ghost' } }), 404],
+    [pushReq({ meta: { ...META, runtime: undefined } }), 400],
+    [pushReq({ meta: { ...META, runtime: 'flux-1.7.3' } }), 400],
+    [pushReq({ meta: { ...META, checked_at: 'yesterday' } }), 400],
     [pushReq({ omit: ['scene.dom'] }), 400],
     [pushReq({ omit: ['scene.pdp'] }), 400],
     [pushReq({ files: { 'scene.pdp': pdp({ magic: 'PDPL' }) } }), 400],
@@ -189,6 +195,81 @@ test('push, versions, get, file, search', async () => {
   await call(env, pushReq({ meta: { ...META, version: '2.1.0' }, files: { 'preview.png': new Uint8Array([1]) } }));
   s = await body(await call(env, '/v1/search?q=tet'));
   assert.equal(s.items[0].preview, BASE + '/f/demo-tet/2.1.0/preview.png');
+});
+
+const pubReq = (b, token = TOKEN) => new Request(BASE + '/v1/publishers', {
+  method: 'POST', body: typeof b === 'string' ? b : JSON.stringify(b), headers: token ? { Authorization: 'Bearer ' + token } : {},
+});
+
+test('publishers: create, list, get, push ownership, search filter, verified', async () => {
+  const { env } = makeEnv();
+  const GIO = { id: 'gio-mua-ha', name: 'Gió Mùa Hạ', bio: 'Team AI làm mẫu quảng cáo' };
+  for (const [req, want] of [
+    [pubReq(GIO, null), 401], [pubReq(GIO, 'wrong'), 401], [pubReq('{bad'), 400],
+    [pubReq({ ...GIO, id: 'x' }), 400], [pubReq({ ...GIO, id: 'Gio' }), 400], [pubReq({ ...GIO, id: '-gio' }), 400],
+    [pubReq({ ...GIO, id: 'a'.repeat(33) }), 400], [pubReq({ ...GIO, name: '  ' }), 400],
+    [pubReq({ ...GIO, name: 'ạ'.repeat(49) }), 400], [pubReq({ ...GIO, bio: 'b'.repeat(281) }), 400],
+  ]) assert.equal((await call(env, req)).status, want);
+  let r = await call(env, pubReq({ ...GIO, name: 'ạ'.repeat(48), id: 'long-name' }));
+  assert.equal(r.status, 201);
+  r = await call(env, pubReq(GIO));
+  assert.equal(r.status, 201);
+  let p = await body(r);
+  assert.equal(p.name, 'Gió Mùa Hạ');
+  assert.equal(p.count, 0);
+  assert.equal((await call(env, pubReq({ ...GIO, name: 'Khác' }))).status, 409);
+  assert.equal((await call(env, pubReq({ ...GIO, id: 'gio-2', name: 'GIÓ MÙA HẠ' }))).status, 409);
+  assert.equal((await call(env, pubReq({ ...GIO, id: 'lumix-2', name: 'LUMIX' }))).status, 409);
+
+  r = await call(env, pushReq({ meta: { ...META, publisher: 'gio-mua-ha', checked_at: '2026-12-17T01:02:03.000Z' } }));
+  assert.equal(r.status, 201);
+  let e = await body(r);
+  assert.deepEqual(e.publisher, { id: 'gio-mua-ha', name: 'Gió Mùa Hạ' });
+  assert.deepEqual(e.verified, { compiler: 'abc123', runtime: 'flux-1.7.4', checked_at: '2026-12-17T01:02:03.000Z' });
+  // another publisher cannot take over the slug, the owner can push a new version
+  assert.equal((await call(env, pushReq({ meta: { ...META, publisher: 'lumix' } }))).status, 403);
+  assert.equal((await call(env, pushReq({ meta: { ...META, publisher: 'lumix', version: '9.0.0' } }))).status, 403);
+  r = await call(env, pushReq({ meta: { ...META, publisher: 'gio-mua-ha' } }));
+  assert.equal(r.status, 201);
+  e = await body(r);
+  assert.equal(e.version, '1.0.1');
+  assert.match(e.verified.checked_at, /^\d{4}-\d\d-\d\dT/);
+  for (const slug of ['menu-cafe', 'gio-2']) {
+    assert.equal((await call(env, pushReq({ meta: { ...META, slug, publisher: 'gio-mua-ha' } }))).status, 201);
+  }
+  assert.equal((await call(env, pushReq({ meta: { ...META, slug: 'lumix-1' } }))).status, 201);
+
+  e = await body(await call(env, '/v1/t/demo-tet@1.0.0'));
+  assert.deepEqual(e.publisher, { id: 'gio-mua-ha', name: 'Gió Mùa Hạ' });
+  assert.equal(e.verified.runtime, 'flux-1.7.4');
+
+  let s = await body(await call(env, '/v1/search?publisher=gio-mua-ha'));
+  assert.equal(s.total, 3);
+  assert.ok(s.items.every((i) => i.publisher.id === 'gio-mua-ha' && i.publisher.name === 'Gió Mùa Hạ'));
+  s = await body(await call(env, '/v1/search?publisher=lumix'));
+  assert.deepEqual(s.items.map((i) => i.slug), ['lumix-1']);
+  assert.deepEqual(s.items[0].publisher, { id: 'lumix', name: 'Lumix' });
+  assert.equal((await body(await call(env, '/v1/search?publisher=nope'))).total, 0);
+
+  const l = await body(await call(env, '/v1/publishers'));
+  assert.deepEqual(l.items.map((i) => [i.id, i.count]), [['gio-mua-ha', 3], ['lumix', 1], ['long-name', 0]]);
+  assert.equal(l.items[0].bio, GIO.bio);
+  assert.ok(l.items[0].created);
+  p = await body(await call(env, '/v1/p/lumix'));
+  assert.deepEqual([p.id, p.name, p.count], ['lumix', 'Lumix', 1]);
+  for (const x of ['/v1/p/nope', '/v1/p/BAD', '/v1/p/x']) assert.equal((await call(env, x)).status, 404, x);
+});
+
+test('migrations/0002 on a DB with data from the old schema', () => {
+  const old = execFileSync('git', ['-C', HERE, 'show', '5e8f20e:worker/schema.sql'], { encoding: 'utf8' });
+  const db = new DatabaseSync(':memory:');
+  db.exec(old);
+  db.exec("INSERT INTO templates VALUES ('a', '1.0.0', 'A', '', '[]', '2x3', 192, 64, 'c', 'u')");
+  db.exec("INSERT INTO versions VALUES ('a', '1.0.0', '{}', 'sha', '{}', 'c')");
+  db.exec(readFileSync(join(HERE, '..', 'migrations', '0002_publishers.sql'), 'utf8'));
+  assert.equal(db.prepare('SELECT publisher FROM templates').get().publisher, 'lumix');
+  assert.equal(db.prepare('SELECT publisher FROM versions').get().publisher, 'lumix');
+  assert.equal(db.prepare("SELECT name FROM publishers WHERE id = 'lumix'").get().name, 'Lumix');
 });
 
 test('tools/import.py output loads into schema', () => {
