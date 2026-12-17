@@ -1,0 +1,425 @@
+<!-- dom 2.0 -->
+<!-- Tiệm game arcade PIXEL ZONE 192x64, 6 cảnh x 5 s, kiểu arcade 8-bit: (1) INSERT COIN: chữ khổng lồ đổ từng chữ cái có bóng hồng,
+     tủ máy game vẽ bằng điểm ảnh với đồng xu rơi vào khe, dải ticker điểm cao chạy đỉnh; (2) chọn gói chơi: ba thẻ nhân vật,
+     con trỏ chọn nhảy lên; (3) bảng HI-SCORES trượt vào xen kẽ trái phải, vương miện nhảy; (4) giờ vàng: số 50% khổng lồ vẽ
+     bằng bitmap 5x7 phóng 8 lần, rung theo nhịp trên nền chevron chạy; (5) màn chơi cuộn ngang nhiều lớp, nhân vật nhảy đập
+     hộp ? ra thông báo; (6) CONTINUE? đếm ngược 9..0 cùng giờ mở cửa và mã QR. Mỗi cảnh một kiểu chuyển cảnh vẽ trên canvas
+     (cửa sập CRT, mảng vuông, mành, chéo, rèm giữa, thanh trượt xen kẽ). Sprite tự vẽ từ bitmap; chữ lớn dùng Press Start 2P. -->
+<description>
+template: {id: tpl-tiem-game-arcade, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "PS2P"; src: url("assets/fonts/PressStart2P-Regular.ttf"); unicode-range: U+0020-007E; }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<div id="ma" rect="140,8,48,48"><qr id="qr" value="HTTPS://LUMIX.VN" style="color: #000000; background: #ffffff"/></div>
+<div id="d_b0" rect="8,13,16,18"><text id="b0" style="font-family: PS2P; font-size: 16px; color: #ff2a8a">P</text></div>
+<div id="d_b1" rect="25,15,16,18"><text id="b1" style="font-family: PS2P; font-size: 16px; color: #ff2a8a">I</text></div>
+<div id="d_b2" rect="41,15,16,18"><text id="b2" style="font-family: PS2P; font-size: 16px; color: #ff2a8a">X</text></div>
+<div id="d_b3" rect="57,15,16,18"><text id="b3" style="font-family: PS2P; font-size: 16px; color: #ff2a8a">E</text></div>
+<div id="d_b4" rect="73,15,16,18"><text id="b4" style="font-family: PS2P; font-size: 16px; color: #ff2a8a">L</text></div>
+<div id="d_b5" rect="25,33,16,18"><text id="b5" style="font-family: PS2P; font-size: 16px; color: #ff2a8a">Z</text></div>
+<div id="d_b6" rect="41,33,16,18"><text id="b6" style="font-family: PS2P; font-size: 16px; color: #ff2a8a">O</text></div>
+<div id="d_b7" rect="57,33,16,18"><text id="b7" style="font-family: PS2P; font-size: 16px; color: #ff2a8a">N</text></div>
+<div id="d_b8" rect="73,33,16,18"><text id="b8" style="font-family: PS2P; font-size: 16px; color: #ff2a8a">E</text></div>
+<div id="d_a0" rect="6,12,16,18"><text id="a0" style="font-family: PS2P; font-size: 16px; color: #ffd800">P</text></div>
+<div id="d_a1" rect="22,12,16,18"><text id="a1" style="font-family: PS2P; font-size: 16px; color: #ffd800">I</text></div>
+<div id="d_a2" rect="38,12,16,18"><text id="a2" style="font-family: PS2P; font-size: 16px; color: #ffd800">X</text></div>
+<div id="d_a3" rect="54,12,16,18"><text id="a3" style="font-family: PS2P; font-size: 16px; color: #ffd800">E</text></div>
+<div id="d_a4" rect="70,12,16,18"><text id="a4" style="font-family: PS2P; font-size: 16px; color: #ffd800">L</text></div>
+<div id="d_a5" rect="22,30,16,18"><text id="a5" style="font-family: PS2P; font-size: 16px; color: #ffd800">Z</text></div>
+<div id="d_a6" rect="38,30,16,18"><text id="a6" style="font-family: PS2P; font-size: 16px; color: #ffd800">O</text></div>
+<div id="d_a7" rect="54,30,16,18"><text id="a7" style="font-family: PS2P; font-size: 16px; color: #ffd800">N</text></div>
+<div id="d_a8" rect="70,30,16,18"><text id="a8" style="font-family: PS2P; font-size: 16px; color: #ffd800">E</text></div>
+<div id="d_ic" rect="6,50,100,10"><text id="ic" style="font-family: PS2P; font-size: 8px; color: #20e0ff">INSERT COIN</text></div>
+<div id="d_hdr" rect="4,0,150,13"><text id="hdr" style="font-family: pixel8; color: #000010">CHỌN GÓI CHƠI</text></div>
+<div id="d_p0" rect="16,22,58,18"><text id="p0" style="font-family: PS2P; font-size: 16px; color: #20e0ff">5K</text></div>
+<div id="d_p1" rect="72,22,58,18"><text id="p1" style="font-family: PS2P; font-size: 16px; color: #ffd800">40K</text></div>
+<div id="d_p2" rect="136,22,54,18"><text id="p2" style="font-family: PS2P; font-size: 16px; color: #30ff60">99K</text></div>
+<div id="d_l0" rect="17,46,42,13"><text id="l0" style="font-family: pixel8; color: #ffffff">1 lượt</text></div>
+<div id="d_l1" rect="81,46,42,13"><text id="l1" style="font-family: pixel8; color: #ffffff">10 lượt</text></div>
+<div id="d_l2" rect="145,46,42,13"><text id="l2" style="font-family: pixel8; color: #ffffff">Cả ngày</text></div>
+<div id="d_hs_t" rect="4,2,100,10"><text id="hs_t" style="font-family: PS2P; font-size: 8px; color: #ffd800">HI-SCORES</text></div>
+<div id="d_hs_w" rect="96,0,80,13"><text id="hs_w" style="font-family: pixel8; color: #20e0ff">TUẦN NÀY</text></div>
+<div id="d_r0" rect="4,15,136,10"><text id="r0" style="font-family: PS2P; font-size: 8px; color: #ffd800">1ST&#160;MINH&#160;&#160;&#160;99900</text></div>
+<div id="d_r1" rect="4,24,136,10"><text id="r1" style="font-family: PS2P; font-size: 8px; color: #ffffff">2ND&#160;LAN&#160;&#160;&#160;&#160;87450</text></div>
+<div id="d_r2" rect="4,33,136,10"><text id="r2" style="font-family: PS2P; font-size: 8px; color: #ff8000">3RD&#160;TUAN&#160;&#160;&#160;76200</text></div>
+<div id="d_r3" rect="4,42,136,10"><text id="r3" style="font-family: PS2P; font-size: 8px; color: #30ff60">4TH&#160;HOA&#160;&#160;&#160;&#160;65100</text></div>
+<div id="d_hs_b" rect="8,51,180,13"><text id="hs_b" style="font-family: pixel8; color: #000010">Top 1 tuần nhận thẻ chơi 500K</text></div>
+<div id="d_g1" rect="122,3,70,26"><text id="g1" style="font-family: pixel16; color: #ffffff">GIẢM</text></div>
+<div id="d_g2" rect="124,35,68,10"><text id="g2" style="font-family: PS2P; font-size: 8px; color: #000000">14H-17H</text></div>
+<div id="d_g3" rect="122,48,70,13"><text id="g3" style="font-family: pixel8; color: #20e0ff">MỖI NGÀY</text></div>
+<div id="d_z1" rect="110,15,70,18"><text id="z1" style="font-family: PS2P; font-size: 16px; color: #ffd800">40+</text></div>
+<div id="d_z2" rect="110,35,70,13"><text id="z2" style="font-family: pixel8; color: #ffffff">MÁY GAME</text></div>
+<div id="d_c1" rect="50,10,84,10"><text id="c1" style="font-family: PS2P; font-size: 8px; color: #ffd800">CONTINUE?</text></div>
+<div id="d_c2" rect="50,23,84,13"><text id="c2" style="font-family: pixel8; color: #20e0ff">MỞ CỬA</text></div>
+<div id="d_c3" rect="50,35,84,16"><text id="c3" style="font-family: PS2P; font-size: 16px; color: #ffffff">9-23H</text></div>
+<div id="d_c4" rect="47,51,90,13"><text id="c4" style="font-family: pixel8; color: #30ff60">Quét mã đặt máy</text></div>
+<script for="cv" budget="12000">
+
+function bm(x: int, y: int, k: int, w: int, h: int, s: int, col: color) {
+  let r = 0;
+  while (r < h) {
+    let b = SP[k * 14 + r];
+    if (b != 0) {
+      let c = 0;
+      while (c < w) {
+        if (((b >> (w - 1 - c)) & 1) == 1) {
+          let e = c + 1;
+          while (e < w && ((b >> (w - 1 - e)) & 1) == 1) { e++; }
+          fill(x + c * s, y + r * s, (e - c) * s, s, col);
+          c = e;
+        } else { c++; }
+      }
+    }
+    r++;
+  }
+}
+
+let SP: int[322] = [260, 136, 508, 886, 2047, 1533, 1285, 216, 0, 0, 0, 0, 0, 0, 60, 126, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 126, 90, 126, 0, 129, 129, 0, 0, 0, 0, 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 102, 195, 0, 0, 0, 0, 0, 0, 0, 60, 126, 126, 126, 102, 0, 0, 0, 0, 60, 126, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 126, 90, 126, 0, 66, 66, 0, 0, 0, 0, 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 60, 102, 0, 0, 0, 0, 0, 0, 0, 60, 60, 60, 60, 60, 0, 0, 0, 0, 2114, 3302, 3822, 4094, 4094, 4094, 2044, 0, 0, 0, 0, 0, 0, 0, 14, 17, 17, 17, 17, 17, 14, 0, 0, 0, 0, 0, 0, 0, 4, 12, 4, 4, 4, 4, 14, 0, 0, 0, 0, 0, 0, 0, 14, 17, 1, 2, 4, 8, 31, 0, 0, 0, 0, 0, 0, 0, 14, 17, 1, 6, 1, 17, 14, 0, 0, 0, 0, 0, 0, 0, 2, 6, 10, 18, 31, 2, 2, 0, 0, 0, 0, 0, 0, 0, 31, 16, 30, 1, 1, 17, 14, 0, 0, 0, 0, 0, 0, 0, 14, 16, 16, 30, 17, 17, 14, 0, 0, 0, 0, 0, 0, 0, 31, 1, 2, 4, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 14, 17, 17, 14, 17, 17, 14, 0, 0, 0, 0, 0, 0, 0, 14, 17, 17, 15, 1, 1, 14, 0, 0, 0, 0, 0, 0, 0, 25, 25, 2, 4, 8, 19, 19, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 17, 18, 20, 24, 20, 18, 17, 0, 0, 0, 0, 0, 0, 0];
+const PG = 5000;
+const CUT = 420;
+let tt = 0;
+let page = 0;
+let ph = 0;
+let sc = 0;
+let tk: str(64) = "HI-SCORE 099900  *  1UP  *  INSERT COIN  *  PIXEL ZONE  *  ";
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  page = tt / PG;
+  ph = tt % PG;
+  sc = (tt / 25) % 100000;
+}
+function bigd(x: int, y: int, s: int, d: int, col: color) { bm(x, y, 10 + d, 5, 7, s, col); }
+function cut(kind: int, p: int) {
+  if (p >= CUT) { return; }
+  switch (kind) {
+    case 0: {
+      let hh = (CUT - p) * 32 / CUT;
+      fill(0, 0, 192, hh, #000000);
+      fill(0, 64 - hh, 192, hh, #000000);
+      fill(0, 32 - 1, 192, 2, #ffffff);
+    }
+    case 1: {
+      for (j in 0..8) {
+        for (i in 0..24) {
+          let v = (i * 7 + j * 13 + i * j * 3) % 16;
+          if (v * CUT / 16 + 40 > p) { fill(i * 8, j * 8, 8, 8, #000000); }
+        }
+      }
+    }
+    case 2: {
+      for (j in 0..8) {
+        let hh = 8 - max(0, min(8, (p - j * 25) * 8 / 200));
+        fill(0, j * 8, 192, hh, #000000);
+      }
+    }
+    case 3: {
+      for (j in 0..8) {
+        let bx = max(0, min(192, (p - j * 30) * 192 / 200));
+        fill(bx, j * 8, 192 - bx, 8, #000000);
+      }
+    }
+    case 4: {
+      let w = 96 - min(96, p * 96 / CUT);
+      fill(0, 0, w, 64, #000000);
+      fill(192 - w, 0, w, 64, #000000);
+    }
+    default: {
+      for (j in 0..8) {
+        let o = p * 192 / CUT;
+        fill(j % 2 == 0 ? o : 0 - o, j * 8, 192, 8, #000000);
+      }
+    }
+  }
+}
+function cabinet() {
+  fill(132, 12, 56, 52, #2030a0);
+  fill(132, 12, 2, 52, #4858e0);
+  fill(186, 12, 2, 52, #101860);
+  fill(135, 14, 50, 8, #ff2a8a);
+  fill(135, 14, 50, 1, #ff90c8);
+  fill(137, 24, 46, 24, #20e0ff);
+  fill(138, 25, 44, 22, #000018);
+  for (i in 0..5) {
+    let x = 141 + i * 8 + (ph / 350) % 4;
+    fill(x, 28 + (i % 2), 5, 3, #30ff60);
+    fill(x + 1, 31 + (i % 2), 3, 1, #30ff60);
+  }
+  let sx = abs((ph / 45) % 60 - 30);
+  fill(141 + sx, 42, 7, 2, #ffffff);
+  fill(144 + sx, 40, 1, 2, #ffffff);
+  fill(144 + sx, 40 - (ph / 25) % 14, 1, 2, #ffd800);
+  fill(135, 50, 50, 5, #101860);
+  fill(142, 49, 1, 5, #c0c0c0);
+  fill(140, 47, 5, 3, #ff2020);
+  fill(162, 51, 4, 3, (ph / 300) % 2 == 0 ? #ffd800 : #806800);
+  fill(170, 51, 4, 3, (ph / 300) % 2 == 0 ? #20ff60 : #108030);
+  fill(147, 57, 26, 7, #0c0c24);
+  fill(157, 58, 6, 5, #ffd800);
+  fill(159, 59, 2, 3, #000000);
+  let t = ph % 1700;
+  if (t < 750) {
+    let cy = t * 62 / 750 - 4;
+    fill(158, cy, 4, 5, #ffd800);
+    fill(159, cy + 1, 1, 3, #fff090);
+  }
+  if (t >= 750 && t < 950) { fill(157, 58, 6, 5, #ffffff); }
+}
+function draw() {
+  clear(#000010);
+  if (page == 0) {
+    for (i in 0..14) {
+      let x = (i * 53 + 17) % 128;
+      let y = 12 + (i * 37 + 5) % 50;
+      fill(x, y, 1, 1, ((tt / 180) + i) % 5 == 0 ? #ffffff : #4050a0);
+    }
+    fill(0, 0, 192, 10, #ff2a8a);
+    cabinet();
+  }
+  if (page == 1) {
+    for (k in 0..4) { fill(0, 14 + k * 12 + (ph / 90) % 12, 192, 1, #101040); }
+    fill(0, 0, 192, 13, #20e0ff);
+    let sel = max(0, ph - 350) / 1100 % 3;
+    for (k in 0..3) {
+      let x = 3 + k * 64;
+      let y = 16 + (k == sel ? 0 : 3);
+      let hot = (ph / 150) % 2 == 0;
+      if (k == sel) { fill(x + 3, y + 3, 58, 44, #ff2a8a); }
+      fill(x, y, 58, 44, k == 0 ? #20e0ff : (k == 1 ? #ffd800 : #30ff60));
+      if (k == sel && hot) { fill(x, y, 58, 44, #ffffff); }
+      fill(x + 2, y + 2, 54, 40, #0a0a38);
+      fill(x + 2, y + 28, 54, 1, k == 0 ? #20e0ff : (k == 1 ? #ffd800 : #30ff60));
+    }
+    // icons: coin, coin stack, star(infinity)
+    let y0 = 16 + (sel == 0 ? 0 : 3);
+    fill(6, y0 + 32, 6, 8, #ffd800); fill(5, y0 + 34, 8, 4, #ffd800); fill(7, y0 + 34, 4, 4, #a07800);
+    let y1 = 16 + (sel == 1 ? 0 : 3);
+    for (q in 0..3) { fill(68, y1 + 38 - q * 3, 9, 2, #ffd800); fill(69, y1 + 37 - q * 3, 7, 1, #fff090); }
+    let y2 = 16 + (sel == 2 ? 0 : 3);
+    fill(132, y2 + 34, 2, 2, #30ff60); fill(134, y2 + 32, 2, 2, #30ff60); fill(134, y2 + 36, 2, 2, #30ff60);
+    fill(136, y2 + 34, 2, 2, #30ff60); fill(138, y2 + 32, 2, 2, #30ff60); fill(138, y2 + 36, 2, 2, #30ff60);
+    fill(140, y2 + 34, 2, 2, #30ff60);
+  }
+  if (page == 2) {
+    for (k in 0..16) { fill(0, k * 4, 192, 1, #0a0a28); }
+    let sy = (ph / 12) % 90 - 10;
+    fill(0, sy, 192, 3, #101450);
+    fill(0, sy + 3, 192, 1, #20e0ff);
+    fill(0, 52, 192, 12, #ff2a8a);
+    let hop = abs((ph / 60) % 20 - 10) / 3;
+    bm(152, 17 - hop, 9, 13, 7, 2, #ffd800);
+    fill(158, 25 - hop, 2, 2, #ff2a8a);
+    fill(164, 25 - hop, 2, 2, #20e0ff);
+    fill(170, 25 - hop, 2, 2, #30ff60);
+    for (i in 0..5) {
+      let x = 146 + (i * 11) % 44;
+      let y = 14 + (i * 7) % 34;
+      if (((ph / 150) + i) % 4 == 0) { fill(x, y - 1, 1, 3, #ffffff); fill(x - 1, y, 3, 1, #ffffff); }
+    }
+    fill(146, 40, 44, 1, #ffd800);
+  }
+  if (page == 3) {
+    let hb = (ph % 1250) < 110;
+    fill(0, 0, 192, 64, #28000c);
+    let off = (ph / 14) % 48;
+    for (y in 0..64) {
+      let xo = (abs(y - 32) + off) % 48;
+      fill(xo, y, 14, 1, hb ? #ff2a60 : #70102c);
+      fill(xo + 48, y, 14, 1, hb ? #ff2a60 : #70102c);
+      fill(xo + 96, y, 14, 1, hb ? #ff2a60 : #70102c);
+      fill(xo + 144, y, 14, 1, hb ? #ff2a60 : #70102c);
+    }
+    let sx = hb ? 2 : 0;
+    let sy = hb ? 1 : 0;
+    bigd(5 + sx + 3, 4 + sy + 3, 8, 5, #000000);
+    bigd(49 + sx + 3, 4 + sy + 3, 8, 0, #000000);
+    bigd(95 + sx + 2, 8 + sy + 2, 4, 10, #000000);
+    bigd(5 + sx, 4 + sy, 8, 5, hb ? #ffffff : #ffd800);
+    bigd(49 + sx, 4 + sy, 8, 0, hb ? #ffffff : #ffd800);
+    bigd(95 + sx, 8 + sy, 4, 10, hb ? #ffffff : #ff8000);
+    fill(120, 33, 72, 11, #ffd800);
+  }
+  if (page == 4) {
+    fill(0, 10, 192, 42, #3868e8);
+    // far hills
+    let hx = (ph * 6 / 100) % 96;
+    for (i in 0..3) {
+      fill(i * 96 - hx + 6, 40, 44, 12, #2c9a48);
+      fill(i * 96 - hx + 16, 34, 24, 6, #2c9a48);
+    }
+    // clouds
+    let cx = (ph * 14 / 100) % 120;
+    for (i in 0..2) {
+      let x = 190 - cx - i * 90;
+      fill(x, 16 + i * 6, 22, 5, #ffffff);
+      fill(x + 4, 13 + i * 6, 12, 3, #ffffff);
+    }
+    // ground
+    fill(0, 52, 192, 12, #c06820);
+    fill(0, 52, 192, 3, #30c030);
+    fill(0, 55, 192, 1, #1a7a1a);
+    let gx = (ph * 8 / 100) % 16;
+    for (i in 0..13) { fill(i * 16 - gx, 58, 1, 6, #6a3a10); fill(i * 16 - gx + 8, 55, 1, 3, #6a3a10); }
+    fill(0, 58, 192, 1, #6a3a10);
+    // question block
+    let bx = 200 - ph * 8 / 100;
+    let by = 12 - (ph > 1990 && ph < 2150 ? 3 : 0);
+    fill(bx, by, 14, 14, ph > 2000 ? #806040 : #ffa000);
+    fill(bx, by, 14, 1, ph > 2000 ? #a08060 : #ffe060);
+    fill(bx + 13, by, 1, 14, #603000);
+    fill(bx, by + 13, 14, 1, #603000);
+    // hero (2x)
+    let jt = ph - 1700;
+    let jy = 0;
+    if (jt > 0 && jt < 500) { jy = jt * (500 - jt) * 8 / 62500; }
+    let hy = 28 - jy;
+    let fr = (ph / 110) % 2 == 0 && jy == 0;
+    bm(40, hy, fr ? 1 : 5, 8, 12, 2, #ff3030);
+    bm(40, hy, fr ? 2 : 6, 8, 12, 2, #ffc890);
+    bm(40, hy, fr ? 3 : 7, 8, 12, 2, #301800);
+    bm(40, hy, fr ? 4 : 8, 8, 12, 2, #2850ff);
+    // sparks from the block
+    let ct = ph - 2000;
+    if (ct > 0 && ct < 420) {
+      let d = ct / 14;
+      fill(47 - d, 18 - d / 2, 2, 2, #ffd800);
+      fill(47 + d, 18 - d / 2, 2, 2, #ffd800);
+      fill(47 - d, 24 + d / 3, 2, 2, #ffffff);
+      fill(47 + d, 24 + d / 3, 2, 2, #ffffff);
+    }
+    fill(0, 0, 192, 10, #000000);
+    if (ph > 2000) { fill(106, 12, 76, 38, #000000); fill(106, 12, 76, 1, #ffd800); fill(106, 49, 76, 1, #ffd800); }
+  }
+  if (page == 5) {
+    let n = 9 - ph / 520;
+    let dd = n < 0 ? 0 : n;
+    let low = dd <= 2;
+    let blink = (ph / 130) % 2 == 0;
+    bigd(10 + 3, 14 + 3, 7, dd, #5a0020);
+    bigd(10, 14, 7, dd, low && blink ? #ff3030 : #ffd800);
+    fill(0, 12, 4, 40, #ff2a8a);
+    fill(137, 5, 54, 54, (ph / 250) % 2 == 0 ? #20e0ff : #ff2a8a);
+    fill(138, 6, 52, 52, #000010);
+    fill(134, 2, 8, 2, #ffd800); fill(134, 2, 2, 8, #ffd800);
+    fill(186, 2, 8, 2, #ffd800); fill(192 - 2, 2, 2, 8, #ffd800);
+    fill(134, 60, 8, 2, #ffd800); fill(134, 54, 2, 8, #ffd800);
+    fill(184, 60, 8, 2, #ffd800); fill(190, 54, 2, 8, #ffd800);
+    fill(48, 8, 84, 1, #20e0ff);
+    fill(48, 61, 84, 1, #20e0ff);
+  }
+  cut(page == 0 ? 0 : page == 1 ? 1 : page == 2 ? 2 : page == 3 ? 3 : page == 4 ? 4 : 5, ph);
+  if (page == 0) {
+    let w = text_width(tk);
+    let x = 0 - (ph / 22) % w;
+    text(x, 1, tk, #000010);
+    text(x + w, 1, tk, #000010);
+    text(x + w * 2, 1, tk, #000010);
+    text(139, 16, "ARCADE", #ffffff);
+  }
+  if (page == 4) {
+    text(4, 1, "SCORE " + pad(sc, 6) + " COIN x" + pad(ph > 2000 ? 13 : 12, 2), #ffffff);
+    text(136, 1, "WORLD 1-1", #ffd800);
+    if (ph <= 2000) { text(bx_text(), 16, "?", #ffffff); }
+  }
+}
+function bx_text(): int { return 200 - ph * 8 / 100 + 4; }
+</script>
+</scene>
+<script budget="9000">
+const PG = 5000;
+let tt = 0;
+let page = 0;
+let ph = 0;
+let sel = 0;
+let lt = 0;
+let yo = 0;
+let al = 0;
+let xo = 0;
+function dropy(l: int): int {
+  if (l < 0) { return 0 - 40; }
+  if (l < 200) { return 0 - (200 - l) * 40 / 200; }
+  if (l < 360) { let u = l - 200; return 0 - u * (160 - u) / 1600; }
+  return 0;
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  page = tt / PG;
+  ph = tt % PG;
+  lt = ph - 350;
+  yo = dropy(lt);
+  al = (page == 0 && lt > 0) ? 255 : 0;
+  #a0.y = 12 + yo; #a0.alpha = al; #b0.y = 15 + yo; #b0.alpha = al;
+  lt = ph - 430;
+  yo = dropy(lt);
+  al = (page == 0 && lt > 0) ? 255 : 0;
+  #a1.y = 12 + yo; #a1.alpha = al; #b1.y = 15 + yo; #b1.alpha = al;
+  lt = ph - 510;
+  yo = dropy(lt);
+  al = (page == 0 && lt > 0) ? 255 : 0;
+  #a2.y = 12 + yo; #a2.alpha = al; #b2.y = 15 + yo; #b2.alpha = al;
+  lt = ph - 590;
+  yo = dropy(lt);
+  al = (page == 0 && lt > 0) ? 255 : 0;
+  #a3.y = 12 + yo; #a3.alpha = al; #b3.y = 15 + yo; #b3.alpha = al;
+  lt = ph - 670;
+  yo = dropy(lt);
+  al = (page == 0 && lt > 0) ? 255 : 0;
+  #a4.y = 12 + yo; #a4.alpha = al; #b4.y = 15 + yo; #b4.alpha = al;
+  lt = ph - 750;
+  yo = dropy(lt);
+  al = (page == 0 && lt > 0) ? 255 : 0;
+  #a5.y = 30 + yo; #a5.alpha = al; #b5.y = 33 + yo; #b5.alpha = al;
+  lt = ph - 830;
+  yo = dropy(lt);
+  al = (page == 0 && lt > 0) ? 255 : 0;
+  #a6.y = 30 + yo; #a6.alpha = al; #b6.y = 33 + yo; #b6.alpha = al;
+  lt = ph - 910;
+  yo = dropy(lt);
+  al = (page == 0 && lt > 0) ? 255 : 0;
+  #a7.y = 30 + yo; #a7.alpha = al; #b7.y = 33 + yo; #b7.alpha = al;
+  lt = ph - 990;
+  yo = dropy(lt);
+  al = (page == 0 && lt > 0) ? 255 : 0;
+  #a8.y = 30 + yo; #a8.alpha = al; #b8.y = 33 + yo; #b8.alpha = al;
+  #ic.alpha = (page == 0 && ph > 1500 && (ph / 380) % 2 == 0) ? 255 : 0;
+  #ic.color = (ph / 190) % 3 == 0 ? #20e0ff : #ffffff;
+  sel = max(0, ph - 350) / 1100 % 3;
+  #hdr.alpha = page == 1 ? 255 : 0;
+  #p0.alpha = (page == 1 && ph > 350) ? 255 : 0; #p0.y = 22 + (sel == 0 ? 0 : 3);
+  #l0.alpha = (page == 1 && ph > 470) ? 255 : 0; #l0.y = 46 + (sel == 0 ? 0 : 3);
+  #p1.alpha = (page == 1 && ph > 440) ? 255 : 0; #p1.y = 22 + (sel == 1 ? 0 : 3);
+  #l1.alpha = (page == 1 && ph > 560) ? 255 : 0; #l1.y = 46 + (sel == 1 ? 0 : 3);
+  #p2.alpha = (page == 1 && ph > 530) ? 255 : 0; #p2.y = 22 + (sel == 2 ? 0 : 3);
+  #l2.alpha = (page == 1 && ph > 650) ? 255 : 0; #l2.y = 46 + (sel == 2 ? 0 : 3);
+  #hs_t.alpha = page == 2 ? 255 : 0;
+  #hs_w.alpha = (page == 2 && ph > 500) ? 255 : 0;
+  #hs_b.alpha = (page == 2 && ph > 1700) ? 255 : 0;
+  lt = ph - 350;
+  xo = lt < 0 ? 200 : (lt < 260 ? (260 - lt) * 200 / 260 : 0);
+  #r0.x = 4 + (0 - xo); #r0.alpha = (page == 2 && lt > 0) ? 255 : 0;
+  lt = ph - 520;
+  xo = lt < 0 ? 200 : (lt < 260 ? (260 - lt) * 200 / 260 : 0);
+  #r1.x = 4 + (xo); #r1.alpha = (page == 2 && lt > 0) ? 255 : 0;
+  lt = ph - 690;
+  xo = lt < 0 ? 200 : (lt < 260 ? (260 - lt) * 200 / 260 : 0);
+  #r2.x = 4 + (0 - xo); #r2.alpha = (page == 2 && lt > 0) ? 255 : 0;
+  lt = ph - 860;
+  xo = lt < 0 ? 200 : (lt < 260 ? (260 - lt) * 200 / 260 : 0);
+  #r3.x = 4 + (xo); #r3.alpha = (page == 2 && lt > 0) ? 255 : 0;
+  #r0.color = (ph / 140) % 3 == 0 ? #ffd800 : ((ph / 140) % 3 == 1 ? #ff8000 : #ffffff);
+  #g1.alpha = (page == 3 && ph > 400) ? 255 : 0;
+  #g2.alpha = (page == 3 && ph > 700) ? 255 : 0;
+  #g3.alpha = (page == 3 && ph > 1000) ? 255 : 0;
+  #z1.alpha = (page == 4 && ph > 2050) ? 255 : 0; #z1.y = 15 - (ph < 2300 ? (2300 - ph) / 12 : 0);
+  #z2.alpha = (page == 4 && ph > 2400) ? 255 : 0;
+  #c1.alpha = (page == 5 && ph > 350 && (ph / 300) % 4 != 3) ? 255 : 0;
+  #c2.alpha = (page == 5 && ph > 600) ? 255 : 0;
+  #c3.alpha = (page == 5 && ph > 800) ? 255 : 0;
+  #c4.alpha = (page == 5 && ph > 1200) ? 255 : 0;
+  #ma.alpha = (page == 5 && ph > 420) ? 255 : 0;
+}
+</script>

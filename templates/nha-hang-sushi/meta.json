@@ -1,0 +1,67 @@
+{
+ "slug": "nha-hang-sushi",
+ "version": "1.0.0",
+ "title": "Nhà hàng sushi kiểu poster",
+ "description": "Sáu cảnh poster chuyển động cho nhà hàng sushi gồm chữ khổng lồ, ba cột menu, băng chuyền kaiten, giảm 50% giờ vàng, lát ảnh cá hồi và đặt bàn bằng mã QR.",
+ "industry": "nha-hang",
+ "tags": [
+  "sushi",
+  "nhat-ban",
+  "kaiten",
+  "omakase",
+  "khuyen-mai",
+  "dat-ban",
+  "qr"
+ ],
+ "about": "Nhà hàng sushi kiểu poster là kịch bản cho bảng LED 192×64 đặt trước cửa hoặc quầy sushi bar, bỏ hẳn bố cục “chữ giữa, ảnh một bên” để dùng ngôn ngữ của poster chuyển động: chữ cỡ khổng lồ, khối màu đỏ, trắng, đen tương phản, ảnh vào theo lát và chuyển cảnh như cánh cửa shoji. Sáu cảnh nối nhau thành vòng 30 giây, mỗi cảnh 5 giây, mỗi cảnh một khuôn bố cục khác nhau.\n\nẢnh thật chụp nigiri, maki, gunkan đã chỉnh sáng cho tấm LED; con dấu chữ Hán 鮨 đóng góc cảnh đầu và hiện lại ở cảnh cuối. Băng chuyền kaiten ở cảnh ba là hiệu ứng tự viết bằng canvas: đĩa đỏ, vàng, trắng mang sushi chạy liên tục. Số giảm giá 50% đếm lên từ 0, trang cuối có mã QR đặt bàn và băng chữ chạy giờ mở cửa.\n\nĐổi tên nhà hàng, giá món, khung giờ vàng, số điện thoại và đường dẫn QR trong scene.dom là dùng ngay; muốn đổi ảnh thì thay các file .bin cùng kích thước trong assets.",
+ "scenes": [
+  {
+   "title": "Poster SUSHI",
+   "body": "Ảnh khay sushi tối làm nền; năm chữ SUSHI cỡ khổng lồ rơi vào so le, chữ lẻ từ trên, chữ chẵn từ dưới; vạch đỏ quét ngang, con dấu chữ Hán đóng ở góc phải và dải đen UMI SUSHI · CÁ TƯƠI MỖI NGÀY trượt vào.",
+   "ms": 5000
+  },
+  {
+   "title": "Ba cột menu",
+   "body": "Ba cột ảnh trồi lên từ đáy khung lần lượt: NIGIRI trên khối đỏ, COMBO trên khối trắng, GUNKAN trên khối đen, mỗi cột kèm giá từ; nhãn MỚI nảy xuống ở góc ảnh cột cuối.",
+   "ms": 5000
+  },
+  {
+   "title": "Omakase và băng chuyền",
+   "body": "Ảnh hai miếng nigiri cá cam trên khay đen trượt xuống từ trên, chữ OMAKASE lướt vào, vạch đỏ được quét lộ ra; dưới đáy là băng chuyền kaiten vẽ bằng script, đĩa đỏ, vàng, trắng chạy liên tục qua khung.",
+   "ms": 5000
+  },
+  {
+   "title": "Giảm 50% giờ vàng",
+   "body": "Nền đỏ, số 50 cỡ khổng lồ đếm từ 0 lên; dấu % và chữ GIẢM trượt vào, bảng đen GIỜ VÀNG 15:00 – 17:00 kèm ảnh tôm chiên đẩy từ phải sang, vạch đỏ được quét lộ.",
+   "ms": 5000
+  },
+  {
+   "title": "Lát ảnh cá hồi",
+   "body": "Ảnh cá hồi cận cảnh tràn khung vào theo tám lát ngang, lát chẵn từ trái, lát lẻ từ phải; nhãn trắng CÁ HỒI và nhãn đen Nigiri tươi sống · 99K bật vào kèm bóng đỏ lệch.",
+   "ms": 5000
+  },
+  {
+   "title": "Đặt bàn",
+   "body": "Chữ Hán 鮨 rơi xuống nền đỏ rồi trượt đi; chữ ĐẶT BÀN và số điện thoại trượt vào, bảng đen mở lộ mã QR, băng chữ giờ mở cửa cùng các món chạy ngang dưới đáy.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Nhà hàng sushi, sushi bar, quán kaiten và tiệm đồ Nhật mang đi muốn một bảng LED 192×64 gây chú ý trước cửa hoặc trên quầy. Hợp với nơi khách đi ngang trong vài giây: chữ lớn đọc từ xa, giá rõ, có mã QR đặt bàn."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên nhà hàng ở dải lbl0t; tên món và giá từ ở cn0–cn2, cx0–cx2; chữ OMAKASE omk và dòng omt; số giảm giá ở script s3 (50) và hai dòng gv0, gv1; hai nhãn tg1t, tg2t; chữ ĐẶT BÀN bk0, số điện thoại bk1, băng chữ tkt; đường dẫn QR ở thuộc tính value của <qr>."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Anton và Be Vietnam Pro Bold, Black có dấu tiếng Việt; chữ Hán 鮨 là ảnh dựng sẵn. Hiệu ứng tự viết: chữ rơi so le, cột trồi, băng chuyền kaiten bằng canvas, số đếm lên, lát ảnh xen kẽ, chuyển cảnh cửa shoji, rèm ngang và cột dọc. Ảnh thật dạng .bin RGB, không dùng hạt nên khung hình ổn định."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Số 50 chỉ có chữ số vì chữ động khai phạm vi ký tự hẹp; tên món nên không dài hơn khoảng 8 chữ in hoa để vừa cột 64 px. Mã QR được dựng lúc dịch nên đổi đường dẫn phải dịch lại cảnh. Ảnh CC BY cần giữ phần ghi nguồn trong CREDITS.md."
+  }
+ ]
+}

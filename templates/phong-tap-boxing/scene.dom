@@ -1,0 +1,327 @@
+<!-- dom 2.0 -->
+<!-- Phòng tập boxing 192x64, 6 cảnh x 5 s, phong cách Swiss/brutalist: chữ Anton khổng lồ cắt mép, khối màu đặc, lưới bảng giờ, ảnh song sắc đỏ/vàng.
+     Đổi cảnh bằng 16 dải ngang xen kẽ hai màu quét qua màn hình (tự viết, đổi chiều mỗi lần). (1) KO: hai chữ khổng lồ đè lên ảnh võ đài
+     đỏ, rung và chớp; (2) bảng giờ lớp kiểu lưới, thanh vàng nhảy từng hàng; (3) bốn cột màu: ảnh găng, ba con số đếm lên; (4) chia đôi
+     chéo đen/đỏ bằng bậc thang, giá tháng và giá năm; (5) từng chữ TẬP THỬ MIỄN PHÍ nện từng nhịp rồi số 0Đ trên vạch tốc độ (canvas tự viết);
+     (6) số điện thoại xếp chồng, mã QR có ngoặc góc, dải địa chỉ chạy. Ảnh thật (assets/*.bin, nguồn ở CREDITS.md). Vòng 30 s. -->
+<description>
+template: {id: tpl-phong-tap-boxing, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+@font-face { font-family: "AntonN"; src: url("assets/fonts/Anton-Regular.ttf"); unicode-range: U+0020, U+0030-0039; }
+@font-face { font-family: "BVPBold"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); }
+.tw { }
+.dg { }
+.dy { }
+.rw { }
+.tt { }
+.cc { }
+.gb { }
+.gt { }
+.sc { }
+.sn { }
+.sa { }
+.sb { }
+</style>
+<scene size="192x64">
+<div id="qcv" rect="124,0,68,51"><canvas id="cq"></canvas></div>
+<div id="scv" rect="0,0,100,64"><canvas id="cs"></canvas></div>
+<div id="g0" rect="0,0,192,64">
+<div id="k0" rect="0,0,192,64"><img id="im0" src="assets/ring" width="192" height="64"/></div>
+<div id="d_ks0" rect="40,-24,50,130"><text id="ks0" style="font-family: Anton; font-size: 84px; color: #000000">K</text></div>
+<div id="d_os0" rect="86,-24,60,130"><text id="os0" style="font-family: Anton; font-size: 84px; color: #000000">O</text></div>
+<div id="d_kk" rect="36,-28,50,130"><text id="kk" style="font-family: Anton; font-size: 84px; color: #ffffff">K</text></div>
+<div id="d_oo" rect="82,-28,60,130"><text id="oo" style="font-family: Anton; font-size: 84px; color: #ffffff">O</text></div>
+<div id="bar0" rect="0,51,192,13" style="background: #000000"></div>
+<div id="d_tk0" rect="2,51,188,13"><text id="tk0" style="font-family: BVPBold; font-size: 10px; color: #ffd400; text-overflow: scroll">KO BOXING CLUB // HỌC VÕ - GIẢM CÂN - TỰ TIN // KO BOXING CLUB // </text></div>
+<div id="rd1" rect="-60,0,58,13" style="background: #f01a0e"></div>
+<div id="d_rd1t" rect="-60,0,58,13"><text id="rd1t" style="font-family: BVPBold; font-size: 10px; color: #ffffff">ROUND 1</text></div>
+<div id="fl0" rect="0,0,192,64" style="background: #ffffff"></div>
+</div>
+<div id="g1" rect="0,0,192,64">
+<div id="b1bg" rect="0,0,192,64" style="background: #000000"></div>
+<div id="hd1" rect="0,0,192,13" style="background: #ffd400"></div>
+<div id="d_hd1a" rect="4,0,80,13"><text id="hd1a" style="font-family: BVPBold; font-size: 10px; color: #000000">LỊCH LỚP</text></div>
+<div id="d_hd1b" rect="130,0,60,13"><text id="hd1b" style="font-family: BVPBold; font-size: 10px; color: #000000; text-align: right">T2-T7</text></div>
+<div id="hh1" rect="0,30,192,1" style="background: #3a3a3a"></div>
+<div id="hh2" rect="0,47,192,1" style="background: #3a3a3a"></div>
+<div id="hl1" rect="-200,13,192,17" style="background: #ffd400"></div>
+<div id="d_tt0" rect="3,13,60,17"><text class="tt" id="tt0" style="font-family: BVPBold; font-size: 13px; color: #ffffff">06:00</text></div>
+<div id="d_cc0" rect="58,15,84,13"><text class="cc" id="cc0" style="font-family: BVPBold; font-size: 10px; color: #ffffff">CƠ BẢN</text></div>
+<div class="gb" id="gb0" rect="142,15,48,13" style="background: #ffd400"></div>
+<div id="d_gt0" rect="146,15,44,13"><text class="gt" id="gt0" style="font-family: BVPBold; font-size: 10px; color: #000000">SÁNG</text></div>
+<div id="d_tt1" rect="3,30,60,17"><text class="tt" id="tt1" style="font-family: BVPBold; font-size: 13px; color: #ffffff">17:30</text></div>
+<div id="d_cc1" rect="58,32,84,13"><text class="cc" id="cc1" style="font-family: BVPBold; font-size: 10px; color: #ffffff">KỸ THUẬT</text></div>
+<div class="gb" id="gb1" rect="142,32,48,13" style="background: #ffffff"></div>
+<div id="d_gt1" rect="146,32,44,13"><text class="gt" id="gt1" style="font-family: BVPBold; font-size: 10px; color: #000000">CHIỀU</text></div>
+<div id="d_tt2" rect="3,47,60,17"><text class="tt" id="tt2" style="font-family: BVPBold; font-size: 13px; color: #ffffff">19:30</text></div>
+<div id="d_cc2" rect="58,49,84,13"><text class="cc" id="cc2" style="font-family: BVPBold; font-size: 10px; color: #ffffff">SPARRING</text></div>
+<div class="gb" id="gb2" rect="142,49,48,13" style="background: #f01a0e"></div>
+<div id="d_gt2" rect="146,49,44,13"><text class="gt" id="gt2" style="font-family: BVPBold; font-size: 10px; color: #000000">TỐI</text></div>
+</div>
+<div id="g2" rect="0,0,192,64">
+<div id="b2bg" rect="0,0,192,64" style="background: #000000"></div>
+<div id="k2" rect="0,64,48,64"><img id="im2" src="assets/glove" width="48" height="64"/></div>
+<div id="gk" rect="0,115,48,13" style="background: #000000"></div>
+<div id="d_gkt" rect="2,115,60,13"><text id="gkt" style="font-family: BVPBold; font-size: 10px; color: #ffd400">KO CLUB</text></div>
+<div class="sc" id="sc0" rect="48,64,48,64" style="background: #f01a0e"></div>
+<div id="d_sn0" rect="51,50,48,70"><text class="sn" id="sn0" style="font-family: AntonN; font-size: 44px; color: #ffffff" max="2">10</text></div>
+<div id="d_sa0" rect="51,104,70,13"><text class="sa" id="sa0" style="font-family: BVPBold; font-size: 10px; color: #ffffff">NĂM</text></div>
+<div id="d_sb0" rect="51,116,70,13"><text class="sb" id="sb0" style="font-family: BVPBold; font-size: 10px; color: #ffffff">VÕ ĐÀI</text></div>
+<div class="sc" id="sc1" rect="96,64,48,64" style="background: #ffffff"></div>
+<div id="d_sn1" rect="99,50,48,70"><text class="sn" id="sn1" style="font-family: AntonN; font-size: 44px; color: #000000" max="2">06</text></div>
+<div id="d_sa1" rect="99,104,70,13"><text class="sa" id="sa1" style="font-family: BVPBold; font-size: 10px; color: #000000">HLV</text></div>
+<div id="d_sb1" rect="99,116,70,13"><text class="sb" id="sb1" style="font-family: BVPBold; font-size: 10px; color: #000000">ĐAI ĐEN</text></div>
+<div class="sc" id="sc2" rect="144,64,48,64" style="background: #000000"></div>
+<div id="d_sn2" rect="147,50,48,70"><text class="sn" id="sn2" style="font-family: AntonN; font-size: 44px; color: #ffd400" max="2">24</text></div>
+<div id="d_sa2" rect="147,104,70,13"><text class="sa" id="sa2" style="font-family: BVPBold; font-size: 10px; color: #ffd400">LỚP</text></div>
+<div id="d_sb2" rect="147,116,70,13"><text class="sb" id="sb2" style="font-family: BVPBold; font-size: 10px; color: #ffd400">/ TUẦN</text></div>
+</div>
+<div id="g3" rect="0,0,192,64">
+<div id="b3bg" rect="0,0,192,64" style="background: #000000"></div>
+<div class="dy" id="dy0" rect="219,0,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy1" rect="217,4,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy2" rect="215,8,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy3" rect="213,12,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy4" rect="211,16,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy5" rect="209,20,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy6" rect="207,24,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy7" rect="205,28,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy8" rect="203,32,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy9" rect="201,36,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy10" rect="199,40,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy11" rect="197,44,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy12" rect="195,48,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy13" rect="193,52,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy14" rect="191,56,3,4" style="background: #ffd400"></div>
+<div class="dy" id="dy15" rect="189,60,3,4" style="background: #ffd400"></div>
+<div class="dg" id="dg0" rect="222,0,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg1" rect="220,4,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg2" rect="218,8,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg3" rect="216,12,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg4" rect="214,16,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg5" rect="212,20,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg6" rect="210,24,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg7" rect="208,28,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg8" rect="206,32,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg9" rect="204,36,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg10" rect="202,40,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg11" rect="200,44,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg12" rect="198,48,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg13" rect="196,52,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg14" rect="194,56,200,4" style="background: #f01a0e"></div>
+<div class="dg" id="dg15" rect="192,60,200,4" style="background: #f01a0e"></div>
+<div id="d_la" rect="-120,4,80,13"><text id="la" style="font-family: BVPBold; font-size: 10px; color: #ffd400">GÓI THÁNG</text></div>
+<div id="d_lp" rect="-120,10,90,54"><text id="lp" style="font-family: Anton; font-size: 30px; color: #ffffff">500K</text></div>
+<div id="d_lb" rect="-120,49,70,13"><text id="lb" style="font-family: BVPBold; font-size: 10px; color: #ffffff">MỌI LỚP</text></div>
+<div id="d_ra" rect="300,4,80,13"><text id="ra" style="font-family: BVPBold; font-size: 10px; color: #ffd400">GÓI NĂM -10%</text></div>
+<div id="d_rp" rect="300,12,90,50"><text id="rp" style="font-family: Anton; font-size: 26px; color: #ffffff">4.500K</text></div>
+<div id="d_rb" rect="300,49,90,13"><text id="rb" style="font-family: BVPBold; font-size: 10px; color: #ffffff">TẶNG GĂNG TAY</text></div>
+</div>
+<div id="g4" rect="0,0,192,64">
+<div id="wbg" rect="0,0,192,64" style="background: #000000"></div>
+<div id="d_w0" rect="100,-4,170,100"><text id="w0" style="font-family: Anton; font-size: 64px; color: #ffffff">TẬP</text></div>
+<div id="d_w1" rect="8,-4,170,100"><text id="w1" style="font-family: Anton; font-size: 64px; color: #000000">THỬ</text></div>
+<div id="d_w2" rect="30,-4,170,100"><text id="w2" style="font-family: Anton; font-size: 64px; color: #ffffff">MIỄN</text></div>
+<div id="d_w3" rect="96,-4,170,100"><text id="w3" style="font-family: Anton; font-size: 64px; color: #000000">PHÍ</text></div>
+<div id="fbk" rect="100,0,92,64" style="background: #000000"></div>
+<div id="d_zr" rect="-120,-24,110,130"><text id="zr" style="font-family: Anton; font-size: 72px; color: #ffffff">0Đ</text></div>
+<div id="d_r1" rect="300,3,92,36"><text id="r1" style="font-family: Anton; font-size: 22px; color: #ffffff">TẬP THỬ</text></div>
+<div id="d_r2" rect="300,25,92,36"><text id="r2" style="font-family: Anton; font-size: 22px; color: #ffd400">MIỄN PHÍ</text></div>
+<div id="d_r3" rect="300,50,92,13"><text id="r3" style="font-family: BVPBold; font-size: 10px; color: #f01a0e">1 BUỔI + HLV</text></div>
+</div>
+<div id="g5" rect="0,0,192,64">
+<div id="rb6" rect="0,0,130,51" style="background: #f01a0e"></div>
+<div id="yb6" rect="0,51,130,13" style="background: #ffd400"></div>
+<div id="d_hot" rect="-100,3,60,13"><text id="hot" style="font-family: BVPBold; font-size: 10px; color: #000000">HOTLINE</text></div>
+<div id="d_ph1" rect="-130,-6,110,50"><text id="ph1" style="font-family: Anton; font-size: 26px; color: #ffffff">0988</text></div>
+<div id="d_ph2" rect="300,18,124,50"><text id="ph2" style="font-family: Anton; font-size: 26px; color: #000000">123 456</text></div>
+<div id="d_tk6" rect="2,51,126,13"><text id="tk6" style="font-family: BVPBold; font-size: 10px; color: #000000; text-overflow: scroll">88 NGUYỄN HUỆ, Q.1 // MỞ CỬA 5:30 - 21:30 // TẬP THỬ MIỄN PHÍ // 88 NGUYỄN HUỆ, Q.1 // </text></div>
+<div id="ma" rect="134,5,54,54"><qr id="qr" value="HTTPS://LUMIX.VN" style="color: #000000; background: #ffffff"/></div>
+<div id="qcov" rect="130,0,62,64" style="background: #000000"></div>
+</div>
+<div class="tw" id="tw0" rect="-200,0,192,4" style="background: #000000"></div>
+<div class="tw" id="tw1" rect="-200,4,192,4" style="background: #000000"></div>
+<div class="tw" id="tw2" rect="-200,8,192,4" style="background: #000000"></div>
+<div class="tw" id="tw3" rect="-200,12,192,4" style="background: #000000"></div>
+<div class="tw" id="tw4" rect="-200,16,192,4" style="background: #000000"></div>
+<div class="tw" id="tw5" rect="-200,20,192,4" style="background: #000000"></div>
+<div class="tw" id="tw6" rect="-200,24,192,4" style="background: #000000"></div>
+<div class="tw" id="tw7" rect="-200,28,192,4" style="background: #000000"></div>
+<div class="tw" id="tw8" rect="-200,32,192,4" style="background: #000000"></div>
+<div class="tw" id="tw9" rect="-200,36,192,4" style="background: #000000"></div>
+<div class="tw" id="tw10" rect="-200,40,192,4" style="background: #000000"></div>
+<div class="tw" id="tw11" rect="-200,44,192,4" style="background: #000000"></div>
+<div class="tw" id="tw12" rect="-200,48,192,4" style="background: #000000"></div>
+<div class="tw" id="tw13" rect="-200,52,192,4" style="background: #000000"></div>
+<div class="tw" id="tw14" rect="-200,56,192,4" style="background: #000000"></div>
+<div class="tw" id="tw15" rect="-200,60,192,4" style="background: #000000"></div>
+<script for="cs" budget="3000">
+let tt = 0;
+function update(dt: time) { tt = (tt + int(dt)) % 60000; }
+function lc(i: int): color { return i % 3 == 0 ? #f01a0e : (i % 3 == 1 ? #ffd400 : #ffffff); }
+function ll(i: int): int { return 18 + (i * 37) % 46; }
+function lv(i: int): int { return 60 + (i * 53) % 90; }
+function draw() {
+  clear(#000000);
+  for (i in 0..16) {
+    let L = ll(i);
+    let x = (tt * lv(i) / 1000 + i * 29) % (100 + L) - L;
+    let x0 = max(0, x);
+    let x1 = min(100, x + L);
+    if (x1 > x0) { fill(x0, 1 + i * 4, x1 - x0, 2, lc(i)); }
+  }
+}
+</script>
+<script for="cq" budget="3000">
+import { qr_tick, qr_frame, qr_chase } from "lumix/qr";
+function update(dt: time) { qr_tick(dt); }
+function draw() {
+  clear(#ffffff);
+  fill(0, 0, 4, 64, #000000);
+  qr_frame(4, 5, 54, 1, #000000, #ffffff);
+  qr_chase(4, 5, 54, 1, 4, #f01a0e);
+}
+</script>
+</scene>
+<script budget="8000">
+const PG = 5000;
+const LOOP = 30000;
+const CUT = 380;
+let tt = 0;
+let page = 0;
+let ph = 0;
+let CA: color[6] = [#f01a0e, #ffd400, #ffffff, #f01a0e, #000000, #ffffff];
+let CB: color[6] = [#000000, #000000, #f01a0e, #ffd400, #ffd400, #000000];
+function ob(ms: int, d: int): int {
+  let t = clamp(ms * 1000 / d, 0, 1000);
+  let u = 1000 - t;
+  let a = u * u / 1000;
+  let b = a * u / 1000;
+  return 1000 - 2702 * b / 1000 + 1702 * a / 1000;
+}
+function oc(ms: int, d: int): int {
+  let t = clamp(ms * 1000 / d, 0, 1000);
+  let u = 1000 - t;
+  return 1000 - u * u / 1000 * u / 1000;
+}
+function s1() {
+  let ky = -28 - (1000 - ob(ph - 100, 500)) * 90 / 1000;
+  let oy = -28 + (1000 - ob(ph - 300, 500)) * 90 / 1000;
+  #kk.y = ky;
+  #ks0.y = ky + 4;
+  #oo.y = oy;
+  #os0.y = oy + 4;
+  let sk = (ph > 800 && ph < 1300) ? ((ph / 35) % 3 - 1) * (1300 - ph) / 120 : 0;
+  im0.x = sk;
+  fl0.alpha = (ph > 800 && ph < 1000) ? 255 - (ph - 800) * 255 / 200 : 0;
+  rd1.x = -60 + 60 * oc(ph - 1300, 300) / 1000;
+  #rd1t.x = rd1.x + 4;
+  let c = (ph / 500) % 2;
+  #kk.color = (ph > 1400 && c == 0) ? #ffd400 : #ffffff;
+  #oo.color = (ph > 1400 && c == 1) ? #ffd400 : #ffffff;
+}
+function roff(i: int): int {
+  let o = (1000 - oc(ph - i * 200 - 100, 420)) * 200 / 1000;
+  return (i % 2) == 0 ? 0 - o : o;
+}
+function s2() {
+  let on = ph >= 1100;
+  let hi = on ? min(2, (ph - 1100) / 1300) : 3;
+  hl1.x = hi < 3 ? 0 : -200;
+  hl1.y = 13 + 17 * min(hi, 2);
+  for (e, i in all(".tt")) { e.x = 3 + roff(i); e.color = i == hi ? #000000 : #ffffff; }
+  for (e, i in all(".cc")) { e.x = 58 + roff(i); e.color = i == hi ? #000000 : #ffffff; }
+  for (e, i in all(".gb")) { e.x = 142 + roff(i); }
+  for (e, i in all(".gt")) { e.x = 146 + roff(i); }
+}
+function s3() {
+  let a0 = (1000 - oc(ph, 450)) * 64 / 1000;
+  im2.y = a0;
+  gk.y = 51 + a0;
+  #gkt.y = 51 + a0;
+  for (e, i in all(".sc")) {
+    let a = (1000 - oc(ph - 120 - i * 120, 450)) * 64 / 1000;
+    e.y = a;
+  }
+  for (e, i in all(".sn")) {
+    let a = (1000 - oc(ph - 120 - i * 120, 450)) * 64 / 1000;
+    let tg = i == 0 ? 10 : (i == 1 ? 6 : 24);
+    e.y = -14 + a;
+    e.text = pad(tg * oc(ph - 450 - i * 150, 800) / 1000, 2);
+  }
+  for (e, i in all(".sa")) { e.y = 40 + (1000 - oc(ph - 120 - i * 120, 450)) * 64 / 1000; }
+  for (e, i in all(".sb")) { e.y = 52 + (1000 - oc(ph - 120 - i * 120, 450)) * 64 / 1000; }
+}
+function s4() {
+  if (ph < 1800) {
+    for (e, i in all(".dg")) { e.x = 112 - i * 2 + (1000 - oc(ph - 150 - i * 22, 420)) * 110 / 1000; }
+    for (e, i in all(".dy")) { e.x = 109 - i * 2 + (1000 - oc(ph - 150 - i * 22, 420)) * 110 / 1000; }
+  }
+  #la.x = 6 - (1000 - oc(ph - 450, 380)) * 130 / 1000;
+  #lp.x = 6 - (1000 - oc(ph - 600, 380)) * 130 / 1000;
+  #lb.x = 6 - (1000 - oc(ph - 750, 380)) * 130 / 1000;
+  #ra.x = 118 + (1000 - oc(ph - 550, 380)) * 190 / 1000;
+  #rp.x = 104 + (1000 - oc(ph - 700, 380)) * 190 / 1000;
+  #rb.x = 100 + (1000 - oc(ph - 850, 380)) * 190 / 1000;
+  let bl = ph > 2000 && ((ph / 500) % 2) == 0;
+  #rp.color = bl ? #ffd400 : #ffffff;
+  #lp.color = bl ? #ffffff : #ffd400;
+}
+function s5() {
+  let w = ph / 520;
+  let inw = ph < 2080;
+  wbg.x = inw ? 0 : -300;
+  wbg.color = w == 0 ? #000000 : (w == 1 ? #ffd400 : (w == 2 ? #f01a0e : #ffffff));
+  let lq = ph % 520;
+  let wy = -4 - (1000 - ob(lq, 220)) * 70 / 1000;
+  #w0.y = (inw && w == 0) ? wy : -200;
+  #w1.y = (inw && w == 1) ? wy : -200;
+  #w2.y = (inw && w == 2) ? wy : -200;
+  #w3.y = (inw && w == 3) ? wy : -200;
+  let q = ph - 2080;
+  fbk.x = inw ? 300 : 100;
+  #zr.x = inw ? -200 : (4 - (1000 - oc(q, 350)) * 130 / 1000);
+  #r1.x = inw ? 300 : (104 + (1000 - oc(q - 150, 350)) * 100 / 1000);
+  #r2.x = inw ? 300 : (104 + (1000 - oc(q - 300, 350)) * 100 / 1000);
+  #r3.x = inw ? 300 : (104 + (1000 - oc(q - 450, 350)) * 100 / 1000);
+}
+function s6() {
+  #ph1.x = 6 - (1000 - oc(ph - 100, 380)) * 140 / 1000;
+  #hot.x = 70 - (1000 - oc(ph - 250, 380)) * 170 / 1000;
+  #ph2.x = 6 + (1000 - oc(ph - 250, 380)) * 200 / 1000;
+  qcov.x = 130 + 70 * oc(ph - 500, 450) / 1000;
+}
+function trans() {
+  let tp = tt % PG;
+  let k = tt / PG;
+  let lf = (k % 2) == 0;
+  for (e, i in all(".tw")) {
+    let pp = clamp((tp - i * 14) * 1000 / 140, 0, 1000) + clamp((tp - CUT - i * 14) * 1000 / 140, 0, 1000);
+    e.x = lf ? (pp * 192 / 1000 - 192) : (192 - pp * 192 / 1000);
+    e.color = (i % 2) == 0 ? CA[k] : CB[k];
+  }
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % LOOP;
+  let ct = (tt + LOOP - CUT) % LOOP;
+  page = ct / PG;
+  ph = ct % PG;
+  g0.visible = page == 0;
+  g1.visible = page == 1;
+  g2.visible = page == 2;
+  g3.visible = page == 3;
+  g4.visible = page == 4;
+  g5.visible = page == 5;
+  if (page == 0) { s1(); }
+  if (page == 1) { s2(); }
+  if (page == 2) { s3(); }
+  if (page == 3) { s4(); }
+  if (page == 4) { s5(); }
+  if (page == 5) { s6(); }
+  trans();
+}
+</script>

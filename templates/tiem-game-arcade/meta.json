@@ -1,0 +1,66 @@
+{
+ "slug": "tiem-game-arcade",
+ "version": "1.0.0",
+ "title": "Tiệm game arcade 8-bit",
+ "description": "Sáu cảnh kiểu máy game thùng 8-bit cho tiệm game gồm INSERT COIN, chọn gói chơi, bảng điểm cao, giờ vàng, màn chơi cuộn và mã QR.",
+ "industry": "khac",
+ "tags": [
+  "arcade",
+  "game",
+  "8-bit",
+  "pixel",
+  "giai-tri",
+  "tiem-game"
+ ],
+ "about": "Tiệm game arcade 8-bit biến bảng LED 192×64 thành một màn hình máy game thùng ngày xưa: nền đen, chữ khối Press Start 2P, nhân vật và tủ máy vẽ bằng từng điểm ảnh, chuyển cảnh kiểu CRT. Sáu cảnh nối nhau thành vòng 30 giây, mỗi cảnh 5 giây và mỗi cảnh một bố cục khác hẳn.\n\nMở đầu là màn INSERT COIN: chữ PIXEL ZONE đổ xuống từng chữ cái có bóng hồng, tủ máy arcade nhỏ với đồng xu rơi vào khe và dải điểm cao chạy trên đỉnh. Tiếp theo là ba thẻ chọn gói chơi 5K, 40K, 99K với con trỏ nhảy từ thẻ này sang thẻ khác, bảng HI-SCORES trượt vào xen kẽ trái phải, và số 50% khổng lồ rung theo nhịp trên nền chevron.\n\nHai cảnh cuối là màn chơi cuộn ngang nhiều lớp, nhân vật chạy rồi nhảy đập hộp dấu hỏi để hiện số máy game, và màn CONTINUE đếm ngược 9 về 0 cùng giờ mở cửa và mã QR đặt máy. Đổi tên tiệm, giá, tên người chơi, khuyến mãi và đường dẫn QR trong Studio là xong.",
+ "scenes": [
+  {
+   "title": "INSERT COIN",
+   "body": "Chữ PIXEL ZONE vàng bóng hồng đổ từng chữ cái có nảy, tủ máy arcade vẽ điểm ảnh bên phải với đồng xu rơi vào khe, dải điểm cao chạy hồng trên đỉnh, chữ INSERT COIN nhấp nháy; vào cảnh bằng cửa sập CRT.",
+   "ms": 5000
+  },
+  {
+   "title": "Chọn gói chơi",
+   "body": "Dải cyan CHỌN GÓI CHƠI và ba thẻ nhân vật 5K, 40K, 99K kèm biểu tượng xu; con trỏ trắng nhấp nháy nhảy lần lượt qua từng thẻ, thẻ được chọn nhô lên có bóng hồng; vào cảnh bằng mảng vuông tan dần.",
+   "ms": 5000
+  },
+  {
+   "title": "Bảng điểm cao",
+   "body": "Tiêu đề HI-SCORES và bốn hàng xếp hạng trượt vào xen kẽ từ trái và phải, hạng nhất đổi màu liên tục, vương miện vàng nhảy cùng sao lấp lánh, dải hồng dưới báo thẻ chơi 500K; vào cảnh bằng mành mở.",
+   "ms": 5000
+  },
+  {
+   "title": "Giờ vàng 50%",
+   "body": "Số 50% khổng lồ bằng bitmap phóng 8 lần có bóng đen, rung và chớp trắng theo nhịp trên nền chevron đỏ chạy ngang; bên phải chữ GIẢM, thanh vàng 14H-17H và MỖI NGÀY hiện dần; vào cảnh bằng quét chéo.",
+   "ms": 5000
+  },
+  {
+   "title": "Màn chơi cuộn",
+   "body": "Màn chơi ba lớp cuộn ngang: đồi xa, mây, nền gạch; nhân vật chạy nhảy đập hộp dấu hỏi, tia sáng bắn ra, điểm và xu tăng, bảng 40+ MÁY GAME bật lên có chữ nảy; vào cảnh bằng rèm tách từ giữa.",
+   "ms": 5000
+  },
+  {
+   "title": "Continue và QR",
+   "body": "Số đếm ngược 9 về 0 cỡ lớn có bóng, chuyển đỏ nhấp nháy khi còn ba giây, chữ CONTINUE? nhấp nháy, giờ mở cửa 9-23H và mã QR đặt máy có khung đổi màu cùng ngoặc góc vàng; vào cảnh bằng thanh trượt xen kẽ.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Tiệm game arcade, khu vui chơi điện tử, quán net kiêm máy gắp thú, trung tâm thương mại có khu trò chơi và các sự kiện chủ đề retro. Hợp đặt ở mặt tiền hoặc cửa kính, nơi khách đi bộ nhìn từ 3 đến 5 mét và bị hút bởi hình ảnh máy game quen thuộc."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên tiệm ở các chữ cái a0 đến a8 (và bóng b0 đến b8); giá và nhãn gói chơi ở p0 đến p2, l0 đến l2; tên người chơi và điểm ở r0 đến r3; khuyến mãi ở g1, g2, g3 cùng bitmap số trong canvas; số máy ở z1, z2; giờ mở cửa ở c2, c3; đường dẫn QR ở thuộc tính value của thẻ qr."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Press Start 2P (SIL OFL) cho chữ khối ASCII, pixel8 và pixel16 cho tiếng Việt có dấu. Mọi hình tự vẽ bằng canvas: sprite bitmap 11×8, 8×12, vương miện, số 5×7 phóng đến 8 lần, sáu kiểu chuyển cảnh vẽ bằng fill. Hai script, ngân sách 12000 và 9000 bước; kiểm bằng dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Chữ Press Start 2P chỉ có ASCII không dấu nên tên người chơi và tiêu đề lớn viết không dấu; chữ có dấu dùng pixel8 hoặc pixel16. Tên người chơi giữ tối đa 16 ký tự mỗi hàng để không chạm vương miện. Mã QR dựng lúc dịch, đổi đường dẫn thì dịch lại cảnh."
+  }
+ ]
+}

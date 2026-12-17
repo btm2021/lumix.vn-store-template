@@ -1,0 +1,66 @@
+{
+ "slug": "studio-anh-cuoi",
+ "version": "1.0.0",
+ "title": "Studio ảnh cưới kiểu tạp chí",
+ "description": "Sáu cảnh bố cục tạp chí cho studio ảnh cưới gồm bìa, mosaic ảnh, đối lập hai gói chụp, số khách, ảnh polaroid chạy ngang và đặt lịch bằng mã QR.",
+ "industry": "su-kien",
+ "tags": [
+  "anh-cuoi",
+  "studio",
+  "tap-chi",
+  "mosaic",
+  "dat-lich",
+  "qr"
+ ],
+ "about": "Studio ảnh cưới kiểu tạp chí là kịch bản cho bảng LED 192×64 đặt ở mặt tiền hoặc sảnh studio, bỏ lối “chữ giữa, ảnh một bên” quen thuộc để dùng bố cục của trang bìa tạp chí. Sáu cảnh nối nhau thành vòng 30 giây, mỗi cảnh 5 giây, mỗi cảnh một khuôn khác hẳn: tấm kem mang tên studio đè lên ảnh tràn khung, lưới mosaic, màn chia đôi, số khổng lồ cắt mép, ảnh khung kem chạy theo hai lớp và màn chốt đặt lịch.\n\nẢnh thật chụp cô dâu chú rể, nhẫn cưới, hoa cầm tay đã cắt sẵn cho tấm 192×64; chữ tiêu đề dùng font Prata có dấu tiếng Việt, số và nhãn dùng Anton và Be Vietnam Pro. Chuyển cảnh bằng thanh màu trượt ngang, dọc hoặc từng cột chứ không mờ dần, nên nhịp xem nhanh và có điểm nhấn.\n\nĐổi tên studio, hai bảng giá, số khách, số điện thoại và đường dẫn mã QR trong scene.dom là dùng được ngay; muốn đổi ảnh thì thay các file .bin cùng kích thước trong thư mục assets.",
+ "scenes": [
+  {
+   "title": "Bìa tạp chí",
+   "body": "Ảnh cô dâu chú rể bên lâu đài tràn khung và trôi chậm; tấm kem LUMEN trượt từ phải vào, từng chữ nảy lên, dải hồng ẢNH CƯỚI · SỐ 01, cột đen dọc 2027 và băng chữ góc dưới trượt theo.",
+   "ms": 5000
+  },
+  {
+   "title": "Mosaic ảnh",
+   "body": "Tám ô ảnh bay vào so le từ trên xuống và từ dưới lên thành lưới 4×2; sau đó tám mảnh của một bức tranh lễ cưới trượt đè lên ghép thành ảnh toàn khung, tấm kem ALBUM 40 trang trượt vào từ trái.",
+   "ms": 5000
+  },
+  {
+   "title": "Đối lập hai gói chụp",
+   "body": "Hai màn đen kéo lên và xuống để lộ ảnh đen trắng bên trái và ảnh hoàng hôn bên phải trượt ngược chiều; bảng đen NGOẠI CẢNH 6,9 triệu và bảng hồng PHIM TRƯỜNG 4,5 triệu nhô lên, nhãn HOẶC nảy ở giữa.",
+   "ms": 5000
+  },
+  {
+   "title": "Số khổng lồ",
+   "body": "Nền hồng, số 1.500 cỡ khổng lồ đếm từ 0 lên; ảnh cô dâu chú rể vào theo 16 lát ngang có mép chéo và che bớt chữ, thanh đen CẶP ĐÔI ĐÃ CHỤP trượt vào từ phải.",
+   "ms": 5000
+  },
+  {
+   "title": "Parallax khung ảnh",
+   "body": "Tấm kem bên trái mang chữ Từng khoảnh khắc; bên phải nền đen, ảnh nhỏ tối trôi chậm ở lớp sau, ba ảnh khung kem lớn chạy nhanh ở lớp trước, đều chui xuống dưới tấm kem; dải hồng Ảnh thật, không dựng trượt vào đáy.",
+   "ms": 5000
+  },
+  {
+   "title": "Đặt lịch",
+   "body": "Ba từ ĐẶT, LỊCH, HÔM NAY nhảy kín khung và đổi nền hồng, đen, kem; rồi tấm kem trượt vào với số điện thoại, quà tặng, mã QR lộ ra, băng chữ chạy dưới đáy và cánh hoa rơi.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Studio chụp ảnh cưới, phim trường, tiệm áo cưới và nhà tổ chức sự kiện cần một bảng LED 192×64 gây chú ý ở mặt tiền hoặc sảnh chờ. Hợp với nơi khách đứng nhìn 3–5 mét, muốn thấy ảnh đẹp trước, giá và cách đặt lịch sau."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên studio ở năm chữ m0–m4, dải hồng rt, câu chân bìa capt; số 1.500 trong script s3; hai bảng giá lp1, rp1; số điện thoại c1, quà tặng c2; đường dẫn QR ở thuộc tính value của <qr>; băng chữ tkt. Đổi ảnh bằng cách thay file .bin trong assets, giữ nguyên kích thước."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Prata, Anton, Be Vietnam Pro Bold có dấu tiếng Việt. Hiệu ứng tự viết trong script: thanh chuyển cảnh ngang và dọc, mosaic ô bay, lát ảnh chéo, parallax hai lớp, chữ đếm lên. Hạt petals của runtime. Ảnh thật dạng .bin RGB, chuyển cảnh không làm mờ nên giữ tốc độ khung ổn định."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Chữ động như số 1.500 chỉ có sẵn chữ số và dấu chấm. Tên studio nên đủ năm chữ để vừa tấm kem; đổi số chữ thì chỉnh lại vị trí m0–m4. Thời lượng mỗi cảnh là hằng PG ở đầu script; đổi PG thì đổi cả tổng vòng. Ảnh CC BY cần giữ phần ghi nguồn trong CREDITS.md."
+  }
+ ]
+}

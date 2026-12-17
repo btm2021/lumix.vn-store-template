@@ -1,0 +1,316 @@
+<!-- dom 2.0 -->
+<!-- Cửa hàng giày sneaker 192x64, 6 cảnh x 5 s, phong cách Swiss/brutalist: lưới cứng, khối màu đặc, chữ Anton cắt mép, đổi cảnh bằng
+     cột/hàng màu quét qua (tự viết). (1) DROP: bốn chữ SNKR rơi nảy, ảnh giày đè lệch có bóng khối, dải chữ chạy; (2) số 50 khổng lồ
+     tràn khung đếm từ 99, cột trắng trượt vào; (3) lưới 3x2 ảnh giày mở bằng ô màu, khung vàng nhảy theo nhịp kèm giá; (4) lưới size
+     36-43 với ô vàng nhảy và thước đo chạy; (5) hai dải chữ chạy kẹp ảnh và giá đập vào; (6) đếm ngược 3-2-1 toàn màn rồi cắt sang
+     địa chỉ và mã QR. Ảnh thật (assets/*.bin, nguồn ở CREDITS.md). Vòng 30 s: một script đếm nhịp. -->
+<description>
+template: {id: tpl-cua-hang-giay-sneaker, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+@font-face { font-family: "AntonN"; src: url("assets/fonts/Anton-Regular.ttf"); unicode-range: U+0020, U+002E, U+0025, U+0030-0039; }
+@font-face { font-family: "BVPBold"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); }
+@font-face { font-family: "BVPN"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); unicode-range: U+0020, U+002E, U+0030-0039, U+004B; }
+.sz { }
+.cov { }
+.dim { }
+.tcc { }
+.trc { }
+</style>
+<scene size="192x64">
+<div id="qcv" rect="116,0,76,64"><canvas id="cq"></canvas></div>
+<div id="rul" rect="0,55,116,9"><canvas id="cvr"></canvas></div>
+<div id="g0" rect="0,0,192,64">
+<div id="y0" rect="0,0,192,64" style="background: #ffe600"></div>
+<div id="d_l0" rect="0,-8,44,120"><text id="l0" style="font-family: Anton; font-size: 72px; color: #000000">S</text></div>
+<div id="d_l1" rect="33,-8,44,120"><text id="l1" style="font-family: Anton; font-size: 72px; color: #000000">N</text></div>
+<div id="d_l2" rect="68,-8,44,120"><text id="l2" style="font-family: Anton; font-size: 72px; color: #000000">K</text></div>
+<div id="d_l3" rect="103,-8,44,120"><text id="l3" style="font-family: Anton; font-size: 72px; color: #000000">R</text></div>
+<div id="sh1" rect="138,34,58,34" style="background: #000000"></div>
+<div id="k1" rect="134,30,58,34"><img id="im1" src="assets/s-top" width="58" height="34"/></div>
+<div id="rt1" rect="192,14,58,14" style="background: #ff2a1a"></div>
+<div id="d_rtt" rect="198,14,62,13"><text id="rtt" style="font-family: BVPBold; font-size: 10px; color: #ffffff">T6 · 10:00</text></div>
+<div id="top0" rect="0,0,192,13" style="background: #000000"></div>
+<div id="d_tkt0" rect="2,0,188,13"><text id="tkt0" style="font-family: BVPBold; font-size: 10px; color: #ffe600; text-overflow: scroll">DROP 01 // SNKR LAB // MẪU MỚI MỖI THỨ SÁU // HÀNG CHÍNH HÃNG // DROP 01 // </text></div>
+</div>
+<div id="g1" rect="0,0,192,64">
+<div id="b1bg" rect="0,0,192,64" style="background: #000000"></div>
+<div id="d_n50" rect="-16,-36,110,150"><text id="n50" style="font-family: AntonN; font-size: 100px; color: #ff2a1a" max="2">99</text></div>
+<div id="d_pc" rect="82,0,40,60"><text id="pc" style="font-family: Anton; font-size: 28px; color: #ffe600">%</text></div>
+<div id="wb" rect="192,0,74,64" style="background: #ffffff"></div>
+<div id="d_w1" rect="198,-8,84,50"><text id="w1" style="font-family: Anton; font-size: 34px; color: #000000">SALE</text></div>
+<div id="d_w2" rect="198,30,84,13"><text id="w2" style="font-family: BVPBold; font-size: 10px; color: #000000">CUỐI TUẦN</text></div>
+<div id="d_w3" rect="198,41,84,13"><text id="w3" style="font-family: BVPBold; font-size: 10px; color: #d01408">MỌI SNEAKER</text></div>
+<div id="wy" rect="192,53,74,11" style="background: #ffe600"></div>
+<div id="d_w4" rect="198,52,84,13"><text id="w4" style="font-family: BVPBold; font-size: 10px; color: #000000">T6 · T7 · CN</text></div>
+<div id="fl2" rect="0,0,192,64" style="background: #ffffff"></div>
+</div>
+<div id="g2" rect="0,0,192,64">
+<div id="b2bg" rect="0,0,192,64" style="background: #000000"></div>
+<div id="hl" rect="-70,-40,66,34" style="background: #ffe600"></div>
+<div id="m0" rect="1,1,62,30"><img id="mi0" src="assets/m-sl72" width="62" height="30"/></div>
+<div id="m1" rect="65,1,62,30"><img id="mi1" src="assets/m-puma" width="62" height="30"/></div>
+<div id="m2" rect="129,1,62,30"><img id="mi2" src="assets/m-orange" width="62" height="30"/></div>
+<div id="m3" rect="1,33,62,30"><img id="mi3" src="assets/m-samba" width="62" height="30"/></div>
+<div id="m4" rect="65,33,62,30"><img id="mi4" src="assets/m-nike" width="62" height="30"/></div>
+<div id="m5" rect="129,33,62,30"><img id="mi5" src="assets/m-forum" width="62" height="30"/></div>
+<div class="dim" id="dm0" rect="1,1,62,30" style="background: #000000"></div>
+<div class="dim" id="dm1" rect="65,1,62,30" style="background: #000000"></div>
+<div class="dim" id="dm2" rect="129,1,62,30" style="background: #000000"></div>
+<div class="dim" id="dm3" rect="1,33,62,30" style="background: #000000"></div>
+<div class="dim" id="dm4" rect="65,33,62,30" style="background: #000000"></div>
+<div class="dim" id="dm5" rect="129,33,62,30" style="background: #000000"></div>
+<div class="cov" id="cv0" rect="1,1,62,30" style="background: #ffe600"></div>
+<div class="cov" id="cv1" rect="65,1,62,30" style="background: #ff2a1a"></div>
+<div class="cov" id="cv2" rect="129,1,62,30" style="background: #ffffff"></div>
+<div class="cov" id="cv3" rect="1,33,62,30" style="background: #ff2a1a"></div>
+<div class="cov" id="cv4" rect="65,33,62,30" style="background: #ffffff"></div>
+<div class="cov" id="cv5" rect="129,33,62,30" style="background: #ffe600"></div>
+<div id="tg" rect="-50,-20,38,13" style="background: #ffe600"></div>
+<div id="d_tgt" rect="-50,-20,38,13"><text id="tgt" style="font-family: BVPN; font-size: 10px; color: #000000" max="8">990K</text></div>
+<div id="ni" rect="1,1,40,13" style="background: #000000"></div>
+<div id="d_nit" rect="3,1,40,13"><text id="nit" style="font-family: BVPBold; font-size: 10px; color: #ffe600">NEW IN</text></div>
+</div>
+<div id="g3" rect="0,0,192,64">
+<div id="b3bg" rect="0,0,192,55" style="background: #000000"></div>
+<div id="shl" rect="0,0,46,25" style="background: #ffe600"></div>
+<div id="vl1" rect="48,0,1,54" style="background: #2a2a2a"></div>
+<div id="vl2" rect="96,0,1,54" style="background: #2a2a2a"></div>
+<div id="vl3" rect="144,0,1,54" style="background: #2a2a2a"></div>
+<div id="hl3" rect="0,27,192,1" style="background: #2a2a2a"></div>
+<div id="eub" rect="116,55,76,9" style="background: #000000"></div>
+<div id="d_eut" rect="122,52,70,13"><text id="eut" style="font-family: BVPBold; font-size: 10px; color: #ffe600">EU SIZE</text></div>
+<div id="d_z0" rect="0,-3,48,40"><text class="sz" id="z0" style="font-family: Anton; font-size: 24px; color: #ffffff; text-align: center">36</text></div>
+<div id="d_z1" rect="48,-3,48,40"><text class="sz" id="z1" style="font-family: Anton; font-size: 24px; color: #ffffff; text-align: center">37</text></div>
+<div id="d_z2" rect="96,-3,48,40"><text class="sz" id="z2" style="font-family: Anton; font-size: 24px; color: #ffffff; text-align: center">38</text></div>
+<div id="d_z3" rect="144,-3,48,40"><text class="sz" id="z3" style="font-family: Anton; font-size: 24px; color: #ffffff; text-align: center">39</text></div>
+<div id="d_z4" rect="0,24,48,40"><text class="sz" id="z4" style="font-family: Anton; font-size: 24px; color: #ffffff; text-align: center">40</text></div>
+<div id="d_z5" rect="48,24,48,40"><text class="sz" id="z5" style="font-family: Anton; font-size: 24px; color: #ffffff; text-align: center">41</text></div>
+<div id="d_z6" rect="96,24,48,40"><text class="sz" id="z6" style="font-family: Anton; font-size: 24px; color: #ffffff; text-align: center">42</text></div>
+<div id="d_z7" rect="144,24,48,40"><text class="sz" id="z7" style="font-family: Anton; font-size: 24px; color: #ffffff; text-align: center">43</text></div>
+</div>
+<div id="g4" rect="0,0,192,64">
+<div id="y4" rect="0,0,192,64" style="background: #ffe600"></div>
+<div id="k4" rect="-90,13,88,38"><img id="im4" src="assets/s-samba" width="88" height="38"/></div>
+<div id="d_p0" rect="94,13,60,13"><text id="p0" style="font-family: BVPBold; font-size: 10px; color: #000000">CHỈ CÒN</text></div>
+<div id="d_p1" rect="140,13,52,13"><text id="p1" style="font-family: BVPBold; font-size: 10px; color: #000000">1.990K</text></div>
+<div id="stk" rect="140,18,38,2" style="background: #ff2a1a"></div>
+<div id="d_p2" rect="200,14,110,50"><text id="p2" style="font-family: Anton; font-size: 28px; color: #e0140a">1.290K</text></div>
+<div id="tb0" rect="0,0,192,13" style="background: #000000"></div>
+<div id="d_tkt4" rect="2,0,188,13"><text id="tkt4" style="font-family: BVPBold; font-size: 10px; color: #ffffff; text-overflow: scroll">FREESHIP TOÀN QUỐC // ĐỔI SIZE 7 NGÀY // TRẢ GÓP 0% // FREESHIP TOÀN QUỐC // </text></div>
+<div id="tb1" rect="0,51,192,13" style="background: #ff2a1a"></div>
+<div id="d_tkt5" rect="2,51,188,13"><text id="tkt5" style="font-family: BVPBold; font-size: 10px; color: #ffffff; text-overflow: scroll">MUA 2 GIẢM THÊM 10% // TẶNG VỚ + VỆ SINH GIÀY // BẢO HÀNH ĐẾ 6 THÁNG // MUA 2 GIẢM THÊM 10% // </text></div>
+</div>
+<div id="g5" rect="0,0,192,64">
+<div id="f_bg" rect="0,0,116,64" style="background: #000000"></div>
+<div id="ma" rect="127,5,54,54"><qr id="qr" value="HTTPS://LUMIX.VN" style="color: #000000; background: #ffffff"/></div>
+<div id="qcov" rect="116,0,76,64" style="background: #000000"></div>
+<div id="d_f1" rect="6,-2,140,40"><text id="f1" style="font-family: Anton; font-size: 26px; color: #ffffff">SNKR LAB</text></div>
+<div id="d_f2" rect="6,30,140,13"><text id="f2" style="font-family: BVPBold; font-size: 10px; color: #ffe600">88 Lê Văn Sỹ, Q.3</text></div>
+<div id="d_f3" rect="6,41,140,13"><text id="f3" style="font-family: BVPBold; font-size: 10px; color: #ffffff">10:00 - 22:00</text></div>
+<div id="d_f4" rect="6,52,140,13"><text id="f4" style="font-family: BVPBold; font-size: 10px; color: #ff2a1a">Quét mã nhận quà</text></div>
+<div id="c5" rect="0,0,192,64" style="background: #000000"></div>
+<div id="d_cd3" rect="72,-37,70,150"><text id="cd3" style="font-family: Anton; font-size: 100px; color: #ffe600">3</text></div>
+<div id="d_cd2" rect="72,-37,70,150"><text id="cd2" style="font-family: Anton; font-size: 100px; color: #ffffff">2</text></div>
+<div id="d_cd1" rect="72,-37,70,150"><text id="cd1" style="font-family: Anton; font-size: 100px; color: #000000">1</text></div>
+<div id="d_ck0" rect="4,2,90,13"><text id="ck0" style="font-family: BVPBold; font-size: 10px; color: #ffffff">KHAI TRƯƠNG</text></div>
+<div id="d_ck1" rect="4,50,90,13"><text id="ck1" style="font-family: BVPBold; font-size: 10px; color: #ffffff">SNKR LAB</text></div>
+</div>
+<div class="tcc" id="tc0" rect="0,-70,48,64" style="background: #000000"></div>
+<div class="tcc" id="tc1" rect="48,-70,48,64" style="background: #000000"></div>
+<div class="tcc" id="tc2" rect="96,-70,48,64" style="background: #000000"></div>
+<div class="tcc" id="tc3" rect="144,-70,48,64" style="background: #000000"></div>
+<div class="trc" id="tr0" rect="-200,0,192,16" style="background: #000000"></div>
+<div class="trc" id="tr1" rect="-200,16,192,16" style="background: #000000"></div>
+<div class="trc" id="tr2" rect="-200,32,192,16" style="background: #000000"></div>
+<div class="trc" id="tr3" rect="-200,48,192,16" style="background: #000000"></div>
+<script for="cvr" budget="4000">
+let tt = 0;
+function update(dt: time) { tt = (tt + int(dt)) % 40000; }
+function draw() {
+  clear(#101010);
+  let base = (tt / 25) % 20;
+  let k = tt / 500;
+  for (i in 0..29) {
+    let x = i * 4 - base;
+    if (x >= 0) { fill(x, (i % 5) == 0 ? 6 : 7, 1, (i % 5) == 0 ? 3 : 2, #ffe600); }
+  }
+  for (j in 0..6) {
+    text(j * 20 - base + 3, 1, pad(36 + (j + k) % 9, 2), #ffffff);
+  }
+}
+</script>
+<script for="cq" budget="3000">
+import { qr_tick, qr_frame, qr_chase } from "lumix/qr";
+function update(dt: time) { qr_tick(dt); }
+function draw() {
+  clear(#ffffff);
+  fill(0, 0, 4, 64, #ff2a1a);
+  qr_frame(11, 5, 54, 1, #000000, #ffffff);
+  qr_chase(11, 5, 54, 1, 4, #ff2a1a);
+}
+</script>
+</scene>
+<script budget="8000">
+const PG = 5000;
+const LOOP = 30000;
+const CUT = 300;
+let tt = 0;
+let page = 0;
+let ph = 0;
+let seg0 = 9;
+let TPAL: color[4] = [#ff2a1a, #000000, #ffffff, #ffe600];
+function ob(ms: int, d: int): int {
+  let t = clamp(ms * 1000 / d, 0, 1000);
+  let u = 1000 - t;
+  let a = u * u / 1000;
+  let b = a * u / 1000;
+  return 1000 - 2702 * b / 1000 + 1702 * a / 1000;
+}
+function oc(ms: int, d: int): int {
+  let t = clamp(ms * 1000 / d, 0, 1000);
+  let u = 1000 - t;
+  return 1000 - u * u / 1000 * u / 1000;
+}
+function s1() {
+  for (i in 0..4) { }
+  let c = (ph / 500) % 4;
+  #l0.y = -8 - (1000 - ob(ph - 100, 600)) * 90 / 1000;
+  #l1.y = -8 - (1000 - ob(ph - 220, 600)) * 90 / 1000;
+  #l2.y = -8 - (1000 - ob(ph - 340, 600)) * 90 / 1000;
+  #l3.y = -8 - (1000 - ob(ph - 460, 600)) * 90 / 1000;
+  #l0.color = c == 0 ? #d41a0a : #000000;
+  #l1.color = c == 1 ? #d41a0a : #000000;
+  #l2.color = c == 2 ? #d41a0a : #000000;
+  #l3.color = c == 3 ? #d41a0a : #000000;
+  im1.x = 192 - 58 * ob(ph - 700, 500) / 1000;
+  rt1.x = 192 - 58 * oc(ph - 1300, 350) / 1000;
+  #rtt.x = rt1.x + 4;
+  sh1.x = 196 - 58 * ob(ph - 800, 500) / 1000;
+}
+function s2() {
+  let n = ph < 900 ? 99 - ph * 49 / 900 : 50;
+  #n50.text = pad(n, 2);
+  let sk = (ph > 900 && ph < 1300) ? ((ph / 40) % 3 - 1) * 3 : 0;
+  #n50.x = -16 + sk;
+  #pc.alpha = ph > 900 ? 255 : 0;
+  let wx = 192 - 74 * oc(ph - 1000, 400) / 1000;
+  wb.x = wx;
+  wy.x = wx;
+  #w1.x = wx + 6;
+  #w1.y = -8 - (1000 - ob(ph - 1300, 400)) * 50 / 1000;
+  #w2.x = wx + 6 + (1000 - oc(ph - 1500, 300)) * 80 / 1000;
+  #w3.x = wx + 6 + (1000 - oc(ph - 1700, 300)) * 80 / 1000;
+  #w4.x = wx + 6;
+  fl2.alpha = ph < 900 ? 0 : max(0, 255 - (ph - 900) * 255 / 200);
+}
+function s3() {
+  for (e, i in all(".cov")) {
+    let st = 200 + i * 150;
+    e.x = 1 + 64 * (i % 3) + clamp((ph - st) * 62 / 150, 0, 62);
+    e.alpha = (ph - st) > 160 ? 0 : 255;
+  }
+  let on = ph >= 1300;
+  let seg = on ? (ph - 1300) / 1200 : 0;
+  let hc = 1;
+  if (seg == 1) { hc = 4; }
+  if (seg >= 2) { hc = 2; }
+  hl.x = on ? 1 + 64 * (hc % 3) - 2 : -70;
+  hl.y = 1 + 32 * (hc / 3) - 2;
+  tg.x = on ? 2 + 64 * (hc % 3) : -50;
+  tg.y = 1 + 32 * (hc / 3) + 17;
+  #tgt.x = tg.x + 2;
+  #tgt.y = tg.y;
+  let da = clamp((ph - 1300) * 170 / 200, 0, 170);
+  for (e, i in all(".dim")) { e.alpha = i != hc ? da : 0; }
+  if (seg != seg0) {
+    seg0 = seg;
+    if (seg == 0) { #tgt.text = "990K"; }
+    if (seg == 1) { #tgt.text = "1.290K"; }
+    if (seg >= 2) { #tgt.text = "1.590K"; }
+  }
+  #nit.alpha = ph > 1100 ? 255 : 0;
+  ni.alpha = ph > 1100 ? 255 : 0;
+}
+function s4() {
+  let on = ph >= 250;
+  let hi = on ? ((ph - 250) / 450) % 8 : 0;
+  shl.x = on ? (hi % 4) * 48 + 1 : -60;
+  shl.y = (hi / 4) * 27 + 1;
+  for (e, i in all(".sz")) {
+    e.alpha = clamp((ph - i * 50) * 255 / 150, 0, 255);
+    e.color = (on && i == hi) ? #000000 : #ffffff;
+  }
+}
+function s5() {
+  im4.x = -90 + 90 * oc(ph - 200, 500) / 1000;
+  let sk = (ph > 1000 && ph < 1300) ? ((ph / 40) % 3 - 1) * 2 : 0;
+  #p2.x = 200 - 104 * ob(ph - 500, 450) / 1000 + sk;
+  #p2.color = (ph > 1500 && ((ph / 400) % 2) == 0) ? #000000 : #e0140a;
+  stk.alpha = ph > 1500 ? 255 : 0;
+}
+function s6() {
+  let fo = ph >= 2400;
+  c5.x = fo ? -300 : 0;
+  let step = min(2, ph / 800);
+  let lp = ph % 800;
+  c5.color = step == 0 ? #000000 : (step == 1 ? #ff2a1a : #ffe600);
+  let ink = step == 2 ? #000000 : #ffffff;
+  #ck0.color = ink;
+  #ck1.color = ink;
+  #cd3.alpha = (!fo && step == 0) ? 255 : 0;
+  #cd2.alpha = (!fo && step == 1) ? 255 : 0;
+  #cd1.alpha = (!fo && step == 2) ? 255 : 0;
+  #ck0.alpha = fo ? 0 : 255;
+  #ck1.alpha = fo ? 0 : 255;
+  let dy = -37 - (1000 - ob(lp, 260)) * 80 / 1000;
+  #cd3.y = dy;
+  #cd2.y = dy;
+  #cd1.y = dy;
+  if (fo) {
+    let q = ph - 2400;
+    #f1.x = 6 - (1000 - oc(q - 100, 350)) * 130 / 1000;
+    #f2.x = 6 - (1000 - oc(q - 250, 350)) * 130 / 1000;
+    #f3.x = 6 - (1000 - oc(q - 400, 350)) * 130 / 1000;
+    #f4.x = 6 - (1000 - oc(q - 550, 350)) * 130 / 1000;
+    qcov.x = 116 + 80 * oc(q - 150, 450) / 1000;
+  }
+}
+function trans() {
+  let tp = tt % PG;
+  let k = tt / PG;
+  let cm = (k % 2) == 1;
+  for (e, i in all(".tcc")) {
+    let pp = clamp((tp - i * 45) * 1000 / 150, 0, 1000) + clamp((tp - CUT - i * 45) * 1000 / 150, 0, 1000);
+    e.y = cm ? (64 * pp / 1000 - 64) : -80;
+    e.color = TPAL[(i + k) % 4];
+  }
+  for (e, i in all(".trc")) {
+    let pp = clamp((tp - i * 45) * 1000 / 150, 0, 1000) + clamp((tp - CUT - i * 45) * 1000 / 150, 0, 1000);
+    e.x = cm ? -200 : (192 * pp / 1000 - 192);
+    e.color = TPAL[(i + k) % 4];
+  }
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % LOOP;
+  let ct = (tt + LOOP - CUT) % LOOP;
+  page = ct / PG;
+  ph = ct % PG;
+  g0.visible = page == 0;
+  g1.visible = page == 1;
+  g2.visible = page == 2;
+  g3.visible = page == 3;
+  g4.visible = page == 4;
+  g5.visible = page == 5;
+  if (page == 0) { s1(); }
+  if (page == 1) { s2(); }
+  if (page == 2) { s3(); }
+  if (page == 3) { s4(); }
+  if (page == 4) { s5(); }
+  if (page == 5) { s6(); }
+  trans();
+}
+</script>

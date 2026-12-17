@@ -218,6 +218,126 @@
    }
   },
   {
+   "slug": "cua-hang-do-choi",
+   "version": "1.0.0",
+   "tag": "cua-hang-do-choi@1.0.0",
+   "title": "Cửa hàng đồ chơi Bé Vui",
+   "description": "Sáu cảnh 8-bit vui nhộn cho cửa hàng đồ chơi gồm gạch xếp chữ TOY, túi đồ có giá, đánh boss giảm giá, bậc thang theo tuổi, rương quà và mã QR.",
+   "industry": "ban-le",
+   "tags": [
+    "do-choi",
+    "tre-em",
+    "8-bit",
+    "pixel",
+    "giam-gia",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/cua-hang-do-choi",
+   "files": {
+    "scene-1.png": {
+     "sha256": "bd09512b0729f7a190a4c959e99dfa91354bd5ca1f522bfafc8aaae7eca4dc8d",
+     "bytes": 5142
+    },
+    "scene-2.png": {
+     "sha256": "09ba98e722d8bdad7c4f1a2eebf40a219386960f8cd11546d163ed7d2907b185",
+     "bytes": 5234
+    },
+    "scene-3.png": {
+     "sha256": "13d8c5c916d871a303c844e7b462d9b96ad313fe4f42dc66dc4c97ba07119d5e",
+     "bytes": 3593
+    },
+    "scene-4.png": {
+     "sha256": "8e32fcb30a9b99c29f7221aa7239feab397640cd69a345f6cd7d504e5290e66d",
+     "bytes": 3757
+    },
+    "scene-5.png": {
+     "sha256": "61bc1715ae07e8bf4862fb4999aaee631c194032476b009a95bbe4af067b0211",
+     "bytes": 4463
+    },
+    "scene-6.png": {
+     "sha256": "73f320046b92fc509de47a09c61bd10d559cced0fc3dbcd3728e248541b414f8",
+     "bytes": 4603
+    },
+    "scene.dom": {
+     "sha256": "3bfdd0b75c1364412ba4902d5e2b14578103da53133e8f5dba362aade43d5191",
+     "bytes": 20061
+    },
+    "scene.dpv": {
+     "sha256": "0b858f81df560f44edd4a2a411f5bb49e0e105104602c80dd3d59280852626cf",
+     "bytes": 13400
+    },
+    "scene.pdp": {
+     "sha256": "6ec110cb9b1faa635f278560d824566c3fb85ffdf3016cce776b1345959832cc",
+     "bytes": 28160
+    }
+   }
+  },
+  {
+   "slug": "cua-hang-giay-sneaker",
+   "version": "1.0.0",
+   "tag": "cua-hang-giay-sneaker@1.0.0",
+   "title": "Cửa hàng giày sneaker",
+   "description": "Sáu cảnh poster kiểu Swiss cho cửa hàng giày sneaker gồm chữ khổng lồ, lưới ảnh, bảng size, giá đập vào và mã QR khai trương.",
+   "industry": "thoi-trang",
+   "tags": [
+    "sneaker",
+    "giay",
+    "poster",
+    "khai-truong",
+    "sale",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/cua-hang-giay-sneaker",
+   "files": {
+    "scene-1.png": {
+     "sha256": "f76def586d7e4cc372fff48137d80a1df71d4951d01e238ccf62b5511236f41b",
+     "bytes": 33955
+    },
+    "scene-2.png": {
+     "sha256": "f6a451c2f4a7d4bb16bac1b286bef0c111433e78899fd4aeeafdbba418c171f7",
+     "bytes": 19622
+    },
+    "scene-3.png": {
+     "sha256": "b5fbafa503a7c2873ca7f7c37a8b5019693597245f63bf5a187230388887154f",
+     "bytes": 91075
+    },
+    "scene-4.png": {
+     "sha256": "50f71497b193d175ee4eba04aeb91239ad774f03d325744bc21f72977aea5d62",
+     "bytes": 14916
+    },
+    "scene-5.png": {
+     "sha256": "5678418deb3b5b332429218937cc208b72d83472371c2ee4f29ec91c1d05a8f1",
+     "bytes": 36830
+    },
+    "scene-6.png": {
+     "sha256": "d71ebbc03dd8fb68b116ade4ae320d1dbdb3188c832f40d241b75c4b65ef316e",
+     "bytes": 16558
+    },
+    "scene.dom": {
+     "sha256": "810b2e851c23a48953cf676f74acf587d882a8794d0655e8391f11f31952a58b",
+     "bytes": 17297
+    },
+    "scene.dpv": {
+     "sha256": "88758cdec2445c1f69ab0458d0d255868a9f5ba76689d6ae2cb861241dded3eb",
+     "bytes": 7632
+    },
+    "scene.pdp": {
+     "sha256": "8dc9fd4f38316c74b0ae92624f8cad343e2524d89f1e1f15f3d151f666ba6338",
+     "bytes": 259280
+    }
+   }
+  },
+  {
    "slug": "dem-nguoc-tet",
    "version": "1.0.1",
    "tag": "dem-nguoc-tet@1.0.1",
@@ -316,6 +436,66 @@
     "scene.pdp": {
      "sha256": "6f124d5b3d24948185709becb444644f63f8fbfd1ba6383b436d8f026bcb1949",
      "bytes": 8848
+    }
+   }
+  },
+  {
+   "slug": "giai-chay-marathon",
+   "version": "1.0.0",
+   "tag": "giai-chay-marathon@1.0.0",
+   "title": "Giải chạy marathon",
+   "description": "Bộ sáu cảnh cho giải chạy gồm ba từ khổng lồ dồn nhịp, ba cột cự ly, đếm ngược ngày, biểu đồ cung đường, mosaic ảnh và mã QR đăng ký.",
+   "industry": "su-kien",
+   "tags": [
+    "marathon",
+    "chay-bo",
+    "su-kien",
+    "the-thao",
+    "dem-nguoc",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/giai-chay-marathon",
+   "files": {
+    "scene-1.png": {
+     "sha256": "2c3a10d6d906ed6fda19368af525525c34f151dcf9ead812477d6586499d37a9",
+     "bytes": 83471
+    },
+    "scene-2.png": {
+     "sha256": "f2df890b5041686272f30564937875319d8c0561c1fa56172e72c888fd509023",
+     "bytes": 28301
+    },
+    "scene-3.png": {
+     "sha256": "9f7aad9cdba8c59d8e2e5009e905a093256fc10567285c7ac5750c6fa20760d9",
+     "bytes": 17516
+    },
+    "scene-4.png": {
+     "sha256": "e5f7337e50e3c6d55bfa1854728b804f79808127eac5b5f5d1f66843ddb766df",
+     "bytes": 10714
+    },
+    "scene-5.png": {
+     "sha256": "bc9c455078122fa516f1f2868a9eee9474fac216755600c8a04b614460378f62",
+     "bytes": 95537
+    },
+    "scene-6.png": {
+     "sha256": "223a3020d00dc1af9e898e11b16c6a76071af5ab0f6f320a653d597984599ad0",
+     "bytes": 19100
+    },
+    "scene.dom": {
+     "sha256": "88790746da0295f0dfd595812bec29df33bc47eb07966b9cfe4f3e9cec421efc",
+     "bytes": 13943
+    },
+    "scene.dpv": {
+     "sha256": "3b824b05ec9252039103dfdd2ad627d926f560688946a4e35c4726eff6d9400b",
+     "bytes": 7396
+    },
+    "scene.pdp": {
+     "sha256": "3c93d84c29e3b5c344192b65f8ae63a7726887fb53f36e6a4ba77a58e95b3455",
+     "bytes": 180384
     }
    }
   },
@@ -572,6 +752,67 @@
    }
   },
   {
+   "slug": "nha-hang-sushi",
+   "version": "1.0.0",
+   "tag": "nha-hang-sushi@1.0.0",
+   "title": "Nhà hàng sushi kiểu poster",
+   "description": "Sáu cảnh poster chuyển động cho nhà hàng sushi gồm chữ khổng lồ, ba cột menu, băng chuyền kaiten, giảm 50% giờ vàng, lát ảnh cá hồi và đặt bàn bằng mã QR.",
+   "industry": "nha-hang",
+   "tags": [
+    "sushi",
+    "nhat-ban",
+    "kaiten",
+    "omakase",
+    "khuyen-mai",
+    "dat-ban",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/nha-hang-sushi",
+   "files": {
+    "scene-1.png": {
+     "sha256": "a2a9bddba0ba536f6b6b55d0d370078d8719c5b20d7ff11af52c454e3e18ba25",
+     "bytes": 57597
+    },
+    "scene-2.png": {
+     "sha256": "765611ca292734332319f41ba21537aed95cf2e60781f3424340677a502a84e1",
+     "bytes": 69940
+    },
+    "scene-3.png": {
+     "sha256": "33dae21a63c42382a373b5dc362874a1e36afd8ad8342d346e633353550d3d62",
+     "bytes": 44395
+    },
+    "scene-4.png": {
+     "sha256": "d5afb7191cdacde92e94c36ffa388849e2b42cc6c32ccd0869e236fdfca00a6e",
+     "bytes": 34999
+    },
+    "scene-5.png": {
+     "sha256": "499c244320bb05974820eb3f28e988483eedf49767da4d4d5969a26fb4936ba7",
+     "bytes": 60491
+    },
+    "scene-6.png": {
+     "sha256": "8dd1c5771a3b1cd0a8ebd43d875c907d2f70e844cd5cfafd9ce35e316aa2b73f",
+     "bytes": 16112
+    },
+    "scene.dom": {
+     "sha256": "46c83c202285bf5837d15af3614c37c0c221ad6270c0fa9e2ef2c42e73721894",
+     "bytes": 14862
+    },
+    "scene.dpv": {
+     "sha256": "bcb992df85dbdf18f77bdb9dec3860b757d6b7a2d46c343ff99cae86ef75fb51",
+     "bytes": 6868
+    },
+    "scene.pdp": {
+     "sha256": "560a2083e1f7368a58bb793ef66c5acd77ee4b163225e703556d1ed94f6f3a24",
+     "bytes": 243264
+    }
+   }
+  },
+  {
    "slug": "nha-thuoc",
    "version": "1.0.0",
    "tag": "nha-thuoc@1.0.0",
@@ -694,6 +935,127 @@
    }
   },
   {
+   "slug": "phong-tap-boxing",
+   "version": "1.0.0",
+   "tag": "phong-tap-boxing@1.0.0",
+   "title": "Phòng tập boxing",
+   "description": "Sáu cảnh poster Swiss cho phòng tập boxing gồm chữ KO khổng lồ, bảng giờ lớp, bốn cột số liệu, giá chia chéo, tập thử miễn phí và mã QR.",
+   "industry": "khac",
+   "tags": [
+    "boxing",
+    "vo-thuat",
+    "poster",
+    "phong-tap",
+    "gia-goi",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/phong-tap-boxing",
+   "files": {
+    "scene-1.png": {
+     "sha256": "59b867bc25247f15b97f60e05f34347987c69192a0ebfe4c2e4d100ae7c10a8d",
+     "bytes": 22952
+    },
+    "scene-2.png": {
+     "sha256": "76e3dc1189a8f92feee187aa3fd95e0f2561e52186e565c7e6ddb7a822367109",
+     "bytes": 20271
+    },
+    "scene-3.png": {
+     "sha256": "481870378c4d16d036bffa17a46130c8353c65e1fbaf1357638e0c35d7aacbba",
+     "bytes": 28517
+    },
+    "scene-4.png": {
+     "sha256": "b24d32339e956de31247a3b9052b81c585c9b3eac6adae25e03c5e8231a86e60",
+     "bytes": 18425
+    },
+    "scene-5.png": {
+     "sha256": "9d853286efa813fa959df0f041920c8cec7b02fada271e9395b43d45afbdeb0f",
+     "bytes": 13526
+    },
+    "scene-6.png": {
+     "sha256": "d6c538ee8cb5db623241fead775764970794dbffb9d45500f48443fb8b4020fc",
+     "bytes": 16862
+    },
+    "scene.dom": {
+     "sha256": "6cfd439793ef894c4e3a689a22c81a48724d675a3ac1364658d1199fc71f3910",
+     "bytes": 19668
+    },
+    "scene.dpv": {
+     "sha256": "1a0e7bbdffee3fc014904f405391e0e28d04784d5e51e9fcd940a4647e2506fc",
+     "bytes": 9472
+    },
+    "scene.pdp": {
+     "sha256": "0c016543c654d215ed5e1d9033d5114b70df9d25b95e8e55a9b23084705db69b",
+     "bytes": 180832
+    }
+   }
+  },
+  {
+   "slug": "quan-bar-dem",
+   "version": "1.0.0",
+   "tag": "quan-bar-dem@1.0.0",
+   "title": "Quán bar đêm chữ dồn nhịp",
+   "description": "Sáu cảnh kinetic typography cho quán bar đêm: chữ dồn nhịp, giờ vàng khổng lồ, menu bậc thang, ảnh mosaic và mã QR đặt bàn.",
+   "industry": "nha-hang",
+   "tags": [
+    "bar",
+    "cocktail",
+    "happy-hour",
+    "nhac-song",
+    "chu-dong",
+    "ban-dem",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/quan-bar-dem",
+   "files": {
+    "scene-1.png": {
+     "sha256": "64d94cb527d862f4bcaba646c01f22e9fb7fe0bd95d8b375bb4a850c69aed85b",
+     "bytes": 16524
+    },
+    "scene-2.png": {
+     "sha256": "3d9a4dee21c49c323f9a8f7a0e73cfc6d7f0a126036a63615d0caa9855267ae0",
+     "bytes": 21056
+    },
+    "scene-3.png": {
+     "sha256": "8d66176a5979a4faeb1519d64cec227d7f3e69e08ccd0bec02a8262162745121",
+     "bytes": 15748
+    },
+    "scene-4.png": {
+     "sha256": "369d951a4ad99380a4c91dcef6e93570f732b89f4b57ac1f97a795ed78fedcfa",
+     "bytes": 43268
+    },
+    "scene-5.png": {
+     "sha256": "14e00b791b56ea0eeee7a73bbadc364c6817a4c5747152a131e63f3360819c32",
+     "bytes": 41499
+    },
+    "scene-6.png": {
+     "sha256": "b113b05ba03aaf6323ad33f0192c68edd04ff47ef66f4a65f469f0055e66329e",
+     "bytes": 14100
+    },
+    "scene.dom": {
+     "sha256": "8c3fda1922dadeacbed0b317e1fc4f84280a0c7c2c54da25cf9b0706d9e2b9e0",
+     "bytes": 13086
+    },
+    "scene.dpv": {
+     "sha256": "178b8ccf0fb68d95f4d58f51ed550363e7f9b74c893aee7f6ffceccc202f69f4",
+     "bytes": 15940
+    },
+    "scene.pdp": {
+     "sha256": "91479b5cc0804689e29d250ebf34c2f15b449937e79f425e2b52204dba0da4e0",
+     "bytes": 208192
+    }
+   }
+  },
+  {
    "slug": "quan-ca-phe-tron-goi",
    "version": "2.0.0",
    "tag": "quan-ca-phe-tron-goi@2.0.0",
@@ -748,6 +1110,67 @@
     "scene.pdp": {
      "sha256": "76f42eca871e3cf0cc1634728ee952ec468341b1599351b82c42a0bb0d1b29ac",
      "bytes": 37280
+    }
+   }
+  },
+  {
+   "slug": "radio-am-nhac-live",
+   "version": "1.0.0",
+   "tag": "radio-am-nhac-live@1.0.0",
+   "title": "Radio âm nhạc live chữ chuyển động",
+   "description": "Sáu cảnh kinetic typography cho đài radio và sân khấu nhạc sống: dò sóng 99.9 FM, lịch phát sóng, đếm ngược ON AIR và mã QR.",
+   "industry": "su-kien",
+   "tags": [
+    "radio",
+    "fm",
+    "nhac-song",
+    "am-nhac",
+    "dj",
+    "chu-dong",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/radio-am-nhac-live",
+   "files": {
+    "scene-1.png": {
+     "sha256": "30914bafa34d7bf8ce4abfc5be929836c93395c9738eeed1b34a85f944c3cad3",
+     "bytes": 12778
+    },
+    "scene-2.png": {
+     "sha256": "82c9bbbc0387e7dddc3a5e7217df4e591c0ea071c049f1549334cc5040eaf7e3",
+     "bytes": 15785
+    },
+    "scene-3.png": {
+     "sha256": "81e2b2aa78becd1d1521ea8d149a5e183597456dd49953a4885efe80eec372b9",
+     "bytes": 91211
+    },
+    "scene-4.png": {
+     "sha256": "8fd8aba25e7bb558286951b80d7ca6a470c8bb3bed30852bb924636636cbfed8",
+     "bytes": 14409
+    },
+    "scene-5.png": {
+     "sha256": "85a6969d31eeb1c457428630b4f2b351563172dc41d07f8631def425e6963ee5",
+     "bytes": 79589
+    },
+    "scene-6.png": {
+     "sha256": "2d542c85bfc180d2efcc39b55fa4819f929a6c6fd8c3aa1470ced98d406fe2f7",
+     "bytes": 10779
+    },
+    "scene.dom": {
+     "sha256": "4768a9cfe0f92d9e634c225d2f60e6717d3ca6af1d0f2673b27eb1888da46e85",
+     "bytes": 12454
+    },
+    "scene.dpv": {
+     "sha256": "a11b5ce0911739081479e388e50c1d595f8aeafa947ef56817da1726e2c24f60",
+     "bytes": 5784
+    },
+    "scene.pdp": {
+     "sha256": "3bca877024d734610914d0af1e71e6312b991c28b3d540b146caf920130b3170",
+     "bytes": 221600
     }
    }
   },
@@ -809,6 +1232,66 @@
     "scene.pdp": {
      "sha256": "0e9d6097a8d356314ffcc401bbda08ae0489a8be807995cb8d4ca2f3f3df2bff",
      "bytes": 163152
+    }
+   }
+  },
+  {
+   "slug": "san-giao-dich-vang",
+   "version": "1.0.0",
+   "tag": "san-giao-dich-vang@1.0.0",
+   "title": "Sàn giao dịch vàng",
+   "description": "Bộ sáu cảnh cho sàn vàng gồm giá khổng lồ cắt mép, bảng giá so le, biểu đồ nến, đồng hồ tâm lý, đếm ngược khớp lệnh và mã QR.",
+   "industry": "tai-chinh",
+   "tags": [
+    "vang",
+    "gia-vang",
+    "bieu-do",
+    "ticker",
+    "dem-nguoc",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/san-giao-dich-vang",
+   "files": {
+    "scene-1.png": {
+     "sha256": "0ddfb069bd23da8c0414c4815e17d561ca7a53798b087f3e3a5d653149a3a373",
+     "bytes": 55557
+    },
+    "scene-2.png": {
+     "sha256": "13acf5d01f681b8a9555eef48b1ab00780d4b42183602dd1bf661d506d8623fe",
+     "bytes": 26738
+    },
+    "scene-3.png": {
+     "sha256": "2905db5873fc8f9b4d66bf7060f03be018224e68ae70bf50652ab7cd4f071d4b",
+     "bytes": 10775
+    },
+    "scene-4.png": {
+     "sha256": "c171721f6d1c32b9ecc88ad73e24b72a338836d7664b1b947fd71a61c45d705e",
+     "bytes": 12754
+    },
+    "scene-5.png": {
+     "sha256": "e8ba81bcee1072a75d74c2dd26c7b176ccce30629501fa7cd611d7d8425d44d9",
+     "bytes": 10477
+    },
+    "scene-6.png": {
+     "sha256": "b6b1cbdc560013a478f2f8e78e1f56b971388900a38f61c40d56da7fd4004b36",
+     "bytes": 37404
+    },
+    "scene.dom": {
+     "sha256": "a55a9f50c0aefcaf9e8e536714482b5a609511fdda8574a199f9452613cd5f0c",
+     "bytes": 19225
+    },
+    "scene.dpv": {
+     "sha256": "e99071f4d75abcbbff4b609d5e6d8e4d1e1b8705b6d95ca1eee9ff908f8796a2",
+     "bytes": 9880
+    },
+    "scene.pdp": {
+     "sha256": "9c133cad78688896cf9c30aad1f54f3fcecc68b258a560f924ce74337f0fd343",
+     "bytes": 164784
     }
    }
   },
@@ -986,6 +1469,66 @@
    }
   },
   {
+   "slug": "studio-anh-cuoi",
+   "version": "1.0.0",
+   "tag": "studio-anh-cuoi@1.0.0",
+   "title": "Studio ảnh cưới kiểu tạp chí",
+   "description": "Sáu cảnh bố cục tạp chí cho studio ảnh cưới gồm bìa, mosaic ảnh, đối lập hai gói chụp, số khách, ảnh polaroid chạy ngang và đặt lịch bằng mã QR.",
+   "industry": "su-kien",
+   "tags": [
+    "anh-cuoi",
+    "studio",
+    "tap-chi",
+    "mosaic",
+    "dat-lich",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/studio-anh-cuoi",
+   "files": {
+    "scene-1.png": {
+     "sha256": "88a6c037ef35b5b64d68bf6d1bb917262dc31a4db98fce8d13e02b920a8a4f63",
+     "bytes": 61717
+    },
+    "scene-2.png": {
+     "sha256": "5a748403fa8778f59552b144c79eaf4ce27b19733a29fd58f3855a6cf123f221",
+     "bytes": 64168
+    },
+    "scene-3.png": {
+     "sha256": "e57aa26fc3708bfca7cb3c91b4348bb6df375b5d276d4768697f5c2ae8997c37",
+     "bytes": 53557
+    },
+    "scene-4.png": {
+     "sha256": "a2b7eb23ac252293431800eb5b621abc1db5f6d4c27caea7d1e3b79b8c9750b1",
+     "bytes": 69909
+    },
+    "scene-5.png": {
+     "sha256": "d136266babae9325001fc3a0468a34fec209615ee655655fffa2a98674a71e88",
+     "bytes": 55210
+    },
+    "scene-6.png": {
+     "sha256": "9784b6f4179a31a0a4c43be44f1dd2615b9d43353c7f5261f095447316d7681d",
+     "bytes": 20624
+    },
+    "scene.dom": {
+     "sha256": "2e93acdaff098a8d3d434e539536f7c01185968722a08a0182a6c8485e6726bd",
+     "bytes": 17698
+    },
+    "scene.dpv": {
+     "sha256": "bc6655f3a7dbf9d615e663d7264bf524a6421be6cd3e91d11ddeff6cd3813dae",
+     "bytes": 7888
+    },
+    "scene.pdp": {
+     "sha256": "190eae2df324c89cbfd9f5c10ae96e11ddccfbe2b236b393dd53db6773d631b8",
+     "bytes": 318992
+    }
+   }
+  },
+  {
    "slug": "thong-bao-chay-chu",
    "version": "1.0.1",
    "tag": "thong-bao-chay-chu@1.0.1",
@@ -1133,6 +1676,66 @@
     "scene.pdp": {
      "sha256": "217fc17ee450f4f47aaadea38bb91016958e49cf6f8c01ec1894bfaa096d4118",
      "bytes": 203152
+    }
+   }
+  },
+  {
+   "slug": "tiem-game-arcade",
+   "version": "1.0.0",
+   "tag": "tiem-game-arcade@1.0.0",
+   "title": "Tiệm game arcade 8-bit",
+   "description": "Sáu cảnh kiểu máy game thùng 8-bit cho tiệm game gồm INSERT COIN, chọn gói chơi, bảng điểm cao, giờ vàng, màn chơi cuộn và mã QR.",
+   "industry": "khac",
+   "tags": [
+    "arcade",
+    "game",
+    "8-bit",
+    "pixel",
+    "giai-tri",
+    "tiem-game"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/tiem-game-arcade",
+   "files": {
+    "scene-1.png": {
+     "sha256": "563e36cfb21596e8382ff6aca492335623b9836990c7f584ab363198b22f9f11",
+     "bytes": 4892
+    },
+    "scene-2.png": {
+     "sha256": "d07aad27601fd9d2989155c37576440a5561fa86e7cccaa38af70910e004b515",
+     "bytes": 4165
+    },
+    "scene-3.png": {
+     "sha256": "36a8dde564be1a15fc88c8abe724ce98d409f6348fb5ae375e83371c6a0469a3",
+     "bytes": 5309
+    },
+    "scene-4.png": {
+     "sha256": "edd677ba09a975f2c62b085cde9a4c7e9ea0db715ce4b32eddf593a1bb56a7e2",
+     "bytes": 5021
+    },
+    "scene-5.png": {
+     "sha256": "49d5fb7d7f4df15e591f97f5b7b040a98ed2902729bea5400419462a937bdc18",
+     "bytes": 3965
+    },
+    "scene-6.png": {
+     "sha256": "0d22b11273df4acee58fd9f87fe54d607c875919261d23f3522133ffdeb7e923",
+     "bytes": 4389
+    },
+    "scene.dom": {
+     "sha256": "5d657500ad11a1154eab408cb1aef5d871ae728522ccf9bfead8a8448b511bd4",
+     "bytes": 20914
+    },
+    "scene.dpv": {
+     "sha256": "3462c497d6ede585eb450ba9eef19acc333a530fcb768c52e984772ae3b54dc8",
+     "bytes": 12236
+    },
+    "scene.pdp": {
+     "sha256": "ee1ed4e64a2035c15deae07f01c02acc1104153b8b2fe739b93549bb89633ff1",
+     "bytes": 30624
     }
    }
   },

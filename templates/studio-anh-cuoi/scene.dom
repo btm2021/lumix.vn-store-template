@@ -1,0 +1,354 @@
+<!-- dom 2.0 -->
+<!-- Studio ảnh cưới 192x64, 6 cảnh x 5 s (vòng 30 s), kiểu tạp chí: mỗi cảnh một bố cục riêng.
+     (1) bìa tạp chí: ảnh tràn khung, tấm kem mang tên LUMEN, dải hồng, cột đen dọc "2027";
+     (2) mosaic: 8 ô ảnh bay vào so le rồi ghép thành một bức, tấm kem ALBUM 40 trang;
+     (3) split-screen: nửa trái đen trắng, nửa phải màu, hai ảnh trượt ngược chiều, hai bảng giá đối lập;
+     (4) số khổng lồ 1.500 đếm lên, ảnh vào theo 16 lát chéo; (5) parallax hai lớp ảnh polaroid chạy ngang qua chữ;
+     (6) chữ khổng lồ từng từ rồi mã QR đặt lịch, ticker chạy dưới đáy. Chuyển cảnh bằng thanh trượt (ngang, dọc, khối). -->
+<description>
+template: {id: tpl-studio-anh-cuoi, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "Prata"; src: url("assets/fonts/Prata-Regular.ttf"); }
+@font-face { font-family: "BVB"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); }
+@font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+@font-face { font-family: "AntonN"; src: url("assets/fonts/Anton-Regular.ttf"); unicode-range: U+002E, U+0030-0039; }
+.mast { font-family: Prata; font-size: 26px; color: #0c0a0b; }
+.lw { font-family: BVB; font-size: 9px; color: #ffffff; }
+.lb { font-family: BVB; font-size: 9px; color: #0c0a0b; }
+.lc { font-family: BVB; font-size: 9px; color: #f3e9d8; }
+.pw { font-family: Prata; font-size: 16px; color: #ffffff; }
+.pk { font-family: Prata; font-size: 16px; color: #0c0a0b; }
+.vt { font-family: BVB; font-size: 10px; color: #ffffff; text-align: center; }
+.num { font-family: AntonN; font-size: 60px; color: #ffffff; }
+.kw { font-family: Anton; font-size: 52px; color: #ffffff; }
+.tk { font-family: BVB; font-size: 9px; color: #f3e9d8; text-overflow: scroll; }
+.at { font-family: Anton; font-size: 30px; color: #ff3366; }
+.t4 { font-family: Prata; font-size: 18px; color: #0c0a0b; }
+.ml { }
+.yy { }
+.tl { }
+.mq { }
+.sl { }
+.sh { }
+.sv { }
+</style>
+<scene size="192x64">
+<div id="p0" rect="0,0,192,64">
+<div rect="-6,-3,208,70"><img id="cov" src="assets/cov" width="208" height="70"/></div>
+<div id="cb" rect="192,0,116,36" style="background: #f3e9d8"></div>
+<div rect="79,2,34,40"><text id="m0" class="mast ml">L</text></div>
+<div rect="97,2,34,40"><text id="m1" class="mast ml">U</text></div>
+<div rect="118,2,34,40"><text id="m2" class="mast ml">M</text></div>
+<div rect="144,2,34,40"><text id="m3" class="mast ml">E</text></div>
+<div rect="163,2,34,40"><text id="m4" class="mast ml">N</text></div>
+<div id="rb" rect="192,36,84,12" style="background: #ff3366"></div>
+<div rect="112,37,80,12"><text id="rt" class="lw">ẢNH CƯỚI · SỐ 01</text></div>
+<div id="kb" rect="-12,0,12,64" style="background: #0c0a0b"></div>
+<div rect="0,6,12,14"><text id="yr0" class="vt yy">2</text></div>
+<div rect="0,19,12,14"><text id="yr1" class="vt yy">0</text></div>
+<div rect="0,32,12,14"><text id="yr2" class="vt yy">2</text></div>
+<div rect="0,45,12,14"><text id="yr3" class="vt yy">7</text></div>
+<div id="cap" rect="192,50,98,14" style="background: #0c0a0b"></div>
+<div rect="97,51,95,12"><text id="capt" class="lc">Trọn ngày chung đôi</text></div>
+</div>
+<div id="p1" rect="0,0,192,64">
+<div rect="1,-32,46,30"><img id="t0" class="tl" src="assets/tile0" width="46" height="30"/></div>
+<div rect="49,-32,46,30"><img id="t1" class="tl" src="assets/tile1" width="46" height="30"/></div>
+<div rect="97,-32,46,30"><img id="t2" class="tl" src="assets/tile2" width="46" height="30"/></div>
+<div rect="145,-32,46,30"><img id="t3" class="tl" src="assets/tile3" width="46" height="30"/></div>
+<div rect="1,64,46,30"><img id="t4" class="tl" src="assets/tile4" width="46" height="30"/></div>
+<div rect="49,64,46,30"><img id="t5" class="tl" src="assets/tile5" width="46" height="30"/></div>
+<div rect="97,64,46,30"><img id="t6" class="tl" src="assets/tile6" width="46" height="30"/></div>
+<div rect="145,64,46,30"><img id="t7" class="tl" src="assets/tile7" width="46" height="30"/></div>
+<div rect="0,-32,48,32"><img id="q0" class="mq" src="assets/mp0" width="48" height="32"/></div>
+<div rect="48,-32,48,32"><img id="q1" class="mq" src="assets/mp1" width="48" height="32"/></div>
+<div rect="96,-32,48,32"><img id="q2" class="mq" src="assets/mp2" width="48" height="32"/></div>
+<div rect="144,-32,48,32"><img id="q3" class="mq" src="assets/mp3" width="48" height="32"/></div>
+<div rect="0,64,48,32"><img id="q4" class="mq" src="assets/mp4" width="48" height="32"/></div>
+<div rect="48,64,48,32"><img id="q5" class="mq" src="assets/mp5" width="48" height="32"/></div>
+<div rect="96,64,48,32"><img id="q6" class="mq" src="assets/mp6" width="48" height="32"/></div>
+<div rect="144,64,48,32"><img id="q7" class="mq" src="assets/mp7" width="48" height="32"/></div>
+<div id="ab" rect="-76,0,76,64" style="background: #f3e9d8"></div>
+<div rect="5,6,70,22"><text id="a0" class="pk">ALBUM</text></div>
+<div rect="5,16,60,36"><text id="a1" class="at">40</text></div>
+<div rect="5,52,68,12"><text id="a2" class="lb">trang · bìa da</text></div>
+</div>
+<div id="p2" rect="0,0,192,64">
+<div rect="0,0,96,70"><img id="bl" src="assets/bwl" width="96" height="70"/></div>
+<div rect="96,-6,96,70"><img id="cr" src="assets/clr" width="96" height="70"/></div>
+<div id="lc2" rect="0,0,96,64" style="background: #0c0a0b"></div>
+<div id="rc2" rect="96,0,96,64" style="background: #0c0a0b"></div>
+<div id="lp" rect="0,64,96,28" style="background: #0c0a0b"></div>
+<div rect="5,64,88,12"><text id="lp0" class="lc">NGOẠI CẢNH</text></div>
+<div rect="5,64,88,20"><text id="lp1" class="pw" style="font-size: 14px">6,9 triệu</text></div>
+<div id="rp" rect="96,64,96,28" style="background: #ff3366"></div>
+<div rect="101,64,88,12"><text id="rp0" class="lw">PHIM TRƯỜNG</text></div>
+<div rect="101,64,88,20"><text id="rp1" class="pw" style="font-size: 14px">4,5 triệu</text></div>
+<div id="dv" rect="95,0,2,64" style="background: #f3e9d8"></div>
+<div id="hb" rect="80,-14,32,14" style="background: #f3e9d8"></div>
+<div rect="84,-12,30,12"><text id="hbt" class="lb">HOẶC</text></div>
+</div>
+<div id="p3" rect="0,0,192,64">
+<div id="rose3" rect="0,0,192,64" style="background: #ff3366"></div>
+<div rect="104,-4,92,60"><text id="big" class="num" max="8" style="font-size: 42px">1.500</text></div>
+<div rect="-104,0,104,4"><img id="s0" class="sl" src="assets/r0" width="104" height="4"/></div>
+<div rect="-102,4,102,4"><img id="s1" class="sl" src="assets/r1" width="102" height="4"/></div>
+<div rect="-100,8,100,4"><img id="s2" class="sl" src="assets/r2" width="100" height="4"/></div>
+<div rect="-98,12,98,4"><img id="s3" class="sl" src="assets/r3" width="98" height="4"/></div>
+<div rect="-96,16,96,4"><img id="s4" class="sl" src="assets/r4" width="96" height="4"/></div>
+<div rect="-94,20,94,4"><img id="s5" class="sl" src="assets/r5" width="94" height="4"/></div>
+<div rect="-92,24,92,4"><img id="s6" class="sl" src="assets/r6" width="92" height="4"/></div>
+<div rect="-90,28,90,4"><img id="s7" class="sl" src="assets/r7" width="90" height="4"/></div>
+<div rect="-88,32,88,4"><img id="s8" class="sl" src="assets/r8" width="88" height="4"/></div>
+<div rect="-86,36,86,4"><img id="s9" class="sl" src="assets/r9" width="86" height="4"/></div>
+<div rect="-84,40,84,4"><img id="s10" class="sl" src="assets/r10" width="84" height="4"/></div>
+<div rect="-82,44,82,4"><img id="s11" class="sl" src="assets/r11" width="82" height="4"/></div>
+<div rect="-80,48,80,4"><img id="s12" class="sl" src="assets/r12" width="80" height="4"/></div>
+<div rect="-78,52,78,4"><img id="s13" class="sl" src="assets/r13" width="78" height="4"/></div>
+<div rect="-76,56,76,4"><img id="s14" class="sl" src="assets/r14" width="76" height="4"/></div>
+<div rect="-74,60,74,4"><img id="s15" class="sl" src="assets/r15" width="74" height="4"/></div>
+<div id="bk3" rect="192,51,92,13" style="background: #0c0a0b"></div>
+<div rect="197,52,92,12"><text id="bk3t" class="lc">CẶP ĐÔI ĐÃ CHỤP</text></div>
+</div>
+<div id="p4" rect="0,0,192,64">
+<div id="bg4" rect="0,0,192,64" style="background: #0c0a0b"></div>
+<div rect="96,8,34,22"><img id="b0" src="assets/b0" width="34" height="22"/></div>
+<div rect="150,36,34,22"><img id="b1" src="assets/b1" width="34" height="22"/></div>
+<div rect="206,10,34,22"><img id="b2" src="assets/b2" width="34" height="22"/></div>
+<div id="f0f" rect="198,1,70,52" style="background: #f3e9d8"></div>
+<div rect="200,3,66,48"><img id="f0" src="assets/f0" width="66" height="48"/></div>
+<div id="f1f" rect="298,3,80,50" style="background: #f3e9d8"></div>
+<div rect="300,5,76,46"><img id="f1" src="assets/f1" width="76" height="46"/></div>
+<div id="f2f" rect="398,-1,60,56" style="background: #f3e9d8"></div>
+<div rect="400,1,56,52"><img id="f2" src="assets/f2" width="56" height="52"/></div>
+<div id="cr4" rect="-76,0,76,64" style="background: #f3e9d8"></div>
+<div rect="-70,1,70,26"><text id="t4a" class="t4">Từng</text></div>
+<div rect="-70,20,70,26"><text id="t4b" class="t4">khoảnh</text></div>
+<div rect="-70,40,70,26"><text id="t4c" class="t4">khắc</text></div>
+<div id="rl4" rect="-70,60,22,2" style="background: #ff3366"></div>
+<div id="sb4" rect="192,54,116,10" style="background: #ff3366"></div>
+<div rect="196,54,100,12"><text id="sb4t" class="lw">Ảnh thật, không dựng</text></div>
+</div>
+<div id="p5" rect="0,0,192,64">
+<div id="cta" rect="0,0,192,64" style="background: #ff3366"></div>
+<div rect="64,-3,84,71"><text id="k0" class="kw" style="font-size: 46px">ĐẶT</text></div>
+<div rect="60,-8,84,71"><text id="k1" class="kw" style="font-size: 46px">LỊCH</text></div>
+<div rect="18,2,172,71"><text id="k2" class="kw" style="font-size: 46px">HÔM NAY</text></div>
+<div id="cr5" rect="0,0,128,64" style="background: #f3e9d8"></div>
+<div rect="8,4,112,28"><text id="c0" class="pk" style="font-size: 20px">ĐẶT LỊCH</text></div>
+<div rect="8,23,92,25"><text id="c1" class="at" style="font-size: 16px; color: #ff3366">0909 123 456</text></div>
+<div rect="8,42,110,12"><text id="c2" class="lb">Tặng ảnh phóng 40×60</text></div>
+<div id="fin" rect="0,0,192,64">
+<div id="qrb" rect="136,1,52,52" style="background: #ffffff"></div>
+<div rect="139,4,46,46"><qr id="qr" value="HTTPS://LUMIX.VN" style="color: #0c0a0b; background: #ffffff"/></div>
+<div id="qrc" rect="134,0,58,53" style="background: #ff3366"></div>
+<div id="tkb" rect="0,52,192,12" style="background: #0c0a0b"></div>
+<div rect="0,52,192,12"><text id="tkt" class="tk">ẢNH CƯỚI · PHIM TRƯỜNG · NGOẠI CẢNH · ALBUM · PHÓNG ẢNH · ĐẶT LỊCH 0909 123 456 · </text></div>
+<div id="tkc" rect="0,52,192,12" style="background: #ff3366"></div>
+</div>
+<particles id="pt5" preset="petals" rect="0,0,128,52" count="10" seed="3"/>
+</div>
+<div id="h0" class="sh" rect="192,0,192,11" style="background: #0c0a0b"></div>
+<div id="h1" class="sh" rect="192,11,192,11" style="background: #0c0a0b"></div>
+<div id="h2" class="sh" rect="192,22,192,11" style="background: #0c0a0b"></div>
+<div id="h3" class="sh" rect="192,33,192,11" style="background: #0c0a0b"></div>
+<div id="h4" class="sh" rect="192,44,192,11" style="background: #0c0a0b"></div>
+<div id="h5" class="sh" rect="192,55,192,11" style="background: #0c0a0b"></div>
+<div id="v0" class="sv" rect="0,64,24,64" style="background: #0c0a0b"></div>
+<div id="v1" class="sv" rect="24,64,24,64" style="background: #0c0a0b"></div>
+<div id="v2" class="sv" rect="48,64,24,64" style="background: #0c0a0b"></div>
+<div id="v3" class="sv" rect="72,64,24,64" style="background: #0c0a0b"></div>
+<div id="v4" class="sv" rect="96,64,24,64" style="background: #0c0a0b"></div>
+<div id="v5" class="sv" rect="120,64,24,64" style="background: #0c0a0b"></div>
+<div id="v6" class="sv" rect="144,64,24,64" style="background: #0c0a0b"></div>
+<div id="v7" class="sv" rect="168,64,24,64" style="background: #0c0a0b"></div>
+</scene>
+<script>
+
+function eo(t: int, d: int): int {
+  let p = clamp(t, 0, d) * 1000 / d;
+  let q = 1000 - p;
+  return 1000 - q * q / 1000 * q / 1000;
+}
+function eb(t: int, d: int): int {
+  let p = clamp(t, 0, d) * 1000 / d;
+  let q = p - 1000;
+  let a = q * q / 1000;
+  return 1000 + 2702 * (a * q / 1000) / 1000 + 1702 * a / 1000;
+}
+function ei(t: int, d: int): int {
+  let p = clamp(t, 0, d) * 1000 / d;
+  return p * p / 1000 * p / 1000;
+}
+function mv(a: int, b: int, e: int): int { return a + (b - a) * e / 1000; }
+function ra(t: int, d: int): int { return clamp(t, 0, d) * 255 / d; }
+
+const PG = 5000;
+const NP = 6;
+const TC = 260;
+let tt = 0;
+let page = 0;
+let parked = 0;
+let tcol = -1;
+
+function show(p: int) {
+  p0.visible = p == 0; p1.visible = p == 1; p2.visible = p == 2;
+  p3.visible = p == 3; p4.visible = p == 4; p5.visible = p == 5;
+}
+function init() { show(0); }
+
+function tint(b: int): color {
+  return b == 0 ? #f3e9d8 : (b == 1 ? #ff3366 : (b == 2 ? #0c0a0b : (b == 3 ? #ff3366 : (b == 4 ? #0c0a0b : #f3e9d8))));
+}
+function slatH(i: int, rel: int, d: int, dir: int): int {
+  let dl = i * d;
+  let du = TC - 5 * d;
+  if (rel < 0) { return mv(192 * dir, 0, eo(rel + TC - dl, du)); }
+  return mv(0, 0 - 192 * dir, ei(rel - dl, du));
+}
+function slatV(i: int, rel: int, d: int): int {
+  let dl = i * d;
+  let du = TC - 7 * d;
+  if (rel < 0) { return mv(64, 0, eo(rel + TC - dl, du)); }
+  return mv(0, -64, ei(rel - dl, du));
+}
+function parkall() {
+  for (e, i in all(".sh")) { e.x = 192; }
+  for (e, i in all(".sv")) { e.y = 64; }
+}
+function recolor(b: int) {
+  let c = tint(b);
+  for (e, i in all(".sh")) { e.color = c; }
+  for (e, i in all(".sv")) { e.color = c; }
+}
+function trans(u: int, b: int) {
+  let rel = u - TC;
+  if (b != tcol) { tcol = b; recolor(b); parkall(); }
+  parked = 0;
+  if (b == 1 || b == 4) {
+    for (e, i in all(".sv")) { e.y = slatV(i, rel, 18); }
+  } else if (b == 2) {
+    for (e, i in all(".sh")) { e.x = slatH(i, rel, 26, 0 - 1); }
+  } else if (b == 3) {
+    for (e, i in all(".sh")) { e.x = slatH(i, rel, 26, 1); }
+  } else {
+    for (e, i in all(".sh")) { e.x = slatH(i, rel, 0, 1); }
+  }
+}
+
+function s0(ph: int) {
+  cov.x = mv(-6, -16, ph * 1000 / 5000);
+  cb.x = mv(192, 76, eo(ph - 300, 380));
+  for (e, i in all(".ml")) {
+    let t = ph - 560 - i * 70;
+    e.alpha = ra(t, 100);
+    e.y = mv(16, 2, eo(t, 380));
+  }
+  let bx = mv(192, 108, eo(ph - 900, 320));
+  rb.x = bx; rt.x = bx + 4;
+  let kx = mv(-12, 0, eo(ph - 700, 320));
+  kb.x = kx;
+  for (e, i in all(".yy")) { e.x = kx; e.alpha = ra(ph - 1000 - i * 90, 120); }
+  let cx = mv(192, 94, eo(ph - 1500, 320));
+  cap.x = cx; capt.x = cx + 3;
+}
+function s1(ph: int) {
+  for (e, i in all(".tl")) {
+    let c = i % 4;
+    let r = i / 4;
+    let yf = 32 * r + 1;
+    let ys = r == 0 ? -32 : 64;
+    e.y = mv(ys, yf, eb(ph - 250 - c * 90 - r * 55, 440));
+  }
+  for (e, i in all(".mq")) {
+    let c = i % 4;
+    let r = i / 4;
+    let ys = r == 0 ? -32 : 64;
+    e.y = mv(ys, 32 * r, eo(ph - 2000 - c * 85 - r * 45, 380));
+  }
+  let px = mv(-76, 0, eo(ph - 3000, 360));
+  ab.x = px; a0.x = px + 5; a1.x = px + 5; a2.x = px + 5;
+}
+function s2(ph: int) {
+  let k = ph * 1000 / 5000;
+  bl.y = mv(0, -6, k);
+  cr.y = mv(-6, 0, k);
+  lc2.y = mv(0, -64, ei(ph - 150, 520));
+  rc2.y = mv(0, 64, ei(ph - 150, 520));
+  let e1 = eo(ph - 1200, 420);
+  let y1 = mv(64, 36, e1);
+  lp.y = y1; lp0.y = y1 + 1; lp1.y = y1 + 10;
+  let e2 = eo(ph - 1400, 420);
+  let y2 = mv(64, 36, e2);
+  rp.y = y2; rp0.y = y2 + 1; rp1.y = y2 + 10;
+  let e3 = eb(ph - 2100, 420);
+  let y3 = mv(-14, 12, e3);
+  hb.y = y3; hbt.y = y3 + 2;
+}
+function s3(ph: int) {
+  let c = eo(ph - 300, 1500) * 15 / 10;
+  #big.text = vnd(c);
+  big.x = mv(150, 104, eo(ph - 200, 700));
+  for (e, i in all(".sl")) {
+    e.x = mv(0 - (104 - 2 * i), 0, eo(ph - 1000 - i * 32, 420));
+  }
+  let px = mv(192, 100, eo(ph - 2500, 340));
+  bk3.x = px; bk3t.x = px + 5;
+}
+function s4(ph: int) {
+  let px = mv(-76, 0, eo(ph - 150, 380));
+  cr4.x = px; t4a.x = px + 6; t4b.x = px + 6; t4c.x = px + 6; rl4.x = px + 6;
+  let sx = mv(192, 76, eo(ph - 500, 350));
+  sb4.x = sx; sb4t.x = sx + 4;
+  b0.x = 96 - ph * 14 / 1000;
+  b1.x = 150 - ph * 14 / 1000;
+  b2.x = 206 - ph * 14 / 1000;
+  let f = ph * 44 / 1000;
+  f0f.x = 198 - f; f0.x = 200 - f;
+  f1f.x = 298 - f; f1.x = 300 - f;
+  f2f.x = 398 - f; f2.x = 400 - f;
+}
+function s5(ph: int) {
+  // kinetic words
+  let w0 = ph >= 150 && ph < 600;
+  let w1 = ph >= 600 && ph < 1050;
+  let w2 = ph >= 1050 && ph < 1550;
+  k0.alpha = w0 ? 255 : 0; k1.alpha = w1 ? 255 : 0; k2.alpha = w2 ? 255 : 0;
+  k0.x = mv(-150, 64, eo(ph - 150, 160));
+  k1.x = mv(220, 60, eo(ph - 600, 160));
+  k2.y = mv(70, 2, eo(ph - 1050, 180));
+  cta.color = ph < 600 ? #ff3366 : (ph < 1050 ? #0c0a0b : (ph < 1550 ? #f3e9d8 : #ff3366));
+  k0.color = #ffffff; k1.color = #f3e9d8; k2.color = #ff3366;
+  let cx = mv(-128, 0, eo(ph - 1550, 340));
+  cr5.x = cx;
+  c0.alpha = ra(ph - 1800, 150); c1.alpha = ra(ph - 1950, 150); c2.alpha = ra(ph - 2100, 150);
+  c0.x = cx + 8; c1.x = cx + 8; c2.x = cx + 8;
+  qrc.y = mv(0, 52, eo(ph - 2200, 320));
+  tkc.x = mv(0, 192, eo(ph - 1900, 400));
+  pt5.alpha = ph > 1800 ? 255 : 0;
+  fin.alpha = ph >= 1550 ? 255 : 0;
+}
+
+function update(dt: time) {
+  tt = (tt + int(dt)) % (PG * NP);
+  let p = tt / PG;
+  let ph = tt % PG;
+  if (p != page) { page = p; show(p); }
+  if (page == 0) { s0(ph); }
+  else if (page == 1) { s1(ph); }
+  else if (page == 2) { s2(ph); }
+  else if (page == 3) { s3(ph); }
+  else if (page == 4) { s4(ph); }
+  else { s5(ph); }
+  let u = (tt + TC) % PG;
+  if (u < 2 * TC) {
+    trans(u, ((tt + TC) / PG) % NP);
+  } else if (parked == 0) {
+    parked = 1;
+    parkall();
+  }
+}
+</script>

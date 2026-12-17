@@ -1,0 +1,283 @@
+<!-- dom 2.0 -->
+<!-- Giải chạy marathon 192x64, 6 cảnh x 5 s lặp mãi (30 s), phong cách poster thể thao nghiêng: (1) ba từ khổng lồ dồn nhịp BẠN / SẴN / SÀNG? đổi
+     khối màu rồi poster RUN trượt vào trên ảnh phố; (2) ba cột màu 42K / 21K / 10K từ trên xuống, từ dưới lên, vạch sáng quét qua;
+     (3) đếm ngược 12 NGÀY, đồng hồ giờ giây chạy và vận động viên chạy tới vạch đích; (4) biểu đồ độ cao cung đường, vận động viên đi dọc đồi,
+     số km tăng; (5) mosaic bốn ô ảnh mở bằng màn che trượt, hai ô đổi ảnh; (6) kéo đứt ruy băng về đích, hoa giấy, QR đăng ký.
+     Đổi cảnh bằng các làn chạy quét ngang (tự viết). Ảnh thật (assets/*.bin, nguồn ở CREDITS.md), font Barlow Condensed nghiêng (OFL). -->
+<description>
+template: {id: tpl-giai-chay-marathon, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template; photos CC0 (CREDITS.md); font Barlow Condensed (OFL)"
+</description>
+<style>
+@font-face { font-family: "BI"; src: url("assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf"); unicode-range: U+0020; }
+@font-face { font-family: "BBI"; src: url("assets/fonts/BarlowCondensed-BoldItalic.ttf"); unicode-range: U+0020; }
+@font-face { font-family: "BSI"; src: url("assets/fonts/BarlowCondensed-SemiBoldItalic.ttf"); unicode-range: U+0020; }
+@font-face { font-family: "BIn"; src: url("assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf"); unicode-range: U+0020, U+002C, U+002E, U+003A, U+0030-0039; }
+.wd { font-family: BI; font-size: 50px; color: #000000; text-align: center; }
+.rn { font-family: BI; font-size: 70px; color: #c8ff10; }
+.lx { font-family: BBI; font-size: 14px; color: #ffffff; }
+.dt { font-family: BI; font-size: 30px; color: #ff5a14; }
+.sm { font-family: BBI; font-size: 10px; color: #ffffff; }
+.k0 { font-family: BBI; font-size: 10px; color: #000000; }
+.k1 { font-family: BI; font-size: 50px; color: #000000; }
+.k2 { font-family: BI; font-size: 12px; color: #000000; }
+.g1 { font-family: BI; font-size: 72px; color: #000000; }
+.g2 { font-family: BI; font-size: 28px; color: #ffffff; }
+.g3 { font-family: BIn; font-size: 24px; color: #c8ff10; }
+.g4 { font-family: BIn; font-size: 30px; color: #c8ff10; }
+.m1 { font-family: BI; font-size: 28px; color: #000000; }
+.ln { background: #c8ff10; }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<program id="pg0" dur="5s">
+<div id="b1" rect="0,0,192,64" style="background: #c8ff10"></div>
+<div rect="0,0,192,64"><img id="ph1" src="assets/duong" width="192" height="64"/></div>
+<div rect="0,0,192,64"><text id="w1" class="wd">BẠN</text></div>
+<div rect="0,0,192,64"><text id="w2" class="wd" style="color: #ffffff">CÓ</text></div>
+<div rect="0,0,192,64"><text id="w3" class="wd">DÁM?</text></div>
+<div id="sk" rect="114,8,4,50" style="background: #c8ff10"></div>
+<div rect="6,0,100,16"><text id="lx" class="lx">LUMIX CITY</text></div>
+<div rect="0,0,118,64"><text id="r1" class="rn">RUN</text></div>
+<div id="pn" rect="120,0,72,64" style="background: #000000"></div>
+<div rect="124,0,66,36"><text id="d1" class="dt">21.03</text></div>
+<div rect="124,0,66,36"><text id="d2" class="dt" style="color: #ffffff">2027</text></div>
+<div rect="124,0,68,13"><text id="d3" class="sm">5:00 SÁNG</text></div>
+</program>
+<program id="pg1" dur="5s">
+<div id="c0" rect="0,0,64,64" style="background: #c8ff10"></div>
+<div rect="0,0,64,13"><text id="l0" class="k0">FULL MARATHON</text></div>
+<div rect="0,0,64,52"><text id="n0" class="k1">42</text></div>
+<div rect="0,48,64,14"><text id="z0" class="k2">42,195 KM</text></div>
+<div id="c1" rect="64,0,64,64" style="background: #ff5a14"></div>
+<div rect="64,0,64,13"><text id="l1" class="k0">HALF MARATHON</text></div>
+<div rect="64,0,64,52"><text id="n1" class="k1">21</text></div>
+<div rect="64,48,64,14"><text id="z1" class="k2">21,097 KM</text></div>
+<div id="c2" rect="128,0,64,64" style="background: #20d8ff"></div>
+<div rect="128,0,64,13"><text id="l2" class="k0">FUN RUN</text></div>
+<div rect="128,0,64,52"><text id="n2" class="k1">10</text></div>
+<div rect="128,48,64,14"><text id="z2" class="k2">10 KM</text></div>
+<div id="hw" rect="0,0,26,64" style="background: #ffffff"></div>
+</program>
+<program id="pg2" dur="5s">
+<div id="lb" rect="0,0,78,52" style="background: #c8ff10"></div>
+<div rect="0,0,78,64"><text id="e1" class="g1">12</text></div>
+<div rect="82,0,100,34"><text id="e3" class="g2">NGÀY</text></div>
+<div rect="82,0,110,30"><text id="tm" class="g3"max="12">08:45:22</text></div>
+</program>
+<program id="pg3" dur="5s">
+<div rect="2,0,120,14"><text id="f1" class="sm">CUNG ĐƯỜNG VEN SÔNG</text></div>
+<div rect="100,0,70,36"><text id="kv" class="g4"max="8">0,0</text></div>
+<div rect="172,0,20,16"><text id="f2" class="k2" style="color: #ff5a14">KM</text></div>
+</program>
+<program id="pg4" dur="5s">
+<div rect="0,0,64,64"><img id="iA" src="assets/anh1" width="64" height="64"/></div>
+<div rect="64,0,64,32"><img id="iB1" src="assets/anh2a" width="64" height="32"/></div>
+<div rect="64,0,64,32"><img id="iB2" src="assets/anh2b" width="64" height="32"/></div>
+<div rect="64,32,64,32"><img id="iC1" src="assets/anh3a" width="64" height="32"/></div>
+<div rect="64,32,64,32"><img id="iC2" src="assets/anh3b" width="64" height="32"/></div>
+<div id="vA" rect="0,0,64,64" style="background: #060608"></div>
+<div id="vB" rect="64,0,64,32" style="background: #060608"></div>
+<div id="vC" rect="64,32,64,32" style="background: #060608"></div>
+<div id="mt" rect="128,0,64,64" style="background: #c8ff10"></div>
+<div rect="128,0,64,13"><text id="a1" class="k0">ĐÃ ĐĂNG KÝ</text></div>
+<div rect="128,0,64,34"><text id="a2" class="m1">8.000</text></div>
+<div rect="128,0,64,13"><text id="a3" class="k0">VẬN ĐỘNG VIÊN</text></div>
+<div rect="128,0,64,13"><text id="a4" class="k0">TỪ 63 TỈNH</text></div>
+</program>
+<program id="pg5" dur="5s">
+<div id="qt" rect="140,9,46,46" style="background: #ffffff"></div>
+<div id="qd" rect="143,12,40,40"><qr id="qr" value="HTTPS://LUMIX.VN" style="color: #000000; background: #ffffff"/></div>
+<div rect="22,0,118,50"><text id="u1" class="rn" style="font-size: 34px">ĐĂNG KÝ</text></div>
+<div rect="22,38,118,16"><text id="u2" class="lx" style="color: #ffffff">NGAY HÔM NAY</text></div>
+<div rect="22,50,118,13"><text id="u3" class="sm" style="color: #ff5a14; font-size: 12px">lumixrun.vn</text></div>
+<div id="tp1" rect="0,27,96,10" style="background: #ffffff"></div>
+<div id="tp2" rect="96,27,96,10" style="background: #ffffff"></div>
+<div id="fw" rect="0,0,192,64" style="background: #ffffff"></div>
+<particles id="cf" preset="confetti" rect="0,0,192,64" count="60" size="2" seed="7"/>
+</program>
+<div class="ln" id="ln0" rect="0,0,192,8"></div>
+<div class="ln" id="ln1" rect="0,8,192,8"></div>
+<div class="ln" id="ln2" rect="0,16,192,8"></div>
+<div class="ln" id="ln3" rect="0,24,192,8"></div>
+<div class="ln" id="ln4" rect="0,32,192,8"></div>
+<div class="ln" id="ln5" rect="0,40,192,8"></div>
+<div class="ln" id="ln6" rect="0,48,192,8"></div>
+<div class="ln" id="ln7" rect="0,56,192,8"></div>
+<script for="cv" budget="30000">
+const PG = 5000;
+const TOT = 30000;
+let tt = 0;
+function oc(ms: int, d: int): int { let t = clamp(ms * 1000 / d, 0, 1000); let u = 1000 - t; return 1000 - u * u / 1000 * u / 1000; }
+function ob(ms: int, d: int): int {
+  let t = clamp(ms * 1000 / d, 0, 1000);
+  let u = t - 1000;
+  let vq = u * u / 1000;
+  let vr = vq * u / 1000;
+  return 1000 + (2702 * vr + 1702 * vq) / 1000;
+}
+let pg = 0;
+let ph = 0;
+function update(dt: time) { tt = (tt + int(dt)) % TOT; pg = tt / PG; ph = tt % PG; }
+function hgt(i: int): int {
+  return 12 + int(sin(fix(i * 7)) * 11) + int(sin(fix(i * 17 + 40)) * 6) + i / 7;
+}
+function dw3() {
+  clear(#060608);
+  let x = 4 + ph * 160 / PG;
+  fill(0, 60, 192, 1, #1a2030);
+  fill(4, 60, x - 4, 1, #c8ff10);
+  for (i in 0..9) { fill(4 + i * 20, 61, 1, 2, #3a4458); }
+  for (r in 0..2) { for (c in 0..3) { fill(176 + c * 4, 54 + r * 4, 4, 4, (r + c) % 2 == 0 ? #ffffff : #060608); } }
+  fill(x + 1, 49, 3, 3, #ffffff);
+  fill(x + 1, 52, 3, 4, #c8ff10);
+  if ((ph / 110) % 2 == 0) { fill(x, 56, 2, 4, #c8ff10); fill(x + 3, 56, 1, 4, #c8ff10); } else { fill(x + 1, 56, 3, 4, #c8ff10); }
+}
+function dw4() {
+  clear(#060608);
+  let pi = clamp((ph - 200) * 96 / 4300, 0, 95);
+  for (i in 0..96) {
+    let h = hgt(i);
+    let on = i <= pi;
+    let z = on ? (i < 32 ? #20d8ff : (i < 64 ? #c8ff10 : #ff5a14)) : #161c26;
+    fill(i * 2, 62 - h, 2, h, z);
+  }
+  let hm = hgt(pi);
+  fill(pi * 2 - 1, 50 - hm, 4, 4, #ffffff);
+  fill(pi * 2, 54 - hm, 2, hm + 8, #ffffff);
+}
+function dw6() {
+  clear(#060608);
+  let off = tt / 30 % 12;
+  for (r in 0..13) {
+    for (c in 0..3) {
+      fill(c * 6, r * 6 - 12 + off, 6, 6, (r + c) % 2 == 0 ? #ffffff : #060608);
+    }
+  }
+}
+function draw() {
+  if (pg == 2) { dw3(); }
+  else if (pg == 3) { dw4(); }
+  else if (pg == 5) { dw6(); }
+  else { clear(#060608); }
+}
+</script>
+</scene>
+<script budget="30000">
+const PG = 5000;
+const TOT = 30000;
+let tt = 0;
+function oc(ms: int, d: int): int { let t = clamp(ms * 1000 / d, 0, 1000); let u = 1000 - t; return 1000 - u * u / 1000 * u / 1000; }
+function ob(ms: int, d: int): int {
+  let t = clamp(ms * 1000 / d, 0, 1000);
+  let u = t - 1000;
+  let vq = u * u / 1000;
+  let vr = vq * u / 1000;
+  return 1000 + (2702 * vr + 1702 * vq) / 1000;
+}
+function sl(off: int, p: int): int { return muldiv(off, 1000 - p, 1000); }
+function fa(ms: int, d: int): int { return clamp(ms * 255 / d, 0, 255); }
+function lane(ms: int, i: int, k: int): int {
+  let d = k == 2 ? (7 - i) * 22 : i * 22;
+  let u = ms + 300 - d;
+  let q0 = (k == 1 && i % 2 == 1) || k == 2 ? 192 : 0 - 192;
+  let q1 = 0 - q0;
+  if (u < 0) { return q0; }
+  if (u < 170) { return q0 + muldiv(0 - q0, u, 170); }
+  if (u < 400) { return 0; }
+  if (u < 570) { return muldiv(q1, u - 400, 170); }
+  return q1;
+}
+function lcol(i: int): color { return i % 3 == 0 ? #c8ff10 : (i % 3 == 1 ? #ffffff : #ff5a14); }
+function update(dt: time) {
+  tt = (tt + int(dt)) % TOT;
+  let pg = tt / PG;
+  let ph = tt % PG;
+  if (pg == 0) {
+    let b = ph < 600 ? 0 : (ph < 1200 ? 1 : (ph < 1800 ? 2 : 3));
+    b1.color = b == 0 ? #c8ff10 : (b == 1 ? #ff5a14 : (b == 2 ? #ffffff : #060608));
+    #w1.alpha = b == 0 ? 255 : 0;
+    #w2.alpha = b == 1 ? 255 : 0;
+    #w3.alpha = b == 2 ? 255 : 0;
+    let bs = b == 0 ? ph : (b == 1 ? ph - 600 : ph - 1200);
+    let dy = 0 - 3 - sl(70, ob(bs, 260));
+    #w1.y = dy; #w2.y = dy; #w3.y = dy;
+    ph1.alpha = ph < 1800 ? 0 : fa(ph - 1800, 500);
+    sk.alpha = ph < 2100 ? 0 : 255;
+    sk.y = 8 - sl(60, ob(ph - 2100, 450));
+    #lx.alpha = fa(ph - 2000, 200); #lx.x = 6; #lx.y = 0 - 1 - sl(30, ob(ph - 2000, 400));
+    #r1.alpha = ph < 1900 ? 0 : 255;
+    #r1.x = 4 - sl(150, ob(ph - 1900, 500)); #r1.y = 0 - 5;
+    pn.alpha = ph < 2100 ? 0 : 150;
+    #d1.alpha = fa(ph - 2100, 200); #d1.x = 124 + sl(80, ob(ph - 2100, 450)); #d1.y = 0 - 2;
+    #d2.alpha = fa(ph - 2250, 200); #d2.x = 124 + sl(80, ob(ph - 2250, 450)); #d2.y = 22;
+    #d3.alpha = fa(ph - 2400, 250); #d3.x = 126; #d3.y = 51;
+  }
+  if (pg == 1) {
+    for (i in 0..3) { }
+    let p0 = ob(ph - 100, 600);
+    let p1 = ob(ph - 250, 600);
+    let p2 = ob(ph - 400, 600);
+    let o0 = 0 - sl(64, p0);
+    let o1 = sl(64, p1);
+    let o2 = 0 - sl(64, p2);
+    c0.y = o0; c1.y = o1; c2.y = o2;
+    #l0.y = 1 + o0; #l1.y = 1 + o1; #l2.y = 1 + o2;
+    #n0.y = 0 - 2 + o0; #n1.y = 0 - 2 + o1; #n2.y = 0 - 2 + o2;
+    #z0.y = 48 + o0; #z1.y = 48 + o1; #z2.y = 48 + o2;
+    #l0.x = 3; #l1.x = 67; #l2.x = 131;
+    #n0.x = 6; #n1.x = 70; #n2.x = 134;
+    #z0.x = 4; #z1.x = 68; #z2.x = 132;
+    hw.x = 0 - 30 + (ph < 3000 ? 0 : clamp(ph - 3000, 0, 1400) * 230 / 1400);
+    hw.alpha = (ph > 3000 && ph < 4400) ? 90 : 0;
+  }
+  if (pg == 2) {
+    lb.x = 0 - sl(80, oc(ph - 50, 400));
+    #e1.x = 4 - sl(80, oc(ph - 50, 400)); #e1.y = 0 - 21;
+    #e3.alpha = fa(ph - 500, 200); #e3.x = 84 + sl(60, ob(ph - 500, 450)); #e3.y = 0 - 2;
+    let left = 8 * 3600 + 45 * 60 + 22 - ph / 1000;
+    #tm.x = 84; #tm.y = 24;
+    #tm.alpha = fa(ph - 600, 200);
+    #tm.text = pad(left / 3600, 2) + ":" + pad(left / 60 % 60, 2) + ":" + pad(left % 60, 2);
+  }
+  if (pg == 3) {
+    #f1.alpha = fa(ph - 100, 250); #f1.x = 3; #f1.y = 1;
+    let km10 = clamp((ph - 200) * 421 / 4300, 0, 421);
+    #kv.text = pad(km10 / 10, 1) + "," + pad(km10 % 10, 1);
+    #kv.x = 124; #kv.y = 0 - 3;
+    #f2.x = 176; #f2.y = 7;
+    #f2.alpha = fa(ph - 300, 200);
+  }
+  if (pg == 4) {
+    vA.y = 0 - 64 * oc(ph - 200, 450) / 1000;
+    vB.x = 64 + 64 * oc(ph - 450, 450) / 1000;
+    vC.y = 32 + 32 * oc(ph - 700, 450) / 1000;
+    let tb = ph > 1600 ? ((ph - 1600) / 1200) % 2 : 0;
+    let tc = ph > 2200 ? ((ph - 2200) / 1200) % 2 : 0;
+    iB2.alpha = tb == 1 ? 255 : 0;
+    iC2.alpha = tc == 1 ? 255 : 0;
+    mt.x = 128 + sl(64, ob(ph - 200, 550));
+    #a1.x = 132 + sl(64, ob(ph - 260, 550)); #a1.y = 3;
+    #a2.x = 132 + sl(64, ob(ph - 340, 550)); #a2.y = 11;
+    #a3.x = 132 + sl(64, ob(ph - 420, 550)); #a3.y = 41;
+    #a4.x = 132 + sl(64, ob(ph - 500, 550)); #a4.y = 52;
+  }
+  if (pg == 5) {
+    let open = oc(ph - 450, 350);
+    tp1.x = 0 - muldiv(100, open, 1000);
+    tp2.x = 96 + muldiv(100, open, 1000);
+    fw.alpha = ph < 430 ? 0 : (ph < 560 ? 200 : 0);
+    qt.alpha = fa(ph - 700, 150);
+    qd.alpha = ph < 900 ? 0 : (ph < 1500 ? ((ph / 90) % 2 == 0 ? 255 : 40) : 255);
+    #u1.alpha = ph < 700 ? 0 : 255; #u1.x = 22 - sl(160, ob(ph - 700, 500)); #u1.y = 2;
+    #u2.alpha = fa(ph - 1000, 250); #u2.x = 24; #u2.y = 38;
+    #u3.alpha = fa(ph - 1300, 250); #u3.x = 24; #u3.y = 51;
+    cf.alpha = ph > 560 ? 255 : 0;
+  }
+  let nk = (tt + 300) / PG;
+  let ms = tt + 300 - nk * PG - 300;
+  let kind = nk % 3;
+  for (e, i in all(".ln")) { e.x = lane(ms, i, kind); e.color = lcol(i); }
+}
+</script>

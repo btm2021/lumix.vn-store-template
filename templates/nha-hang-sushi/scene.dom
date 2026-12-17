@@ -1,0 +1,305 @@
+<!-- dom 2.0 -->
+<!-- Nhà hàng sushi 192x64, 6 cảnh x 5 s (vòng 30 s), bố cục kiểu poster chuyển động, mỗi cảnh một khuôn.
+     (1) chữ SUSHI cỡ khổng lồ rơi so le trên ảnh khay sushi tối, con dấu 鮨 đóng góc phải; (2) ba cột menu trồi lên so le,
+     mỗi cột ảnh + khối màu đỏ / trắng / đen; (3) bếp trưởng bên trái, băng chuyền kaiten tự vẽ bằng canvas chạy dưới đáy;
+     (4) số 50 khổng lồ đếm lên trên nền đỏ, bảng đen giờ vàng; (5) ảnh trứng cá hồi vào theo 8 lát xen kẽ trái phải, hai nhãn màu;
+     (6) chữ Hán 鮨 rồi đặt bàn kèm mã QR và băng chữ chạy. Chuyển cảnh: hai cánh cửa shoji, rèm ngang, cột dọc. -->
+<description>
+template: {id: tpl-nha-hang-sushi, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+@font-face { font-family: "AntonN"; src: url("assets/fonts/Anton-Regular.ttf"); unicode-range: U+0030-0039; }
+@font-face { font-family: "BVB"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); }
+@font-face { font-family: "BVK"; src: url("assets/fonts/BeVietnamPro-Black.ttf"); }
+.let { font-family: Anton; font-size: 64px; color: #ffffff; }
+.nm { font-family: Anton; font-size: 16px; }
+.b9 { font-family: BVB; font-size: 9px; }
+.b10 { font-family: BVB; font-size: 10px; }
+.tk { font-family: BVB; font-size: 9px; color: #f4efe6; text-overflow: scroll; }
+.lt { }
+.sh { }
+.sv { }
+.rw { }
+.cl { }
+</style>
+<scene size="192x64">
+<div rect="0,46,192,18"><canvas id="belt"></canvas></div>
+<div id="p0" rect="0,0,192,64">
+<div rect="-8,-3,208,70"><img id="bg0pic" src="assets/bg0" width="208" height="70"/></div>
+<div rect="16,-18,34,98"><text id="sl0" class="let lt">S</text></div>
+<div rect="49,-18,34,98"><text id="sl1" class="let lt">U</text></div>
+<div rect="82,-18,34,98"><text id="sl2" class="let lt">S</text></div>
+<div rect="115,-18,34,98"><text id="sl3" class="let lt">H</text></div>
+<div rect="150,-18,34,98"><text id="sl4" class="let lt">I</text></div>
+<div id="rline" rect="0,60,192,4" style="background: #e8271c"></div>
+<div rect="169,-24,22,22"><img id="sealpic" src="assets/seal" width="22" height="22"/></div>
+<div id="lbl0" rect="-152,52,152,12" style="background: #0a0a0a"></div>
+<div rect="4,52,147,12"><text id="lbl0t" class="b9">UMI SUSHI · CÁ TƯƠI MỖI NGÀY</text></div>
+</div>
+<div id="p1" rect="0,0,192,64">
+<div id="bg1" rect="0,0,192,64" style="background: #0a0a0a"></div>
+<div rect="0,64,64,38"><img id="cp0" src="assets/c0" width="64" height="38"/></div>
+<div id="cbg0" rect="0,64,64,26" style="background: #e8271c"></div>
+<div rect="5,64,58,24"><text id="cn0" class="nm" style="color: #ffffff">NIGIRI</text></div>
+<div rect="5,64,58,12"><text id="cx0" class="b9" style="color: #ffe0d0">từ 89K</text></div>
+<div rect="64,64,64,38"><img id="cp1" src="assets/c1" width="64" height="38"/></div>
+<div id="cbg1" rect="64,64,64,26" style="background: #f4efe6"></div>
+<div rect="69,64,58,24"><text id="cn1" class="nm" style="color: #0a0a0a">COMBO</text></div>
+<div rect="69,64,58,12"><text id="cx1" class="b9" style="color: #c4271c">từ 129K</text></div>
+<div rect="128,64,64,38"><img id="cp2" src="assets/c2" width="64" height="38"/></div>
+<div id="cbg2" rect="128,64,64,26" style="background: #0a0a0a"></div>
+<div rect="133,64,58,24"><text id="cn2" class="nm" style="color: #f2b632">GUNKAN</text></div>
+<div rect="133,64,58,12"><text id="cx2" class="b9" style="color: #f4efe6">từ 79K</text></div>
+<div id="stk" rect="140,-14,26,12" style="background: #e8271c"></div>
+<div rect="144,-14,24,12"><text id="stkt" class="b9" style="color: #ffffff">MỚI</text></div>
+</div>
+<div id="p2" rect="0,0,192,64">
+<div id="bg2" rect="0,0,192,46" style="background: #0a0a0a"></div>
+<div rect="0,-46,76,46"><img id="chefpic" src="assets/chef" width="76" height="46"/></div>
+<div rect="84,-5,104,40"><text id="omk" class="nm" style="font-size: 26px; color: #ffffff">OMAKASE</text></div>
+<div id="omr" rect="84,27,93,2" style="background: #e8271c"></div>
+<div id="omc" rect="84,26,95,4" style="background: #0a0a0a"></div>
+<div rect="84,31,106,13"><text id="omt" class="b9" style="color: #f2b632">Đầu bếp Nhật 20 năm</text></div>
+
+</div>
+<div id="p3" rect="0,0,192,64">
+<div id="red3" rect="0,0,192,64" style="background: #e8271c"></div>
+<div rect="2,-26,84,120"><text id="bignum" class="nm" max="4" style="font-family: AntonN; font-size: 78px; color: #ffffff">50</text></div>
+<div rect="84,-7,40,60"><text id="pct" class="nm" style="font-size: 36px; color: #ffffff">%</text></div>
+<div rect="87,44,36,12"><text id="gam" class="b9" style="font-family: BVK; color: #ffffff">GIẢM</text></div>
+<div id="blk3" rect="192,0,70,64" style="background: #0a0a0a"></div>
+<div rect="198,4,66,13"><text id="gv0" class="b10" style="font-family: BVK; font-size: 11px; color: #f2b632">GIỜ VÀNG</text></div>
+<div rect="198,17,66,13"><text id="gv1" class="b10" style="font-size: 9px; color: #ffffff">15:00 – 17:00</text></div>
+<div id="gv2" rect="198,31,58,1" style="background: #e8271c"></div>
+<div id="gvc" rect="196,30,64,3" style="background: #0a0a0a"></div>
+<div rect="192,35,66,27"><img id="tmppic" src="assets/tmp" width="66" height="27"/></div>
+</div>
+<div id="p4" rect="0,0,192,64">
+<div id="bg4" rect="0,0,192,64" style="background: #0a0a0a"></div>
+<div rect="-192,0,192,8"><img id="ikr0" class="rw" src="assets/ik0" width="192" height="8"/></div>
+<div rect="192,8,192,8"><img id="ikr1" class="rw" src="assets/ik1" width="192" height="8"/></div>
+<div rect="-192,16,192,8"><img id="ikr2" class="rw" src="assets/ik2" width="192" height="8"/></div>
+<div rect="192,24,192,8"><img id="ikr3" class="rw" src="assets/ik3" width="192" height="8"/></div>
+<div rect="-192,32,192,8"><img id="ikr4" class="rw" src="assets/ik4" width="192" height="8"/></div>
+<div rect="192,40,192,8"><img id="ikr5" class="rw" src="assets/ik5" width="192" height="8"/></div>
+<div rect="-192,48,192,8"><img id="ikr6" class="rw" src="assets/ik6" width="192" height="8"/></div>
+<div rect="192,56,192,8"><img id="ikr7" class="rw" src="assets/ik7" width="192" height="8"/></div>
+<div id="shd1" rect="-60,10,56,22" style="background: #e8271c"></div>
+<div id="tag1" rect="-60,8,56,22" style="background: #f4efe6"></div>
+<div rect="-60,7,50,24"><text id="tg1t" class="nm" style="font-size: 18px; color: #e8271c">CÁ HỒI</text></div>
+<div id="shd2" rect="-120,36,114,16" style="background: #e8271c"></div>
+<div id="tag2" rect="-120,34,114,16" style="background: #0a0a0a"></div>
+<div rect="-120,37,110,13"><text id="tg2t" class="b10" style="color: #ffffff">Nigiri tươi sống · 99K</text></div>
+</div>
+<div id="p5" rect="0,0,192,64">
+<div id="red5" rect="0,0,192,64" style="background: #e8271c"></div>
+<div rect="64,-64,64,64"><img id="kjpic" src="assets/kanji" width="64" height="64"/></div>
+<div id="qrp" rect="120,0,72,52" style="background: #0a0a0a"></div>
+<div id="qrw" rect="131,1,50,50" style="background: #ffffff"></div>
+<div rect="133,3,46,46"><qr id="qrc" value="HTTPS://LUMIX.VN" style="color: #0a0a0a; background: #ffffff"/></div>
+<div id="qrcv" rect="120,0,72,52" style="background: #e8271c"></div>
+<div rect="-110,0,84,40"><text id="bk0" class="nm" style="font-size: 26px; color: #ffffff">ĐẶT BÀN</text></div>
+<div rect="-120,34,112,18"><text id="bk1" class="b10" style="font-family: BVK; font-size: 15px; color: #ffffff">0909 765 432</text></div>
+<div id="tkb" rect="0,52,192,12" style="background: #0a0a0a"></div>
+<div rect="0,52,192,12"><text id="tkt" class="tk">11:00 – 22:00 · MỞ CẢ TUẦN · OMAKASE · NIGIRI · SASHIMI · TEMAKI · UMI SUSHI · </text></div>
+<div id="tkc" rect="0,52,192,12" style="background: #e8271c"></div>
+</div>
+<div id="doorl" rect="-96,0,96,64" style="background: #e8271c"></div>
+<div id="doorr" rect="192,0,96,64" style="background: #e8271c"></div>
+<div id="edgel" rect="-2,0,2,64" style="background: #f4efe6"></div>
+<div id="edger" rect="192,0,2,64" style="background: #f4efe6"></div>
+<div id="hb0" class="sh" rect="192,0,192,11" style="background: #0a0a0a"></div>
+<div id="hb1" class="sh" rect="192,11,192,11" style="background: #0a0a0a"></div>
+<div id="hb2" class="sh" rect="192,22,192,11" style="background: #0a0a0a"></div>
+<div id="hb3" class="sh" rect="192,33,192,11" style="background: #0a0a0a"></div>
+<div id="hb4" class="sh" rect="192,44,192,11" style="background: #0a0a0a"></div>
+<div id="hb5" class="sh" rect="192,55,192,11" style="background: #0a0a0a"></div>
+<div id="vb0" class="sv" rect="0,64,24,64" style="background: #0a0a0a"></div>
+<div id="vb1" class="sv" rect="24,64,24,64" style="background: #0a0a0a"></div>
+<div id="vb2" class="sv" rect="48,64,24,64" style="background: #0a0a0a"></div>
+<div id="vb3" class="sv" rect="72,64,24,64" style="background: #0a0a0a"></div>
+<div id="vb4" class="sv" rect="96,64,24,64" style="background: #0a0a0a"></div>
+<div id="vb5" class="sv" rect="120,64,24,64" style="background: #0a0a0a"></div>
+<div id="vb6" class="sv" rect="144,64,24,64" style="background: #0a0a0a"></div>
+<div id="vb7" class="sv" rect="168,64,24,64" style="background: #0a0a0a"></div>
+<script for="belt">
+let tb = 0;
+function pc(i: int): color { return i % 3 == 0 ? #e8271c : (i % 3 == 1 ? #f2b632 : #f4efe6); }
+function tp(i: int): color { return i % 4 == 0 ? #ff7a45 : (i % 4 == 1 ? #d6203a : (i % 4 == 2 ? #f2b632 : #ff9a6a)); }
+function update(dt: time) { tb = (tb + int(dt)) % 6000; }
+function draw() {
+  fill(0, 0, 192, 18, #14110f);
+  fill(0, 15, 192, 1, #4a4038);
+  fill(0, 16, 192, 2, #241e19);
+  for (i in 0..5) {
+    let x = ((i * 48 - tb * 40 / 1000) % 240 + 240) % 240 - 28;
+    fill(x + 8, 6, 12, 3, #f4efe6);
+    fill(x + 7, 3, 14, 3, tp(i));
+    fill(x + 3, 9, 22, 1, pc(i));
+    fill(x, 10, 28, 2, pc(i));
+    fill(x + 3, 12, 22, 1, pc(i));
+    fill(x + 5, 13, 18, 1, #3a2a22);
+  }
+}
+</script>
+</scene>
+<script>
+
+function eo(t: int, d: int): int {
+  let p = clamp(t, 0, d) * 1000 / d;
+  let q = 1000 - p;
+  return 1000 - q * q / 1000 * q / 1000;
+}
+function eb(t: int, d: int): int {
+  let p = clamp(t, 0, d) * 1000 / d;
+  let q = p - 1000;
+  let a = q * q / 1000;
+  return 1000 + 2702 * (a * q / 1000) / 1000 + 1702 * a / 1000;
+}
+function ei(t: int, d: int): int {
+  let p = clamp(t, 0, d) * 1000 / d;
+  return p * p / 1000 * p / 1000;
+}
+function mv(a: int, b: int, e: int): int { return a + (b - a) * e / 1000; }
+function ra(t: int, d: int): int { return clamp(t, 0, d) * 255 / d; }
+
+const PG = 5000;
+const NP = 6;
+const TC = 260;
+let tt = 0;
+let page = 0;
+let parked = 0;
+let tcol = -1;
+let doors = 0;
+
+function show(p: int) {
+  p0.visible = p == 0; p1.visible = p == 1; p2.visible = p == 2;
+  p3.visible = p == 3; p4.visible = p == 4; p5.visible = p == 5;
+}
+function init() { show(0); }
+
+function tint(b: int): color {
+  return b == 0 ? #e8271c : (b == 1 ? #0a0a0a : (b == 2 ? #e8271c : (b == 3 ? #e8271c : (b == 4 ? #0a0a0a : #0a0a0a))));
+}
+function slatH(i: int, rel: int, d: int, dir: int): int {
+  let dl = i * d;
+  let du = TC - 5 * d;
+  if (rel < 0) { return mv(192 * dir, 0, eo(rel + TC - dl, du)); }
+  return mv(0, 0 - 192 * dir, ei(rel - dl, du));
+}
+function slatV(i: int, rel: int, d: int): int {
+  let dl = i * d;
+  let du = TC - 7 * d;
+  if (rel < 0) { return mv(64, 0, eo(rel + TC - dl, du)); }
+  return mv(0, -64, ei(rel - dl, du));
+}
+function parkall() {
+  for (e, i in all(".sh")) { e.x = 192; }
+  for (e, i in all(".sv")) { e.y = 64; }
+  doorl.x = -96; doorr.x = 192; edgel.x = -2; edger.x = 192;
+}
+function recolor(b: int) {
+  let c = tint(b);
+  for (e, i in all(".sh")) { e.color = c; }
+  for (e, i in all(".sv")) { e.color = c; }
+  doorl.color = c; doorr.color = c;
+}
+function trans(u: int, b: int) {
+  let rel = u - TC;
+  if (b != tcol) { tcol = b; recolor(b); parkall(); }
+  parked = 0;
+  if (b == 1 || b == 4) {
+    for (e, i in all(".sh")) { e.x = slatH(i, rel, 26, i % 2 == 0 ? 1 : 0 - 1); }
+  } else if (b == 2) {
+    for (e, i in all(".sv")) { e.y = slatV(i, rel, 18); }
+  } else {
+    let a = rel < 0 ? eo(rel + TC, TC) : 1000 - ei(rel, TC);
+    let dx = mv(0, 96, a);
+    doorl.x = dx - 96; doorr.x = 192 - dx;
+    edgel.x = dx - 2; edger.x = 192 - dx;
+  }
+}
+
+function s0(ph: int) {
+  bg0pic.x = mv(-6, -14, ph * 1000 / 5000);
+  for (e, i in all(".lt")) {
+    let t = ph - 300 - i * 90;
+    let fr = i % 2 == 0 ? -70 : 70;
+    e.y = mv(-18 + fr, -18, eo(t, 420));
+    e.alpha = ra(t, 90);
+  }
+  sealpic.y = mv(-24, 4, eb(ph - 1500, 420));
+  rline.x = mv(-192, 0, eo(ph - 1100, 450));
+  let bx = mv(-152, 0, eo(ph - 1900, 360));
+  lbl0.x = bx; lbl0t.x = bx + 4;
+}
+function s1(ph: int) {
+  for (i in 0..3) {
+    let yy = mv(64, 0, eb(ph - 150 - i * 130, 480));
+    let x0 = 64 * i;
+    if (i == 0) { cp0.y = yy; cbg0.y = yy + 38; cn0.y = yy + 35; cx0.y = yy + 54; }
+    if (i == 1) { cp1.y = yy; cbg1.y = yy + 38; cn1.y = yy + 35; cx1.y = yy + 54; }
+    if (i == 2) { cp2.y = yy; cbg2.y = yy + 38; cn2.y = yy + 35; cx2.y = yy + 54; }
+  }
+  let sy = mv(-14, 4, eb(ph - 2300, 420));
+  stk.y = sy; stkt.y = sy + 1;
+}
+function s2(ph: int) {
+  chefpic.y = mv(-46, 0, eo(ph - 150, 420));
+  omk.x = mv(200, 84, eo(ph - 500, 380));
+  omc.x = mv(84, 192, eo(ph - 1000, 500));
+  omt.x = mv(200, 84, eo(ph - 1200, 380));
+}
+function s3(ph: int) {
+  let n = eo(ph - 250, 1200) * 50 / 1000;
+  #bignum.text = pad(n, 1);
+  bignum.y = mv(-90, -26, eo(ph - 100, 300));
+  pct.x = mv(200, 84, eo(ph - 900, 300));
+  gam.x = mv(200, 87, eo(ph - 1100, 300));
+  let px = mv(192, 122, eo(ph - 1300, 360));
+  blk3.x = px; gv0.x = px + 3; gv1.x = px + 3;
+  gvc.x = mv(196, 270, eo(ph - 1900, 500) );
+  tmppic.x = px + 2;
+}
+function s4(ph: int) {
+  for (e, i in all(".rw")) {
+    let from = i % 2 == 0 ? -192 : 192;
+    e.x = mv(from, 0, eo(ph - 150 - i * 60, 420));
+  }
+  let a = eb(ph - 1300, 380);
+  shd1.x = mv(-60, 11, a); tag1.x = mv(-60, 8, a); tg1t.x = mv(-50, 16, a);
+  let b = eb(ph - 1650, 380);
+  shd2.x = mv(-120, 22, b); tag2.x = mv(-120, 20, b); tg2t.x = mv(-110, 26, b);
+}
+function s5(ph: int) {
+  kjpic.y = mv(-64, 0, eb(ph - 100, 420));
+  kjpic.x = ph < 1000 ? 64 : mv(64, -70, ei(ph - 1000, 320));
+  bk0.x = mv(-110, 6, eo(ph - 1100, 360));
+  bk1.x = mv(-120, 6, eo(ph - 1300, 360));
+  qrcv.x = mv(120, 200, eo(ph - 1500, 450));
+  tkc.x = mv(0, 192, eo(ph - 1900, 400));
+}
+
+function update(dt: time) {
+  tt = (tt + int(dt)) % (PG * NP);
+  let p = tt / PG;
+  let ph = tt % PG;
+  if (p != page) { page = p; show(p); }
+  if (page == 0) { s0(ph); }
+  else if (page == 1) { s1(ph); }
+  else if (page == 2) { s2(ph); }
+  else if (page == 3) { s3(ph); }
+  else if (page == 4) { s4(ph); }
+  else { s5(ph); }
+  let u = (tt + TC) % PG;
+  if (u < 2 * TC) {
+    trans(u, ((tt + TC) / PG) % NP);
+  } else if (parked == 0) {
+    parked = 1;
+    parkall();
+  }
+}
+</script>

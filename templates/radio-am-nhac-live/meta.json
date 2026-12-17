@@ -1,0 +1,67 @@
+{
+ "slug": "radio-am-nhac-live",
+ "version": "1.0.0",
+ "title": "Radio âm nhạc live chữ chuyển động",
+ "description": "Sáu cảnh kinetic typography cho đài radio và sân khấu nhạc sống: dò sóng 99.9 FM, lịch phát sóng, đếm ngược ON AIR và mã QR.",
+ "industry": "su-kien",
+ "tags": [
+  "radio",
+  "fm",
+  "nhac-song",
+  "am-nhac",
+  "dj",
+  "chu-dong",
+  "qr"
+ ],
+ "about": "Radio âm nhạc live chữ chuyển động dành cho đài phát thanh, quán nhạc sống và sân khấu sự kiện muốn bảng LED 192×64 chuyển động như một poster. Sáu cảnh nối nhau thành vòng 30 giây, mỗi cảnh 5 giây; thay vì quét ngang quen thuộc, mọi cảnh đổi bằng hai cánh cửa lùa xanh chanh và cam đóng rồi mở giữa màn.\n\nCảnh đầu là chiếc đài dò sóng: thước tần số vẽ bằng điểm ảnh cuộn nhanh, con số chạy từ 88.0 lên 99.9 rồi chốt. Tiếp theo là lịch phát sóng với ba cột màu cao thấp khác nhau mọc từ đáy, ảnh sân khấu lia ngang với hai từ NHẠC SỐNG khổng lồ, rồi đếm ngược 5 4 3 2 1 rơi vào năm cột và bật ON AIR.\n\nPhần cuối có ảnh DJ và ban nhạc chia chéo bằng một vạch xanh chanh, kèm bảng tên trượt vào, và cảnh mời nghe trực tiếp với mã QR cùng dải equalizer nhảy theo nhịp. Đổi tần số, giờ chương trình, tên nghệ sĩ và đường dẫn QR trong Studio là xong.",
+ "scenes": [
+  {
+   "title": "Dò sóng 99.9",
+   "body": "Thước đài vẽ bằng điểm ảnh cuộn nhanh, con số tần số chạy từ 88.0 lên 99.9 rồi chốt sang xanh chanh; chữ SÓNG FM và ÂM NHẠC LIVE trượt vào từ bên phải, kim chỉ nhấp nháy cam.",
+   "ms": 5000
+  },
+  {
+   "title": "Lịch phát sóng",
+   "body": "Ba cột xanh chanh, cam, xanh da trời cao thấp khác nhau mọc từ đáy lên, mỗi cột một giờ khổng lồ 19, 20, 22 và tên chương trình trồi lên; một con trỏ trắng quét ngang như thanh thời gian.",
+   "ms": 5000
+  },
+  {
+   "title": "Sân khấu lia ngang",
+   "body": "Ảnh sân khấu rộng lia chậm từ phải sang trái; hai từ khổng lồ NHẠC xanh chanh và SỐNG cam trượt vào từ hai phía ngược nhau rồi trôi tách ra, nhãn LIVE cam nhấp nháy ở góc.",
+   "ms": 5000
+  },
+  {
+   "title": "Đếm ngược ON AIR",
+   "body": "Năm cột màu lần lượt rơi xuống mang các số 5, 4, 3, 2, 1 khổng lồ, sau đó chớp trắng, hai chữ ON và AIR trượt vào từ hai phía, dải xanh chanh 99.9 FM trồi lên và chữ AIR đổi màu theo nhịp.",
+   "ms": 5000
+  },
+  {
+   "title": "Dàn nghệ sĩ chia chéo",
+   "body": "Màn hình chia chéo bằng vạch xanh chanh giữa ảnh DJ và ảnh ban nhạc, tấm che đen quét ngang để mở ảnh; hai bảng tên DJ MINH QUÂN và SÓNG BAND trượt vào từ hai mép, chữ LIVE dựng dọc bên trái.",
+   "ms": 5000
+  },
+  {
+   "title": "Nghe trực tiếp",
+   "body": "Mã QR bên trái, số 99.9 FM khổng lồ trượt vào từ phải, dòng mời quét mã xem lịch hiện lên từ dưới, dải equalizer nhiều cột nhảy theo nhịp ở đáy bảng.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Đài phát thanh, kênh radio nội bộ, quán cà phê nhạc sống, phòng trà, lễ hội âm nhạc và sân khấu sự kiện cần một bảng LED giới thiệu chương trình, nghệ sĩ và giờ phát sóng. Chữ khổng lồ, tương phản mạnh nên đọc được từ xa, hợp màn hình đặt ngoài trời lẫn trong sảnh."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tần số đích và con số chạy ở hàm scene0 và script canvas (880 là 88.0, 999 là 99.9); giờ và tên chương trình ở h1 đến n3; hai từ sân khấu ở g1t, g2t; số đếm ngược ở kd1 đến kd5; tên nghệ sĩ ở t1, t2; số 99.9 FM và dòng mời ở f1, f2, f3; đường dẫn QR ở thuộc tính value của thẻ qr; thay ảnh trong assets đúng kích thước."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Anton và Barlow Condensed ExtraBold có dấu tiếng Việt (OFL). Thước đài tự viết trên canvas đáy, dùng chung với gói fx/equalizer cho cảnh cuối. Hai ảnh thật: toàn cảnh sân khấu 288×64 và ảnh ghép chéo 192×64. Mỗi cảnh là một nhóm bật tắt bằng alpha, một script đếm mốc ms; kiểm bằng dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Số tần số chạy bằng chữ động chỉ gồm chữ số và dấu chấm. Tên chương trình dài hơn khoảng 9 chữ sẽ chạm mép cột. Bảng tên nghệ sĩ nên dưới 14 ký tự để không tràn khỏi tấm. Ảnh sân khấu nên tối và nhiều màu; ảnh sáng nền trắng sẽ chói trên LED. Mã QR dựng lúc dịch: đổi đường dẫn thì dịch lại cảnh."
+  }
+ ]
+}
