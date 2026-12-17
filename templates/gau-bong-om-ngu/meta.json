@@ -1,0 +1,63 @@
+{
+ "slug": "gau-bong-om-ngu",
+ "version": "1.0.0",
+ "title": "Gấu bông ôm ngủ hồng kẹo",
+ "description": "Năm cảnh cho cửa hàng gấu bông gồm chữ ÔM GẤU rơi từng chữ, bậc thang size, tường gấu cuộn dọc, gấu khổng lồ 1m8 và mã QR đặt gấu.",
+ "industry": "ban-le",
+ "tags": [
+  "gau-bong",
+  "thu-nhoi-bong",
+  "qua-tang",
+  "hong-keo",
+  "valentine",
+  "sinh-nhat",
+  "dat-hang",
+  "qr"
+ ],
+ "about": "Mẫu cho cửa hàng gấu bông, thú nhồi bông và quà tặng dễ thương, dùng nền hồng kẹo chấm bi và chữ Baloo 2 ExtraBold bo tròn trắng, vàng. Năm cảnh nối nhau thành vòng 30 giây, mỗi cảnh 6 giây; giữa các cảnh, hai lớp kem vàng và trắng đổ từ trên xuống như rót sữa rồi chảy đi.\n\nCảnh mở đầu cho từng chữ Ô M G Ấ U rơi xuống nảy lên, ghép thành ÔM GẤU cạnh ảnh chú mèo ôm gấu. Cảnh hai là bốn bậc thang màu kem, bạc hà, vàng, tím mọc từ dưới lên cho các size 30cm, 60cm, 1m2, 1m8 kèm giá. Cảnh ba là tường gấu bông cuộn dọc cạnh bảng chữ tối.\n\nCảnh bốn khoe chú gấu khổng lồ 1m8 trong vòng tay cô bé, giá 1.290K nổi bằng chữ vàng, tặng nơ và giao tận nhà. Cảnh cuối là mã QR, chữ Đặt gấu ngay và số điện thoại.",
+ "scenes": [
+  {
+   "title": "ÔM GẤU rơi từng chữ",
+   "body": "Năm chữ Ô M G Ấ U rơi từ trên xuống, nảy một nhịp rồi đứng yên; ảnh mèo ôm gấu trượt vào từ phải, hai dòng Ngủ ngon cả đêm và Ôm chặt giao nhanh trượt vào từ trái, bong bóng bay lên.",
+   "ms": 6000
+  },
+  {
+   "title": "Bậc thang size gấu",
+   "body": "Bốn ô màu kem, bạc hà, vàng và tím mọc lần lượt từ dưới lên, cao dần thành bậc thang; mỗi ô ghi size 30cm, 60cm, 1m2, 1m8 cùng giá bên dưới, dòng Chọn size gấu ở góc trái.",
+   "ms": 6000
+  },
+  {
+   "title": "Tường gấu bông",
+   "body": "Ảnh một bức tường đầy gấu bông cuộn dọc chầm chậm; bảng tối trượt vào từ phải và ba dòng Hàng nghìn, bé gấu, đang chờ ôm hiện lần lượt, tim bay lên.",
+   "ms": 6000
+  },
+  {
+   "title": "Gấu khổng lồ 1m8",
+   "body": "Ảnh cô bé ôm gấu hồng khổng lồ trượt vào từ trái; tiêu đề Gấu khổng lồ 1m8, giá 1.290K bằng chữ vàng và dòng Tặng nơ giao tận nhà trượt vào từ phải.",
+   "ms": 6000
+  },
+  {
+   "title": "Đặt gấu ngay",
+   "body": "Mã QR nền kem cạnh chữ vàng Đặt gấu ngay, số điện thoại và dòng Ôm chặt giao nhanh trượt vào lần lượt; tim và bong bóng bay nhẹ phía sau.",
+   "ms": 6000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Cửa hàng gấu bông, shop thú nhồi bông, tiệm quà tặng Valentine, sinh nhật, 8/3 và 20/10 muốn bảng LED trông vui nhộn, dễ thương và bắt mắt. Nền hồng đậm chữ sáng đọc rõ từ 3–6 mét, hợp trung tâm thương mại và phố đi bộ."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: chữ tiêu đề rơi ở l1–l5 và hai dòng phụ u1, u2; tên size ở z1–z4, giá ở pr1–pr4, chiều cao ô ở hàm bar trong script chính; ba dòng bảng tối ở w1–w3; tiêu đề giá ở g1–g3; số điện thoại ở q2, đường dẫn QR ở thuộc tính value của thẻ qr."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Baloo 2 ExtraBold và Mali Bold có dấu tiếng Việt, giấy phép OFL. Nền chấm bi vẽ trên canvas; ảnh mèo 76×64, tường gấu 192×96 và cô bé 52×64 là ảnh thật đã xử lý; bong bóng và tim do runtime vẽ; tổng 30 giây, 0 lần cắt ngân sách."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Chữ lớn ÔM GẤU ghép từ năm chữ riêng với vị trí đã tính theo font, nên đổi sang chữ khác phải đo lại bề rộng từng chữ. Ba dòng ở bảng tối nên dưới khoảng 12 ký tự. Tên size dưới 5 ký tự và giá dưới 7 ký tự để vừa trong ô rộng 42 điểm. Mã QR dựng lúc dịch: đổi đường dẫn thì dịch lại cảnh."
+  }
+ ]
+}

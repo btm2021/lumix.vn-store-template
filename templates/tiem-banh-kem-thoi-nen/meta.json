@@ -1,0 +1,68 @@
+{
+ "slug": "tiem-banh-kem-thoi-nen",
+ "version": "1.0.0",
+ "title": "Tiệm bánh kem thổi nến sinh nhật",
+ "description": "Sáu cảnh cho tiệm bánh kem sinh nhật gồm bánh thắp nến, chọn cỡ bánh, cupcake mini, viết tên lên bánh, combo trọn gói và mã QR đặt bánh.",
+ "industry": "ban-le",
+ "tags": [
+  "banh-kem",
+  "sinh-nhat",
+  "thoi-nen",
+  "cupcake",
+  "ngot-ngao",
+  "qua-tang",
+  "dat-banh",
+  "qr"
+ ],
+ "about": "Tiệm bánh kem thổi nến mang không khí tiệc sinh nhật lên bảng LED 192×64. Nền mận đậm làm nổi chữ Pacifico màu hồng phấn và kem, thêm vàng cho giá và ghi chú; sáu cảnh nối nhau thành vòng 30 giây, mỗi cảnh 5 giây. Giữa các cảnh, ba dải hồng, kem, vàng quét từ dưới lên như lớp kem phủ mặt bánh.\n\nCảnh mở đầu là ảnh bánh kem cắm đầy nến sáng lung linh cạnh dòng Happy Birthday; đến giây thứ ba, ánh nến tắt phụt và pháo giấy rơi cùng lời chúc mừng sinh nhật. Cảnh hai cho ba cỡ bánh mọc lên theo bậc thang kèm giá, cảnh ba là bốn ảnh cupcake bay vào ô lưới.\n\nCảnh bốn vẽ tấm kem hồng hình bầu dục trên canvas, tên bé được viết từng chữ như viết lên mặt bánh. Cảnh năm là combo ba nhãn màu hồng, xanh bạc hà, vàng; cảnh cuối là mã QR, số điện thoại và giờ nhận bánh.",
+ "scenes": [
+  {
+   "title": "Bánh thắp nến",
+   "body": "Ảnh bánh kem cắm đầy nến lung linh trượt vào từ trái cùng dòng Happy Birthday; sau 3 giây ánh nến tắt, pháo giấy rơi và chữ Chúc mừng sinh nhật hiện ra.",
+   "ms": 5000
+  },
+  {
+   "title": "Ba cỡ bánh",
+   "body": "Ba ảnh bánh tròn nhỏ dần lên lớn mọc từ dưới lên như bậc thang, mỗi bánh có nhãn cỡ và giá 12cm 199K, 16cm 259K, 20cm 329K ngay bên dưới.",
+   "ms": 5000
+  },
+  {
+   "title": "Cupcake mini",
+   "body": "Tiêu đề Cupcake mini viết tay trượt từ trái cùng giá hộp 6 cái; bốn ảnh cupcake kem hồng bay vào lần lượt từ bốn hướng để lấp đầy lưới ô bên phải.",
+   "ms": 5000
+  },
+  {
+   "title": "Viết tên lên bánh",
+   "body": "Tấm kem hồng hình bầu dục vẽ trên canvas, dòng Chúc mừng trượt vào, tên bé Mai 5 tuổi hiện từng chữ; dòng vàng báo viết tên miễn phí, pháo giấy rơi.",
+   "ms": 5000
+  },
+  {
+   "title": "Combo trọn gói",
+   "body": "Ảnh bánh kem tròn trượt vào từ trái; ba nhãn màu hồng, xanh bạc hà và vàng lần lượt trượt tới ghi bánh 16cm, nến thiệp dao và giá từ 259K.",
+   "ms": 5000
+  },
+  {
+   "title": "Đặt bánh ngay",
+   "body": "Mã QR nền kem cạnh chữ Đặt bánh ngay, số điện thoại và dòng nhận bánh sau 2 giờ trượt vào lần lượt; pháo giấy rơi nhẹ phía trên.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Tiệm bánh kem, tiệm bánh ngọt, quán làm cupcake và đặt bánh sinh nhật theo yêu cầu muốn nổi bật mặt tiền hay quầy thu ngân. Màu mận đậm chữ sáng đọc rõ từ 3–6 mét, hợp mọi khung giờ khách đi mua bánh."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: giá và cỡ bánh ở l1–l3, tên món cupcake ở s3a–s3c, tên bé ở các lệnh gán text của t4b trong hàm scene3, ba nhãn combo ở p1–p3, số điện thoại ở q2, đường dẫn QR ở thuộc tính value của thẻ qr. Màu ba dải chuyển cảnh nằm ở wa, wb và wc."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Pacifico, Baloo 2 ExtraBold có dấu tiếng Việt, giấy phép OFL. Ảnh bánh nến, ba ảnh bánh tròn, bốn ảnh cupcake cắt từ ảnh thật; tấm kem bầu dục và hạt cốm vẽ trên canvas; pháo giấy và lấp lánh do runtime vẽ. Tổng 30 giây, 0 lần cắt ngân sách."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Tên bé trong cảnh viết tên nên dưới khoảng 15 ký tự và mỗi lần gán phải kết thúc bằng một dấu cách để chữ cuối không bị cắt. Giá trong ba nhãn cỡ bánh nên dưới khoảng 12 ký tự. Mã QR được dựng lúc dịch: đổi đường dẫn thì dịch lại cảnh."
+  }
+ ]
+}

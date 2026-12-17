@@ -1,0 +1,134 @@
+<!-- dom 2.0 -->
+<!-- Quà tặng 8/3 hoa tulip 192x64, 5 cảnh x 6 s lặp mãi, nền kem hồng sáng, chữ Yeseva One + Mali + Baloo 2 (OFL):
+     (1) chữ 8·3 khổng lồ cạnh bó tulip hình trái tim; (2) ba bó hoa hé lộ qua tấm rèm lá sách, giá hiện sau; (3) ảnh tulip đỏ, huy hiệu tim giảm 20%;
+     (4) bốn lời chúc luân phiên trên nền hoa đen; (5) QR đặt hoa. Đổi cảnh bằng hai dải hồng đậm và trắng quét ngang. -->
+<description>
+template: {id: tpl-qua-tang-8-3-hoa-tulip, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "YS"; src: url("assets/fonts/YesevaOne-Regular.ttf"); }
+@font-face { font-family: "ML"; src: url("assets/fonts/Mali-Bold.ttf"); }
+@font-face { font-family: "BL"; src: url("assets/fonts/Baloo2-ExtraBold.ttf"); }
+@font-face { font-family: "MLd"; src: url("assets/fonts/Mali-Bold.ttf"); unicode-range: U+0020-007E, U+00E0, U+00E3, U+00F4, U+00FA, U+0111, U+0169, U+01B0, U+1EA1, U+1EB9, U+1EE1; }
+.p { }
+.w { }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<div id="d_e1" rect="0,1,70,55"><text id="e1" class="p" style="font-family: YS; font-size: 46px; color: #d81b60">8·3</text></div>
+<div id="d_e2" rect="2,50,100,17"><text id="e2" class="p" style="font-family: ML; font-size: 12px; color: #7b1650">Ngày của nàng</text></div>
+<div id="d_th" rect="116,0,72,64"><img id="th" class="p" src="assets/th" width="72" height="64"/></div>
+<div id="d_p1" rect="4,2,58,46"><img id="p1" class="p" src="assets/p1" width="58" height="46"/></div><div id="d_p2" rect="67,2,58,46"><img id="p2" class="p" src="assets/p2" width="58" height="46"/></div><div id="d_p3" rect="130,2,58,46"><img id="p3" class="p" src="assets/p3" width="58" height="46"/></div>
+<div id="s1" class="p" rect="0,0,192,8" style="background: #fff0f5"></div><div id="s2" class="p" rect="0,8,192,8" style="background: #fff0f5"></div><div id="s3" class="p" rect="0,16,192,8" style="background: #fff0f5"></div><div id="s4" class="p" rect="0,24,192,8" style="background: #fff0f5"></div><div id="s5" class="p" rect="0,32,192,8" style="background: #fff0f5"></div><div id="s6" class="p" rect="0,40,192,8" style="background: #fff0f5"></div><div id="s7" class="p" rect="0,48,192,8" style="background: #fff0f5"></div><div id="s8" class="p" rect="0,56,192,8" style="background: #fff0f5"></div>
+<div id="d_c1" rect="2,48,62,14"><text id="c1" class="p" style="font-family: ML; font-size: 10px; color: #7b1650; text-align: center">Hồng 199K</text></div>
+<div id="d_c2" rect="65,48,62,14"><text id="c2" class="p" style="font-family: ML; font-size: 10px; color: #7b1650; text-align: center">Tulip 249K</text></div>
+<div id="d_c3" rect="128,48,62,14"><text id="c3" class="p" style="font-family: ML; font-size: 10px; color: #7b1650; text-align: center">Mix 299K</text></div>
+<div id="d_tp" rect="4,0,56,64"><img id="tp" class="p" src="assets/tp" width="56" height="64"/></div>
+<div id="d_hb" rect="66,4,62,56"><img id="hb" class="p" src="assets/hb" width="62" height="56"/></div>
+<div id="d_hm" rect="66,19,62,23"><text id="hm" class="p" style="font-family: YS; font-size: 18px; color: #ffffff; text-align: center">-20%</text></div>
+<div id="d_f1" rect="132,6,58,17"><text id="f1" class="p" style="font-family: ML; font-size: 12px; color: #7b1650">Cả tuần</text></div>
+<div id="d_f2" rect="132,24,58,17"><text id="f2" class="p" style="font-family: ML; font-size: 12px; color: #d81b60">lễ 8/3</text></div>
+<div id="d_f3" rect="132,44,60,14"><text id="f3" class="p" style="font-family: ML; font-size: 10px; color: #7b1650">Tặng thiệp</text></div>
+<div id="d_bk" rect="0,0,192,64"><img id="bk" class="p" src="assets/bk" width="192" height="64"/></div>
+<div id="kb" class="p" rect="76,0,116,64" style="background: #22001a"></div>
+<div id="d_k1" rect="84,6,108,17"><text id="k1" class="p" max="24" style="font-family: MLd; font-size: 12px; color: #ffffff"></text></div>
+<div id="d_k2" rect="84,26,108,17"><text id="k2" class="p" max="24" style="font-family: MLd; font-size: 12px; color: #ff8fb8"></text></div>
+<div id="d_k3" rect="84,46,108,18"><text id="k3" class="p" style="font-family: YS; font-size: 14px; color: #ffffff">8/3</text></div>
+<div id="d_qr" rect="6,5,54,54"><qr id="qr" class="p" value="HTTPS://LUMIX.VN" style="color: #7b1650; background: #ffffff"/></div>
+<div id="d_q1" rect="68,2,124,25"><text id="q1" class="p" style="font-family: YS; font-size: 20px; color: #d81b60">Đặt hoa 8/3</text></div>
+<div id="d_q2" rect="68,29,124,24"><text id="q2" class="p" style="font-family: BL; font-size: 14px; color: #7b1650">0909 123 456</text></div>
+<div id="d_q3" rect="68,50,124,14"><text id="q3" class="p" style="font-family: ML; font-size: 10px; color: #d81b60">Giao hoa tận nơi</text></div>
+<particles id="pt" class="p" preset="petals" rect="0,0,192,64" count="12" seed="3"/>
+<particles id="hr0" class="p" preset="hearts" rect="0,0,192,64" count="8" seed="2"/>
+<div id="wa" class="w" rect="-192,0,192,64" style="background: #d81b60"></div>
+<div id="wb" class="w" rect="-192,0,192,64" style="background: #ffffff"></div>
+<script for="cv" budget="12000">
+let tt = 0;
+function update(dt: time) { tt = (tt + int(dt)) % 30000; }
+function draw() { clear(#fff0f5); }
+</script>
+</scene>
+<script budget="12000">
+const PG = 6000;
+let tt = 0;
+let page = -1;
+let ph = 0;
+let pph = 0;
+let nk = 0;
+let wi = 0;
+function ev(t: int): bool { return pph < t && ph >= t; }
+function sx(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.x, a, b, ms, 1); }
+function sy(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.y, a, b, ms, 1); }
+function vis(e: el) { e.alpha = 255; }
+function gone(e: el) { e.alpha = 0; }
+function fall(e: el, y1: int, ms: time) { e.alpha = 255; tween(e.y, -70, y1 + 6, ms, 1); }
+function settle(e: el, y1: int) { tween(e.y, y1 + 6, y1, 140ms, 1); }
+function scene0() {
+  if (ev(0)) { vis(#e1); sy(#e1, 70, 1, 460ms); }
+  if (ev(300)) { sx(#th, 200, 116, 440ms); vis(#pt); }
+  if (ev(800)) { sx(#e2, -100, 2, 400ms); }
+  if (ev(1500)) { vis(#hr0); }
+}
+function scene1() {
+  if (ev(0)) { vis(#p1); vis(#p2); vis(#p3); vis(#s1); vis(#s2); vis(#s3); vis(#s4); vis(#s5); vis(#s6); vis(#s7); vis(#s8); }
+  if (ev(100)) { tween(#s1.x, 0, -192, 280ms, 0); }
+  if (ev(200)) { tween(#s2.x, 0, -192, 280ms, 0); }
+  if (ev(300)) { tween(#s3.x, 0, -192, 280ms, 0); }
+  if (ev(400)) { tween(#s4.x, 0, -192, 280ms, 0); }
+  if (ev(500)) { tween(#s5.x, 0, -192, 280ms, 0); }
+  if (ev(600)) { tween(#s6.x, 0, -192, 280ms, 0); }
+  if (ev(700)) { tween(#s7.x, 0, -192, 280ms, 0); }
+  if (ev(800)) { tween(#s8.x, 0, -192, 280ms, 0); }
+  if (ev(1400)) { sy(#c1, 70, 48, 340ms); }
+  if (ev(1700)) { sy(#c2, 70, 48, 340ms); }
+  if (ev(2000)) { sy(#c3, 70, 48, 340ms); vis(#pt); }
+}
+function scene2() {
+  if (ev(0)) { sx(#tp, -56, 4, 420ms); }
+  if (ev(400)) { vis(#hb); vis(#hm); sy(#hb, -60, 4, 420ms); sy(#hm, -50, 19, 420ms); }
+  if (ev(900)) { sx(#f1, 230, 132, 360ms); }
+  if (ev(1200)) { sx(#f2, 230, 132, 360ms); }
+  if (ev(1500)) { sx(#f3, 230, 132, 360ms); vis(#hr0); }
+}
+function scene3() {
+  if (ev(0)) { vis(#bk); vis(#kb); #kb.alpha = 150; vis(#k3); }
+  if (ev(300)) { vis(#k1); #k1.text = "Chúc nàng "; }
+  if (ev(550)) { #k1.text = "Chúc nàng luôn "; }
+  if (ev(800)) { vis(#k2); #k2.text = "rạng rỡ "; }
+  if (ev(1050)) { #k2.text = "rạng rỡ như hoa "; }
+  if (ev(1900)) { #k1.text = "Mãi xinh đẹp, "; #k2.text = " "; }
+  if (ev(2150)) { #k2.text = "mãi hạnh "; }
+  if (ev(2400)) { #k2.text = "mãi hạnh phúc "; }
+  if (ev(3500)) { #k1.text = "Ngày nào cũng "; #k2.text = " "; }
+  if (ev(3750)) { #k2.text = "là "; }
+  if (ev(4000)) { #k2.text = "là 8/3 "; vis(#hr0); }
+}
+function scene4() {
+  if (ev(0)) { vis(#qr); }
+  if (ev(150)) { sx(#q1, 230, 68, 380ms); vis(#pt); }
+  if (ev(450)) { sx(#q2, 230, 68, 380ms); }
+  if (ev(750)) { sx(#q3, 230, 68, 380ms); vis(#hr0); }
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  let k = ((tt + 340) % 30000) / PG;
+  if (k != nk) { nk = k; tween(#wa.x, -192, 0, 300ms, 1); tween(#wb.x, -192, 0, 380ms, 1); }
+  let p = tt / PG;
+  if (p != page) {
+    page = p; pph = -1;
+    for (e in all(".p")) { e.alpha = 0; }
+    tween(#wa.x, 0, 192, 300ms, 1); tween(#wb.x, 0, 192, 380ms, 1);
+  }
+  ph = tt % PG;
+  switch (page) {
+    case 0: scene0();
+    case 1: scene1();
+    case 2: scene2();
+    case 3: scene3();
+    default: scene4();
+  }
+  pph = ph;
+}
+</script>
