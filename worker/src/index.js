@@ -220,6 +220,11 @@ export default {
       if (request.method === 'POST' && path === '/v1/push') return await push(env, request, url);
       if (request.method === 'POST' && path === '/v1/publishers') return await createPublisher(env, request);
       if (request.method !== 'GET' && request.method !== 'HEAD') return err(405, 'method not allowed');
+      if (path === '/' || path === '/v1') {
+        const c = await env.DB.prepare('SELECT (SELECT count(*) FROM templates) t, (SELECT count(*) FROM publishers) p').first();
+        return json({ service: 'Lumix templates', runtime: 'flux-1.7.4', templates: c.t, publishers: c.p,
+          api: ['/v1/search?q=&tags=&publisher=&page=', '/v1/t/<slug>[@version]', '/v1/publishers', '/v1/p/<id>', '/f/<slug>/<version>/<file>'] });
+      }
       if (path === '/v1/search') return await search(env, url);
       if (path === '/v1/publishers') return await publishers(env);
       let p = /^\/v1\/p\/([^/]+)$/.exec(path);
