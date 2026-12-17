@@ -177,6 +177,29 @@ async function getTemplate(env, url, ref) {
   return e ? json(e) : err(404, 'not found');
 }
 
+// Immutable files (versioned template files, tag-pinned dom-lib previews) are kept in the Cloudflare edge cache too,
+// so after the first request anywhere they never touch R2 / GitHub again. Clients keep them a year (immutable).
+const DOMLIB_RAW = 'https://raw.githubusercontent.com/btm2021/lumix.dom-lib/';
+const LIB_TAG = /^([a-z0-9-]+\/[a-z0-9][a-z0-9-]*)@(\d+\.\d+\.\d+)$/;
+
+async function edge(request, ctx, make) {
+  if (request.method !== 'GET' || !ctx || typeof caches === 'undefined') return make();
+  const key = new Request(request.url);
+  const hit = await caches.default.match(key);
+  if (hit) return hit;
+  const res = await make();
+  if (res.status === 200) ctx.waitUntil(caches.default.put(key, res.clone()));
+  return res;
+}
+
+async function libPreview(tag) {
+  const m = LIB_TAG.exec(tag);
+  if (!m) return err(404, 'not found');
+  const r = await fetch(DOMLIB_RAW + tag + '/packages/' + m[1] + '/preview.png');
+  if (!r.ok) return err(404, 'not found');
+  return new Response(r.body, { headers: { ...CORS, 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=31536000, immutable' } });
+}
+
 async function getFile(env, slug, version, f) {
   if (!SLUG.test(slug) || !SEMVER.test(version) || !FILES.includes(f)) return err(404, 'not found');
   const obj = await env.FILES.get('templates/' + slug + '/' + version + '/' + f);
@@ -288,7 +311,7 @@ async function createPublisher(env, request) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
     try {
@@ -309,7 +332,9 @@ export default {
       let m = /^\/v1\/t\/([^/]+)$/.exec(path);
       if (m) return await getTemplate(env, url, m[1]);
       m = /^\/f\/([^/]+)\/([^/]+)\/([^/]+)$/.exec(path);
-      if (m) return await getFile(env, m[1], m[2], m[3]);
+      if (m) return await edge(request, ctx, () => getFile(env, m[1], m[2], m[3]));
+      m = /^\/lib\/(.+)\/preview\.png$/.exec(path);
+      if (m) return await edge(request, ctx, () => libPreview(m[1]));
       return err(404, 'not found');
     } catch (e) {
       console.error(e);
