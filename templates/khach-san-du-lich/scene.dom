@@ -1,0 +1,226 @@
+<!-- dom 2.0 -->
+<!-- Khách sạn & tour du lịch 192x64, 5 cảnh x 6 s lặp mãi (30 s). Ảnh thật (assets/*.bin, nguồn ở CREDITS.md), font Pacifico + Be Vietnam Pro (OFL).
+     Chữ phụ đổi Việt <-> English theo nhịp (lumix/i18n) ở mọi cảnh.
+     (1) chào: ảnh hoàng hôn hàng dừa Phú Quốc, "Xin chào!" <-> "Welcome!" trượt lên thay nhau (typo/ticker-swap);
+     (2) phòng view biển: ảnh nhìn ra biển từ ban công lia chậm, nhãn và giá theo đêm;
+     (3) tour: ba ảnh Hạ Long, Đà Lạt, Phú Quốc trượt ngang có chú thích và chấm trang (lumix/slide);
+     (4) giá trọn gói: hoàng hôn trên biển vẽ trên canvas (bg/sunset), giá có vệt sáng quét qua từng chữ (typo/shimmer);
+     (5) đặt phòng: ảnh phòng, hotline, mã QR có vệt ánh kim chạy quanh khung (border/shine).
+     Đổi cảnh bằng lumix/transition (vòng mở, rèm, quét). -->
+<description>
+template: {id: tpl-khach-san-du-lich, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template; photos CC0 / CC BY 4.0 / public domain (CREDITS.md); fonts Pacifico, Be Vietnam Pro (OFL)"
+</description>
+<style>
+@font-face { font-family: "Pacifico"; src: url("assets/fonts/Pacifico-Regular.ttf"); unicode-range: U+0020; }
+@font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-SemiBold.ttf"); unicode-range: U+0020; }
+@font-face { font-family: "BVPB"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); unicode-range: U+0020; }
+.sc { font-family: Pacifico; font-size: 14px; color: #ffffff; }
+.b11 { font-family: BVPB; font-size: 11px; color: #ffffff; }
+.s10 { font-family: BVP; font-size: 10px; color: #ffffff; }
+.gold { font-family: BVPB; font-size: 10px; color: #ffc860; }
+.gp { font-family: BVPB; font-size: 24px; color: #ffffff; }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,136,64"><canvas id="cv"></canvas></div>
+<div id="nen2" rect="137,1,52,52"><canvas id="cv2"></canvas></div>
+<div id="ma" rect="142,6,42,42"><qr id="qr" value="HTTPS://LUMIX.VN" style="color: #000000; background: #ffffff"/></div>
+<div id="nap" rect="142,6,42,42" style="background: #000000"></div>
+<div id="k_hh" rect="72,0,120,64"><img id="hh" src="assets/hoanghon" width="120" height="64"/></div>
+<div id="d_a1" rect="6,-4,96,34"><text id="a1" style="font-family: Pacifico; font-size: 16px; color: #ffc860">Ngọc Biển</text></div>
+<div id="gtk" rect="6,24,80,26">
+<div rect="0,0,80,26"><text id="k1" class="sc">Xin chào!</text></div>
+<div rect="0,0,80,26"><text id="k2" class="sc">Welcome!</text></div>
+</div>
+<div id="d_a3" rect="7,50,92,13"><text id="a3" style="font-family: BVPB; font-size: 9px; color: #9fd8ff">RESORT &amp; TOURS</text></div>
+<div id="k_bc" rect="0,0,192,64"><img id="bc" src="assets/bancong" width="192" height="64"/></div>
+<div id="bd1" rect="0,45,192,19" style="background: #000000; opacity: 0.65"></div>
+<div id="tag1" rect="0,0,74,15" style="background: #0a2a40"></div>
+<div id="d_r0v" rect="4,0,70,15"><text id="r0v" class="gold">PHÒNG NGHỈ</text></div>
+<div id="d_r0e" rect="4,0,70,15"><text id="r0e" class="gold">ROOMS</text></div>
+<div id="d_r1v" rect="4,47,104,16"><text id="r1v" class="b11">Phòng hướng biển</text></div>
+<div id="d_r1e" rect="4,47,104,16"><text id="r1e" class="b11">Sea view room</text></div>
+<div id="d_r2v" rect="84,47,106,16"><text id="r2v" class="b11" style="color: #ffc860; text-align: right">1.290K/đêm</text></div>
+<div id="d_r2e" rect="84,47,106,16"><text id="r2e" class="b11" style="color: #ffc860; text-align: right">1,290K/night</text></div>
+<div id="k_s0" rect="0,0,192,64"><img id="s0" src="assets/halong" width="192" height="64"/></div>
+<div id="k_s1" rect="192,0,192,64"><img id="s1" src="assets/dalat" width="192" height="64"/></div>
+<div id="k_s2" rect="192,0,192,64"><img id="s2" src="assets/phuquoc" width="192" height="64"/></div>
+<div id="bd2" rect="0,46,192,18" style="background: #000000; opacity: 0.65"></div>
+<div id="tag2" rect="0,0,60,15" style="background: #a02810"></div>
+<div id="d_t0" rect="4,0,56,15"><text id="t0" class="gold" style="color: #ffffff">TOUR HOT</text></div>
+<div id="d_t1" rect="4,48,150,16"><text id="t1" class="b11">Hạ Long 2N1Đ · 1.990K</text></div>
+<div id="d_t2" rect="4,48,150,16"><text id="t2" class="b11">Đà Lạt 3N2Đ · 2.490K</text></div>
+<div id="d_t3" rect="4,48,150,16"><text id="t3" class="b11">Phú Quốc 3N2Đ · 3.290K</text></div>
+<div id="dd0" rect="160,54,6,2" style="background: #506070"></div>
+<div id="dd1" rect="169,54,6,2" style="background: #506070"></div>
+<div id="dd2" rect="178,54,6,2" style="background: #506070"></div>
+<div id="db0" rect="160,54,6,2" style="background: #ffc860"></div>
+<div id="db1" rect="169,54,6,2" style="background: #ffc860"></div>
+<div id="db2" rect="178,54,6,2" style="background: #ffc860"></div>
+<div id="d_p0v" rect="6,0,120,15"><text id="p0v" class="b11">TRỌN GÓI 3N2Đ</text></div>
+<div id="d_p0e" rect="6,0,120,15"><text id="p0e" class="b11">ALL INCLUSIVE 3D2N</text></div>
+<div id="d_g0" rect="4,30,19,32"><text id="g0" class="gp">2</text></div>
+<div id="d_g1" rect="20,30,11,32"><text id="g1" class="gp">.</text></div>
+<div id="d_g2" rect="28,30,20,32"><text id="g2" class="gp">9</text></div>
+<div id="d_g3" rect="45,30,20,32"><text id="g3" class="gp">9</text></div>
+<div id="d_g4" rect="62,30,20,32"><text id="g4" class="gp">0</text></div>
+<div id="d_g5" rect="79,30,20,32"><text id="g5" class="gp">K</text></div>
+<div id="d_p1v" rect="97,43,39,14"><text id="p1v" class="s10">/khách</text></div>
+<div id="d_p1e" rect="97,43,39,14"><text id="p1e" class="s10">/guest</text></div>
+<div id="d_q0v" rect="140,1,52,15"><text id="q0v" class="gold">Bao gồm</text></div>
+<div id="d_q0e" rect="140,1,52,15"><text id="q0e" class="gold">Includes</text></div>
+<div id="q1" rect="140,21,3,3" style="background: #ffc860"></div>
+<div id="q2" rect="140,34,3,3" style="background: #ffc860"></div>
+<div id="q3" rect="140,47,3,3" style="background: #ffc860"></div>
+<div id="d_q4v" rect="145,16,47,14"><text id="q4v" class="s10">Vé bay</text></div>
+<div id="d_q4e" rect="145,16,47,14"><text id="q4e" class="s10">Flights</text></div>
+<div id="d_q5v" rect="145,29,47,14"><text id="q5v" class="s10">Phòng</text></div>
+<div id="d_q5e" rect="145,29,47,14"><text id="q5e" class="s10">Room</text></div>
+<div id="d_q6v" rect="145,42,47,14"><text id="q6v" class="s10">Xe đón</text></div>
+<div id="d_q6e" rect="145,42,47,14"><text id="q6e" class="s10">Transfer</text></div>
+<div id="k_ph" rect="0,0,60,64"><img id="phg" src="assets/phong" width="60" height="64"/></div>
+<div id="d_h0v" rect="63,-3,74,30"><text id="h0v" class="sc" style="color: #ffc860">Đặt phòng</text></div>
+<div id="d_h0e" rect="63,-3,74,30"><text id="h0e" class="sc" style="color: #ffc860">Book now</text></div>
+<div id="d_h1" rect="64,26,72,13"><text id="h1" class="s10" style="color: #9fd8ff">Hotline</text></div>
+<div id="d_h2" rect="64,36,72,16"><text id="h2" class="b11" style="font-size: 12px">1900 6868</text></div>
+<div id="d_h3v" rect="64,50,72,14"><text id="h3v" class="s10" style="color: #ffc860">Giá tốt nhất</text></div>
+<div id="d_h3e" rect="64,50,72,14"><text id="h3e" class="s10" style="color: #ffc860">Best price</text></div>
+<div id="d_h4v" rect="137,51,52,13"><text id="h4v" class="s10" style="text-align: center; color: #9fd8ff">Quét mã</text></div>
+<div id="d_h4e" rect="137,51,52,13"><text id="h4e" class="s10" style="text-align: center; color: #9fd8ff">Scan me</text></div>
+<div id="tien" rect="0,63,192,1" style="background: #ffc860"></div>
+<div id="f0" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f1" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f2" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f3" rect="0,0,192,64" style="background: #000000"></div>
+<script for="cv" budget="6000">
+import { setup, step, paint } from "bg/sunset";
+const PG = 6000;
+let tt = 0;
+let page = 0;
+function init() { setup(cv.w, cv.h, 0, 24000, 7); }
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  page = tt / PG;
+  if (page == 3) { step(dt); }
+}
+function draw() { if (page == 3) { paint(); } }
+</script>
+<script for="cv2" budget="4000">
+import { setup, step, paint } from "border/shine";
+const PG = 6000;
+let tt = 0;
+let page = 0;
+function init() { setup(cv2.w, cv2.h, 0, 2, 6, 70); }
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  page = tt / PG;
+  if (page == 4) { step(dt); }
+}
+function draw() { if (page == 4) { paint(); } }
+</script>
+</scene>
+<script budget="8000">
+import { tr_setup, tr_start, tr_step, tr_x, tr_y, tr_a, TR_WIPE_LEFT, TR_IRIS, TR_CURTAIN } from "lumix/transition";
+import { i18n_setup, i18n_add, i18n_step, i18n_is, i18n_alpha, Lang } from "lumix/i18n";
+import { tickerswap_add, tickerswap_setup, tickerswap_step } from "typo/ticker-swap";
+import { slide_setup, slide_goto, slide_step, slide_x, slide_a, slide_dot_a, Dir } from "lumix/slide";
+import { shimmer_add, shimmer_setup, shimmer_step } from "typo/shimmer";
+const PG = 6000;
+let tt = 0;
+let page = -1;
+let nk = 0;
+let av = 0;
+let ae = 0;
+function init() {
+  tr_setup(192, 64, 8, 4);
+  i18n_setup(1700ms, 300ms); i18n_add(Lang.vi); i18n_add(Lang.en);
+  tickerswap_add(#k1); tickerswap_add(#k2); tickerswap_setup(2600ms);
+  slide_setup(3, 192, 64, Dir.left, 1500ms, 400ms);
+  shimmer_add(#g0); shimmer_add(#g1); shimmer_add(#g2); shimmer_add(#g3); shimmer_add(#g4); shimmer_add(#g5);
+  shimmer_setup(#ffffff, #ffc040, 1800ms, 3);
+}
+function rise(ms: int): int { return max(0, min(255, ms * 255 / 300)); }
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  let k = ((tt + 300) / PG) % 5;
+  if (k != nk) {
+    nk = k;
+    switch (k % 3) {
+      case 0: tr_start(TR_IRIS, 300ms);
+      case 1: tr_start(TR_CURTAIN, 300ms);
+      default: tr_start(TR_WIPE_LEFT, 300ms);
+    }
+  }
+  let p = tt / PG;
+  let ph = tt % PG;
+  if (p != page) {
+    page = p;
+    if (page == 0) { tickerswap_setup(2600ms); }
+    if (page == 2) { slide_goto(0); }
+  }
+  tr_step(dt);
+  i18n_step(dt);
+  if (page == 0) { tickerswap_step(dt); }
+  if (page == 2) { slide_step(dt); }
+  if (page == 3) { shimmer_step(dt); }
+  av = i18n_is(Lang.vi) ? i18n_alpha() : 0;
+  ae = i18n_is(Lang.en) ? i18n_alpha() : 0;
+  // 1. chào
+  let on0 = page == 0 ? 255 : 0;
+  hh.alpha = on0;
+  hh.x = 72 + 6 - ph * 12 / PG;
+  #a1.alpha = page == 0 ? rise(ph - 200) : 0;
+  #a1.color = ph % 2400 < 1200 ? #ffc860 : #ffe0a0;
+  gtk.visible = page == 0;
+  #a3.alpha = page == 0 ? rise(ph - 800) : 0;
+  // 2. phòng
+  let on1 = page == 1 ? 255 : 0;
+  bc.alpha = on1;
+  bc.y = 0;
+  bd1.alpha = page == 1 ? 166 : 0;
+  tag1.alpha = on1;
+  #r0v.alpha = page == 1 ? av : 0; #r0e.alpha = page == 1 ? ae : 0;
+  #r1v.alpha = page == 1 ? min(av, rise(ph - 300)) : 0; #r1e.alpha = page == 1 ? ae : 0;
+  #r2v.alpha = page == 1 ? min(av, rise(ph - 600)) : 0; #r2e.alpha = page == 1 ? ae : 0;
+  // 3. tour
+  let on2 = page == 2 ? 255 : 0;
+  s0.x = slide_x(0); s1.x = slide_x(1); s2.x = slide_x(2);
+  s0.alpha = on2; s1.alpha = on2; s2.alpha = on2;
+  bd2.alpha = page == 2 ? 166 : 0;
+  tag2.alpha = on2;
+  #t0.alpha = on2;
+  #t1.alpha = page == 2 ? slide_a(0) : 0; #t2.alpha = page == 2 ? slide_a(1) : 0; #t3.alpha = page == 2 ? slide_a(2) : 0;
+  dd0.alpha = on2; dd1.alpha = on2; dd2.alpha = on2;
+  db0.alpha = page == 2 ? slide_dot_a(0) : 0; db1.alpha = page == 2 ? slide_dot_a(1) : 0; db2.alpha = page == 2 ? slide_dot_a(2) : 0;
+  // 4. trọn gói
+  let on3 = page == 3 ? 255 : 0;
+  #p0v.alpha = page == 3 ? av : 0; #p0e.alpha = page == 3 ? ae : 0;
+  #g0.alpha = page == 3 ? rise(ph - 200) : 0;
+  #g1.alpha = page == 3 ? rise(ph - 280) : 0;
+  #g2.alpha = page == 3 ? rise(ph - 360) : 0;
+  #g3.alpha = page == 3 ? rise(ph - 440) : 0;
+  #g4.alpha = page == 3 ? rise(ph - 520) : 0;
+  #g5.alpha = page == 3 ? rise(ph - 600) : 0;
+  #p1v.alpha = page == 3 ? av : 0; #p1e.alpha = page == 3 ? ae : 0;
+  #q0v.alpha = page == 3 ? av : 0; #q0e.alpha = page == 3 ? ae : 0;
+  q1.alpha = page == 3 ? rise(ph - 400) : 0; q2.alpha = page == 3 ? rise(ph - 600) : 0; q3.alpha = page == 3 ? rise(ph - 800) : 0;
+  #q4v.alpha = page == 3 ? min(av, rise(ph - 400)) : 0; #q4e.alpha = page == 3 ? ae : 0;
+  #q5v.alpha = page == 3 ? min(av, rise(ph - 600)) : 0; #q5e.alpha = page == 3 ? ae : 0;
+  #q6v.alpha = page == 3 ? min(av, rise(ph - 800)) : 0; #q6e.alpha = page == 3 ? ae : 0;
+  // 5. đặt phòng
+  let on4 = page == 4 ? 255 : 0;
+  phg.alpha = on4;
+  nap.alpha = page == 4 ? 0 : 255;
+  #h0v.alpha = page == 4 ? av : 0; #h0e.alpha = page == 4 ? ae : 0;
+  #h1.alpha = page == 4 ? rise(ph - 300) : 0;
+  #h2.alpha = page == 4 ? rise(ph - 500) : 0;
+  #h3v.alpha = page == 4 ? av : 0; #h3e.alpha = page == 4 ? ae : 0;
+  #h4v.alpha = page == 4 ? av : 0; #h4e.alpha = page == 4 ? ae : 0;
+  tien.x = ph * 192 / PG - 192;
+  f0.x = tr_x(0); f0.y = tr_y(0); f0.alpha = tr_a(0);
+  f1.x = tr_x(1); f1.y = tr_y(1); f1.alpha = tr_a(1);
+  f2.x = tr_x(2); f2.y = tr_y(2); f2.alpha = tr_a(2);
+  f3.x = tr_x(3); f3.y = tr_y(3); f3.alpha = tr_a(3);
+}
+</script>

@@ -1,0 +1,61 @@
+{
+ "slug": "khach-san-du-lich",
+ "version": "1.0.0",
+ "title": "Khách sạn và tour du lịch song ngữ",
+ "description": "Bộ năm cảnh song ngữ Việt và Anh cho khách sạn, đại lý tour gồm lời chào, phòng view biển, ba tour có ảnh, giá trọn gói trên nền hoàng hôn và đặt phòng qua QR.",
+ "industry": "thong-tin",
+ "tags": [
+  "khach-san",
+  "du-lich",
+  "tour",
+  "song-ngu",
+  "resort",
+  "qr"
+ ],
+ "about": "Khách sạn và tour du lịch song ngữ là kịch bản cho bảng LED 192×64 đặt ở sảnh lễ tân, quầy tour hoặc mặt tiền khách sạn ven biển. Năm cảnh nối nhau thành vòng 30 giây, mỗi cảnh 6 giây, đổi cảnh bằng vòng mở, rèm kéo và quét ngang; chữ phụ ở mọi cảnh tự đổi giữa tiếng Việt và tiếng Anh theo nhịp, mờ ra rồi mờ vào, để khách quốc tế cũng đọc được.\n\nCảnh chào đặt tên khách sạn bằng chữ viết tay cạnh ảnh hoàng hôn hàng dừa Phú Quốc, hai câu Xin chào! và Welcome! trượt lên thay nhau. Cảnh phòng dùng ảnh nhìn ra biển từ ban công nhuộm nắng chiều, kèm giá theo đêm. Cảnh tour cho ba ảnh Hạ Long, ga Đà Lạt và biển Phú Quốc trượt ngang, mỗi ảnh một chú thích lịch trình và giá, chấm trang sáng theo ảnh.\n\nCảnh giá trọn gói vẽ hoàng hôn trên biển ngay trên card, mặt trời lơ lửng trên mặt nước lấp lánh, giá lớn có vệt vàng quét qua từng chữ và danh sách những gì đã bao gồm. Cảnh cuối mời đặt phòng với hotline và mã QR có vệt ánh kim chạy quanh khung.",
+ "scenes": [
+  {
+   "title": "Xin chào, Welcome",
+   "body": "Tên Ngọc Biển viết tay đổi sắc vàng; hai câu \"Xin chào!\" và \"Welcome!\" trượt lên thay nhau ở giữa; dòng RESORT & TOURS hiện dần; ảnh hoàng hôn hàng dừa Phú Quốc trôi chậm bên phải, mép trái tan vào nền đen.",
+   "ms": 6000
+  },
+  {
+   "title": "Phòng view biển",
+   "body": "Ảnh nhìn ra biển từ ban công nhuộm nắng chiều toàn khung; nhãn PHÒNG NGHỈ, dòng \"Phòng hướng biển\" và giá 1.290K/đêm hiện dần trên dải tối, rồi mờ sang tiếng Anh \"Sea view room\", \"1,290K/night\" và quay lại.",
+   "ms": 6000
+  },
+  {
+   "title": "Ba tour nổi bật",
+   "body": "Nhãn đỏ TOUR HOT; ba ảnh vịnh Hạ Long, ga Đà Lạt và biển Phú Quốc lần lượt trượt ngang toàn khung, mỗi ảnh có chú thích lịch trình và giá hiện mờ theo ảnh, ba chấm trang ở góc phải sáng theo ảnh đang hiện.",
+   "ms": 6000
+  },
+  {
+   "title": "Giá trọn gói",
+   "body": "Hoàng hôn trên biển vẽ trên canvas: dải trời tím cam, mặt trời vàng và vệt phản chiếu lung linh; giá 2.990K cỡ lớn hiện từng chữ, vệt vàng quét qua; nhãn trọn gói 3N2Đ và danh sách Vé bay, Phòng, Xe đón đổi Việt và Anh.",
+   "ms": 6000
+  },
+  {
+   "title": "Đặt phòng qua QR",
+   "body": "Ảnh phòng khách sạn bên trái; chữ viết tay \"Đặt phòng\" đổi sang \"Book now\", hotline 1900 6868, dòng \"Giá tốt nhất\"; mã QR bên phải có vệt ánh kim vàng chạy quanh khung, dưới ghi \"Quét mã\" và \"Scan me\" luân phiên.",
+   "ms": 6000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Khách sạn, resort, homestay ven biển, đại lý tour và quầy du lịch trong sân bay hoặc trung tâm thương mại cần một bảng LED 192×64 chào khách bằng hai thứ tiếng, giới thiệu phòng, tour và giá trọn gói. Hợp đặt ở sảnh lễ tân, quầy tour hoặc mặt tiền; chữ đủ lớn để đọc từ 3–5 mét."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên ở a1, hai câu chào ở k1, k2; mỗi chữ song ngữ là một cặp phần tử đuôi v (Việt) và e (Anh) như r1v/r1e, p0v/p0e, h0v/h0e; ba chú thích tour ở t1–t3; giá trọn gói ở các chữ g0–g5; hotline ở h2; đường dẫn QR ở thuộc tính value của <qr>. Thời gian giữ mỗi thứ tiếng đặt ở i18n_setup(). Thay ảnh bằng file RGB phẳng cùng cỡ trong assets/."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Pacifico và Be Vietnam Pro (Google Fonts, OFL) có dấu tiếng Việt. Gói kho: lumix/i18n (đổi Việt và Anh), typo/ticker-swap (câu chào trượt lên), lumix/slide (ba ảnh tour), bg/sunset (hoàng hôn trên canvas), typo/shimmer (vệt sáng qua giá), border/shine (ánh kim quanh QR), lumix/transition (đổi cảnh). Hai canvas không chồng nhau. Kiểm bằng dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Câu tiếng Anh thường dài hơn tiếng Việt: thử cả hai thứ tiếng sau khi sửa để chữ không chạm cột giá. Giá trọn gói là sáu ô chữ riêng (2.990K); đổi số chữ số thì thêm hoặc bớt ô và dời cho khít. Mã QR được dựng lúc dịch: đổi đường dẫn thì dịch lại cảnh. Đổi PG thì đổi cả hằng 30000 (độ dài vòng) ở ba script."
+  }
+ ]
+}

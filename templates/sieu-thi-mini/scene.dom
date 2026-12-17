@@ -1,0 +1,185 @@
+<!-- dom 2.0 -->
+<!-- Siêu thị mini 192x64, 5 cảnh x 6 s lặp mãi (30 s). Ảnh thật (assets/*.bin, nguồn ở CREDITS.md), font Coiny + Be Vietnam Pro (OFL).
+     (1) chào: tên Xanh Mart nảy vào từng chữ (typo/bounce-in) cạnh ảnh rau củ, lá xanh rơi;
+     (2) rau củ tươi: ảnh cà chua, cà rốt lia ngang, nhãn và giá hiện dần;
+     (3) giá sốc: viền bóng đèn chạy (border/bulbs), giá cũ bị gạch, giá mới quay như máy xèng rồi chốt (typo/slot-digits);
+     (4) combo gia đình: ảnh giỏ rau, ba món trượt vào, giá thở vàng, nhãn -15% nhịp;
+     (5) giờ mở cửa: ảnh ớt chuông, đồng hồ của card (clock/digital), chấm "đang mở cửa" thở, tích điểm.
+     Đổi cảnh bằng lumix/transition (vòng mở, rèm, quét); thanh tiến độ xanh ở đáy. -->
+<description>
+template: {id: tpl-sieu-thi-mini, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template; photos CC0 (CREDITS.md); fonts Coiny, Be Vietnam Pro (OFL)"
+</description>
+<style>
+@font-face { font-family: "Coiny"; src: url("assets/fonts/Coiny-Regular.ttf"); unicode-range: U+0020; }
+@font-face { font-family: "CoinySo"; src: url("assets/fonts/Coiny-Regular.ttf"); unicode-range: U+0020, U+002D, U+0030-003A; }
+@font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-SemiBold.ttf"); unicode-range: U+0020; }
+@font-face { font-family: "BVPB"; src: url("assets/fonts/BeVietnamPro-Bold.ttf"); unicode-range: U+0020; }
+.lg { font-family: Coiny; font-size: 18px; color: #7ae04a; }
+.lo { font-family: Coiny; font-size: 18px; color: #ffa020; }
+.b10 { font-family: BVPB; font-size: 10px; color: #ffffff; }
+.s10 { font-family: BVP; font-size: 10px; color: #ffffff; }
+.pulse { animation: pulse 1200ms infinite; }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<div id="k_rau" rect="72,0,120,64"><img id="rau" src="assets/rau" width="120" height="64"/></div>
+<particles id="la" preset="leaves" rect="72,0,120,64" count="7" seed="3" colors="#5ad040,#2f9a30,#a0e060"/>
+<div id="d_w0" rect="5,2,17,28"><text id="w0" class="lg">X</text></div>
+<div id="d_w1" rect="19,2,15,28"><text id="w1" class="lg">a</text></div>
+<div id="d_w2" rect="31,2,15,28"><text id="w2" class="lg">n</text></div>
+<div id="d_w3" rect="43,2,15,28"><text id="w3" class="lg">h</text></div>
+<div id="d_w5" rect="60,2,20,28"><text id="w5" class="lo">M</text></div>
+<div id="d_w6" rect="77,2,15,28"><text id="w6" class="lo">a</text></div>
+<div id="d_w7" rect="89,2,12,28"><text id="w7" class="lo">r</text></div>
+<div id="d_w8" rect="98,2,12,28"><text id="w8" class="lo">t</text></div>
+<div id="d_a1" rect="6,30,96,14"><text id="a1" class="b10">SIÊU THỊ MINI</text></div>
+<div id="d_a2" rect="6,45,104,14"><text id="a2" class="s10" style="color: #ffd400">Tươi ngon mỗi ngày</text></div>
+<div id="vach" rect="6,43,96,1" style="background: #7ae04a"></div>
+<div id="k_cc" rect="0,0,240,64"><img id="cc" src="assets/cachua" width="240" height="64"/></div>
+<div id="nh1" rect="0,0,98,16" style="background: #0c3a12"></div>
+<div id="d_r1" rect="4,1,96,14"><text id="r1" class="b10" style="color: #b6ff70">RAU CỦ ĐÀ LẠT</text></div>
+<div id="bd1" rect="0,46,192,18" style="background: #000000; opacity: 0.7"></div>
+<div id="d_r2" rect="4,48,110,14"><text id="r2" class="s10">Về mỗi sáng lúc 5h</text></div>
+<div id="d_r3" rect="112,47,78,16"><text id="r3" class="b10" style="font-size: 11px; color: #ffd400; text-align: right">9.900đ/kg</text></div>
+<div id="k_cam" rect="5,5,62,54"><img id="cam" src="assets/cam" width="62" height="54"/></div>
+<div id="d_g1" rect="73,4,112,14"><text id="g1" class="b10" style="color: #ff4030">GIÁ SỐC HÔM NAY</text></div>
+<div id="d_g2" rect="73,17,70,14"><text id="g2" class="s10">Cam sành</text></div>
+<div id="d_g3" rect="73,30,60,14"><text id="g3" class="s10" style="color: #9a9a9a">45.000đ</text></div>
+<div id="gach" rect="73,37,42,1" style="background: #ff4030"></div>
+<div id="d_g4" rect="73,38,66,24"><text id="g4" max="8" style="font-family: CoinySo; font-size: 18px; color: #ffd400">00000</text></div>
+<div id="d_g5" rect="137,45,48,14"><text id="g5" class="s10" style="color: #ffd400">đ/kg</text></div>
+<div id="d_g6" rect="145,17,40,14" style="background: #c01818"></div>
+<div id="d_g7" rect="145,17,40,14"><text id="g7" class="b10" style="text-align: center">-35%</text></div>
+<div id="k_gio" rect="0,0,84,64"><img id="gio" src="assets/gio" width="84" height="64"/></div>
+<div id="d_c0" rect="87,1,105,18"><text id="c0" style="font-family: Coiny; font-size: 11px; color: #7ae04a">COMBO GIA ĐÌNH</text></div>
+<div id="d_c1" rect="88,18,102,14"><text id="c1" class="s10">Gạo ST25 túi 5kg</text></div>
+<div id="d_c2" rect="88,30,102,14"><text id="c2" class="s10">Dầu ăn 1L + 10 trứng</text></div>
+<div id="d_c3" rect="88,44,60,20"><text id="c3" style="font-family: Coiny; font-size: 16px; color: #ffd400">199K</text></div>
+<div id="g_bad" rect="150,46,38,15"><div id="d_c4" rect="0,0,38,15" style="background: #c01818"></div><div id="d_c5" rect="0,0,38,15"><text id="c5" class="b10" style="text-align: center">-15%</text></div></div>
+<div id="k_xe" rect="0,0,84,64"><img id="xe" src="assets/otieu" width="84" height="64"/></div>
+<div id="cham" rect="88,6,5,5" style="background: #7ae04a"></div>
+<div id="d_o1" rect="96,2,94,14"><text id="o1" class="b10" style="color: #7ae04a">ĐANG MỞ CỬA</text></div>
+<div id="d_o2" rect="88,14,100,26"><text id="o2" max="8" style="font-family: CoinySo; font-size: 20px; color: #ffffff">08:00</text></div>
+<div id="d_o3" rect="88,38,102,14"><text id="o3" class="s10" style="color: #ffd400">6h - 22h mỗi ngày</text></div>
+<div id="d_o4" rect="88,50,102,14"><text id="o4" class="s10">Tích điểm đổi quà</text></div>
+<div id="tien" rect="0,63,192,1" style="background: #7ae04a"></div>
+<div id="f0" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f1" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f2" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f3" rect="0,0,192,64" style="background: #000000"></div>
+<script for="cv" budget="6000">
+import { setup, step, paint } from "border/bulbs";
+const PG = 6000;
+let tt = 0;
+let page = 0;
+function init() { setup(cv.w, cv.h, 0, 3, 10, 500); }
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  page = tt / PG;
+  if (page == 2) { step(dt); }
+}
+function draw() { if (page == 2) { paint(); } }
+</script>
+</scene>
+<script budget="8000">
+import { tr_setup, tr_start, tr_step, tr_x, tr_y, tr_a, TR_WIPE_LEFT, TR_IRIS, TR_CURTAIN } from "lumix/transition";
+import { bouncein_add, bouncein_setup, bouncein_step } from "typo/bounce-in";
+import { slot_setup, slot_step } from "typo/slot-digits";
+import { clock_setup, clock_tick } from "clock/digital";
+const PG = 6000;
+let tt = 0;
+let page = -1;
+let nk = 0;
+function init() {
+  tr_setup(192, 64, 8, 4);
+  bouncein_add(#w0); bouncein_add(#w1); bouncein_add(#w2); bouncein_add(#w3);
+  bouncein_add(#w5); bouncein_add(#w6); bouncein_add(#w7); bouncein_add(#w8);
+  bouncein_setup(80ms, 520ms, 4300ms, 14);
+  clock_setup(#o2, false, true);
+}
+function rise(ms: int): int { return max(0, min(255, ms * 255 / 300)); }
+function inx(ms: int, d: int): int { let t = max(0, min(400, ms)); let u = 400 - t; return d * u * u / 160000; }
+function breathe(ms: int, lo: int): int { let q = ms % 1600; let k = q < 800 ? q : 1600 - q; return lo + (255 - lo) * k / 800; }
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  let k = ((tt + 300) / PG) % 5;
+  if (k != nk) {
+    nk = k;
+    switch (k % 3) {
+      case 0: tr_start(TR_IRIS, 300ms);
+      case 1: tr_start(TR_CURTAIN, 300ms);
+      default: tr_start(TR_WIPE_LEFT, 300ms);
+    }
+  }
+  let p = tt / PG;
+  let ph = tt % PG;
+  if (p != page) {
+    page = p;
+    if (page == 0) { bouncein_setup(80ms, 520ms, 4300ms, 14); }
+    if (page == 2) { slot_setup(#g4, 29900, 1600ms, 60000ms); }
+  }
+  tr_step(dt);
+  if (page == 0) { bouncein_step(dt); }
+  if (page == 2) { slot_step(dt); }
+  clock_tick();
+  // 1. chào
+  let e0 = page == 0 ? 255 : 0;
+  rau.alpha = e0;
+  rau.x = 72 + 8 - ph * 16 / PG;
+  la.alpha = e0;
+  #a1.alpha = page == 0 ? rise(ph - 1200) : 0;
+  #a2.alpha = page == 0 ? rise(ph - 1600) : 0;
+  vach.alpha = e0;
+  vach.x = 6 - 96 + min(96, max(0, ph - 1200) / 8);
+  // 2. rau củ
+  let e1 = page == 1 ? 255 : 0;
+  cc.alpha = e1;
+  cc.x = 0 - ph * 48 / PG;
+  nh1.alpha = e1;
+  nh1.x = 0 - inx(ph - 200, 98);
+  #r1.alpha = page == 1 ? rise(ph - 300) : 0;
+  bd1.alpha = page == 1 ? 178 : 0;
+  #r2.alpha = page == 1 ? rise(ph - 700) : 0;
+  #r3.alpha = page == 1 ? (ph > 1300 ? breathe(ph, 150) : rise(ph - 1000)) : 0;
+  // 3. giá sốc
+  let e2 = page == 2 ? 255 : 0;
+  cam.alpha = e2;
+  #g1.alpha = page == 2 ? (ph % 1000 < 700 ? 255 : 120) : 0;
+  #g2.alpha = page == 2 ? rise(ph - 200) : 0;
+  #g3.alpha = page == 2 ? rise(ph - 400) : 0;
+  gach.alpha = page == 2 && ph > 900 ? 255 : 0;
+  gach.x = 73 - 42 + min(42, max(0, ph - 900) / 6);
+  d_g4.alpha = page == 2 ? rise(ph - 400) : 0;
+  #g5.alpha = page == 2 ? rise(ph - 2100) : 0;
+  d_g6.alpha = page == 2 ? rise(ph - 2300) : 0;
+  #g7.alpha = page == 2 ? rise(ph - 2300) : 0;
+  // 4. combo
+  let e3 = page == 3 ? 255 : 0;
+  gio.alpha = e3;
+  gio.y = 0;
+  #c0.alpha = e3;
+  #c1.alpha = page == 3 ? rise(ph - 300) : 0;
+  #c1.x = 88 + inx(ph - 300, 100);
+  #c2.alpha = page == 3 ? rise(ph - 600) : 0;
+  #c2.x = 88 + inx(ph - 600, 100);
+  #c3.alpha = page == 3 ? (ph > 1300 ? breathe(ph, 140) : rise(ph - 1000)) : 0;
+  #c3.color = ph % 1600 < 800 ? #ffd400 : #ffb000;
+  g_bad.alpha = page == 3 ? rise(ph - 1400) : 0;
+  // 5. giờ mở cửa
+  let e4 = page == 4 ? 255 : 0;
+  xe.alpha = e4;
+  cham.alpha = page == 4 ? breathe(ph, 40) : 0;
+  #o1.alpha = e4;
+  d_o2.alpha = page == 4 ? rise(ph - 200) : 0;
+  #o3.alpha = page == 4 ? rise(ph - 600) : 0;
+  #o4.alpha = page == 4 ? rise(ph - 1000) : 0;
+  #o4.color = ph % 2000 < 1000 ? #ffffff : #b6ff70;
+  tien.x = ph * 192 / PG - 192;
+  f0.x = tr_x(0); f0.y = tr_y(0); f0.alpha = tr_a(0);
+  f1.x = tr_x(1); f1.y = tr_y(1); f1.alpha = tr_a(1);
+  f2.x = tr_x(2); f2.y = tr_y(2); f2.alpha = tr_a(2);
+  f3.x = tr_x(3); f3.y = tr_y(3); f3.alpha = tr_a(3);
+}
+</script>

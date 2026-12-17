@@ -1,0 +1,251 @@
+<!-- dom 2.0 -->
+<!-- Trà sữa trân châu 192x64, 6 cảnh x 5 s lặp mãi. Ảnh thật (assets/*.bin, nguồn ở CREDITS.md), font Google Coiny + Itim.
+     (1) ly trà sữa lia dọc, tên quán MIMI TEA nhấp nhô (typo/wave), bong bóng trân châu nổi giữa hai dòng chữ (fx/bubbles);
+     (2) topping trượt vào cạnh ảnh trân châu; (3) bảng size vẽ ba ly trên canvas, vạch hồng chạy theo hàng (typo/row-focus);
+     (4) MUA 2 TẶNG 1 đóng dấu (typo/stamp) trong viền bóng đèn (border/bulbs), tim bay; (5) món best seller, giá quay số
+     (typo/slot-digits) trên nền bokeh (bg/bokeh); (6) đặt online: QR có ngoặc góc và đèn chạy (lumix/qr).
+     Đổi cảnh bằng lumix/transition. Canvas nền và script chính cùng đếm nhịp 5 s (vòng 30 s). -->
+<description>
+template: {id: tpl-tra-sua-tran-chau, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "CY"; src: url("assets/fonts/coiny/Coiny-Regular.ttf"); }
+@font-face { font-family: "CYSo"; src: url("assets/fonts/coiny/Coiny-Regular.ttf"); unicode-range: U+0030-0039; }
+@font-face { font-family: "IT"; src: url("assets/fonts/itim/Itim-Regular.ttf"); }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<script for="cv" budget="12000">
+import { setup as bb_setup, step as bb_step, paint as bb_paint } from "fx/bubbles";
+import { setup as lb_setup, step as lb_step, paint as lb_paint } from "border/bulbs";
+import { setup as bk_setup, step as bk_step, paint as bk_paint } from "bg/bokeh";
+import { qr_tick, qr_frame, qr_chase } from "lumix/qr";
+const PG = 5000;
+let tt = 0;
+let page = 0;
+function init() {
+  bb_setup(192, 64, 22, 1, 3);
+  lb_setup(192, 64, 3, 3, 10, 450);
+  bk_setup(192, 64, 6, 0, 2);
+}
+// a cup: lid, body tapering 2 px, milk tea, pearls at the bottom, pink straw
+function cup(x: int, h: int) {
+  let w = 20;
+  fill(x + 13, 60 - h - 8, 2, 10, #ff5c9a);
+  fill(x - 1, 60 - h, w + 2, 2, #fff0d2);
+  let r = 0;
+  while (r < h) {
+    let ins = r * 3 / h;
+    fill(x + ins, 62 - h + r, w - 2 * ins, 1, r < h - 7 ? #e0a464 : #4a2410);
+    r++;
+  }
+  let k = 0;
+  while (k < 4) {
+    pixel(x + 4 + k * 4, 58, #8a5030);
+    k++;
+  }
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  page = tt / PG;
+  if (page == 0) { bb_step(dt); }
+  if (page == 3) { lb_step(dt); }
+  if (page == 4) { bk_step(dt); }
+  if (page == 5) { qr_tick(dt); }
+}
+function draw() {
+  if (page == 0) { bb_paint(); }
+  if (page == 2) {
+    cup(8, 22);
+    cup(36, 28);
+    cup(66, 34);
+  }
+  if (page == 3) { lb_paint(); }
+  if (page == 4) { bk_paint(); }
+  if (page == 5) {
+    qr_frame(134, 5, 54, 1, #ff5c9a, #ffffff);
+    qr_chase(134, 5, 54, 1, 4, #5effc8);
+  }
+}
+</script>
+<div id="ln0" rect="64,0,128,29" style="background: #000000"></div>
+<div id="ln1" rect="64,45,128,18" style="background: #000000"></div>
+<div id="k0" rect="0,0,64,72"><img id="im0" src="assets/ly-tra-sua" width="64" height="72"/></div>
+<div id="k1" rect="96,0,96,64"><img id="im1" src="assets/tran-chau" width="96" height="64"/></div>
+<div id="k3" rect="104,4,84,56"><img id="im3" src="assets/hai-ly" width="84" height="56"/></div>
+<div id="k4" rect="0,0,64,72"><img id="im4" src="assets/ly-cao" width="64" height="72"/></div>
+<particles id="tim" preset="hearts" rect="106,6,80,52" count="5" seed="3" colors="#ff5c9a,#ffb0d0"/>
+<div id="ma" rect="134,5,54,54"><qr id="qr" value="HTTPS://LUMIX.VN" style="color: #000000; background: #ffffff"/></div>
+<div rect="72,-2,24,24"><text id="w0" style="font-family: CY; font-size: 22px; color: #fff0d2">M</text></div>
+<div rect="92,-2,12,24"><text id="w1" style="font-family: CY; font-size: 22px; color: #fff0d2">I</text></div>
+<div rect="100,-2,24,24"><text id="w2" style="font-family: CY; font-size: 22px; color: #fff0d2">M</text></div>
+<div rect="120,-2,12,24"><text id="w3" style="font-family: CY; font-size: 22px; color: #fff0d2">I</text></div>
+<div rect="134,-2,20,24"><text id="w4" style="font-family: CY; font-size: 22px; color: #ff5c9a">T</text></div>
+<div rect="150,-2,19,24"><text id="w5" style="font-family: CY; font-size: 22px; color: #ff5c9a">E</text></div>
+<div rect="165,-2,20,24"><text id="w6" style="font-family: CY; font-size: 22px; color: #ff5c9a">A</text></div>
+<div id="d_a2" rect="72,44,118,17"><text id="a2" style="font-family: IT; font-size: 12px; color: #f0a860">Trà sữa trân châu</text></div>
+<div id="d_b0" rect="4,-4,90,18"><text id="b0" style="font-family: CY; font-size: 16px; color: #ff5c9a">TOPPING</text></div>
+<div id="d_bn0" rect="4,18,70,16"><text id="bn0" style="font-family: IT; font-size: 11px; color: #fff0d2">Trân châu đen</text></div>
+<div id="d_bp0" rect="70,17,26,16"><text id="bp0" style="font-family: IT; font-size: 11px; color: #f0a860; text-align: right">+5K</text></div>
+<div id="d_bn1" rect="4,32,70,16"><text id="bn1" style="font-family: IT; font-size: 11px; color: #fff0d2">Pudding trứng</text></div>
+<div id="d_bp1" rect="70,31,26,16"><text id="bp1" style="font-family: IT; font-size: 11px; color: #f0a860; text-align: right">+7K</text></div>
+<div id="d_bn2" rect="4,46,70,16"><text id="bn2" style="font-family: IT; font-size: 11px; color: #fff0d2">Kem cheese</text></div>
+<div id="d_bp2" rect="70,45,26,16"><text id="bp2" style="font-family: IT; font-size: 11px; color: #f0a860; text-align: right">+10K</text></div>
+<div id="d_c0" rect="104,1,86,14"><text id="c0" style="font-family: CY; font-size: 12px; color: #ff5c9a">SIZE & GIÁ</text></div>
+<div id="d_cn0" rect="106,15,56,16"><text id="cn0" style="font-family: IT; font-size: 11px; color: #c8a890">M · 500ml</text></div>
+<div id="d_cp0" rect="160,14,30,16"><text id="cp0" style="font-family: IT; font-size: 11px; color: #c8a890; text-align: right">29K</text></div>
+<div id="d_cn1" rect="106,30,56,16"><text id="cn1" style="font-family: IT; font-size: 11px; color: #c8a890">L · 700ml</text></div>
+<div id="d_cp1" rect="160,29,30,16"><text id="cp1" style="font-family: IT; font-size: 11px; color: #c8a890; text-align: right">35K</text></div>
+<div id="d_cn2" rect="106,45,56,16"><text id="cn2" style="font-family: IT; font-size: 11px; color: #c8a890">XL · 1 lít</text></div>
+<div id="d_cp2" rect="160,44,30,16"><text id="cp2" style="font-family: IT; font-size: 11px; color: #c8a890; text-align: right">39K</text></div>
+<div id="pin" rect="100,21,3,8" style="background: #ff5c9a"></div>
+<div id="d_cl0" rect="8,40,20,14"><text id="cl0" style="font-family: CY; font-size: 12px; color: #4a2410; text-align: center">M</text></div>
+<div id="d_cl1" rect="36,34,20,14"><text id="cl1" style="font-family: CY; font-size: 12px; color: #4a2410; text-align: center">L</text></div>
+<div id="d_cl2" rect="66,28,20,14"><text id="cl2" style="font-family: CY; font-size: 12px; color: #4a2410; text-align: center">XL</text></div>
+<div id="d_g1" rect="10,-4,88,24"><text id="g1" style="font-family: CY; font-size: 22px; color: #fff0d2">MUA 2</text></div>
+<div id="d_g2" rect="10,16,88,34"><text id="g2" style="font-family: CY; font-size: 22px; color: #ff5c9a">TẶNG 1</text></div>
+<div id="d_g3" rect="10,47,88,16"><text id="g3" style="font-family: IT; font-size: 11px; color: #5effc8">Thứ 3 & Thứ 5</text></div>
+<div id="tag" rect="70,2,70,12" style="background: #ff5c9a"></div>
+<div id="d_h0" rect="71,-2,68,16"><text id="h0" style="font-family: IT; font-size: 11px; color: #ffffff; text-align: center">BEST SELLER</text></div>
+<div id="d_h1" rect="70,14,120,17"><text id="h1" style="font-family: IT; font-size: 12px; color: #fff0d2">Sữa tươi đường đen</text></div>
+<div id="d_h2" rect="72,39,20,16"><text id="h2" style="font-family: IT; font-size: 11px; color: #f0a860">chỉ</text></div>
+<div id="d_h3" rect="92,24,40,30"><text id="h3" style="font-family: CYSo; font-size: 28px; color: #5effc8; text-align: right">35</text></div>
+<div id="d_h4" rect="134,32,20,22"><text id="h4" style="font-family: CY; font-size: 20px; color: #5effc8">K</text></div>
+<div id="d_o0" rect="6,0,124,24"><text id="o0" style="font-family: CY; font-size: 16px; color: #ff5c9a">ĐẶT ONLINE</text></div>
+<div id="d_o1" rect="6,18,124,16"><text id="o1" style="font-family: IT; font-size: 11px; color: #fff0d2">Giao nhanh 30 phút</text></div>
+<div id="d_o2" rect="6,30,124,16"><text id="o2" style="font-family: CY; font-size: 14px; color: #5effc8">0909 123 456</text></div>
+<div id="d_o3" rect="6,48,124,16"><text id="o3" style="font-family: IT; font-size: 11px; color: #f0a860">Quét mã để đặt món</text></div>
+<div id="tien" rect="0,63,192,1" style="background: #ff5c9a"></div>
+<div id="s0" rect="0,0,192,16" style="background: #000000"></div>
+<div id="s1" rect="0,16,192,16" style="background: #000000"></div>
+<div id="s2" rect="0,32,192,16" style="background: #000000"></div>
+<div id="s3" rect="0,48,192,16" style="background: #000000"></div>
+<div id="f0" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f1" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f2" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f3" rect="0,0,192,64" style="background: #000000"></div>
+</scene>
+<script budget="9000" seed="11">
+import { tr_setup, tr_start, tr_step, tr_x, tr_y, tr_a, tr_strip_x, TR_WIPE_LEFT, TR_WIPE_UP, TR_IRIS, TR_CURTAIN, TR_BLINDS, TR_DISSOLVE } from "lumix/transition";
+import { wave_add, wave_setup, wave_step } from "typo/wave";
+import { rowfocus_add, rowfocus_setup, rowfocus_step } from "typo/row-focus";
+import { stamp_add, stamp_setup, stamp_step } from "typo/stamp";
+import { slot_setup, slot_step } from "typo/slot-digits";
+import { qr_tick, qr_alpha } from "lumix/qr";
+const PG = 5000;
+let tt = 0;
+let page = 0;
+let nk = 0;
+let lastp = -1;
+function init() {
+  tr_setup(192, 64, 8, 4);
+  wave_add(#w0);
+  wave_add(#w1);
+  wave_add(#w2);
+  wave_add(#w3);
+  wave_add(#w4);
+  wave_add(#w5);
+  wave_add(#w6);
+  wave_setup(2, 1400, 40);
+  rowfocus_add(#cn0); rowfocus_add(#cp0);
+  rowfocus_add(#cn1); rowfocus_add(#cp1);
+  rowfocus_add(#cn2); rowfocus_add(#cp2);
+  rowfocus_add(#pin);
+  rowfocus_setup(#b09080, #fff0a0, 2300ms);
+  stamp_add(#g1);
+  stamp_add(#g2);
+  stamp_setup(900ms);
+  slot_setup(#h3, 35, 1500ms, 6000ms);
+}
+function rise(ms: int): int { return max(0, min(255, ms * 255 / 300)); }
+function slide(ms: int, d: int): int { let t = max(0, min(400, ms)); let u = 400 - t; return d * u * u / 160000; }
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  let k = ((tt + 250) / PG) % 6;
+  if (k != nk) {
+    nk = k;
+    switch (k) {
+      case 1: tr_start(TR_WIPE_LEFT, 250ms);
+      case 2: tr_start(TR_BLINDS, 250ms);
+      case 3: tr_start(TR_IRIS, 250ms);
+      case 4: tr_start(TR_CURTAIN, 250ms);
+      case 5: tr_start(TR_DISSOLVE, 250ms);
+      default: tr_start(TR_WIPE_UP, 250ms);
+    }
+  }
+  page = tt / PG;
+  let ph = tt % PG;
+  if (page != lastp) {
+    lastp = page;
+    if (page == 3) { stamp_setup(900ms); }
+    if (page == 4) { slot_setup(#h3, 35, 1500ms, 6000ms); }
+  }
+  tr_step(dt);
+  wave_step(dt);
+  rowfocus_step(dt);
+  stamp_step(dt);
+  slot_step(dt);
+  qr_tick(dt);
+  // 1. chao
+  let v0 = page == 0 ? 255 : 0;
+  im0.alpha = v0;
+  im0.y = ph * 8 / PG - 8;
+  #w0.alpha = v0;
+  #w1.alpha = v0;
+  #w2.alpha = v0;
+  #w3.alpha = v0;
+  #w4.alpha = v0;
+  #w5.alpha = v0;
+  #w6.alpha = v0;
+  #a2.alpha = page == 0 ? rise(ph - 600) : 0;
+  ln0.alpha = v0; ln1.alpha = v0;
+  // 2. topping
+  let v1 = page == 1 ? 255 : 0;
+  im1.alpha = v1;
+  im1.x = 96 + slide(ph, 40);
+  #b0.alpha = v1;
+  #bn0.alpha = page == 1 ? rise(ph - 300) : 0;  #bp0.alpha = #bn0.alpha;
+  #bn1.alpha = page == 1 ? rise(ph - 600) : 0;  #bp1.alpha = #bn1.alpha;
+  #bn2.alpha = page == 1 ? rise(ph - 900) : 0;  #bp2.alpha = #bn2.alpha;
+  #bn0.x = 4 - slide(ph - 300, 30);
+  #bn1.x = 4 - slide(ph - 600, 30);
+  #bn2.x = 4 - slide(ph - 900, 30);
+  // 3. size
+  let v2 = page == 2 ? 255 : 0;
+  #c0.alpha = v2;
+  #cn0.alpha = v2; #cp0.alpha = v2; #cn1.alpha = v2; #cp1.alpha = v2; #cn2.alpha = v2; #cp2.alpha = v2;
+  pin.alpha = v2;
+  #cl0.alpha = v2; #cl1.alpha = v2; #cl2.alpha = v2;
+  // 4. mua 2 tang 1
+  #g1.visible = page == 3;
+  #g2.visible = page == 3;
+  im3.alpha = page == 3 ? 255 : 0;
+  #g3.alpha = page == 3 ? rise(ph - 1100) : 0;
+  tim.alpha = page == 3 ? 255 : 0;
+  // 5. best seller
+  let v4 = page == 4 ? 255 : 0;
+  im4.alpha = v4;
+  im4.y = ph * 8 / PG - 8;
+  tag.alpha = v4;
+  #h0.alpha = v4;
+  #h1.alpha = page == 4 ? rise(ph - 300) : 0;
+  #h2.alpha = page == 4 ? rise(ph - 600) : 0;
+  #h3.alpha = page == 4 ? rise(ph - 600) : 0;
+  #h4.alpha = page == 4 ? rise(ph - 600) : 0;
+  // 6. dat online
+  let v5 = page == 5 ? 255 : 0;
+  #o0.alpha = v5;
+  #o1.alpha = page == 5 ? rise(ph - 300) : 0;
+  #o2.alpha = page == 5 ? rise(ph - 600) : 0;
+  #o3.alpha = page == 5 ? qr_alpha() : 0;
+  ma.alpha = page == 5 ? 255 : 0;
+  tien.x = ph * 192 / PG - 192;
+  s0.x = tr_strip_x(0); s1.x = tr_strip_x(1); s2.x = tr_strip_x(2); s3.x = tr_strip_x(3);
+  f0.x = tr_x(0); f0.y = tr_y(0); f0.alpha = tr_a(0);
+  f1.x = tr_x(1); f1.y = tr_y(1); f1.alpha = tr_a(1);
+  f2.x = tr_x(2); f2.y = tr_y(2); f2.alpha = tr_a(2);
+  f3.x = tr_x(3); f3.y = tr_y(3); f3.alpha = tr_a(3);
+}
+</script>

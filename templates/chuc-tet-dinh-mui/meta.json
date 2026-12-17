@@ -1,0 +1,67 @@
+{
+ "slug": "chuc-tet-dinh-mui",
+ "version": "1.0.0",
+ "title": "Chúc Tết Đinh Mùi cho cửa hàng",
+ "description": "Bộ sáu cảnh chúc Tết Đinh Mùi 2027 cho cửa hàng với hoa đào, hoa mai, lì xì thật, lịch bán Tết, pháo hoa và đếm ngược tới giao thừa.",
+ "industry": "le-tet",
+ "tags": [
+  "tet",
+  "dinh-mui",
+  "chuc-tet",
+  "li-xi",
+  "lich-ban-tet",
+  "dem-nguoc",
+  "anh-that"
+ ],
+ "about": "Chúc Tết Đinh Mùi cho cửa hàng là kịch bản vòng 30 giây cho bảng LED 192×64 treo trước tiệm tạp hoá, cửa hàng, quán ăn hay văn phòng trong những ngày giáp Tết 2027. Sáu cảnh, mỗi cảnh 5 giây, dùng ảnh thật: cành hoa đào hồng, bông mai vàng, bao lì xì đỏ và chùm pháo hoa trên nền trời đêm. Ảnh được cắt theo bông hoa, nền xám được làm tối, lia dọc chậm và tan vào nền đen để chữ vàng luôn nổi.\n\nCảnh đầu là tấm gấm đỏ hoa mai năm cánh lần lượt sáng lên, giữa là bảng viền vàng với chữ CHÚC MỪNG NĂM MỚI nhấp nhô như sóng, hoa mai rơi khắp bảng. Hai cảnh sau chúc Xuân 2027 Đinh Mùi an khang thịnh vượng bên cành đào, rồi Vạn sự như ý với từng chữ trượt vào xen kẽ như khoá kéo bên bông mai.\n\nCảnh lì xì cho chữ LÌ XÌ rơi xuống nảy nhẹ, kèm điều kiện nhận lì xì theo hoá đơn và đồng xu vàng rơi. Cảnh lịch bán Tết có bốn đèn lồng đỏ đung đưa và dải tua ở đáy, ghi giờ bán những ngày cuối năm, ngày nghỉ và ngày mở cửa lại. Cảnh cuối có pháo hoa nổ và đồng hồ đếm ngược tới giao thừa theo giờ của card.",
+ "scenes": [
+  {
+   "title": "Chúc mừng năm mới",
+   "body": "Nền gấm đỏ hoa mai năm cánh sáng lần lượt (bg/tet-pattern); giữa là bảng đỏ thẫm viền vàng, chữ CHÚC MỪNG NĂM MỚI vàng nhấp nhô theo sóng chạy ngang (typo/wave); hoa mai vàng rơi khắp bảng; vào cảnh bằng mờ dần.",
+   "ms": 5000
+  },
+  {
+   "title": "Xuân Đinh Mùi",
+   "body": "Ảnh cành hoa đào hồng bên trái lia dọc chậm, nền tối; bên phải Xuân 2027 hồng, ĐINH MÙI vàng lớn, hai dòng An khang thịnh vượng hiện dần từng dòng; vào cảnh bằng rèm kéo.",
+   "ms": 5000
+  },
+  {
+   "title": "Vạn sự như ý",
+   "body": "Ảnh bông mai vàng bên phải lia dọc; bên trái chữ Vạn sự như ý vàng cỡ lớn trượt vào xen kẽ chữ từ trên chữ từ dưới như khoá kéo (typo/zipper), dòng Phát tài phát lộc hiện dần; hoa mai rơi bên chữ; vào cảnh bằng vòng tròn mở.",
+   "ms": 5000
+  },
+  {
+   "title": "Lì xì đầu năm",
+   "body": "Ảnh bao lì xì đỏ chữ thư pháp bên trái, đồng xu vàng rơi trên ảnh; bên phải chữ LÌ XÌ vàng rơi từ trên xuống nảy nhẹ từng chữ (typo/bounce-in), ĐẦU NĂM và hai dòng Hoá đơn từ 500K nhận lì xì may mắn hiện dần; vào cảnh bằng mành.",
+   "ms": 5000
+  },
+  {
+   "title": "Lịch bán Tết",
+   "body": "Bốn đèn lồng đỏ treo hai góc trên đung đưa, dải tua đỏ vàng ở đáy và khung mảnh (border/lanterns); giữa là LỊCH BÁN TẾT vàng và ba dòng giờ bán 28 - 30 Tết, Mùng 1 - 3 nghỉ Tết, Mùng 4 mở cửa lại hiện dần; vào cảnh bằng quét ngang.",
+   "ms": 5000
+  },
+  {
+   "title": "Đếm ngược giao thừa",
+   "body": "Ảnh chùm pháo hoa trên trời đêm bên trái, pháo hoa nhỏ nổ lần lượt trên nền (fx/fireworks); bên phải Giao thừa còn, đồng hồ đếm ngược số ngày, giờ, phút, giây tới 00:00 ngày 06.02.2027 theo giờ card (clock/countdown), tên tiệm và lời chúc; vào cảnh bằng vòng tròn mở.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Tiệm tạp hoá, cửa hàng bán lẻ, quán ăn, tiệm vàng, showroom và văn phòng muốn treo lời chúc Tết trên bảng LED 192×64 từ giữa tháng Chạp tới hết Tết, đồng thời báo lịch bán hàng, chương trình lì xì cho khách và đếm ngược tới giao thừa. Hợp treo mặt tiền hoặc trên quầy."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: lời chúc ở các chữ cm*, nm* (cảnh 1), b0–b3 (cảnh 2), vs*, ny*, c2 (cảnh 3); chương trình lì xì ở lx*, d1–d3; lịch bán Tết ở e0–e3; tên tiệm và lời chúc cuối ở f2, f3; mốc giao thừa ở countdown_to_date(#f1, 20270206, 0) (ngày yyyymmdd và giây trong ngày). Đổi ảnh: thay assets/*.bin cùng kích thước (RGB phẳng). Đổi chữ ở các phần tử từng chữ cái thì thêm hoặc bớt phần tử và danh sách wave_add, zipper_add, bouncein_add."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Bốn ảnh thật nướng sẵn 6 bit (104×72, 92×72, 72×72, 92×64) lia bằng script. Font Google (OFL, assets/fonts): Paytone One cho tiêu đề, Bai Jamjuree SemiBold và Bold; đồng hồ đếm ngược dùng họ BaiSo chỉ gồm chữ số, dấu hai chấm, chữ N, gạch ngang và khoảng trắng. Một canvas nền dùng chung bg/tet-pattern, border/lanterns, fx/fireworks; script chính dùng typo/wave, typo/zipper, typo/bounce-in, clock/countdown, lumix/transition; hạt mai và coins. .pdp khoảng 185 KB; dpv_play: 0 lần cắt ngân sách."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Đếm ngược cần card có giờ (NTP); chưa có giờ thì dòng đếm hiện --:--:--. Qua giao thừa đồng hồ dừng ở 00:00, khi đó nên đổi cảnh cuối thành lời chúc hoặc đổi mốc. Chữ ở cảnh lịch bán Tết nên giữ dưới khoảng 26 ký tự mỗi dòng để không chạm đèn lồng. Đổi thời lượng cảnh thì đổi hằng PG và độ dài vòng 30000 ở cả hai script."
+  }
+ ]
+}

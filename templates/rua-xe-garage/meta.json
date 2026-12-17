@@ -1,0 +1,67 @@
+{
+ "slug": "rua-xe-garage",
+ "version": "1.0.0",
+ "title": "Rửa xe và bảo dưỡng Auto Spa",
+ "description": "Bộ sáu cảnh cho tiệm rửa xe, garage gồm biển neon, gói rửa có bọt, phủ ceramic, thay dầu, khuyến mãi thứ 2 và đặt lịch qua mã QR.",
+ "industry": "khac",
+ "tags": [
+  "rua-xe",
+  "garage",
+  "o-to",
+  "ceramic",
+  "thay-dau",
+  "khuyen-mai",
+  "qr"
+ ],
+ "about": "Rửa xe và bảo dưỡng Auto Spa là kịch bản cho bảng LED 192×64 treo trước cửa tiệm rửa xe, chăm sóc xe hoặc garage sửa chữa. Sáu cảnh nối nhau thành vòng 30 giây, mỗi cảnh 5 giây, đổi cảnh bằng vòng mở, rèm kéo, mành sập và quét ngang; tông đen với xanh neon và vàng, ảnh xe thật chụp đêm cho cảm giác bóng loáng.\n\nCảnh đầu là phố mưa đêm với đèn hậu đỏ, tên AUTO SPA lên đèn như ống neon, từng chữ sáng chập chờn rồi đứng hẳn. Cảnh gói rửa có ảnh xe bạc phủ bọt xà phòng nổi lên, ba gói và giá trượt vào. Cảnh phủ ceramic cho chiếc xe vàng trôi chậm trên nền đen, vệt sáng quét qua thân xe như ánh đèn trên lớp sơn bóng.\n\nCảnh thay dầu có kim đồng hồ tốc độ quét lên xuống cạnh hạng mục và giá. Cảnh khuyến mãi đóng dấu -30% xuống như con dấu, nảy nhẹ rồi đứng yên, cạnh ảnh đèn hậu. Cảnh cuối có ảnh thợ sửa xe, số điện thoại thở sáng và mã QR với vạch sáng chạy quanh để khách đặt lịch.",
+ "scenes": [
+  {
+   "title": "Biển neon",
+   "body": "Ảnh phố mưa đêm, đèn hậu đỏ của xe bên phải; tên AUTO SPA lên đèn neon xanh từng chữ, chập chờn hai nhịp rồi sáng hẳn; dòng RỬA XE · BẢO DƯỠNG và \"Xong trong 15 phút\" hiện dần trên lớp phủ tối.",
+   "ms": 5000
+  },
+  {
+   "title": "Gói rửa xe",
+   "body": "Ảnh thân xe bạc bên trái, bọt xà phòng nổi lên và lắc nhẹ; tiêu đề GÓI RỬA XE, ba gói Rửa nhanh 50K, Rửa + hút bụi 80K, Trọn gói VIP 150K trượt vào từ phải, giá vàng, gói cao nhất thở sáng.",
+   "ms": 5000
+  },
+  {
+   "title": "Phủ ceramic",
+   "body": "Xe mui trần vàng trên nền đen trôi chậm sang trái, hai vệt sáng dọc quét ngang qua thân xe như ánh đèn trên sơn bóng; chữ PHỦ đổi sắc vàng, CERAMIC, \"Bóng 3 năm\" và giá từ 3.500K hiện dần; vào cảnh bằng mành sập.",
+   "ms": 5000
+  },
+  {
+   "title": "Thay dầu",
+   "body": "Đồng hồ tốc độ vạch cam bên trái, kim tăng tốc rồi giảm tốc, thanh dưới chạy theo; tiêu đề THAY DẦU vàng, hai dòng \"Kiểm tra 20 mục\", \"Nhớt chính hãng\" hiện dần, giá từ 350K thở xanh.",
+   "ms": 5000
+  },
+  {
+   "title": "Khuyến mãi thứ 2",
+   "body": "Con số -30% đỏ cỡ lớn cùng dòng MỖI THỨ 2 đóng dấu xuống, nảy nhẹ hai lần rồi đứng yên; câu \"Rửa xe giảm 30%\" hiện sau; ảnh cận đèn hậu xe trôi chậm bên phải.",
+   "ms": 5000
+  },
+  {
+   "title": "Đặt lịch qua QR",
+   "body": "Ảnh thợ đang sửa máy bên trái; tiêu đề ĐẶT LỊCH, số 0912 345 678 thở sáng, giờ mở cửa 7h - 20h, lời mời quét mã; mã QR bên phải có vạch xanh chạy quanh khung, dưới ghi \"Quét mã\".",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Tiệm rửa xe ô tô, xe máy, trung tâm chăm sóc xe (detailing, phủ ceramic, dán phim), garage sửa chữa và thay dầu nhanh cần một bảng LED 192×64 hút khách đi ngang đường. Hợp treo trên cửa xưởng, cột biển hoặc quầy lễ tân; chữ đủ lớn để tài xế đọc từ 5–10 mét."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên tiệm ở các chữ n0–n7 (mỗi chữ một ô), câu phụ ở a2, a3; gói rửa ở b0–b3, giá q1–q3; ceramic ở c1–c4; thay dầu ở o1–o4; khuyến mãi ở m1–m3; đặt lịch ở h1–h5 và đường dẫn QR ở thuộc tính value của <qr>. Thay ảnh bằng file RGB phẳng cùng cỡ trong assets/. Đổi thời lượng cảnh bằng hằng PG ở cả ba script."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Bungee và Chakra Petch (Google Fonts, OFL) có dấu tiếng Việt. Gói kho: typo/neon-flicker (tên lên đèn), typo/stamp (đóng dấu -30%), fx/speedometer (kim tốc độ), border/chase (vạch chạy quanh QR), lumix/transition (đổi cảnh); hạt bubbles của runtime. Hai canvas không chồng nhau. Kiểm bằng dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Tên tiệm nên dưới khoảng 9 chữ cái hoa để vừa vùng tối bên trái; đổi chữ thì dời ô từng chữ cho khít. Tên gói nên dưới 14 ký tự để không chạm cột giá. Mã QR được dựng lúc dịch: đổi đường dẫn thì dịch lại cảnh. Đổi PG thì đổi cả hằng 30000 (độ dài vòng) ở ba script cho khớp."
+  }
+ ]
+}

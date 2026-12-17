@@ -1,0 +1,253 @@
+<!-- dom 2.0 -->
+<!-- Tiệc cưới 192x64, 5 cảnh x 6 s lặp mãi (vòng 30 s). Ảnh thật (assets/*.bin, nguồn ở CREDITS.md) lia dọc chậm, mép tan vào nền đen.
+     (1) chào mừng: ảnh đôi uyên ương lúc hoàng hôn, tên cô dâu chú rể hiện dần từng chữ (typo/fade-in), bụi sáng hồng fx/dust;
+     (2) lễ thành hôn: viền lụa gấp border/ribbon-fold, chữ LỄ THÀNH HÔN thở sáng lệch pha (typo/breathe), ngày giờ;
+     (3) sảnh tiệc: bó hoa cưới, giờ đón khách, cánh hoa rơi; (4) trăm năm hạnh phúc: nhẫn cưới, chữ đung đưa (typo/sway),
+     tim bay fx/hearts; (5) cảm ơn: lối hoa, tên nhà hàng, tim bay lên. Đổi cảnh bằng lumix/transition. Một canvas nền dùng chung,
+     script canvas và script chính cùng đếm nhịp 6 s. -->
+<description>
+template: {id: tpl-tiec-cuoi, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "Charm"; src: url("assets/fonts/Charmonman-Bold.ttf"); }
+@font-face { font-family: "TriS"; src: url("assets/fonts/Trirong-SemiBold.ttf"); }
+@font-face { font-family: "TriM"; src: url("assets/fonts/Trirong-Medium.ttf"); }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<div id="k0" rect="0,0,108,72"><img id="im0" src="assets/hoang-hon" width="108" height="72"/></div>
+<div rect="118,-1,61,19"><text id="a0" style="font-family: TriM; font-size: 10px; color: #ffe0c0; text-align: center">Chào mừng</text></div>
+<div rect="109,8,23,32"><text id="na0" style="font-family: Charm; font-size: 16px; color: #ff9ab8">M</text></div>
+<div rect="129,8,7,32"><text id="na1" style="font-family: Charm; font-size: 16px; color: #ff9ab8">i</text></div>
+<div rect="133,8,11,32"><text id="na2" style="font-family: Charm; font-size: 16px; color: #ff9ab8">n</text></div>
+<div rect="141,8,12,32"><text id="na3" style="font-family: Charm; font-size: 16px; color: #ff9ab8">h</text></div>
+<div rect="154,8,15,32"><text id="na4" style="font-family: Charm; font-size: 16px; color: #ff9ab8">K</text></div>
+<div rect="166,8,12,32"><text id="na5" style="font-family: Charm; font-size: 16px; color: #ff9ab8">h</text></div>
+<div rect="175,8,11,32"><text id="na6" style="font-family: Charm; font-size: 16px; color: #ff9ab8">ô</text></div>
+<div rect="183,8,7,32"><text id="na7" style="font-family: Charm; font-size: 16px; color: #ff9ab8">i</text></div>
+<div rect="116,28,13,22"><text id="a9" style="font-family: TriS; font-size: 12px; color: #f0c070; text-align: center">&</text></div>
+<div rect="132,33,13,32"><text id="nb0" style="font-family: Charm; font-size: 16px; color: #ff9ab8">T</text></div>
+<div rect="142,33,12,32"><text id="nb1" style="font-family: Charm; font-size: 16px; color: #ff9ab8">h</text></div>
+<div rect="151,33,11,32"><text id="nb2" style="font-family: Charm; font-size: 16px; color: #ff9ab8">u</text></div>
+<div rect="163,33,16,32"><text id="nb3" style="font-family: Charm; font-size: 16px; color: #ff9ab8">H</text></div>
+<div rect="176,33,12,32"><text id="nb4" style="font-family: Charm; font-size: 16px; color: #ff9ab8">à</text></div>
+<div rect="43,3,11,22"><text id="lt0" style="font-family: TriS; font-size: 12px; color: #f0c070">L</text></div>
+<div rect="52,3,11,22"><text id="lt1" style="font-family: TriS; font-size: 12px; color: #f0c070">Ễ</text></div>
+<div rect="65,3,11,22"><text id="lt2" style="font-family: TriS; font-size: 12px; color: #f0c070">T</text></div>
+<div rect="74,3,13,22"><text id="lt3" style="font-family: TriS; font-size: 12px; color: #f0c070">H</text></div>
+<div rect="85,3,12,22"><text id="lt4" style="font-family: TriS; font-size: 12px; color: #f0c070">À</text></div>
+<div rect="95,3,12,22"><text id="lt5" style="font-family: TriS; font-size: 12px; color: #f0c070">N</text></div>
+<div rect="105,3,13,22"><text id="lt6" style="font-family: TriS; font-size: 12px; color: #f0c070">H</text></div>
+<div rect="120,3,13,22"><text id="lt7" style="font-family: TriS; font-size: 12px; color: #f0c070">H</text></div>
+<div rect="131,3,12,22"><text id="lt8" style="font-family: TriS; font-size: 12px; color: #f0c070">Ô</text></div>
+<div rect="141,3,12,22"><text id="lt9" style="font-family: TriS; font-size: 12px; color: #f0c070">N</text></div>
+<div rect="29,19,73,28"><text id="b1" style="font-family: Charm; font-size: 14px; color: #ff9ab8">Minh Khôi</text></div>
+<div rect="103,20,13,22"><text id="b3" style="font-family: TriS; font-size: 12px; color: #f0c070">&</text></div>
+<div rect="117,19,50,28"><text id="b4" style="font-family: Charm; font-size: 14px; color: #ff9ab8">Thu Hà</text></div>
+<div rect="24,41,145,19"><text id="b2" style="font-family: TriM; font-size: 10px; color: #fff0e0; text-align: center">18:00 · Chủ Nhật 10.01.2027</text></div>
+<div id="k2" rect="100,0,92,72"><img id="im2" src="assets/bo-hoa" width="92" height="72"/></div>
+<div rect="2,-2,96,22"><text id="c0" style="font-family: TriS; font-size: 12px; color: #ffb0c8; text-align: center">Sảnh Hoa Hồng</text></div>
+<div rect="2,18,97,19"><text id="c1" style="font-family: TriM; font-size: 10px; color: #fff0e0; text-align: center">Tầng 2 · Bàn 1 - 30</text></div>
+<div rect="6,32,89,19"><text id="c2" style="font-family: TriM; font-size: 10px; color: #f0c070; text-align: center">Đón khách 17:30</text></div>
+<div rect="11,46,79,19"><text id="c3" style="font-family: TriM; font-size: 10px; color: #f0c070; text-align: center">Khai tiệc 18:30</text></div>
+<div id="k3" rect="0,0,88,64"><img id="im3" src="assets/nhan-cuoi" width="88" height="64"/></div>
+<div rect="106,0,13,36"><text id="tr0" style="font-family: Charm; font-size: 18px; color: #ffb0c8">T</text></div>
+<div rect="116,0,10,36"><text id="tr1" style="font-family: Charm; font-size: 18px; color: #ffb0c8">r</text></div>
+<div rect="123,0,12,36"><text id="tr2" style="font-family: Charm; font-size: 18px; color: #ffb0c8">ă</text></div>
+<div rect="132,0,15,36"><text id="tr3" style="font-family: Charm; font-size: 18px; color: #ffb0c8">m</text></div>
+<div rect="149,0,12,36"><text id="tr4" style="font-family: Charm; font-size: 18px; color: #ffb0c8">n</text></div>
+<div rect="158,0,12,36"><text id="tr5" style="font-family: Charm; font-size: 18px; color: #ffb0c8">ă</text></div>
+<div rect="167,0,15,36"><text id="tr6" style="font-family: Charm; font-size: 18px; color: #ffb0c8">m</text></div>
+<div rect="103,25,13,36"><text id="hp0" style="font-family: Charm; font-size: 18px; color: #ffb0c8">h</text></div>
+<div rect="113,25,12,36"><text id="hp1" style="font-family: Charm; font-size: 18px; color: #ffb0c8">ạ</text></div>
+<div rect="122,25,12,36"><text id="hp2" style="font-family: Charm; font-size: 18px; color: #ffb0c8">n</text></div>
+<div rect="131,25,13,36"><text id="hp3" style="font-family: Charm; font-size: 18px; color: #ffb0c8">h</text></div>
+<div rect="146,25,12,36"><text id="hp4" style="font-family: Charm; font-size: 18px; color: #ffb0c8">p</text></div>
+<div rect="155,25,13,36"><text id="hp5" style="font-family: Charm; font-size: 18px; color: #ffb0c8">h</text></div>
+<div rect="165,25,12,36"><text id="hp6" style="font-family: Charm; font-size: 18px; color: #ffb0c8">ú</text></div>
+<div rect="174,25,10,36"><text id="hp7" style="font-family: Charm; font-size: 18px; color: #ffb0c8">c</text></div>
+<div id="k4" rect="92,0,100,72"><img id="im4" src="assets/loi-hoa" width="100" height="72"/></div>
+<div rect="-1,-1,99,19"><text id="e0" style="font-family: TriM; font-size: 10px; color: #fff0e0; text-align: center">Nhà hàng tiệc cưới</text></div>
+<div rect="10,9,77,29"><text id="e1" style="font-family: TriS; font-size: 16px; color: #f0c070; text-align: center">HOA SEN</text></div>
+<div rect="-2,34,100,19"><text id="e2" style="font-family: TriM; font-size: 10px; color: #ffb0c8; text-align: center">Cảm ơn quý khách</text></div>
+<div rect="1,47,94,19"><text id="e3" style="font-family: TriM; font-size: 10px; color: #ffb0c8; text-align: center">đã đến chung vui!</text></div>
+<particles id="hoa" preset="petals" rect="0,0,192,64" count="16" seed="21"/>
+<particles id="tim" preset="hearts" rect="0,0,96,64" count="9" seed="14"/>
+<div id="xs0" rect="0,0,192,16" style="background: #000000"></div>
+<div id="xs1" rect="0,16,192,16" style="background: #000000"></div>
+<div id="xs2" rect="0,32,192,16" style="background: #000000"></div>
+<div id="xs3" rect="0,48,192,16" style="background: #000000"></div>
+<div id="xf0" rect="0,0,192,64" style="background: #000000"></div>
+<div id="xf1" rect="0,0,192,64" style="background: #000000"></div>
+<div id="xf2" rect="0,0,192,64" style="background: #000000"></div>
+<div id="xf3" rect="0,0,192,64" style="background: #000000"></div>
+<script for="cv" budget="12000">
+import { setup as bk_setup, step as bk_step, paint as bk_paint } from "fx/dust";
+import { setup as rf_setup, step as rf_step, paint as rf_paint } from "border/ribbon-fold";
+import { setup as ht_setup, step as ht_step, paint as ht_paint } from "fx/hearts";
+const PG = 6000;
+let tt = 0;
+let page = 0;
+function init() {
+  bk_setup(cv.w, cv.h, 28, 2, 1);
+  rf_setup(cv.w, cv.h, 6, 6000);
+  ht_setup(cv.w, cv.h, 12, 0, 2);
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  page = tt / PG;
+  if (page == 0 || page == 4) { bk_step(dt); }
+  if (page == 1) { rf_step(dt); }
+  if (page == 3) { ht_step(dt); }
+}
+function draw() {
+  clear(#000000);
+  if (page == 0 || page == 4) { bk_paint(); }
+  if (page == 1) { rf_paint(); }
+  if (page == 3) { ht_paint(); }
+}
+</script>
+</scene>
+<script budget="8000">
+import { tr_setup, tr_start, tr_step, tr_x, tr_y, tr_a, tr_strip_x, TR_FADE, TR_IRIS, TR_CURTAIN, TR_BLINDS } from "lumix/transition";
+import { fadein_add, fadein_setup, fadein_step } from "typo/fade-in";
+import { breathe_add, breathe_setup, breathe_step } from "typo/breathe";
+import { sway_add, sway_setup, sway_step } from "typo/sway";
+const PG = 6000;
+let tt = 0;
+let page = -1;
+let nk = 0;
+function init() {
+  tr_setup(192, 64, 8, 4);
+  fadein_add(#na0);
+  fadein_add(#na1);
+  fadein_add(#na2);
+  fadein_add(#na3);
+  fadein_add(#na4);
+  fadein_add(#na5);
+  fadein_add(#na6);
+  fadein_add(#na7);
+  fadein_add(#nb0);
+  fadein_add(#nb1);
+  fadein_add(#nb2);
+  fadein_add(#nb3);
+  fadein_add(#nb4);
+  fadein_setup(90ms, 450ms, 3400ms);
+  breathe_add(#lt0);
+  breathe_add(#lt1);
+  breathe_add(#lt2);
+  breathe_add(#lt3);
+  breathe_add(#lt4);
+  breathe_add(#lt5);
+  breathe_add(#lt6);
+  breathe_add(#lt7);
+  breathe_add(#lt8);
+  breathe_add(#lt9);
+  breathe_setup(150, 2400ms, 24);
+  sway_add(#tr0);
+  sway_add(#tr1);
+  sway_add(#tr2);
+  sway_add(#tr3);
+  sway_add(#tr4);
+  sway_add(#tr5);
+  sway_add(#tr6);
+  sway_add(#hp0);
+  sway_add(#hp1);
+  sway_add(#hp2);
+  sway_add(#hp3);
+  sway_add(#hp4);
+  sway_add(#hp5);
+  sway_add(#hp6);
+  sway_add(#hp7);
+  sway_setup(2, 2600ms, 30);
+}
+function rise(ms: int): int { return max(0, min(255, ms * 255 / 450)); }
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  let k = ((tt + 400) / PG) % 5;
+  if (k != nk) {
+    nk = k;
+    switch (k) {
+      case 1: tr_start(TR_IRIS, 400ms);
+      case 2: tr_start(TR_CURTAIN, 400ms);
+      case 3: tr_start(TR_BLINDS, 400ms);
+      case 4: tr_start(TR_FADE, 400ms);
+      default: tr_start(TR_FADE, 400ms);
+    }
+  }
+  let p = tt / PG;
+  let ph = tt % PG;
+  if (p != page) {
+    page = p;
+    if (p == 0) { fadein_setup(90ms, 450ms, 3400ms); }
+  }
+  tr_step(dt);
+  // 1. chào mừng
+  im0.alpha = page == 0 ? 255 : 0;
+  #a0.alpha = page == 0 ? rise(ph - 200) : 0;
+  #a9.alpha = page == 0 ? rise(ph - 900) : 0;
+  if (page == 0) {
+    fadein_step(dt);
+    im0.y = 0 - ph * 8 / PG;
+  } else {
+    #na0.alpha = 0; #na1.alpha = 0; #na2.alpha = 0; #na3.alpha = 0; #na4.alpha = 0; #na5.alpha = 0; #na6.alpha = 0; #na7.alpha = 0; #nb0.alpha = 0; #nb1.alpha = 0; #nb2.alpha = 0; #nb3.alpha = 0; #nb4.alpha = 0;
+  }
+  // 2. lễ thành hôn
+  #b1.alpha = page == 1 ? rise(ph - 500) : 0;
+  #b3.alpha = page == 1 ? rise(ph - 700) : 0;
+  #b4.alpha = page == 1 ? rise(ph - 900) : 0;
+  #b2.alpha = page == 1 ? rise(ph - 1100) : 0;
+  if (page == 1) {
+    breathe_step(dt);
+  } else {
+    #lt0.alpha = 0; #lt1.alpha = 0; #lt2.alpha = 0; #lt3.alpha = 0; #lt4.alpha = 0; #lt5.alpha = 0; #lt6.alpha = 0; #lt7.alpha = 0; #lt8.alpha = 0; #lt9.alpha = 0;
+  }
+  // 3. sảnh tiệc
+  im2.alpha = page == 2 ? 255 : 0;
+  hoa.alpha = page == 2 ? 255 : 0;
+  #c0.alpha = page == 2 ? rise(ph - 200) : 0;
+  #c1.alpha = page == 2 ? rise(ph - 600) : 0;
+  #c2.alpha = page == 2 ? rise(ph - 1000) : 0;
+  #c3.alpha = page == 2 ? rise(ph - 1400) : 0;
+  if (page == 2) {
+    im2.y = ph * 8 / PG - 8;
+  }
+  // 4. trăm năm hạnh phúc
+  im3.alpha = page == 3 ? 255 : 0;
+  #tr0.alpha = page == 3 ? rise(ph - 300) : 0;
+  #tr1.alpha = page == 3 ? rise(ph - 300) : 0;
+  #tr2.alpha = page == 3 ? rise(ph - 300) : 0;
+  #tr3.alpha = page == 3 ? rise(ph - 300) : 0;
+  #tr4.alpha = page == 3 ? rise(ph - 300) : 0;
+  #tr5.alpha = page == 3 ? rise(ph - 300) : 0;
+  #tr6.alpha = page == 3 ? rise(ph - 300) : 0;
+  #hp0.alpha = page == 3 ? rise(ph - 300) : 0;
+  #hp1.alpha = page == 3 ? rise(ph - 300) : 0;
+  #hp2.alpha = page == 3 ? rise(ph - 300) : 0;
+  #hp3.alpha = page == 3 ? rise(ph - 300) : 0;
+  #hp4.alpha = page == 3 ? rise(ph - 300) : 0;
+  #hp5.alpha = page == 3 ? rise(ph - 300) : 0;
+  #hp6.alpha = page == 3 ? rise(ph - 300) : 0;
+  #hp7.alpha = page == 3 ? rise(ph - 300) : 0;
+  if (page == 3) {
+    sway_step(dt);
+  }
+  // 5. cảm ơn
+  im4.alpha = page == 4 ? 255 : 0;
+  tim.alpha = page == 4 ? 255 : 0;
+  #e0.alpha = page == 4 ? rise(ph - 200) : 0;
+  #e1.alpha = page == 4 ? rise(ph - 500) : 0;
+  #e2.alpha = page == 4 ? rise(ph - 1000) : 0;
+  #e3.alpha = page == 4 ? rise(ph - 1300) : 0;
+  if (page == 4) {
+    im4.y = 0 - ph * 8 / PG;
+  }
+  xs0.x = tr_strip_x(0); xs1.x = tr_strip_x(1); xs2.x = tr_strip_x(2); xs3.x = tr_strip_x(3);
+  xf0.x = tr_x(0); xf0.y = tr_y(0); xf0.alpha = tr_a(0);
+  xf1.x = tr_x(1); xf1.y = tr_y(1); xf1.alpha = tr_a(1);
+  xf2.x = tr_x(2); xf2.y = tr_y(2); xf2.alpha = tr_a(2);
+  xf3.x = tr_x(3); xf3.y = tr_y(3); xf3.alpha = tr_a(3);
+}
+</script>

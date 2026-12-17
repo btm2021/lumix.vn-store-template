@@ -98,6 +98,67 @@
    }
   },
   {
+   "slug": "chuc-tet-dinh-mui",
+   "version": "1.0.0",
+   "tag": "chuc-tet-dinh-mui@1.0.0",
+   "title": "Chúc Tết Đinh Mùi cho cửa hàng",
+   "description": "Bộ sáu cảnh chúc Tết Đinh Mùi 2027 cho cửa hàng với hoa đào, hoa mai, lì xì thật, lịch bán Tết, pháo hoa và đếm ngược tới giao thừa.",
+   "industry": "le-tet",
+   "tags": [
+    "tet",
+    "dinh-mui",
+    "chuc-tet",
+    "li-xi",
+    "lich-ban-tet",
+    "dem-nguoc",
+    "anh-that"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/chuc-tet-dinh-mui",
+   "files": {
+    "scene-1.png": {
+     "sha256": "22b6d57040ce2c83c8361c0b6dd1936a4c18acd77ec74f50cbf932964b531327",
+     "bytes": 10889
+    },
+    "scene-2.png": {
+     "sha256": "07ad643267af855b940bed5919078f9527ffc35ad58e4d38c3da9aee2d361d9a",
+     "bytes": 57706
+    },
+    "scene-3.png": {
+     "sha256": "c9dbbfb372919a779b6273564aaa649f3e17fbcddfe22c1ab877cb72144c0bab",
+     "bytes": 41418
+    },
+    "scene-4.png": {
+     "sha256": "b54c244d5661e5f878a1d91eddf2ff2f5fa1dbb2500069dbc947b0161a3de884",
+     "bytes": 41353
+    },
+    "scene-5.png": {
+     "sha256": "7f1800268c6178d10f1aa9615330a092cfd8cad850c51936a4bbb1a1769ab23e",
+     "bytes": 13136
+    },
+    "scene-6.png": {
+     "sha256": "fa634315c171ba48b4491b1befc247725c4e0c85618202ddd30f04188d8029ff",
+     "bytes": 34872
+    },
+    "scene.dom": {
+     "sha256": "c3f28b485f93f23d2cc35c6246e6e3584b12bea861f0654f3ebd34c656b28385",
+     "bytes": 13997
+    },
+    "scene.dpv": {
+     "sha256": "24763d5d13315234db203564a6a0160f33e00af8619d657700c79243db94a6a3",
+     "bytes": 16620
+    },
+    "scene.pdp": {
+     "sha256": "1a29b5259eca73990044e8d42a9a32d48dab2b3a81732123998aa8c39d7a1c11",
+     "bytes": 185696
+    }
+   }
+  },
+  {
    "slug": "cua-hang-dien-thoai",
    "version": "2.0.0",
    "tag": "cua-hang-dien-thoai@2.0.0",
@@ -327,6 +388,62 @@
    }
   },
   {
+   "slug": "khach-san-du-lich",
+   "version": "1.0.0",
+   "tag": "khach-san-du-lich@1.0.0",
+   "title": "Khách sạn và tour du lịch song ngữ",
+   "description": "Bộ năm cảnh song ngữ Việt và Anh cho khách sạn, đại lý tour gồm lời chào, phòng view biển, ba tour có ảnh, giá trọn gói trên nền hoàng hôn và đặt phòng qua QR.",
+   "industry": "thong-tin",
+   "tags": [
+    "khach-san",
+    "du-lich",
+    "tour",
+    "song-ngu",
+    "resort",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 5,
+   "loop_ms": 30000,
+   "path": "templates/khach-san-du-lich",
+   "files": {
+    "scene-1.png": {
+     "sha256": "69cadfd9bf00fb3d9336b30230a497e0c23b0e64ba92784c137841afbc496f59",
+     "bytes": 78356
+    },
+    "scene-2.png": {
+     "sha256": "88c1c2abdae680120469ac5ed25f5882985b10ae6c041c4acdae3807601c2665",
+     "bytes": 79971
+    },
+    "scene-3.png": {
+     "sha256": "bfd589ccf24225658757fb06255431ce6a798b3a4c6d31d69b220040a0ca008b",
+     "bytes": 64588
+    },
+    "scene-4.png": {
+     "sha256": "5f2a736a2db41e80c53801df80ac754ae053b327f785f68cd2be68e46c89fdb1",
+     "bytes": 20849
+    },
+    "scene-5.png": {
+     "sha256": "9390ce8b6c9c0a08c864b206c1985dc729ef6d8a1afb4386cd73896dc03aa8b0",
+     "bytes": 42765
+    },
+    "scene.dom": {
+     "sha256": "4420208584a8643683693d17941d84e353f827cc6b68361167beb3cb84321537",
+     "bytes": 13063
+    },
+    "scene.dpv": {
+     "sha256": "cbb96c8999ec66388962c56f004e679611373d8bc4ddbaa5c30afa92c9f53abe",
+     "bytes": 13516
+    },
+    "scene.pdp": {
+     "sha256": "7956c53320f2c86ddff8bc8a5f52eef74fce328a89b5b6c2ad31aa37bccb5656",
+     "bytes": 242400
+    }
+   }
+  },
+  {
    "slug": "khai-truong",
    "version": "1.0.1",
    "tag": "khai-truong@1.0.1",
@@ -455,6 +572,68 @@
    }
   },
   {
+   "slug": "nha-thuoc",
+   "version": "1.0.0",
+   "tag": "nha-thuoc@1.0.0",
+   "title": "Nhà thuốc An Tâm 24/7",
+   "description": "Sáu cảnh cho nhà thuốc với chữ thập xung nhịp, dược sĩ tư vấn, mở cửa 24/7 kèm đồng hồ sống, vitamin giảm giá, đo huyết áp miễn phí và hotline.",
+   "industry": "y-te",
+   "tags": [
+    "nha-thuoc",
+    "duoc-si",
+    "24-7",
+    "vitamin",
+    "huyet-ap",
+    "anh-that",
+    "hotline",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/nha-thuoc",
+   "files": {
+    "scene-1.png": {
+     "sha256": "837cfd11b19b6d3624bdaa35cf1859dad1610f87744cc3a587bdfe4615ea36a5",
+     "bytes": 12763
+    },
+    "scene-2.png": {
+     "sha256": "90b9028dab6d5a9a1776722fd7f4fceccac4bd4e6b064c57b5c365409b087da1",
+     "bytes": 57315
+    },
+    "scene-3.png": {
+     "sha256": "b14846e5dce1958d42df94bd587a29840652f952202a93b066c301613e8d436c",
+     "bytes": 16678
+    },
+    "scene-4.png": {
+     "sha256": "98149eb4b57eb114e9279cac364e042c99b2c06f9d2abafb369d7cbc66bfbd30",
+     "bytes": 32415
+    },
+    "scene-5.png": {
+     "sha256": "7efa6eecf22672a235b3b4d762a5bae8029f4c7c474854ee7d0ec3f561beadc1",
+     "bytes": 36751
+    },
+    "scene-6.png": {
+     "sha256": "016ba30c00428b4c9ddd7e4a0ab110e5b5f73a29d18e8daacc9cbe9e6c180c2b",
+     "bytes": 14897
+    },
+    "scene.dom": {
+     "sha256": "546b64cf33206325765de29f22f81d4289ad81bf009476e84356940dfabdce8f",
+     "bytes": 14179
+    },
+    "scene.dpv": {
+     "sha256": "58a6b2545dd9534504f8872876fb1b8c4e2f4d50e22e4318a523ecdd605ef10a",
+     "bytes": 18696
+    },
+    "scene.pdp": {
+     "sha256": "431e4be52722d3923909ae583353c41479b87d980506b53493ce6a436be3e501",
+     "bytes": 123008
+    }
+   }
+  },
+  {
    "slug": "phong-gym",
    "version": "1.0.0",
    "tag": "phong-gym@1.0.0",
@@ -573,6 +752,184 @@
    }
   },
   {
+   "slug": "rua-xe-garage",
+   "version": "1.0.0",
+   "tag": "rua-xe-garage@1.0.0",
+   "title": "Rửa xe và bảo dưỡng Auto Spa",
+   "description": "Bộ sáu cảnh cho tiệm rửa xe, garage gồm biển neon, gói rửa có bọt, phủ ceramic, thay dầu, khuyến mãi thứ 2 và đặt lịch qua mã QR.",
+   "industry": "khac",
+   "tags": [
+    "rua-xe",
+    "garage",
+    "o-to",
+    "ceramic",
+    "thay-dau",
+    "khuyen-mai",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/rua-xe-garage",
+   "files": {
+    "scene-1.png": {
+     "sha256": "868ede491fee693a60afde2eb2ca8825d9fdad91f2cac2ae9a09aeb3e52123bd",
+     "bytes": 108898
+    },
+    "scene-2.png": {
+     "sha256": "34886cd5a51924f0b2eda9c56a5a7da1e15ad7f65577b80b9bccab0a8441f36c",
+     "bytes": 51980
+    },
+    "scene-3.png": {
+     "sha256": "3473b657799b31e27028df7dcb6256f98555ad1bb57647d798e92f56f95686a3",
+     "bytes": 42682
+    },
+    "scene-4.png": {
+     "sha256": "ec0f2a2bd1578bf024b1ebcf000a2ec4b953e98de770e2004f595162598d7ad1",
+     "bytes": 11057
+    },
+    "scene-5.png": {
+     "sha256": "8275bec4091fb87905bf871f209f41d6ec178d1413343d18432e811909ca04fe",
+     "bytes": 40699
+    },
+    "scene-6.png": {
+     "sha256": "9cc7f2fcf45eb6bf08a37ffd23efcb7a8943f1602645bc8d4181b257d191ff93",
+     "bytes": 39229
+    },
+    "scene.dom": {
+     "sha256": "7ae9962e10b80036f4115c7f580d6fe3faab81e0c39d1c3e4bf38ae18651c97c",
+     "bytes": 11287
+    },
+    "scene.dpv": {
+     "sha256": "17faebe0b6e1921ab5e01cca07d3fecf800002ea9274b1e8f4cf623a9baeb9e4",
+     "bytes": 9184
+    },
+    "scene.pdp": {
+     "sha256": "0e9d6097a8d356314ffcc401bbda08ae0489a8be807995cb8d4ca2f3f3df2bff",
+     "bytes": 163152
+    }
+   }
+  },
+  {
+   "slug": "shop-thoi-trang",
+   "version": "1.0.0",
+   "tag": "shop-thoi-trang@1.0.0",
+   "title": "Shop thời trang LUNA",
+   "description": "Bộ sáu cảnh cho shop thời trang với ảnh người mẫu thật, bộ sưu tập mới, sale quay số, giá gạch, bảng size, freeship và mã QR mua online.",
+   "industry": "thoi-trang",
+   "tags": [
+    "thoi-trang",
+    "sale",
+    "bo-suu-tap",
+    "gia-gach",
+    "freeship",
+    "anh-that",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/shop-thoi-trang",
+   "files": {
+    "scene-1.png": {
+     "sha256": "0418fe71310e8d5a2290c6006c159e9e581d22e48f977b6619ef994f870a1903",
+     "bytes": 55812
+    },
+    "scene-2.png": {
+     "sha256": "4d824ddb9209741ebe29ad7e59de90343146c5cf3bf8c25c37cd5cd07f409058",
+     "bytes": 39826
+    },
+    "scene-3.png": {
+     "sha256": "c2a7d5030e35a4a9962e03a03f902f61079662a9c4727778f5ae0ea7f36dd401",
+     "bytes": 43129
+    },
+    "scene-4.png": {
+     "sha256": "216e15531f7f741858891b563d18de16327d89bed9ebb92d924198fea5e7c44b",
+     "bytes": 11722
+    },
+    "scene-5.png": {
+     "sha256": "11119bc3155ee943d78fbfc2419a18ccb9e1ef72f0a7930fae36e1305f8d26af",
+     "bytes": 8363
+    },
+    "scene-6.png": {
+     "sha256": "e24e42ef3266f0dd90c9e7aa7216783ad7b8bbfe176001f38927c3a11e47d212",
+     "bytes": 13687
+    },
+    "scene.dom": {
+     "sha256": "1f1bfb6a200a30c3e2ab907643c5c88055bacbf7d72bdd5123aeebeca8019f6c",
+     "bytes": 12929
+    },
+    "scene.dpv": {
+     "sha256": "bcb2ea2e96f77397b37b08c05169d6ab89195a135bb7968aa928a1c272ae98e6",
+     "bytes": 12656
+    },
+    "scene.pdp": {
+     "sha256": "389d4a2932bf2edbf72432d9499f18b711d97cf92edc6b6cbb612119e7c084e3",
+     "bytes": 209808
+    }
+   }
+  },
+  {
+   "slug": "sieu-thi-mini",
+   "version": "1.0.0",
+   "tag": "sieu-thi-mini@1.0.0",
+   "title": "Siêu thị mini Xanh Mart",
+   "description": "Bộ năm cảnh cho siêu thị mini gồm chào khách, rau củ tươi, giá sốc quay số, combo gia đình và giờ mở cửa có đồng hồ thật.",
+   "industry": "ban-le",
+   "tags": [
+    "sieu-thi",
+    "rau-cu",
+    "gia-soc",
+    "combo",
+    "tich-diem",
+    "dong-ho"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 5,
+   "loop_ms": 30000,
+   "path": "templates/sieu-thi-mini",
+   "files": {
+    "scene-1.png": {
+     "sha256": "ab5057d51a4e7c797d0bc55a974de2d111971056b905582b2b18b23817c30899",
+     "bytes": 76267
+    },
+    "scene-2.png": {
+     "sha256": "11bcd170beb462b6c236c6be14884fdea2e3605a3ab0fc40a621aa4531f9830f",
+     "bytes": 106379
+    },
+    "scene-3.png": {
+     "sha256": "fd1d3fd04a21e67bc734051e5dfd5e37b208c7a00c0fa80b7c93e77579390ebe",
+     "bytes": 46715
+    },
+    "scene-4.png": {
+     "sha256": "0009648adb5001fc53cae6153c8827091bda738f0e41268bd0d0626b02840a5f",
+     "bytes": 56832
+    },
+    "scene-5.png": {
+     "sha256": "d3f918523c0e1f3b47b0e00373c63cfe7f279a14b865d0be856fe31df4d97817",
+     "bytes": 63626
+    },
+    "scene.dom": {
+     "sha256": "766a1834d5dcd3b74c9fbe618eff78b2635c186bc9b70a74d748ffd7bec662b9",
+     "bytes": 10291
+    },
+    "scene.dpv": {
+     "sha256": "f35023a4c3e576e37f4213f9581d79d20834036db4d57abcfad260269159185f",
+     "bytes": 7816
+    },
+    "scene.pdp": {
+     "sha256": "0e4104cd4fdcae78a53ea34117a23e0036d71b316659a34150b999265379fb2d",
+     "bytes": 150128
+    }
+   }
+  },
+  {
    "slug": "spa-lam-dep",
    "version": "1.0.0",
    "tag": "spa-lam-dep@1.0.0",
@@ -663,6 +1020,62 @@
    }
   },
   {
+   "slug": "tiec-cuoi",
+   "version": "1.0.0",
+   "tag": "tiec-cuoi@1.0.0",
+   "title": "Tiệc cưới chào mừng cô dâu chú rể",
+   "description": "Bộ năm cảnh chào mừng khách dự tiệc cưới với ảnh cưới thật, tên đôi uyên ương hiện dần, ngày giờ trong viền lụa, hoa rơi và tim bay.",
+   "industry": "su-kien",
+   "tags": [
+    "tiec-cuoi",
+    "dam-cuoi",
+    "su-kien",
+    "nha-hang",
+    "anh-that",
+    "chao-mung"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 5,
+   "loop_ms": 30000,
+   "path": "templates/tiec-cuoi",
+   "files": {
+    "scene-1.png": {
+     "sha256": "369f46ef63594621eae26180a3d4b6d82738833769fd506cfbb453f425a7c5a0",
+     "bytes": 65410
+    },
+    "scene-2.png": {
+     "sha256": "52e1e1b4aef7327536f02f99caf1f896709773f3942403fd86a4e5b97ca1648c",
+     "bytes": 16782
+    },
+    "scene-3.png": {
+     "sha256": "f9c2aa9800f83d54e1b77add0e7b541459c4397220d9862f6fe02189339f08ef",
+     "bytes": 60637
+    },
+    "scene-4.png": {
+     "sha256": "7fdc089d52a08b079ac72e87f46d3208af06b1dcc97212ac7e16fe4eb9850f2d",
+     "bytes": 41083
+    },
+    "scene-5.png": {
+     "sha256": "422bf42ec38784d721db3a00041af9b29e422468f622712b67ffc645ea34b879",
+     "bytes": 68057
+    },
+    "scene.dom": {
+     "sha256": "b7bb24075cc65bf66c1793e220efb4149cdf4623297d2cf61fb6bfba0c477785",
+     "bytes": 14129
+    },
+    "scene.dpv": {
+     "sha256": "e080ec68a8de160f4c913be27e6b63e560369769fd0435979017d3967117a6d8",
+     "bytes": 14468
+    },
+    "scene.pdp": {
+     "sha256": "444f236a01af706ed9b1a74f648827f5dfd2984626d32e2ecf6ba9d4efee9195",
+     "bytes": 136944
+    }
+   }
+  },
+  {
    "slug": "tiem-banh-ngot",
    "version": "1.0.0",
    "tag": "tiem-banh-ngot@1.0.0",
@@ -724,6 +1137,128 @@
    }
   },
   {
+   "slug": "tra-sua-tran-chau",
+   "version": "1.0.0",
+   "tag": "tra-sua-tran-chau@1.0.0",
+   "title": "Trà sữa trân châu MIMI TEA",
+   "description": "Sáu cảnh cho quán trà sữa với ảnh ly thật, bong bóng trân châu nổi, bảng size vẽ ly, mua 2 tặng 1 trong viền bóng đèn và mã QR đặt món.",
+   "industry": "cafe",
+   "tags": [
+    "tra-sua",
+    "tran-chau",
+    "topping",
+    "mua-2-tang-1",
+    "anh-that",
+    "google-font",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/tra-sua-tran-chau",
+   "files": {
+    "scene-1.png": {
+     "sha256": "e895039dee0eaba0b5d8ca74918d5e1997ffc65516914745fcbbb0cda80e6a6d",
+     "bytes": 41220
+    },
+    "scene-2.png": {
+     "sha256": "1fe3f8d03e6605bcc75feea817c246bd2dc0b77f5a844b2a8975a59894557ac6",
+     "bytes": 63619
+    },
+    "scene-3.png": {
+     "sha256": "5606a889a1d45b11cdc034a677f6a91ac5b457adfde86a9cbc20593c05d03226",
+     "bytes": 14926
+    },
+    "scene-4.png": {
+     "sha256": "6765d66971b8ed0f905488e2a7121459059ea2a8cdf393671ebdb4bf3c148456",
+     "bytes": 49641
+    },
+    "scene-5.png": {
+     "sha256": "5f30d814a22132e55c64922b48130378cef510842c81267af0c875838723f351",
+     "bytes": 41770
+    },
+    "scene-6.png": {
+     "sha256": "7dab9d0de0f5a20eba8e426208389398c1839f9c14decbb63461ec2a58b609a7",
+     "bytes": 16696
+    },
+    "scene.dom": {
+     "sha256": "e769d7143d45dba9da41bf4d53ae0de6357e7051ba8f6526e164cb80888e8097",
+     "bytes": 13210
+    },
+    "scene.dpv": {
+     "sha256": "365f7f4879ba25e6b792f316e89dae1a88dd8d5bb1690fd8bfec515318661409",
+     "bytes": 12992
+    },
+    "scene.pdp": {
+     "sha256": "c294b18b5073f6655c29ffc1bada1d47883c801b0616bb4de99d54e02b5ae08f",
+     "bytes": 122640
+    }
+   }
+  },
+  {
+   "slug": "trung-tam-tieng-anh",
+   "version": "1.0.0",
+   "tag": "trung-tam-tieng-anh@1.0.0",
+   "title": "Trung tâm tiếng Anh Sunny English",
+   "description": "Sáu cảnh cho trung tâm tiếng Anh gồm bảng lật HELLO và CHÀO, lịch khai giảng, học phí ba khoá, học thử miễn phí, đếm ngược ngày khai giảng và QR đăng ký.",
+   "industry": "giao-duc",
+   "tags": [
+    "tieng-anh",
+    "trung-tam",
+    "khai-giang",
+    "hoc-thu",
+    "dem-nguoc",
+    "anh-that",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/trung-tam-tieng-anh",
+   "files": {
+    "scene-1.png": {
+     "sha256": "2ec34f305a62ff2eed73d518f9f423d20faf68c18d8f6db202609e8202cf6dcf",
+     "bytes": 13146
+    },
+    "scene-2.png": {
+     "sha256": "fe88e9322cb347f506facf888cbdfea53b04ee24691955a130b750b2933f67f5",
+     "bytes": 58166
+    },
+    "scene-3.png": {
+     "sha256": "e0f079c889f91fab0f5c1a615610092788369af98a3e8dfee3e26f9f826c761d",
+     "bytes": 11527
+    },
+    "scene-4.png": {
+     "sha256": "fd05dbdc59d1bde230baf1c5b2a23443a44b0d156deb08e95c45c5f0e07317b3",
+     "bytes": 42917
+    },
+    "scene-5.png": {
+     "sha256": "7b6359f3b7389d817de4e58b83488829e3453c501debf70ea9e0d010b7e6ed31",
+     "bytes": 42010
+    },
+    "scene-6.png": {
+     "sha256": "eeba17ae6fea869e48bf0a2f3d766df89d06b5a71ae8bac87e9b1f92e1b3ce7f",
+     "bytes": 13155
+    },
+    "scene.dom": {
+     "sha256": "112a2cb453d0bca574f0e05df0124eee2e1a1028792f400af116c9e5eff2f1f6",
+     "bytes": 17476
+    },
+    "scene.dpv": {
+     "sha256": "021f8252692bcabe3bcb5e3e3e52a544f167fa6ad750800e5b96a96776a3c078",
+     "bytes": 14304
+    },
+    "scene.pdp": {
+     "sha256": "7ae482cb268568583411bddb612c67fb1c7862ab8ee84d98b1ca7dda4fcca149",
+     "bytes": 122464
+    }
+   }
+  },
+  {
    "slug": "ty-gia",
    "version": "1.0.1",
    "tag": "ty-gia@1.0.1",
@@ -754,6 +1289,67 @@
     "scene.pdp": {
      "sha256": "32ec9d559d9c3c88136a606d336b147b487ee9a38e3db33905c8a071b512ae65",
      "bytes": 23472
+    }
+   }
+  },
+  {
+   "slug": "ty-gia-ngan-hang",
+   "version": "1.0.0",
+   "tag": "ty-gia-ngan-hang@1.0.0",
+   "title": "Bảng tỷ giá và lãi suất ngân hàng",
+   "description": "Bộ sáu cảnh cho phòng giao dịch ngân hàng gồm lời chào, lãi suất tiết kiệm, tỷ giá ngoại tệ nhảy số, biểu đồ USD, vay mua nhà và hotline có mã QR.",
+   "industry": "tai-chinh",
+   "tags": [
+    "ngan-hang",
+    "ty-gia",
+    "lai-suat",
+    "tiet-kiem",
+    "vay-mua-nha",
+    "bieu-do",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/ty-gia-ngan-hang",
+   "files": {
+    "scene-1.png": {
+     "sha256": "f3dc3ec578c0b10bad13c142db52be85c3eeb52fa53982c367bcc8be47a06943",
+     "bytes": 32069
+    },
+    "scene-2.png": {
+     "sha256": "4b950119e582be784f441a2d82218e92965ec335851e49ddc02abd2544343270",
+     "bytes": 28448
+    },
+    "scene-3.png": {
+     "sha256": "ffceab85ec2c579e04de1a9497ef0e1f4c55e3ed20b17ff2479dc9f0fee7100c",
+     "bytes": 42153
+    },
+    "scene-4.png": {
+     "sha256": "65eff9e048f36ebdc9b17e314313d4b739eef49c42a2370ef3308b2a44da6d7d",
+     "bytes": 11627
+    },
+    "scene-5.png": {
+     "sha256": "03fd7d88ca3a631a5a88892378e15090790f191ee345af6f19d395f141671a16",
+     "bytes": 39473
+    },
+    "scene-6.png": {
+     "sha256": "447f65d4f058865dd1672f57525b39c1c15ea5dbb61635bf95d493fd42a7bf5d",
+     "bytes": 13016
+    },
+    "scene.dom": {
+     "sha256": "53e5309bf02d7ec170a8e5f17db71df6fcc38dc8940e5b4e76343f26d46e24d1",
+     "bytes": 14386
+    },
+    "scene.dpv": {
+     "sha256": "8823322f632e3c8934f483ce8da3c2f306351fbd2be53b6e3455cd45b0a3ddd7",
+     "bytes": 12440
+    },
+    "scene.pdp": {
+     "sha256": "6b832bbdd7b283afadb7a541eadd7926cc0165e085b924893ab0aed0a8d58794",
+     "bytes": 93312
     }
    }
   }

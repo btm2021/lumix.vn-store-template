@@ -1,0 +1,259 @@
+<!-- dom 2.0 -->
+<!-- Nhà thuốc 192x64, 6 cảnh x 5 s lặp mãi. Ảnh thật (assets/*.bin, nguồn ở CREDITS.md), font Google Barlow + Barlow Condensed.
+     (1) chữ thập xanh giữa các vòng xung lan (fx/pulse-ring), tên AN TÂM có vệt sáng quét (typo/shimmer);
+     (2) dược sĩ tư vấn: ảnh quầy thuốc trượt vào, dải sáng quét qua nền chữ (bg/sweep);
+     (3) mở cửa 24/7: số 24/7 lên đèn neon (typo/neon-flicker), đồng hồ sống của card (clock/digital), khung thở (border/soft-frame);
+     (4) vitamin giảm giá: số % đếm lên (typo/count-up), lấp lánh trên ảnh viên nang; (5) đo huyết áp miễn phí: đường điện tim chạy
+     (fx/heartbeat) trên ảnh máy đo; (6) hotline màu chảy (typo/gradient-flow) và mã QR có ngoặc góc, đèn chạy (lumix/qr).
+     Đổi cảnh bằng lumix/transition (mờ, quét, rèm, ô vuông, vòng mở). Canvas nền và script chính cùng đếm nhịp 5 s (vòng 30 s). -->
+<description>
+template: {id: tpl-nha-thuoc, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "BB"; src: url("assets/fonts/barlow/Barlow-Bold.ttf"); }
+@font-face { font-family: "BS"; src: url("assets/fonts/barlow/Barlow-SemiBold.ttf"); }
+@font-face { font-family: "BC"; src: url("assets/fonts/barlowcondensed/BarlowCondensed-Bold.ttf"); }
+@font-face { font-family: "BCSo"; src: url("assets/fonts/barlowcondensed/BarlowCondensed-Bold.ttf"); unicode-range: U+0020, U+002D, U+0030-003A; }
+.q { }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<script for="cv" budget="12000">
+import { setup as pr_setup, step as pr_step, paint as pr_paint } from "fx/pulse-ring";
+import { setup as sw_setup, step as sw_step, paint as sw_paint } from "bg/sweep";
+import { setup as sf_setup, step as sf_step, paint as sf_paint } from "border/soft-frame";
+import { setup as hb_setup, step as hb_step, paint as hb_paint } from "fx/heartbeat";
+import { qr_tick, qr_frame, qr_chase } from "lumix/qr";
+const PG = 5000;
+let tt = 0;
+let page = 0;
+function init() {
+  pr_setup(64, 64, 3000, 3);
+  sw_setup(96, 64, 0, 3000, 6, 1);
+  sf_setup(192, 64, 2, 5, 4000);
+  hb_setup(192, 22, 3000, 3);
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  page = tt / PG;
+  if (page == 0) { pr_step(dt); }
+  if (page == 1) { sw_step(dt); }
+  if (page == 2) { sf_step(dt); }
+  if (page == 4) { hb_step(dt); }
+  if (page == 5) { qr_tick(dt); }
+}
+function draw() {
+  if (page == 0) {
+    pr_paint();
+    fill(26, 14, 12, 36, #22e07a);
+    fill(14, 26, 36, 12, #22e07a);
+    fill(29, 17, 6, 30, #b0ffd0);
+    fill(17, 29, 30, 6, #b0ffd0);
+  }
+  if (page == 1) { sw_paint(); }
+  if (page == 2) { sf_paint(); }
+  if (page == 4) { hb_paint(); }
+  if (page == 5) {
+    qr_frame(134, 5, 54, 1, #22e07a, #ffffff);
+    qr_chase(134, 5, 54, 1, 4, #2ad4e0);
+  }
+}
+</script>
+<div id="k1" rect="96,0,96,64"><img id="im1" src="assets/quay-thuoc" width="96" height="64"/></div>
+<div id="k3" rect="0,0,84,64"><img id="im3" src="assets/vitamin" width="84" height="64"/></div>
+<div id="k4" rect="0,0,64,72"><img id="im4" src="assets/huyet-ap" width="64" height="72"/></div>
+<div id="ma" rect="134,5,54,54"><qr id="qr" value="HTTPS://LUMIX.VN" style="color: #000000; background: #ffffff"/></div>
+<particles id="lap" preset="sparkles" rect="2,2,80,60" count="10" seed="5" colors="#ffd060,#ffffff"/>
+<div id="d_a1" rect="74,3,59,16"><text id="a1" style="font-family: BS; font-size: 11px; color: #2ad4e0">NHÀ THUỐC</text></div>
+<div rect="73,15,18,38"><text id="w0" style="font-family: BC; font-size: 30px; color: #22e07a">A</text></div>
+<div rect="87,15,19,38"><text id="w1" style="font-family: BC; font-size: 30px; color: #22e07a">N</text></div>
+<div rect="108,15,18,38"><text id="w2" style="font-family: BC; font-size: 30px; color: #22e07a">T</text></div>
+<div rect="122,15,18,38"><text id="w3" style="font-family: BC; font-size: 30px; color: #22e07a">Â</text></div>
+<div rect="136,15,20,38"><text id="w4" style="font-family: BC; font-size: 30px; color: #22e07a">M</text></div>
+<div id="d_a3" rect="74,47,116,16"><text id="a3" style="font-family: BS; font-size: 10px; color: #b0ffd0">Tận tâm vì sức khoẻ</text></div>
+<div id="d_b1" rect="6,2,84,22"><text id="b1" style="font-family: BB; font-size: 16px; color: #ffffff">DƯỢC SĨ</text></div>
+<div id="d_b2" rect="6,23,84,22"><text id="b2" style="font-family: BB; font-size: 16px; color: #22e07a">TƯ VẤN</text></div>
+<div id="d_b3" rect="6,44,90,16"><text id="b3" style="font-family: BS; font-size: 10px; color: #b0ffd0">Tận tình, miễn phí</text></div>
+<div id="d_c1" rect="12,5,76,19"><text id="c1" style="font-family: BB; font-size: 12px; color: #2ad4e0">MỞ CỬA</text></div>
+<div rect="12,11,21,48"><text id="n0" style="font-family: BC; font-size: 38px; color: #22e07a">2</text></div>
+<div rect="29,11,22,48"><text id="n1" style="font-family: BC; font-size: 38px; color: #22e07a">4</text></div>
+<div rect="47,11,20,48"><text id="n2" style="font-family: BC; font-size: 38px; color: #22e07a">/</text></div>
+<div rect="63,11,19,48"><text id="n3" style="font-family: BC; font-size: 38px; color: #22e07a">7</text></div>
+<div id="vach" rect="94,10,1,44" style="background: #1a6a40"></div>
+<div id="d_c3" rect="102,4,84,14"><text id="c3" style="font-family: BS; font-size: 10px; color: #b0ffd0">Bây giờ là</text></div>
+<div id="d_c4" rect="102,16,84,24"><text id="c4" style="font-family: BCSo; font-size: 18px; color: #ffffff">08:00:00</text></div>
+<div id="d_c5" rect="102,41,84,14"><text id="c5" style="font-family: BS; font-size: 10px; color: #22e07a">Lễ, Tết vẫn mở</text></div>
+<div id="d_e1" rect="90,-1,100,18"><text id="e1" style="font-family: BB; font-size: 13px; color: #ffb020">VITAMIN C, D3</text></div>
+<div id="d_e2" rect="92,7,12,46"><text id="e2" style="font-family: BC; font-size: 36px; color: #ffffff">-</text></div>
+<div id="d_e3" rect="102,7,36,46"><text id="e3" style="font-family: BCSo; font-size: 36px; color: #ffffff; text-align: right">20</text></div>
+<div id="d_e4" rect="139,7,32,46"><text id="e4" style="font-family: BC; font-size: 36px; color: #ffb020">%</text></div>
+<div id="d_e5" rect="92,48,96,14"><text id="e5" style="font-family: BS; font-size: 10px; color: #b0ffd0">Đến hết 31/12</text></div>
+<div id="d_h1" rect="72,25,118,21"><text id="h1" style="font-family: BB; font-size: 14px; color: #ffffff">ĐO HUYẾT ÁP</text></div>
+<div id="d_h2" rect="72,44,118,24"><text id="h2" style="font-family: BB; font-size: 16px; color: #22e07a">MIỄN PHÍ</text></div>
+<div id="d_o1" rect="6,2,124,16"><text id="o1" style="font-family: BS; font-size: 11px; color: #2ad4e0">HOTLINE TƯ VẤN</text></div>
+<div id="d_o2" rect="6,9,124,36"><text id="o2" style="font-family: BC; font-size: 28px; color: #ffffff">1800 6868</text></div>
+<div id="d_o3" rect="6,38,124,16"><text id="o3" style="font-family: BS; font-size: 10px; color: #b0ffd0">Giao thuốc tận nhà</text></div>
+<div id="d_o4" rect="6,49,124,14"><text id="o4" style="font-family: BS; font-size: 10px; color: #22e07a">Quét mã chat Zalo</text></div>
+<div id="tien" rect="0,63,192,1" style="background: #22e07a"></div>
+<div id="s0" rect="0,0,192,16" style="background: #000000"></div>
+<div id="s1" rect="0,16,192,16" style="background: #000000"></div>
+<div id="s2" rect="0,32,192,16" style="background: #000000"></div>
+<div id="s3" rect="0,48,192,16" style="background: #000000"></div>
+<div id="f0" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f1" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f2" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f3" rect="0,0,192,64" style="background: #000000"></div>
+<div id="q0" class="q" rect="0,0,24,16" style="background: #000000"></div>
+<div id="q1" class="q" rect="24,0,24,16" style="background: #000000"></div>
+<div id="q2" class="q" rect="48,0,24,16" style="background: #000000"></div>
+<div id="q3" class="q" rect="72,0,24,16" style="background: #000000"></div>
+<div id="q4" class="q" rect="96,0,24,16" style="background: #000000"></div>
+<div id="q5" class="q" rect="120,0,24,16" style="background: #000000"></div>
+<div id="q6" class="q" rect="144,0,24,16" style="background: #000000"></div>
+<div id="q7" class="q" rect="168,0,24,16" style="background: #000000"></div>
+<div id="q8" class="q" rect="0,16,24,16" style="background: #000000"></div>
+<div id="q9" class="q" rect="24,16,24,16" style="background: #000000"></div>
+<div id="q10" class="q" rect="48,16,24,16" style="background: #000000"></div>
+<div id="q11" class="q" rect="72,16,24,16" style="background: #000000"></div>
+<div id="q12" class="q" rect="96,16,24,16" style="background: #000000"></div>
+<div id="q13" class="q" rect="120,16,24,16" style="background: #000000"></div>
+<div id="q14" class="q" rect="144,16,24,16" style="background: #000000"></div>
+<div id="q15" class="q" rect="168,16,24,16" style="background: #000000"></div>
+<div id="q16" class="q" rect="0,32,24,16" style="background: #000000"></div>
+<div id="q17" class="q" rect="24,32,24,16" style="background: #000000"></div>
+<div id="q18" class="q" rect="48,32,24,16" style="background: #000000"></div>
+<div id="q19" class="q" rect="72,32,24,16" style="background: #000000"></div>
+<div id="q20" class="q" rect="96,32,24,16" style="background: #000000"></div>
+<div id="q21" class="q" rect="120,32,24,16" style="background: #000000"></div>
+<div id="q22" class="q" rect="144,32,24,16" style="background: #000000"></div>
+<div id="q23" class="q" rect="168,32,24,16" style="background: #000000"></div>
+<div id="q24" class="q" rect="0,48,24,16" style="background: #000000"></div>
+<div id="q25" class="q" rect="24,48,24,16" style="background: #000000"></div>
+<div id="q26" class="q" rect="48,48,24,16" style="background: #000000"></div>
+<div id="q27" class="q" rect="72,48,24,16" style="background: #000000"></div>
+<div id="q28" class="q" rect="96,48,24,16" style="background: #000000"></div>
+<div id="q29" class="q" rect="120,48,24,16" style="background: #000000"></div>
+<div id="q30" class="q" rect="144,48,24,16" style="background: #000000"></div>
+<div id="q31" class="q" rect="168,48,24,16" style="background: #000000"></div>
+</scene>
+<script budget="9000">
+import { tr_setup, tr_start, tr_step, tr_x, tr_y, tr_a, tr_strip_x, tr_cell_a, TR_FADE, TR_WIPE_RIGHT, TR_CURTAIN, TR_PIXELS, TR_WIPE_DOWN, TR_IRIS } from "lumix/transition";
+import { shimmer_add, shimmer_setup, shimmer_step } from "typo/shimmer";
+import { neonflicker_add, neonflicker_setup, neonflicker_step } from "typo/neon-flicker";
+import { countup_start, countup_restart, countup_step, Fmt } from "typo/count-up";
+import { gflow_add, gflow_setup, gflow_step } from "typo/gradient-flow";
+import { clock_setup, clock_tick } from "clock/digital";
+import { qr_tick, qr_alpha } from "lumix/qr";
+const PG = 5000;
+let tt = 0;
+let page = 0;
+let nk = 0;
+let lastp = -1;
+let cu = 0;
+function init() {
+  tr_setup(192, 64, 8, 4);
+  shimmer_add(#w0);
+  shimmer_add(#w1);
+  shimmer_add(#w2);
+  shimmer_add(#w3);
+  shimmer_add(#w4);
+  shimmer_setup(#22e07a, #ffffff, 1600ms, 2);
+  neonflicker_add(#n0);
+  neonflicker_add(#n1);
+  neonflicker_add(#n2);
+  neonflicker_add(#n3);
+  neonflicker_setup(2400ms);
+  cu = countup_start(#e3, 0, 20, 1200ms, Fmt.plain);
+  gflow_add(#o2);
+  gflow_setup(#ffffff, #22e07a, 2400ms, 2);
+  clock_setup(#c4, true, false);
+}
+function rise(ms: int): int { return max(0, min(255, ms * 255 / 300)); }
+function slide(ms: int, d: int): int { let t = max(0, min(400, ms)); let u = 400 - t; return d * u * u / 160000; }
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  let k = ((tt + 250) / PG) % 6;
+  if (k != nk) {
+    nk = k;
+    switch (k) {
+      case 1: tr_start(TR_WIPE_RIGHT, 250ms);
+      case 2: tr_start(TR_CURTAIN, 250ms);
+      case 3: tr_start(TR_PIXELS, 250ms);
+      case 4: tr_start(TR_WIPE_DOWN, 250ms);
+      case 5: tr_start(TR_IRIS, 250ms);
+      default: tr_start(TR_FADE, 250ms);
+    }
+  }
+  page = tt / PG;
+  let ph = tt % PG;
+  if (page != lastp) {
+    lastp = page;
+    if (page == 2) { neonflicker_setup(2400ms); }
+    if (page == 3) { countup_restart(cu); }
+  }
+  tr_step(dt);
+  shimmer_step(dt);
+  neonflicker_step(dt);
+  countup_step(dt);
+  gflow_step(dt);
+  clock_tick();
+  qr_tick(dt);
+  // 1. logo
+  let v0 = page == 0 ? 255 : 0;
+  #a1.alpha = v0;
+  #w0.alpha = v0;
+  #w1.alpha = v0;
+  #w2.alpha = v0;
+  #w3.alpha = v0;
+  #w4.alpha = v0;
+  #a3.alpha = page == 0 ? rise(ph - 900) : 0;
+  // 2. duoc si
+  let v1 = page == 1 ? 255 : 0;
+  im1.alpha = v1;
+  im1.x = 96 + slide(ph, 60);
+  #b1.alpha = page == 1 ? rise(ph - 200) : 0;
+  #b2.alpha = page == 1 ? rise(ph - 500) : 0;
+  #b3.alpha = page == 1 ? rise(ph - 900) : 0;
+  // 3. 24/7
+  let v2 = page == 2 ? 255 : 0;
+  #c1.alpha = v2;
+  #n0.visible = page == 2;
+  #n1.visible = page == 2;
+  #n2.visible = page == 2;
+  #n3.visible = page == 2;
+  vach.alpha = v2;
+  #c3.alpha = page == 2 ? rise(ph - 600) : 0;
+  #c4.alpha = page == 2 ? rise(ph - 800) : 0;
+  #c5.alpha = page == 2 ? rise(ph - 1100) : 0;
+  // 4. vitamin
+  let v3 = page == 3 ? 255 : 0;
+  im3.alpha = v3;
+  im3.x = 0 - slide(ph, 40);
+  lap.alpha = v3;
+  #e1.alpha = v3;
+  #e2.alpha = v3; #e3.alpha = v3; #e4.alpha = v3;
+  #e5.alpha = page == 3 ? rise(ph - 1300) : 0;
+  // 5. huyet ap
+  let v4 = page == 4 ? 255 : 0;
+  im4.alpha = v4;
+  im4.y = 0 - ph * 8 / PG;
+  #h1.alpha = page == 4 ? rise(ph - 300) : 0;
+  #h2.alpha = page == 4 ? rise(ph - 700) : 0;
+  // 6. hotline
+  let v5 = page == 5 ? 255 : 0;
+  #o1.alpha = v5;
+  #o2.alpha = page == 5 ? rise(ph - 200) : 0;
+  #o3.alpha = page == 5 ? rise(ph - 600) : 0;
+  #o4.alpha = page == 5 ? qr_alpha() : 0;
+  ma.alpha = v5;
+  tien.x = ph * 192 / PG - 192;
+  s0.x = tr_strip_x(0); s1.x = tr_strip_x(1); s2.x = tr_strip_x(2); s3.x = tr_strip_x(3);
+  f0.x = tr_x(0); f0.y = tr_y(0); f0.alpha = tr_a(0);
+  f1.x = tr_x(1); f1.y = tr_y(1); f1.alpha = tr_a(1);
+  f2.x = tr_x(2); f2.y = tr_y(2); f2.alpha = tr_a(2);
+  f3.x = tr_x(3); f3.y = tr_y(3); f3.alpha = tr_a(3);
+  for (c, i in all(".q")) { c.alpha = tr_cell_a(i); }
+}
+</script>

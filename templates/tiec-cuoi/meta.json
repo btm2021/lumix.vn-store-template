@@ -1,0 +1,61 @@
+{
+ "slug": "tiec-cuoi",
+ "version": "1.0.0",
+ "title": "Tiệc cưới chào mừng cô dâu chú rể",
+ "description": "Bộ năm cảnh chào mừng khách dự tiệc cưới với ảnh cưới thật, tên đôi uyên ương hiện dần, ngày giờ trong viền lụa, hoa rơi và tim bay.",
+ "industry": "su-kien",
+ "tags": [
+  "tiec-cuoi",
+  "dam-cuoi",
+  "su-kien",
+  "nha-hang",
+  "anh-that",
+  "chao-mung"
+ ],
+ "about": "Tiệc cưới chào mừng cô dâu chú rể là kịch bản vòng 30 giây cho bảng LED 192×64 đặt ở cửa sảnh nhà hàng tiệc cưới, trung tâm hội nghị hoặc cổng nhà trong ngày vui. Năm cảnh, mỗi cảnh 6 giây, dùng ảnh cưới thật: đôi uyên ương lúc hoàng hôn, bó hoa cô dâu, đôi nhẫn trên tay và lối hoa vào lễ đường. Ảnh được cắt theo chủ thể, lia dọc chậm và tan dần vào nền đen để chữ luôn nổi.\n\nCảnh đầu chào khách bằng tên chú rể và cô dâu hiện ra từng chữ theo nét chữ viết tay, bụi sáng hồng trôi nhẹ. Cảnh thứ hai đặt chữ LỄ THÀNH HÔN thở sáng lệch pha trong khung viền lụa hồng vàng gấp nếp ở bốn góc, kèm giờ và ngày cưới. Cảnh thứ ba báo sảnh tiệc, tầng, số bàn, giờ đón khách và khai tiệc bên bó hoa cưới, cánh hoa rơi khắp bảng.\n\nCảnh thứ tư là lời chúc Trăm năm hạnh phúc đung đưa nhẹ như gió thoảng bên đôi nhẫn cưới, tim nhỏ bay lên. Cảnh cuối cảm ơn quý khách thay lời nhà hàng, tim hồng bay quanh chữ. Đổi cảnh bằng mờ dần, vòng tròn mở, rèm kéo và mành; toàn bộ chữ tiếng Việt có dấu, đổi tên, ngày giờ, sảnh trong Studio là dùng được ngay.",
+ "scenes": [
+  {
+   "title": "Chào mừng",
+   "body": "Ảnh đôi uyên ương lúc hoàng hôn bên trái lia dọc chậm; chữ Chào mừng hiện trước, rồi tên Minh Khôi và Thu Hà chữ viết tay hồng hiện dần từng chữ (typo/fade-in), dấu & vàng ở giữa; bụi sáng hồng trôi lên (fx/dust); vào cảnh bằng mờ dần.",
+   "ms": 6000
+  },
+  {
+   "title": "Lễ thành hôn",
+   "body": "Khung viền lụa hồng vàng gấp nếp căng chùng ở bốn góc (border/ribbon-fold); chữ LỄ THÀNH HÔN vàng thở sáng lệch pha từng chữ (typo/breathe); tên đôi uyên ương chữ viết tay và dòng 18:00 · Chủ Nhật 10.01.2027 hiện dần; vào cảnh bằng vòng tròn mở.",
+   "ms": 6000
+  },
+  {
+   "title": "Sảnh tiệc",
+   "body": "Ảnh bó hoa cưới hồng bên phải lia dọc; bên trái Sảnh Hoa Hồng, Tầng 2 · Bàn 1 - 30, Đón khách 17:30 và Khai tiệc 18:30 hiện dần từng dòng; cánh hoa rơi khắp bảng; vào cảnh bằng rèm kéo.",
+   "ms": 6000
+  },
+  {
+   "title": "Trăm năm hạnh phúc",
+   "body": "Ảnh đôi nhẫn cưới trên tay cô dâu bên trái; chữ viết tay Trăm năm hạnh phúc hồng đung đưa sang hai bên như sóng nhẹ (typo/sway); tim nhỏ bay lên đung đưa phía sau (fx/hearts); vào cảnh bằng mành khép mở.",
+   "ms": 6000
+  },
+  {
+   "title": "Cảm ơn quý khách",
+   "body": "Ảnh lối hoa vào lễ đường bên phải lia dọc; bên trái Nhà hàng tiệc cưới, tên HOA SEN vàng lớn, hai dòng Cảm ơn quý khách đã đến chung vui! hiện dần; tim hồng bay lên quanh chữ, bụi sáng trôi; vào cảnh bằng mờ dần.",
+   "ms": 6000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Nhà hàng tiệc cưới, trung tâm hội nghị, khách sạn có sảnh cưới, dịch vụ cưới hỏi và gia đình muốn đặt bảng LED 192×64 chào khách ở cửa sảnh hoặc cổng nhà trong ngày cưới. Mỗi sảnh một bảng, đổi tên cô dâu chú rể theo từng tiệc; chữ đọc rõ từ 3–5 mét."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên ở các chữ na*, nb* (cảnh 1, mỗi chữ cái một phần tử) và b1, b4 (cảnh 2); giờ, ngày ở b2; sảnh, tầng, bàn, giờ đón khách và khai tiệc ở c0–c3; lời chúc ở các chữ tr*, hp*; tên nhà hàng và lời cảm ơn ở e0–e3. Đổi tên ở cảnh 1 thì thêm hoặc bớt phần tử chữ cho đủ và sửa danh sách fadein_add tương ứng. Đổi ảnh: thay assets/*.bin cùng kích thước (RGB phẳng)."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Bốn ảnh thật nướng sẵn 6 bit (108×72, 92×72, 88×64, 100×72) lia bằng script. Font Google (OFL, assets/fonts): Charmonman Bold cho chữ viết tay, Trirong SemiBold và Medium cho chữ thường. Một canvas nền dùng chung fx/dust, border/ribbon-fold, fx/hearts; script chính dùng typo/fade-in, typo/breathe, typo/sway, lumix/transition; hạt petals và hearts. .pdp khoảng 140 KB; kiểm bằng dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Tên mỗi người nên dưới khoảng 10 ký tự để chữ viết tay không chạm ảnh; tên dài thì giảm font-size của na*, nb*. Gói typo/fade-in nhận tối đa 24 chữ cái cho cả hai tên. Đổi thời lượng cảnh thì đổi hằng PG và độ dài vòng 30000 ở cả hai script, và giữ thời gian giữ chữ của fadein_setup ngắn hơn một cảnh. Ảnh cưới riêng nên tối nền và cắt sát chủ thể trước khi đổi."
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "sieu-thi-mini",
+ "version": "1.0.0",
+ "title": "Siêu thị mini Xanh Mart",
+ "description": "Bộ năm cảnh cho siêu thị mini gồm chào khách, rau củ tươi, giá sốc quay số, combo gia đình và giờ mở cửa có đồng hồ thật.",
+ "industry": "ban-le",
+ "tags": [
+  "sieu-thi",
+  "rau-cu",
+  "gia-soc",
+  "combo",
+  "tich-diem",
+  "dong-ho"
+ ],
+ "about": "Siêu thị mini Xanh Mart là kịch bản quảng cáo cho bảng LED 192×64 đặt trên cửa kính, trên quầy thu ngân hoặc ngoài mặt tiền cửa hàng tiện lợi. Năm cảnh nối nhau thành vòng 30 giây, mỗi cảnh 6 giây, đổi cảnh bằng vòng mở, rèm kéo và quét ngang; một vạch xanh mảnh chạy ở đáy báo cảnh sắp đổi.\n\nCảnh đầu đặt tên cửa hàng cạnh ảnh rau củ thật, từng chữ Xanh Mart rơi xuống và nảy nhẹ, lá xanh bay chéo qua ảnh. Cảnh rau củ lia chậm qua ảnh cà chua, cà rốt với nhãn nguồn hàng và giá theo ký. Cảnh giá sốc bật viền bóng đèn đổi màu như bảng hiệu, giá cũ bị gạch rồi giá mới quay như máy xèng và chốt từng chữ số.\n\nCảnh combo gia đình cho ba món trượt vào, giá thở vàng và nhãn giảm giá hiện dần. Cảnh cuối đọc giờ thật của card, chấm \"đang mở cửa\" thở xanh, kèm giờ mở cửa và lời mời tích điểm. Mọi chữ là tiếng Việt có dấu; đổi tên cửa hàng, món, giá và giờ trong Studio là xong.",
+ "scenes": [
+  {
+   "title": "Chào khách",
+   "body": "Tên Xanh Mart rơi xuống và nảy từng chữ (xanh lá, cam) cạnh ảnh rau củ thật lia chậm; vạch xanh kéo dài dưới dòng SIÊU THỊ MINI, câu \"Tươi ngon mỗi ngày\" hiện dần, lá xanh rơi chéo qua ảnh.",
+   "ms": 6000
+  },
+  {
+   "title": "Rau củ tươi",
+   "body": "Ảnh cà chua, cà rốt toàn khung lia ngang; nhãn xanh RAU CỦ ĐÀ LẠT trượt vào từ trái, dải tối ở đáy ghi \"Về mỗi sáng lúc 5h\" và giá 9.900đ/kg thở sáng vàng; vào cảnh bằng rèm kéo.",
+   "ms": 6000
+  },
+  {
+   "title": "Giá sốc hôm nay",
+   "body": "Viền bóng đèn tròn nhiều màu chạy quanh tấm; ảnh cam bên trái, dòng GIÁ SỐC HÔM NAY nhịp đỏ, giá cũ 45.000đ bị vạch đỏ gạch qua, giá mới quay như máy xèng rồi chốt 29900 đ/kg, nhãn -35% hiện ra.",
+   "ms": 6000
+  },
+  {
+   "title": "Combo gia đình",
+   "body": "Ảnh giỏ rau củ bên trái tan vào nền đen; tiêu đề COMBO GIA ĐÌNH, hai dòng món trượt vào từ phải lần lượt, giá 199K thở giữa vàng và cam, nhãn đỏ -15% hiện dần; vào cảnh bằng vòng mở.",
+   "ms": 6000
+  },
+  {
+   "title": "Giờ mở cửa",
+   "body": "Ảnh ớt chuông nhiều màu bên trái; chấm xanh \"ĐANG MỞ CỬA\" thở, đồng hồ lớn đọc giờ thật của card với dấu hai chấm nhấp nháy, giờ mở cửa 6h - 22h và dòng \"Tích điểm đổi quà\" đổi màu chậm.",
+   "ms": 6000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Siêu thị mini, cửa hàng tiện lợi, cửa hàng rau sạch, tạp hoá trong khu dân cư cần một bảng LED 192×64 vừa chào khách, vừa đẩy hàng tươi và giá sốc trong ngày. Hợp đặt trên cửa kính, quầy thu ngân hoặc biển mặt tiền; chữ đủ lớn để đọc từ 3–5 mét."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên cửa hàng ở các chữ w0–w8 (mỗi chữ một ô), câu chào ở a1, a2; cảnh rau ở r1–r3; giá sốc ở g2 (tên hàng), g3 (giá cũ), số 29900 trong slot_setup() và nhãn g7; combo ở c0–c5; giờ mở cửa ở o3, lời mời ở o4. Thay ảnh bằng file RGB phẳng cùng cỡ trong assets/. Đổi thời lượng cảnh bằng hằng PG ở cả hai script."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Coiny và Be Vietnam Pro (Google Fonts, OFL) có dấu tiếng Việt; chữ động chỉ nạp chữ số. Gói kho: typo/bounce-in (tên nảy), border/bulbs (viền bóng đèn), typo/slot-digits (giá quay), clock/digital (đồng hồ card), lumix/transition (đổi cảnh); hạt leaves của runtime. Kiểm bằng dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Đồng hồ đọc giờ của card: card chưa đồng bộ giờ thì hiện --:--. Giá quay giữ đủ số chữ số của chữ ban đầu (00000): giá 4 hay 6 chữ số thì sửa chuỗi này cho khớp. Tên hàng nên dưới khoảng 14 ký tự để không chạm nhãn giảm giá. Đổi PG thì đổi cả hằng 30000 (độ dài vòng) ở hai script."
+  }
+ ]
+}

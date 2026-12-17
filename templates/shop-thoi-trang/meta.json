@@ -1,0 +1,67 @@
+{
+ "slug": "shop-thoi-trang",
+ "version": "1.0.0",
+ "title": "Shop thời trang LUNA",
+ "description": "Bộ sáu cảnh cho shop thời trang với ảnh người mẫu thật, bộ sưu tập mới, sale quay số, giá gạch, bảng size, freeship và mã QR mua online.",
+ "industry": "thoi-trang",
+ "tags": [
+  "thoi-trang",
+  "sale",
+  "bo-suu-tap",
+  "gia-gach",
+  "freeship",
+  "anh-that",
+  "qr"
+ ],
+ "about": "Shop thời trang LUNA là kịch bản quảng cáo trọn vòng 30 giây cho bảng LED 192×64 treo trước cửa hàng quần áo, boutique hoặc quầy trong trung tâm thương mại. Sáu cảnh, mỗi cảnh 5 giây, dùng ảnh người mẫu thật: váy vàng cho bộ sưu tập mới, cô gái xách túi mua sắm cho mùa sale và chiếc đầm đen dự tiệc cho cảnh giá gạch. Ảnh được cắt theo người mẫu, lia dọc chậm và tan dần vào nền đen ở mép để chữ luôn nổi trên LED.\n\nCảnh mở đầu cho tên thương hiệu LUNA tách làm hai nửa rồi ghép lại giữa bảng, dòng New Collection viết nghiêng hiện dần, phía sau là vệt sáng kính chạy chéo qua hai gờ sáng. Cảnh sale cho chữ SALE lớn có dải sáng quét qua từng chữ, con số -50% quay như máy xèng rồi chốt lại. Cảnh giá gạch cho giá cũ bị vạch đỏ gạch ngang, giá mới thở màu vàng sang trắng và nhãn -34%.\n\nCảnh đủ size xếp năm ô S đến XXL có khung vàng, màu nhấn nhảy lần lượt qua từng size. Cảnh freeship có máy bay giấy bay ngang kéo vệt chấm. Cảnh cuối mời mua online với mã QR có ngoặc góc và đèn chạy, viền kiến bò quanh bảng, kèm hotline và địa chỉ. Đổi cảnh bằng rèm, quét ngang, mành, vòng mở và mờ dần.",
+ "scenes": [
+  {
+   "title": "Bộ sưu tập mới",
+   "body": "Ảnh người mẫu váy vàng bên phải lia dọc chậm; chữ LUNA vàng lớn tách hai nửa rồi ghép lại giữa (typo/split-reveal); New Collection chữ nghiêng và XUÂN · HÈ 2027 hiện dần; vệt sáng kính chạy chéo qua hai gờ sáng (fx/glint); vào cảnh bằng mờ dần.",
+   "ms": 5000
+  },
+  {
+   "title": "Sale cuối mùa",
+   "body": "Ảnh cô gái xách túi mua sắm bên phải; chữ SALE hồng đỏ cỡ lớn có dải sáng trắng quét qua từng chữ (typo/shimmer); con số 50 trong -50% quay như máy xèng rồi chốt (typo/slot-digits); dòng Toàn bộ BST Thu Đông hiện dần, lấp lánh quanh chữ; vào cảnh bằng rèm kéo.",
+   "ms": 5000
+  },
+  {
+   "title": "Giá gạch",
+   "body": "Ảnh đầm đen dự tiệc bên trái trên tường đỏ; tên ĐẦM DẠ HỘI vàng, dòng Lụa satin · 4 màu; giá cũ 890.000đ xám rồi vạch đỏ gạch ngang hiện ra, nhãn -34% đỏ; giá mới 590.000đ cỡ lớn thở màu vàng sang trắng; vào cảnh bằng quét ngang.",
+   "ms": 5000
+  },
+  {
+   "title": "Đủ size",
+   "body": "Dòng ĐỦ SIZE TỪ S ĐẾN XXL, năm ô size có khung vàng vẽ trên canvas, màu hồng nhấn nhảy lần lượt qua S, M, L, XL, XXL (typo/hop-color); dòng Đổi size miễn phí trong 7 ngày hiện dần ở đáy; vào cảnh bằng mành khép mở.",
+   "ms": 5000
+  },
+  {
+   "title": "Freeship",
+   "body": "Máy bay giấy xanh bay ngang dải trên kéo vệt chấm (fx/paper-plane); chữ FREESHIP lớn thở màu trắng sang xanh lơ; bên phải Đơn từ 499K vàng và Giao nhanh 2h hiện dần; vào cảnh bằng vòng tròn mở.",
+   "ms": 5000
+  },
+  {
+   "title": "Mua online",
+   "body": "Viền kiến bò vàng chạy quanh bảng (border/dash-march); bên trái LUNA BOUTIQUE, Quét mã mua online, hotline và địa chỉ hiện dần từng dòng; bên phải mã QR có ngoặc góc vàng và bốn đèn hồng chạy quanh mã (lumix/qr); vào cảnh bằng quét ngang ngược.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Shop quần áo, boutique, cửa hàng giày túi, quầy thời trang trong trung tâm thương mại cần một bảng LED 192×64 vừa giới thiệu bộ sưu tập mới, vừa đẩy sale và giá gạch, vừa kéo khách quét mã mua online. Hợp treo trên cửa kính, mặt tiền hoặc sau quầy thu ngân; chữ lớn đọc được từ 3–5 mét."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên thương hiệu ở các chữ ln0–ln3 và f0; dòng bộ sưu tập ở a1, a2; mức giảm trong slot_setup(#b3, 50, ...) (đổi cả hai chỗ trong init và lúc vào cảnh); sản phẩm giá gạch ở c0–c3 và nhãn badge(..., 34, ...) trong script canvas; size ở z0–z4; điều kiện freeship ở e1, e2; hotline, địa chỉ ở f2, f3; đường dẫn QR ở thuộc tính value của <qr>. Đổi ảnh: thay assets/*.bin cùng kích thước (RGB phẳng)."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Ba ảnh thật nướng sẵn 6 bit (104×72, 96×72, 84×72) lia bằng script. Font Google (OFL, assets/fonts): Kanit ExtraBold, SemiBold, Medium và Taviraj SemiBold Italic; số quay dùng họ KanitSo chỉ gồm chữ số. Một canvas nền dùng chung các gói fx/glint, fx/paper-plane, border/dash-march, lumix/shape, lumix/qr; script chính dùng typo/split-reveal, typo/shimmer, typo/slot-digits, typo/hop-color, lumix/text, lumix/transition. .pdp khoảng 210 KB; kiểm bằng dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Tên thương hiệu nên 3–6 chữ cái để hai nửa ghép vừa khung. Đổi giá cũ thì chỉnh bề rộng div gach cho khớp độ dài chữ, giá mới nên dưới 9 ký tự để không chạm mép. Mã QR dựng lúc dịch: đổi đường dẫn thì dịch lại. Đổi thời lượng cảnh thì đổi hằng PG và độ dài vòng 30000 ở cả hai script. Số quay chỉ có chữ số 0–9."
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "trung-tam-tieng-anh",
+ "version": "1.0.0",
+ "title": "Trung tâm tiếng Anh Sunny English",
+ "description": "Sáu cảnh cho trung tâm tiếng Anh gồm bảng lật HELLO và CHÀO, lịch khai giảng, học phí ba khoá, học thử miễn phí, đếm ngược ngày khai giảng và QR đăng ký.",
+ "industry": "giao-duc",
+ "tags": [
+  "tieng-anh",
+  "trung-tam",
+  "khai-giang",
+  "hoc-thu",
+  "dem-nguoc",
+  "anh-that",
+  "qr"
+ ],
+ "about": "Trung tâm tiếng Anh Sunny English là kịch bản quảng cáo cho bảng LED 192×64 treo trước cửa trung tâm ngoại ngữ, lớp học thêm hoặc trường kỹ năng. Sáu cảnh nối thành vòng 30 giây, mỗi cảnh 5 giây, đổi cảnh bằng quét ngang, mành, lật, hạt tan và rèm kéo; thanh tiến độ vàng chạy ở đáy. Ảnh là ảnh chụp thật của nhóm học viên, một bé đang học bài và một phòng học có bảng, đã cắt và chỉnh cho đèn LED.\n\nCảnh đầu là bảng lật cơ học: năm ô chữ đổi qua lại giữa HELLO và CHÀO!, một chiếc máy bay giấy bay vòng kéo vệt nét đứt sau đuôi, câu Tự tin giao tiếp! viết tay hiện dần. Cảnh khai giảng cho chữ KHAI GIẢNG đổi màu nhảy từng ký tự bên cạnh ảnh học nhóm, kèm ngày khai giảng. Cảnh học phí đặt ba khoá Giao tiếp, IELTS và Tiếng Anh trẻ em trong một khung giấy vẽ kỹ thuật có thước đo khép mở.\n\nCảnh học thử miễn phí gõ từng chữ câu Let's talk! như máy đánh chữ bên ảnh bé học bài. Cảnh đếm ngược đọc giờ thật của card và đếm từng giây tới ngày khai giảng cạnh ảnh lớp học. Cảnh cuối mời đăng ký với hotline, quà tặng giáo trình và mã QR có ngoặc góc, đèn chạy. Mọi chữ là tiếng Việt có dấu với font Google Alfa Slab One, Chakra Petch và Patrick Hand.",
+ "scenes": [
+  {
+   "title": "Hello và Xin chào",
+   "body": "Tên trung tâm SUNNY ENGLISH chữ chân đậm vàng; năm ô bảng lật đổi qua lại giữa HELLO vàng và CHÀO! xanh; máy bay giấy bay vòng kéo vệt nét đứt; câu Tự tin giao tiếp! viết tay hiện dần.",
+   "ms": 5000
+  },
+  {
+   "title": "Khai giảng khoá mới",
+   "body": "Quét ngang vào cảnh; ảnh nhóm học viên đọc sách trượt vào từ phải; chữ KHAI GIẢNG vàng có điểm sáng trắng nhảy qua từng ký tự; dòng Khoá mới tháng 1 và ngày 05.01.2027 xanh hiện lần lượt.",
+   "ms": 5000
+  },
+  {
+   "title": "Khoá học và học phí",
+   "body": "Mành vào cảnh; khung giấy vẽ kỹ thuật xanh với lưới góc và thước đo khép mở; ba dòng Giao tiếp 2.990K, IELTS 6.5+ 5.990K, Tiếng Anh trẻ em 1.990K lần lượt trượt vào và hiện dần, giá vàng căn phải.",
+   "ms": 5000
+  },
+  {
+   "title": "Học thử miễn phí",
+   "body": "Lật vào cảnh; ảnh bé học bài trượt vào bên phải; chữ HỌC THỬ vàng và MIỄN PHÍ trắng cỡ lớn; câu Let's talk! viết tay gõ ra từng chữ như máy đánh chữ, giữ một lúc rồi gõ lại.",
+   "ms": 5000
+  },
+  {
+   "title": "Đếm ngược khai giảng",
+   "body": "Hạt tan vào cảnh; ảnh phòng học có bảng bên trái; dòng KHAI GIẢNG SAU vàng; bộ đếm ngày giờ phút giây đọc giờ thật của card, đổi mỗi giây; dòng Đăng ký sớm -15% hồng hiện sau.",
+   "ms": 5000
+  },
+  {
+   "title": "Đăng ký qua QR",
+   "body": "Rèm kéo vào cảnh; chữ ĐĂNG KÝ NGAY vàng, hotline 0988 246 135 trắng, Tặng giáo trình xanh; mã QR bên phải có ngoặc góc vàng và đèn chạy quanh; dòng Quét mã đăng ký thở sáng tối.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Trung tâm tiếng Anh, trung tâm ngoại ngữ, lớp luyện thi IELTS, lớp tiếng Anh trẻ em và trường kỹ năng cần một bảng LED 192×64 báo khai giảng, công bố học phí, mời học thử và nhắc ngày khai giảng đang tới gần. Hợp treo trước cửa, trên quầy tư vấn hoặc biển mặt tiền; chữ lớn đọc được từ 3–5 mét."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên trung tâm ở a1; năm ô bảng lật là các cặp g00–g41 (chữ HELLO và CHÀO!, mỗi ô một ký tự); chữ KHAI GIẢNG ở kg0–kg8, ngày ở b2, b3; khoá học và học phí ở cn0–cn2, cp0–cp2; học thử ở e1, e2 và các chữ t0–t8; ngày đếm ngược trong countdown_to_date(#h2, 20270105, 8 * 3600); hotline ở o1–o4; đường dẫn QR ở thuộc tính value của <qr>."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Google Alfa Slab One, Chakra Petch SemiBold và Bold, Patrick Hand (OFL) có dấu tiếng Việt; bộ đếm dùng họ chỉ có chữ số, dấu hai chấm và chữ N. Gói kho: bg/paper-plane, border/blueprint trên canvas nền; typo/flap-board, typo/hop-color, typo/typing, clock/countdown trong script chính; lumix/transition, lumix/qr. dpv_play hai lần cùng kết quả, 0 lần cắt ngân sách."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Bộ đếm ngược đọc giờ của card: card chưa đồng bộ giờ thì hiện --:--:--, qua ngày khai giảng thì dừng ở 00:00:00, nhớ đổi ngày. Bảng lật cần hai chữ cùng số ô; chữ khác độ dài thì thêm ô hoặc dùng dấu cách. Tên khoá học nên dưới khoảng 18 ký tự để không chạm cột giá. Mã QR nướng lúc dịch nên đổi đường dẫn phải dịch lại."
+  }
+ ]
+}
