@@ -1,8 +1,68 @@
 {
  "version": 1,
- "compiler": "d5051f557462074b768deffa494b9714df517cbe",
+ "compiler": "92cced0e2381eae3b654c6ec2b585f614a644c0c",
  "runtime": "flux-1.7.4",
  "templates": [
+  {
+   "slug": "bat-dong-san-du-an",
+   "version": "1.0.0",
+   "tag": "bat-dong-san-du-an@1.0.0",
+   "title": "Dự án căn hộ ven sông",
+   "description": "Sáu cảnh quảng cáo dự án căn hộ, ảnh thật và font Playfair, Be Vietnam Pro: logo, vị trí, ba tiện ích, giá từ 2,9 tỷ, tiến độ thanh toán, hotline kèm QR.",
+   "industry": "bat-dong-san",
+   "tags": [
+    "can-ho",
+    "du-an",
+    "bat-dong-san",
+    "anh-that",
+    "tien-do-thanh-toan",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 33000,
+   "path": "templates/bat-dong-san-du-an",
+   "files": {
+    "scene-1.png": {
+     "sha256": "daf1beda0e0390c3cd9f31ac655f7b4d51ed20863398d0319f0f9fb90d0bd9fc",
+     "bytes": 58712
+    },
+    "scene-2.png": {
+     "sha256": "7603ed40f26837e898e6ccdd8ea528e616c986a3752df6ce2d6537af65276ce2",
+     "bytes": 66657
+    },
+    "scene-3.png": {
+     "sha256": "62423748b38071bec1d490e1ec053f179e31c3f72d7d020f6ce388ff234a3a53",
+     "bytes": 95849
+    },
+    "scene-4.png": {
+     "sha256": "efc96077df34ecd89985daf33ce1ea7883a427a6615cc1e74ff189364cebe27c",
+     "bytes": 41930
+    },
+    "scene-5.png": {
+     "sha256": "dba5063293e71af2ff6deb53b4f11f6cc298c93bc8866b763b16506dfc38cea9",
+     "bytes": 20280
+    },
+    "scene-6.png": {
+     "sha256": "28c15eb80260fd0e62bc5356b5e641e9a28f3c575984fafeb85fae34d27e845e",
+     "bytes": 63160
+    },
+    "scene.dom": {
+     "sha256": "2e713dd6c2bbf3cd2da65ca3be722743f286dd1b2611b88f42103039d28ca9fb",
+     "bytes": 13845
+    },
+    "scene.dpv": {
+     "sha256": "2d91e42221167bf5c85fe6bb051882a8698a52366a108f9d520d1f29ba9ac6f7",
+     "bytes": 8848
+    },
+    "scene.pdp": {
+     "sha256": "851df3a973a83db3445883e829d893d389d62824fe7f261041ccc9d62bc7278b",
+     "bytes": 287824
+    }
+   }
+  },
   {
    "slug": "chuc-mung-nam-moi",
    "version": "1.0.1",
@@ -335,6 +395,126 @@
    }
   },
   {
+   "slug": "nha-hang-lau-nuong",
+   "version": "1.0.0",
+   "tag": "nha-hang-lau-nuong@1.0.0",
+   "title": "Nhà hàng lẩu nướng",
+   "description": "Bộ sáu cảnh cho nhà hàng lẩu nướng với ảnh món thật, khói và tàn lửa bay, giá đếm nhảy, giờ vàng đếm ngược và mã QR đặt bàn.",
+   "industry": "nha-hang",
+   "tags": [
+    "lau-nuong",
+    "nha-hang",
+    "anh-that",
+    "khuyen-mai",
+    "dem-nguoc",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/nha-hang-lau-nuong",
+   "files": {
+    "scene-1.png": {
+     "sha256": "a4535ca2850e38326ab87ad309a7ae1026b44de4df102477cf0479d72ea9f88e",
+     "bytes": 85782
+    },
+    "scene-2.png": {
+     "sha256": "14834b59f80a168f69d392c65c677e734bd50b783622a34841d2e14dd0341b16",
+     "bytes": 77815
+    },
+    "scene-3.png": {
+     "sha256": "00f6e9678cd4d16b59151d14677461e32e2aae11b7474f52aa3f1ddfeff86129",
+     "bytes": 72879
+    },
+    "scene-4.png": {
+     "sha256": "fc690c8afb59cca6a689e5f64017ac2b52131d591d70e704ed67ad6c5fabc157",
+     "bytes": 64778
+    },
+    "scene-5.png": {
+     "sha256": "2c61623b30ec7742b8b7a4c26436b2067f8d9af689726602b335b79d7c560c93",
+     "bytes": 15029
+    },
+    "scene-6.png": {
+     "sha256": "a9fc30f522097439ce93fa6ae829ddd51f1bc9026f7c3d34375e966d986688ba",
+     "bytes": 14305
+    },
+    "scene.dom": {
+     "sha256": "74ddbe0435777885279b75f810952f548570f6f44e93ddb5f362508b972c58bb",
+     "bytes": 12444
+    },
+    "scene.dpv": {
+     "sha256": "81ce31eeb4b54f58e6d1d1c10a6df44948308fbbbd6494d59423f1f6e675fd04",
+     "bytes": 10236
+    },
+    "scene.pdp": {
+     "sha256": "32a02b5b38c97f0a8cc3e80bffe33807bb535cc4e273552857d751b6a8157bb5",
+     "bytes": 183760
+    }
+   }
+  },
+  {
+   "slug": "phong-gym",
+   "version": "1.0.0",
+   "tag": "phong-gym@1.0.0",
+   "title": "Phòng gym",
+   "description": "Bộ sáu cảnh cho phòng gym với ảnh tập luyện thật, tên rung theo nhịp nhạc, gói tập trượt vào, đếm ngược khuyến mãi và mã QR tập thử.",
+   "industry": "khac",
+   "tags": [
+    "gym",
+    "the-hinh",
+    "anh-that",
+    "khuyen-mai",
+    "dem-nguoc",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/phong-gym",
+   "files": {
+    "scene-1.png": {
+     "sha256": "1f6bfe130a240a66d8aed450be5ff88badf62fc080aec2d6d4ae617870e049dd",
+     "bytes": 50689
+    },
+    "scene-2.png": {
+     "sha256": "82bf56bfee8409096cff924d1e514eff35e5d19bcf2bc3f5367764050214f1be",
+     "bytes": 60019
+    },
+    "scene-3.png": {
+     "sha256": "e0a0e3a0261c5defebf2fc96a6afdded36c6b29d3e6067d92306364d206e82f5",
+     "bytes": 63341
+    },
+    "scene-4.png": {
+     "sha256": "3590072d22e0dcc66698e20dee90b93b33601456fd4114d79a42d4efae05debc",
+     "bytes": 14331
+    },
+    "scene-5.png": {
+     "sha256": "dbf37dd2a4eb0dbbd2493c9dff2be6761f77bafd10cc6b93dbb9f0fdeb655884",
+     "bytes": 39755
+    },
+    "scene-6.png": {
+     "sha256": "2cfba7dd7d8bf01bda5da646e6692ec1825c9a8adc646f04f74218a6c1349e7b",
+     "bytes": 15764
+    },
+    "scene.dom": {
+     "sha256": "bba6a32cd1f4c0d71bf7d77af79a22e491f1ab100f0bc2870ae97d52c4fc4ff9",
+     "bytes": 12066
+    },
+    "scene.dpv": {
+     "sha256": "5e67896698177a376fd5a0006bf2f051df79281be16a19566d3ac7e397bc919b",
+     "bytes": 10336
+    },
+    "scene.pdp": {
+     "sha256": "619fee1db0786d94f15e9c6f480db758f4559b18a55256da8340c5fada029213",
+     "bytes": 152432
+    }
+   }
+  },
+  {
    "slug": "quan-ca-phe-tron-goi",
    "version": "2.0.0",
    "tag": "quan-ca-phe-tron-goi@2.0.0",
@@ -393,6 +573,62 @@
    }
   },
   {
+   "slug": "spa-lam-dep",
+   "version": "1.0.0",
+   "tag": "spa-lam-dep@1.0.0",
+   "title": "Spa làm đẹp",
+   "description": "Bộ năm cảnh cho spa và thẩm mỹ viện với ảnh thư giãn thật, cánh hoa rơi, bảng giá liệu trình, ưu đãi khách mới và mã QR đặt lịch.",
+   "industry": "my-pham",
+   "tags": [
+    "spa",
+    "lam-dep",
+    "tham-my",
+    "anh-that",
+    "khuyen-mai",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 5,
+   "loop_ms": 30000,
+   "path": "templates/spa-lam-dep",
+   "files": {
+    "scene-1.png": {
+     "sha256": "62da8754c0e6cc66c39ca3b7eb6ce611d65f2024c3bca2d4f72a5868e5719062",
+     "bytes": 53663
+    },
+    "scene-2.png": {
+     "sha256": "1d0544856532b5a11204e28c7407bcc8ea753541f164d7c425d6c415d89efec1",
+     "bytes": 60214
+    },
+    "scene-3.png": {
+     "sha256": "0cf9dc235c072584221d22c861ffcdb2cfb16cf4dcd2bd75e198eff1772133a0",
+     "bytes": 23653
+    },
+    "scene-4.png": {
+     "sha256": "fe6721fe9e800caa0b428465ceab321c6c98cd6e298ae6c315a711c787064736",
+     "bytes": 49532
+    },
+    "scene-5.png": {
+     "sha256": "bdf3bdcd53ccc3fa7c7866ccbd179b98be1be32b7555b228940703641ce6240b",
+     "bytes": 15361
+    },
+    "scene.dom": {
+     "sha256": "06ff97ffd1e5abb922531d18f0f1291242fc100deb395c7db8b934e73e702fc5",
+     "bytes": 10086
+    },
+    "scene.dpv": {
+     "sha256": "a9fe61eb16c9fda0fca13cf31eaddcef056c6a2e10e3d0b6478ac1f9d02097ba",
+     "bytes": 6244
+    },
+    "scene.pdp": {
+     "sha256": "d87f1eaaeace8c53b2c89cd9a8176a09e27db30a5708cbf62e3c42af4f7f74ad",
+     "bytes": 139680
+    }
+   }
+  },
+  {
    "slug": "thong-bao-chay-chu",
    "version": "1.0.1",
    "tag": "thong-bao-chay-chu@1.0.1",
@@ -423,6 +659,67 @@
     "scene.pdp": {
      "sha256": "567e832c67e41bbb2a0d5d5f00d34fed7948e9f0fda92022fe8fdef8e586f0bb",
      "bytes": 8304
+    }
+   }
+  },
+  {
+   "slug": "tiem-banh-ngot",
+   "version": "1.0.0",
+   "tag": "tiem-banh-ngot@1.0.0",
+   "title": "Tiệm bánh ngọt ảnh thật",
+   "description": "Sáu cảnh cho tiệm bánh, ảnh thật và font Pacifico, Mali: logo, món mới ra lò, bánh kem sinh nhật, tủ bánh trượt ảnh, hotline kèm QR và combo sáng giảm giá.",
+   "industry": "nha-hang",
+   "tags": [
+    "tiem-banh",
+    "banh-ngot",
+    "banh-kem",
+    "anh-that",
+    "google-font",
+    "khuyen-mai",
+    "qr"
+   ],
+   "size": "2x3",
+   "w": 192,
+   "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
+   "path": "templates/tiem-banh-ngot",
+   "files": {
+    "scene-1.png": {
+     "sha256": "cc280ce9c0c01333b3f40cd6367bac9eaaaef596d573b6a49ea415b21512aee8",
+     "bytes": 55503
+    },
+    "scene-2.png": {
+     "sha256": "d94230eaa302dbcad3a3fc64d8e9b59b7d7ec084230f5592e798b4fce0c19fea",
+     "bytes": 56754
+    },
+    "scene-3.png": {
+     "sha256": "c94e47684db50c6c04c55f3ec8f489ec152ed2cfecae6bc2a6af5fa97b04aeec",
+     "bytes": 54738
+    },
+    "scene-4.png": {
+     "sha256": "bf12de1f045bd3ac28128ed310e31cbd55180ddff41670f8f532a02c94652134",
+     "bytes": 63123
+    },
+    "scene-5.png": {
+     "sha256": "1e1e59ff09683012f84e8ef5833b71c31d0d61295c5e1f86afce88ed664770b3",
+     "bytes": 22071
+    },
+    "scene-6.png": {
+     "sha256": "831cc5644f63498b72ff6e7f7d4d5a93ec441bdf1b8d01468ec5ffcdbcfcf492",
+     "bytes": 64917
+    },
+    "scene.dom": {
+     "sha256": "a5d7fa57513bad52b61af25a7957a1d8a743f1a302b1a2a434008520b057c146",
+     "bytes": 12254
+    },
+    "scene.dpv": {
+     "sha256": "566d1023ad36c698b2c200d62ebba42190697f8e60bf2549bd2c9f3fe8c2405e",
+     "bytes": 8348
+    },
+    "scene.pdp": {
+     "sha256": "217fc17ee450f4f47aaadea38bb91016958e49cf6f8c01ec1894bfaa096d4118",
+     "bytes": 203152
     }
    }
   },

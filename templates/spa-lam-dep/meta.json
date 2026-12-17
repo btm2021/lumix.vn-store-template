@@ -1,0 +1,61 @@
+{
+ "slug": "spa-lam-dep",
+ "version": "1.0.0",
+ "title": "Spa làm đẹp",
+ "description": "Bộ năm cảnh cho spa và thẩm mỹ viện với ảnh thư giãn thật, cánh hoa rơi, bảng giá liệu trình, ưu đãi khách mới và mã QR đặt lịch.",
+ "industry": "my-pham",
+ "tags": [
+  "spa",
+  "lam-dep",
+  "tham-my",
+  "anh-that",
+  "khuyen-mai",
+  "qr"
+ ],
+ "about": "Spa làm đẹp là kịch bản quảng cáo nhẹ nhàng, sang trọng cho bảng LED 192×64 đặt trước spa, thẩm mỹ viện hoặc tiệm nail. Năm cảnh, mỗi cảnh 6 giây, vòng 30 giây; nhịp chậm hơn các mẫu bán lẻ để hợp không khí thư giãn. Ba ảnh chụp thật (lan hồng trên chồng khăn, massage đá nóng, phòng massage ánh nến) được cắt theo khung, lia dọc chậm và tan vào nền đen ở mép ảnh.\n\nCảnh đầu là tên spa An Nhiên đổi màu hồng sang vàng hồng, đường kẻ mảnh vẽ dần dưới tên và cánh hoa rơi khắp bảng. Cảnh massage đá nóng cho tên liệu trình, thời lượng và giá thở sáng, lấp lánh quanh ảnh. Cảnh bảng giá có ba liệu trình hiện dần, đường chấm nối tên với giá và một dòng chữ chạy giới thiệu tiện ích ở đáy.\n\nCảnh ưu đãi khách mới đẩy nhãn -30% thở màu trên ảnh phòng massage ánh nến, tim bay lên. Cảnh cuối mời đặt lịch: hotline, giờ mở cửa và mã QR có ngoặc góc, đèn chạy quanh mã. Đổi cảnh bằng mờ dần, rèm, vòng mở và mành.",
+ "scenes": [
+  {
+   "title": "Chào khách",
+   "body": "Ảnh lan hồng trên chồng khăn bên phải lia dọc chậm; bên trái tên spa An Nhiên chữ lớn hiện dần và đổi màu hồng sang vàng hồng, đường kẻ mảnh vẽ dần dưới tên, SPA & BEAUTY và Thư giãn sâu hiện lần lượt; cánh hoa rơi.",
+   "ms": 6000
+  },
+  {
+   "title": "Massage đá nóng",
+   "body": "Ảnh massage đá nóng bên trái lia dọc; bên phải Massage, Đá nóng và 90' hiện lần lượt, đường kẻ vàng hồng vẽ dần, giá 450K chữ lớn thở sáng; hạt lấp lánh trên ảnh; vào cảnh bằng rèm kéo.",
+   "ms": 6000
+  },
+  {
+   "title": "Bảng giá liệu trình",
+   "body": "Thanh tím BẢNG GIÁ LIỆU TRÌNH, ba liệu trình Chăm sóc da mặt 350K, Gội đầu dưỡng sinh 150K, Tắm trắng thảo dược 490K hiện dần từng dòng, đường chấm chạy nối tên với giá; dòng chữ tiện ích chạy ngang ở đáy; vào cảnh bằng vòng mở.",
+   "ms": 6000
+  },
+  {
+   "title": "Ưu đãi khách mới",
+   "body": "Ảnh phòng massage ánh nến bên trái lia dọc; bên phải KHÁCH MỚI, nhãn -30% chữ lớn thở hồng, hai dòng Lần đầu trải nghiệm hiện dần; tim hồng bay lên, cánh hoa rơi; vào cảnh bằng mành khép mở.",
+   "ms": 6000
+  },
+  {
+   "title": "Đặt lịch",
+   "body": "Khung viền hồng, bên trái ĐẶT LỊCH HẸN, hotline, giờ 9:00 - 21:00 mỗi ngày hiện dần, dòng Quét mã đặt lịch nhấp nháy; bên phải mã QR có ngoặc góc thở và bốn đèn chạy quanh mã; vào cảnh bằng mờ dần.",
+   "ms": 6000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Spa, thẩm mỹ viện, tiệm gội đầu dưỡng sinh, tiệm nail và phòng khám da liễu cần một bảng LED 192×64 có hình ảnh thư giãn thật, chữ thanh lịch và nhịp chậm để giới thiệu liệu trình, giá và ưu đãi khách mới. Hợp đặt ở quầy lễ tân, cửa kính hoặc biển mặt tiền."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên spa và hai dòng chào ở a1, a2, a3; liệu trình nổi bật ở b0–b3; ba dòng bảng giá ở m1–m3 và q1–q3; dòng chữ chạy ở mq; ưu đãi ở c0–c3; hotline, giờ mở cửa ở o1, o2; đường dẫn QR ở thuộc tính value của <qr>. Đổi ảnh: thay assets/*.bin cùng kích thước (RGB phẳng). Đổi nhịp cảnh bằng hằng PG ở cả hai script."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Ba ảnh thật nướng sẵn 6 bit nhúng trong .pdp (100×80, 120×80, 116×80), lia bằng script. Chữ dùng font Google (OFL, assets/fonts) nướng vào atlas: Prata 13–20px cho tên spa, tiêu đề và giá, Be Vietnam Pro Medium / SemiBold 10px cho chữ thường. Thư viện: lumix/transition (mờ dần, rèm, vòng mở, mành), lumix/text (thở màu, đổi màu), lumix/shape (khung), lumix/qr (ngoặc góc, đèn chạy); hạt petals, sparkles và hearts. Kiểm bằng dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Tên liệu trình trong bảng giá nên dưới khoảng 20 ký tự để không chạm đường chấm và cột giá. Dòng chữ chạy đi 70 px mỗi giây, câu dài quá 50 ký tự sẽ chưa chạy hết trong 6 giây. Mã QR dựng lúc dịch: đổi đường dẫn thì dịch lại cảnh. Ảnh sáng (nền trắng) nên làm tối mép trước khi thay để chữ vẫn nổi."
+  }
+ ]
+}

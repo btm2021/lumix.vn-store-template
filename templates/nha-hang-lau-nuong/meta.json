@@ -1,0 +1,66 @@
+{
+ "slug": "nha-hang-lau-nuong",
+ "version": "1.0.0",
+ "title": "Nhà hàng lẩu nướng",
+ "description": "Bộ sáu cảnh cho nhà hàng lẩu nướng với ảnh món thật, khói và tàn lửa bay, giá đếm nhảy, giờ vàng đếm ngược và mã QR đặt bàn.",
+ "industry": "nha-hang",
+ "tags": [
+  "lau-nuong",
+  "nha-hang",
+  "anh-that",
+  "khuyen-mai",
+  "dem-nguoc",
+  "qr"
+ ],
+ "about": "Nhà hàng lẩu nướng là kịch bản quảng cáo trọn vòng 30 giây cho bảng LED 192×64 treo trước cửa quán hoặc trên quầy thu ngân. Sáu cảnh, mỗi cảnh 5 giây, dùng ảnh chụp món ăn thật: xiên thịt nướng bốc khói, bò Mỹ trên vỉ than, nồi lẩu uyên ương và mâm lẩu kèm khay thịt. Ảnh được cắt theo khung, lia dọc chậm kiểu Ken Burns và tan dần vào nền đen ở mép để chữ luôn nổi trên LED.\n\nCảnh đầu là tên quán BẾP LỬA thở màu lửa cam vàng giữa tàn lửa bay lên. Cảnh bò Mỹ cho giá đếm nhảy từ 0 tới 189.000đ, khói xám bay trên vỉ và nhãn HOT. Cảnh lẩu có hơi nồi bốc lên, giá thở màu. Cảnh combo cho hai combo 2 người và 4 người trượt vào từ phải lần lượt, có chấm trang.\n\nCảnh giờ vàng đếm ngược bằng số 7 đoạn tới 17:00 mỗi ngày, lửa cháy liếm ở đáy bảng và nhãn -30% nhấp nháy. Cảnh cuối mời đặt bàn: hotline, địa chỉ và mã QR có ngoặc góc thở, đèn chạy quanh mã. Đổi cảnh bằng sáu kiểu chuyển khác nhau: rèm, mành, vòng mở, quét, lật và mờ dần.",
+ "scenes": [
+  {
+   "title": "Chào khách",
+   "body": "Ảnh xiên thịt nướng bốc khói bên trái lia dọc chậm; tên quán BẾP LỬA chữ lớn thở màu cam sang vàng, hai dòng LẨU & NƯỚNG và Than hoa - Bò Mỹ hiện dần; tàn lửa bay lên khắp bảng; vào cảnh bằng mờ dần.",
+   "ms": 5000
+  },
+  {
+   "title": "Bò Mỹ nướng",
+   "body": "Ảnh bò Mỹ trên vỉ than lia dọc, khói xám bay lên; tiêu đề BÒ MỸ NƯỚNG, dòng Phần 300g và nhãn HOT đỏ; giá lớn đếm nhảy từ 0 tới 189.000đ rồi đổi màu vàng trắng; vào cảnh bằng rèm kéo.",
+   "ms": 5000
+  },
+  {
+   "title": "Lẩu uyên ương",
+   "body": "Ảnh nồi lẩu uyên ương bên phải, hơi nồi bốc lên; bên trái tiêu đề LẨU UYÊN ƯƠNG, hai vị Cay Tứ Xuyên và Nấm thanh ngọt hiện lần lượt, giá 259K chữ lớn thở màu vàng đỏ; vào cảnh bằng mành khép mở.",
+   "ms": 5000
+  },
+  {
+   "title": "Combo",
+   "body": "Ảnh mâm lẩu và khay thịt bên trái; COMBO 2 NGƯỜI trượt vào từ phải từng dòng (món, giá 399K), tới giây thứ ba mờ đi và COMBO 4 NGƯỜI giá 699K trượt vào thay; hai chấm trang đổi màu; vào cảnh bằng vòng mở.",
+   "ms": 5000
+  },
+  {
+   "title": "Giờ vàng",
+   "body": "Thanh đỏ GIỜ VÀNG 14:00 - 17:00, đồng hồ 7 đoạn đếm ngược giờ:phút:giây tới 17:00 mỗi ngày, nhãn -30% thở đỏ sang vàng, dòng Giảm 30% mọi món nướng; lửa cháy liếm ở đáy, tàn lửa bay; vào cảnh bằng quét ngang.",
+   "ms": 5000
+  },
+  {
+   "title": "Đặt bàn",
+   "body": "Khung viền cam, bên trái ĐẶT BÀN NGAY, hotline và địa chỉ hiện dần, dòng Quét mã đặt bàn nhấp nháy; bên phải mã QR có ngoặc góc thở và bốn đèn chạy quanh mã; vào cảnh bằng lật dọc.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Nhà hàng lẩu, quán nướng than hoa, quán BBQ Hàn Quốc, buffet lẩu nướng cần một bảng LED 192×64 vừa khoe món bằng ảnh thật, vừa đẩy combo và giờ vàng, vừa kéo khách quét mã đặt bàn. Hợp treo trên cửa kính, mặt tiền hoặc trên quầy thu ngân; chữ lớn đọc được từ 4–6 mét."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên quán và hai dòng chào ở a1, a2, a3; món nướng ở b0, b1 và giá đếm trong tx_count_start(0, 189000, ...); lẩu ở c0–c3; hai combo trong hàm setcombo(); giờ vàng ở g0, g1, g2 và giờ kết thúc ở cd_daily(17 * 3600); hotline, địa chỉ ở o1, o2; đường dẫn QR ở thuộc tính value của <qr>. Đổi ảnh: thay file assets/*.bin cùng kích thước (RGB phẳng)."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Bốn ảnh thật nướng sẵn 6 bit nhúng trong .pdp (132×96, 112×84, 108×84, 100×80), lia bằng script. Chữ dùng font Google (OFL, assets/fonts) nướng vào atlas: Lobster 24px cho tên quán, Be Vietnam Pro Bold / SemiBold 10–18px; chữ động (giá đếm, combo) khai unicode-range chỉ gồm ký tự cần. Thư viện: lumix/transition (rèm, mành, vòng mở, quét, lật, mờ), lumix/text (thở màu, đếm số), lumix/countdown, lumix/clock (7 đoạn), lumix/format, lumix/shape, lumix/qr; hạt embers và hai lớp khói. Kiểm bằng dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Giờ vàng cần card có giờ (NTP); chưa có giờ thì đồng hồ hiện 00:00:00. Tên món nên dưới khoảng 13 ký tự để không chạm ảnh; giá đếm nhảy dài tối đa 9 ký tự (vd 189.000đ). Mã QR dựng lúc dịch: đổi đường dẫn thì dịch lại. Đổi thời lượng cảnh thì đổi hằng PG và độ dài vòng 30000 ở cả hai script. Đổi chữ combo hay giá thì thêm ký tự mới vào unicode-range của BVPCombo, BVPMon, BVPGia trong <style>, nếu không ký tự đó hiện thành ô vuông."
+  }
+ ]
+}

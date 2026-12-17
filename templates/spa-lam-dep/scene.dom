@@ -1,0 +1,183 @@
+<!-- dom 2.0 -->
+<!-- Spa / thẩm mỹ 192x64, 5 cảnh x 6 s lặp mãi. Ảnh thật (assets/*.bin, nguồn ở CREDITS.md) lia dọc chậm, mép ảnh tan vào nền đen.
+     (1) chào khách: lan hồng trên khăn, tên spa thở màu hồng - vàng hồng, cánh hoa rơi; (2) massage đá nóng: giá thở, lấp lánh;
+     (3) bảng giá liệu trình: ba dòng hiện dần có đường chấm nối giá, dòng chữ chạy ở đáy; (4) ưu đãi khách mới: -30% thở,
+     tim bay lên trên ảnh nến; (5) đặt lịch: mã QR có ngoặc góc và đèn chạy. Đổi cảnh bằng lumix/transition (mờ dần, rèm,
+     vòng mở, mành). Canvas nền và script cảnh cùng đếm nhịp 6 s (vòng 30 s). -->
+<description>
+template: {id: tpl-spa-lam-dep, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "Prata"; src: url("assets/fonts/Prata-Regular.ttf"); }
+@font-face { font-family: "BVP"; src: url("assets/fonts/BeVietnamPro-Medium.ttf"); }
+@font-face { font-family: "BVPSemi"; src: url("assets/fonts/BeVietnamPro-SemiBold.ttf"); }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<div id="ma" rect="134,5,54,54"><qr id="qr" value="HTTPS://LUMIX.VN" style="color: #000000; background: #ffffff"/></div>
+<div id="nap" rect="134,5,54,54" style="background: #000000"></div>
+<div id="k0" rect="92,0,100,80"><img id="im0" src="assets/lan-khan" width="100" height="80"/></div>
+<div id="k1" rect="0,0,120,80"><img id="im1" src="assets/da-nong" width="120" height="80"/></div>
+<div id="k2" rect="0,0,116,80"><img id="im2" src="assets/nen-nen" width="116" height="80"/></div>
+<particles id="hoa" preset="petals" rect="0,0,192,64" count="18" seed="21"/>
+<particles id="sao" preset="sparkles" rect="0,0,120,64" count="12" seed="6"/>
+<particles id="tim" preset="hearts" rect="96,0,96,64" count="10" seed="14"/>
+<div id="d_a1" rect="4,3,100,28"><text id="a1" style="font-family: Prata; font-size: 20px; color: #ffb0c0">An Nhiên</text></div>
+<div id="d_a2" rect="6,33,96,13"><text id="a2" style="font-family: BVP; font-size: 10px; color: #fff0e0">SPA &amp; BEAUTY</text></div>
+<div id="d_a3" rect="6,47,96,13"><text id="a3" style="font-family: BVP; font-size: 10px; color: #a8d8b0">Thư giãn sâu</text></div>
+<div id="d_b0" rect="112,0,80,18"><text id="b0" style="font-family: Prata; font-size: 13px; font-size: 11px; font-size: 10px; color: #f0b8a0">Massage</text></div>
+<div id="d_b1" rect="112,14,80,18"><text id="b1" style="font-family: Prata; font-size: 13px; font-size: 11px; font-size: 10px; color: #f0b8a0">Đá nóng</text></div>
+<div id="d_b2" rect="166,3,26,13"><text id="b2" style="font-family: BVP; font-size: 10px; color: #fff0e0">90'</text></div>
+<div id="d_b3" rect="110,34,82,28"><text id="b3" style="font-family: Prata; font-size: 18px; font-size: 20px; color: #ffb0c0">450K</text></div>
+<div id="hd2" rect="0,0,192,13" style="background: #5a2050"></div>
+<div id="d_m0" rect="0,0,192,13"><text id="m0" style="font-family: BVPSemi; font-size: 10px; font-size: 10px; color: #ffe0f0; text-align: center">BẢNG GIÁ LIỆU TRÌNH</text></div>
+<div id="d_m1" rect="4,14,140,13"><text id="m1" style="font-family: BVP; font-size: 10px; color: #fff0e0">Chăm sóc da mặt</text></div>
+<div id="d_m2" rect="4,26,140,13"><text id="m2" style="font-family: BVP; font-size: 10px; color: #fff0e0">Gội đầu dưỡng sinh</text></div>
+<div id="d_m3" rect="4,38,140,13"><text id="m3" style="font-family: BVP; font-size: 10px; color: #fff0e0">Tắm trắng thảo dược</text></div>
+<div id="d_q1" rect="146,14,44,13"><text id="q1" style="font-family: BVPSemi; font-size: 10px; font-size: 10px; color: #ffb0c0; text-align: right">350K</text></div>
+<div id="d_q2" rect="146,26,44,13"><text id="q2" style="font-family: BVPSemi; font-size: 10px; font-size: 10px; color: #ffb0c0; text-align: right">150K</text></div>
+<div id="d_q3" rect="146,38,44,13"><text id="q3" style="font-family: BVPSemi; font-size: 10px; font-size: 10px; color: #ffb0c0; text-align: right">490K</text></div>
+<div id="d_mq" rect="192,51,360,13"><text id="mq" style="font-family: BVP; font-size: 10px; color: #a8d8b0">Trà thảo mộc miễn phí  *  Phòng riêng tư  *  Chuyên viên 10 năm</text></div>
+<div id="d_c0" rect="112,0,80,18"><text id="c0" style="font-family: Prata; font-size: 13px; font-size: 11px; font-size: 10px; color: #fff0e0">Khách mới</text></div>
+<div id="d_c1" rect="112,14,80,28"><text id="c1" style="font-family: Prata; font-size: 20px; color: #ff80a0">-30%</text></div>
+<div id="d_c2" rect="112,40,80,13"><text id="c2" style="font-family: BVP; font-size: 10px; color: #f0b8a0">Lần đầu</text></div>
+<div id="d_c3" rect="112,51,80,13"><text id="c3" style="font-family: BVP; font-size: 10px; color: #f0b8a0">trải nghiệm</text></div>
+<div id="d_o0" rect="6,3,124,13"><text id="o0" style="font-family: BVPSemi; font-size: 10px; font-size: 13px; font-size: 11px; font-size: 10px; color: #ffb0c0">ĐẶT LỊCH HẸN</text></div>
+<div id="d_o1" rect="6,18,124,13"><text id="o1" style="font-family: BVP; font-size: 10px; color: #ffffff">0938 123 456</text></div>
+<div id="d_o2" rect="6,32,124,13"><text id="o2" style="font-family: BVP; font-size: 10px; color: #ffffff">9:00 - 21:00 mỗi ngày</text></div>
+<div id="d_o3" rect="6,47,124,13"><text id="o3" style="font-family: BVP; font-size: 10px; color: #a8d8b0">Quét mã đặt lịch</text></div>
+<div id="tien" rect="0,63,192,1" style="background: #c07890"></div>
+<div id="s0" rect="0,0,192,16" style="background: #000000"></div>
+<div id="s1" rect="0,16,192,16" style="background: #000000"></div>
+<div id="s2" rect="0,32,192,16" style="background: #000000"></div>
+<div id="s3" rect="0,48,192,16" style="background: #000000"></div>
+<div id="f0" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f1" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f2" rect="0,0,192,64" style="background: #000000"></div>
+<div id="f3" rect="0,0,192,64" style="background: #000000"></div>
+<script for="cv" budget="12000">
+import { Ink, frame } from "lumix/shape";
+import { qr_tick, qr_frame, qr_chase } from "lumix/qr";
+const PG = 6000;
+let tt = 0;
+let page = 0;
+let ph = 0;
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  page = tt / PG;
+  ph = tt % PG;
+  if (page == 4) { qr_tick(dt); }
+}
+function draw() {
+  clear(#000000);
+  if (page == 0) {
+    let w = min(80, ph / 12);
+    fill(6, 31, w, 1, #c08070);
+  }
+  if (page == 1) {
+    let w = min(70, max(0, ph - 300) / 10);
+    fill(112, 33, w, 1, #c08070);
+  }
+  if (page == 2) {
+    for (r in 0..3) {
+      let y = 23 + r * 12;
+      let n = min(48, max(0, ph - 300 - r * 350) / 8);
+      for (j in 0..24) {
+        if (j * 2 >= n) { break; }
+        fill(96 + j * 2, y, 1, 1, #806070);
+      }
+    }
+  }
+  if (page == 4) {
+    frame(0, 0, 192, 63, Ink.pink);
+    qr_frame(134, 5, 54, 1, #ff90b0, #ffffff);
+    qr_chase(134, 5, 54, 1, 4, #fff0e0);
+  }
+}
+</script>
+</scene>
+<script budget="8000">
+import { tr_setup, tr_start, tr_step, tr_x, tr_y, tr_a, tr_strip_x, TR_FADE, TR_IRIS, TR_CURTAIN, TR_BLINDS } from "lumix/transition";
+import { tx_start, tx_step, tx_breathe_a, tx_blend, TX_NONE, TX_BREATHE } from "lumix/text";
+import { qr_tick, qr_alpha } from "lumix/qr";
+const PG = 6000;
+let tt = 0;
+let page = -1;
+let nk = 0;
+function init() { tr_setup(192, 64, 8, 4); tx_start(1, TX_NONE, TX_BREATHE, 0ms, 60ms); }
+function rise(ms: int): int { return max(0, min(255, ms * 255 / 500)); }
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  let k = ((tt + 400) / PG) % 5;
+  if (k != nk) {
+    nk = k;
+    switch (k) {
+      case 1: tr_start(TR_CURTAIN, 400ms);
+      case 2: tr_start(TR_IRIS, 400ms);
+      case 3: tr_start(TR_BLINDS, 400ms);
+      default: tr_start(TR_FADE, 400ms);
+    }
+  }
+  page = tt / PG;
+  let ph = tt % PG;
+  tr_step(dt);
+  tx_step(dt);
+  qr_tick(dt);
+  // 1. chào khách
+  let al0 = page == 0 ? 255 : 0;
+  im0.alpha = al0;
+  im0.y = 0 - ph * 16 / PG;
+  hoa.alpha = page == 0 || page == 3 ? 255 : 0;
+  #a1.alpha = page == 0 ? rise(ph - 200) : 0;
+  #a1.color = tx_blend(#ffb0c0, #f0c890);
+  #a2.alpha = page == 0 ? rise(ph - 900) : 0;
+  #a3.alpha = page == 0 ? rise(ph - 1400) : 0;
+  // 2. massage đá nóng
+  let al1 = page == 1 ? 255 : 0;
+  im1.alpha = al1;
+  im1.y = ph * 16 / PG - 16;
+  sao.alpha = page == 1 ? 255 : 0;
+  #b0.alpha = page == 1 ? rise(ph - 200) : 0;
+  #b1.alpha = page == 1 ? rise(ph - 450) : 0;
+  #b2.alpha = page == 1 ? rise(ph - 800) : 0;
+  #b3.alpha = page == 1 && ph > 1100 ? tx_breathe_a(150) : 0;
+  #b3.color = tx_blend(#ffb0c0, #fff0e0);
+  // 3. bảng giá
+  let al2 = page == 2 ? 255 : 0;
+  hd2.alpha = al2;
+  #m0.alpha = al2;
+  #m1.alpha = page == 2 ? rise(ph - 300) : 0;
+  #q1.alpha = page == 2 ? rise(ph - 700) : 0;
+  #m2.alpha = page == 2 ? rise(ph - 650) : 0;
+  #q2.alpha = page == 2 ? rise(ph - 1050) : 0;
+  #m3.alpha = page == 2 ? rise(ph - 1000) : 0;
+  #q3.alpha = page == 2 ? rise(ph - 1400) : 0;
+  #mq.alpha = al2;
+  #mq.x = 192 - max(0, ph - 1200) * 70 / 1000;
+  // 4. khách mới
+  let al3 = page == 3 ? 255 : 0;
+  im2.alpha = al3;
+  im2.y = 0 - ph * 16 / PG;
+  tim.alpha = al3;
+  #c0.alpha = page == 3 ? rise(ph - 200) : 0;
+  #c1.alpha = page == 3 && ph > 600 ? tx_breathe_a(180) : 0;
+  #c1.color = tx_blend(#ff80a0, #ffd0e0);
+  #c2.alpha = page == 3 ? rise(ph - 1000) : 0;
+  #c3.alpha = page == 3 ? rise(ph - 1200) : 0;
+  // 5. đặt lịch
+  let al4 = page == 4 ? 255 : 0;
+  #o0.alpha = al4;
+  #o1.alpha = page == 4 ? rise(ph - 200) : 0;
+  #o2.alpha = page == 4 ? rise(ph - 450) : 0;
+  #o3.alpha = page == 4 ? qr_alpha() : 0;
+  nap.alpha = page == 4 ? 0 : 255;
+  tien.x = ph * 192 / PG - 192;
+  s0.x = tr_strip_x(0); s1.x = tr_strip_x(1); s2.x = tr_strip_x(2); s3.x = tr_strip_x(3);
+  f0.x = tr_x(0); f0.y = tr_y(0); f0.alpha = tr_a(0);
+  f1.x = tr_x(1); f1.y = tr_y(1); f1.alpha = tr_a(1);
+  f2.x = tr_x(2); f2.y = tr_y(2); f2.alpha = tr_a(2);
+  f3.x = tr_x(3); f3.y = tr_y(3); f3.alpha = tr_a(3);
+}
+</script>
