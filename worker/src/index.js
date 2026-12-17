@@ -1,14 +1,21 @@
 // template.lumix.vn: template catalog (D1) + files (R2). Flux 1.7.4, LPDP v5 only.
+// Hard rules for a template (RULES.md): A title/description/industry/tags, B about, C scenes + scene-<i>.png, D 4 sections,
+// E specs made by the server. Any rule broken = 400 naming the rule and field.
 const MAX_FILE = 2 * 1024 * 1024;
-const MAX_SHOTS = 6;
-const SHOTS = Array.from({ length: MAX_SHOTS }, (_, i) => 'shot-' + (i + 1) + '.png');
-const FILES = ['scene.pdp', 'scene.dpv', 'scene.dom', 'preview.png', 'clip.png', ...SHOTS];
-const MIN_SHOTS = 3;
+const MAX_SCENES = 8;
+const SCENE_PNGS = Array.from({ length: MAX_SCENES }, (_, i) => 'scene-' + (i + 1) + '.png');
+const FILES = ['scene.pdp', 'scene.dpv', 'scene.dom', ...SCENE_PNGS];
 const PNG_SIG = [137, 80, 78, 71, 13, 10, 26, 10];
 const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const TAG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
 const PUB = /^[a-z0-9][a-z0-9-]{1,31}$/;
 const RUNTIME = 'flux-1.7.4';
+const SIZE = { size: '2x3', w: 192, h: 64 }; // the only panel the store takes
+export const INDUSTRIES = ['cafe', 'nha-hang', 'ban-le', 'dien-thoai', 'thoi-trang', 'my-pham', 'y-te', 'giao-duc', 'tai-chinh',
+  'bat-dong-san', 'su-kien', 'le-tet', 'thong-tin', 'khac'];
+export const SECTION_TITLES = ['Dùng cho ai', 'Tuỳ biến', 'Thông số kỹ thuật', 'Lưu ý khi dùng'];
+const META_KEYS = ['slug', 'version', 'title', 'description', 'industry', 'tags', 'about', 'scenes', 'sections'];
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS', 'Access-Control-Allow-Headers': '*' };
 
 const json = (body, status = 200, cors = true) =>
@@ -48,24 +55,61 @@ export function checkLpdp(buf) {
   return null;
 }
 
-// PNG signature; animated = an acTL chunk before the first IDAT (APNG).
-export function checkPng(buf, animated) {
+// PNG with an IHDR of exactly 3:1 (width = 3 x height).
+export function checkPng(buf) {
   const u = new Uint8Array(buf);
-  if (u.length < 8 || PNG_SIG.some((b, i) => u[i] !== b)) return 'not a PNG';
-  if (!animated) return null;
+  if (u.length < 24 || PNG_SIG.some((b, i) => u[i] !== b)) return 'not a PNG';
   const dv = new DataView(u.buffer, u.byteOffset, u.byteLength);
-  for (let o = 8; o + 8 <= u.length; o += 12 + dv.getUint32(o, false)) {
-    const t = String.fromCharCode(...u.subarray(o + 4, o + 8));
-    if (t === 'acTL') return null;
-    if (t === 'IDAT' || t === 'IEND') break;
-  }
-  return 'not an animated PNG (APNG, acTL before IDAT)';
+  if (String.fromCharCode(...u.subarray(12, 16)) !== 'IHDR') return 'no IHDR';
+  const w = dv.getUint32(16, false), h = dv.getUint32(20, false);
+  if (!h || w !== 3 * h) return 'must be 3:1 (got ' + w + 'x' + h + ')';
+  return null;
 }
 
 const nchars = (s) => [...s].length;
-const shotNames = (files) => SHOTS.filter((f) => files[f]);
-// Gallery: preview first, then the shots in order.
-const images = (origin, slug, ver, files) => ['preview.png', ...shotNames(files)].filter((f) => files[f]).map((f) => fileUrl(origin, slug, ver, f));
+const str = (v, lo, hi) => typeof v === 'string' && v.trim() === v && nchars(v) >= lo && nchars(v) <= hi;
+
+// Rules A-D on the client's meta. Returns null or 'A.title: ...' (rule letter + field).
+export function checkMeta(m) {
+  if (!m || typeof m !== 'object' || Array.isArray(m)) return 'meta: object required';
+  for (const k of Object.keys(m)) if (!META_KEYS.includes(k)) return 'E.' + k + ': not accepted (set by the server or unknown)';
+  if (typeof m.slug !== 'string' || !SLUG.test(m.slug)) return 'slug: a-z 0-9 -, 1..64';
+  if (m.version !== undefined && (typeof m.version !== 'string' || !SEMVER.test(m.version))) return 'version: x.y.z';
+  if (!str(m.title, 4, 60)) return 'A.title: 4..60 characters, no outer spaces';
+  const d = m.description;
+  if (!str(d, 20, 160)) return 'A.description: 20..160 characters, no outer spaces';
+  if (!/[.!?…]$/.test(d) || /[.!?…]\s/.test(d) || d.includes('\n')) return 'A.description: exactly one sentence (ends with . ! ? …, no other sentence end)';
+  if (!INDUSTRIES.includes(m.industry)) return 'A.industry: one of ' + INDUSTRIES.join(', ');
+  const t = m.tags;
+  if (!Array.isArray(t) || t.length < 1 || t.length > 8) return 'A.tags: 1..8 tags';
+  if (!t.every((x) => typeof x === 'string' && x.length <= 32 && TAG.test(x))) return 'A.tags: lowercase a-z 0-9, words joined by -';
+  if (new Set(t).size !== t.length) return 'A.tags: duplicate tag';
+  if (typeof m.about !== 'string') return 'B.about: string required';
+  const paras = m.about.split(/\n[ \t]*\n/).map((p) => p.trim());
+  if (paras.length < 2 || paras.length > 4 || paras.some((p) => !p)) return 'B.about: 2..4 paragraphs separated by one blank line';
+  const an = nchars(m.about.trim());
+  if (an < 300 || an > 1500) return 'B.about: 300..1500 characters (got ' + an + ')';
+  const sc = m.scenes;
+  if (!Array.isArray(sc) || sc.length < 1 || sc.length > MAX_SCENES) return 'C.scenes: 1..' + MAX_SCENES + ' scenes';
+  for (const [i, s] of sc.entries()) {
+    const at = 'C.scenes[' + i + ']';
+    if (!s || typeof s !== 'object' || Object.keys(s).some((k) => !['title', 'body', 'ms'].includes(k))) return at + ': {title, body, ms} only';
+    if (!str(s.title, 2, 40)) return at + '.title: 2..40 characters';
+    if (!str(s.body, 40, 300)) return at + '.body: 40..300 characters (what it shows + effects)';
+    if (!Number.isInteger(s.ms) || s.ms < 1000 || s.ms > 60000) return at + '.ms: integer 1000..60000';
+  }
+  const se = m.sections;
+  if (!Array.isArray(se) || se.length !== 4) return 'D.sections: exactly 4 blocks: ' + SECTION_TITLES.join(' / ');
+  for (const [i, s] of se.entries()) {
+    const at = 'D.sections[' + i + ']';
+    if (!s || typeof s !== 'object' || Object.keys(s).some((k) => !['title', 'body'].includes(k))) return at + ': {title, body} only';
+    if (s.title !== SECTION_TITLES[i]) return at + '.title: must be "' + SECTION_TITLES[i] + '"';
+    if (!str(s.body, 80, 800)) return at + '.body: 80..800 characters';
+  }
+  return null;
+}
+
+const sceneUrls = (origin, slug, ver, n) => SCENE_PNGS.slice(0, n).map((f) => fileUrl(origin, slug, ver, f));
 
 function ftsQuery(q) {
   const toks = q.split(/\s+/).filter(Boolean).slice(0, 16);
@@ -82,26 +126,24 @@ async function search(env, url) {
   for (const tag of (p.get('tags') || '').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 8)) {
     where.push('EXISTS (SELECT 1 FROM json_each(t.tags) WHERE value = ?)'); args.push(tag);
   }
-  const size = p.get('size');
-  if (size) { where.push('t.size = ?'); args.push(size); }
-  const pub = p.get('publisher');
-  if (pub) { where.push('t.publisher = ?'); args.push(pub); }
+  for (const [k, col] of [['size', 't.size'], ['publisher', 't.publisher'], ['industry', "json_extract(v.meta, '$.industry')"]]) {
+    const v = p.get(k);
+    if (v) { where.push(col + ' = ?'); args.push(v); }
+  }
   const w = where.length ? ' WHERE ' + where.join(' AND ') : '';
-  const total = (await env.DB.prepare('SELECT COUNT(*) AS n FROM templates t' + w).bind(...args).first()).n;
+  const from = ' FROM templates t JOIN versions v ON v.slug = t.slug AND v.version = t.latest JOIN publishers p ON p.id = t.publisher';
+  const total = (await env.DB.prepare('SELECT COUNT(*) AS n' + from + w).bind(...args).first()).n;
   const { results } = await env.DB.prepare(
-    'SELECT t.slug, t.latest, t.title, t.description, t.tags, t.size, t.w, t.h, t.created, t.publisher, p.name AS pname, v.files ' +
-    'FROM templates t JOIN versions v ON v.slug = t.slug AND v.version = t.latest JOIN publishers p ON p.id = t.publisher' + w +
+    'SELECT t.slug, t.latest, t.title, t.description, t.tags, t.size, t.w, t.h, t.created, t.publisher, p.name AS pname, v.meta' + from + w +
     ' ORDER BY t.updated DESC, t.slug LIMIT ? OFFSET ?').bind(...args, per, (page - 1) * per).all();
   return json({
     total, page, per,
     items: results.map((r) => {
-      const files = JSON.parse(r.files);
+      const m = JSON.parse(r.meta), imgs = sceneUrls(url.origin, r.slug, r.latest, m.specs.scenes);
       return {
-        slug: r.slug, version: r.latest, title: r.title, description: r.description, tags: JSON.parse(r.tags),
+        slug: r.slug, version: r.latest, title: r.title, description: r.description, industry: m.industry, tags: JSON.parse(r.tags),
         size: r.size, w: r.w, h: r.h, publisher: { id: r.publisher, name: r.pname },
-        preview: files['preview.png'] ? fileUrl(url.origin, r.slug, r.latest, 'preview.png') : null,
-        images: images(url.origin, r.slug, r.latest, files).slice(0, 4),
-        clip: files['clip.png'] ? fileUrl(url.origin, r.slug, r.latest, 'clip.png') : null,
+        cover: imgs[0], images: imgs.slice(0, 4), scenes_n: m.specs.scenes, loop_ms: m.specs.loop_ms,
         created: r.created,
       };
     }),
@@ -117,13 +159,12 @@ async function entry(env, origin, slug, version) {
   const { results } = await env.DB.prepare('SELECT version FROM versions WHERE slug = ?').bind(slug).all();
   const m = JSON.parse(v.meta), files = JSON.parse(v.files);
   for (const f in files) files[f].url = fileUrl(origin, slug, ver, f);
+  const imgs = sceneUrls(origin, slug, ver, m.scenes.length);
   return {
-    slug, version: ver, title: m.title, description: m.description, about: m.about, sections: m.sections,
-    tags: m.tags, size: m.size, w: m.w, h: m.h,
-    publisher: { id: t.publisher, name: t.pname }, compiler: v.compiler, verified: m.verified || null, created: v.created,
+    slug, version: ver, title: m.title, description: m.description, industry: m.industry, tags: m.tags, about: m.about,
+    scenes: m.scenes.map((s, i) => ({ ...s, image: imgs[i] })), sections: m.sections, specs: m.specs,
+    publisher: { id: t.publisher, name: t.pname }, verified: m.verified, created: v.created,
     versions: results.map((r) => r.version).sort(cmpVer).reverse(),
-    images: images(origin, slug, ver, files),
-    clip: files['clip.png'] ? files['clip.png'].url : null,
     files,
   };
 }
@@ -150,53 +191,44 @@ async function push(env, request, url) {
   if (!(await tokenOk(auth.startsWith('Bearer ') ? auth.slice(7) : '', env.PUSH_TOKEN))) return err(401, 'unauthorized', false);
   let form;
   try { form = await request.formData(); } catch { return err(400, 'body must be multipart/form-data', false); }
+  const bad = (msg) => err(400, msg, false);
+  // Envelope (not meta): who pushes and the Lumix tool's signature (compiler sha, check time).
+  const publisher = form.get('publisher'), compiler = form.get('compiler'), checked = form.get('checked_at');
+  if (typeof publisher !== 'string' || !PUB.test(publisher)) return bad('publisher: a-z 0-9 -, 2..32');
+  if (typeof compiler !== 'string' || !/^[0-9a-f]{7,40}$/.test(compiler)) return bad('compiler: git sha required');
+  if (checked !== null && (typeof checked !== 'string' || isNaN(Date.parse(checked)))) return bad('checked_at: ISO date');
   let meta;
-  try { meta = JSON.parse(form.get('meta')); } catch { return err(400, 'meta: invalid JSON', false); }
-  if (!meta || typeof meta !== 'object') return err(400, 'meta: object required', false);
-  const { slug, title, description, about, sections, tags, size, w, h, compiler, publisher, runtime, checked_at } = meta;
-  if (typeof publisher !== 'string' || !PUB.test(publisher)) return err(400, 'meta.publisher invalid', false);
-  if (typeof slug !== 'string' || !SLUG.test(slug)) return err(400, 'meta.slug invalid', false);
-  if (typeof title !== 'string' || !title.trim()) return err(400, 'meta.title required', false);
-  if (typeof description !== 'string' || !description.trim() || nchars(description) > 200) return err(400, 'meta.description: 1..200 characters', false);
-  if (typeof about !== 'string' || !about.trim() || nchars(about) > 4000) return err(400, 'meta.about: 1..4000 characters', false);
-  if (!Array.isArray(sections) || sections.length !== 4) return err(400, 'meta.sections: exactly 4 blocks', false);
-  for (const [i, s] of sections.entries()) {
-    if (!s || typeof s.title !== 'string' || !s.title.trim() || nchars(s.title) > 60) return err(400, 'meta.sections[' + i + '].title: 1..60 characters', false);
-    if (typeof s.body !== 'string' || !s.body.trim() || nchars(s.body) > 1200) return err(400, 'meta.sections[' + i + '].body: 1..1200 characters', false);
-  }
-  if (!Array.isArray(tags) || !tags.every((t) => typeof t === 'string' && SLUG.test(t))) return err(400, 'meta.tags must be slug strings', false);
-  if (!tags.includes('lpdp-v5')) return err(400, 'meta.tags must include lpdp-v5', false);
-  if (size !== '2x3' || w !== 192 || h !== 64) return err(400, 'meta.size/w/h must be 2x3, 192, 64', false);
-  if (typeof compiler !== 'string' || !compiler) return err(400, 'meta.compiler required', false);
-  if (runtime !== RUNTIME) return err(400, 'meta.runtime must be ' + RUNTIME, false);
-  if (checked_at !== undefined && (typeof checked_at !== 'string' || isNaN(Date.parse(checked_at)))) return err(400, 'meta.checked_at must be an ISO date', false);
-  if (!(await env.DB.prepare('SELECT 1 AS x FROM publishers WHERE id = ?').bind(publisher).first()))
-    return err(404, 'publisher ' + publisher + ' not found', false);
+  try { meta = JSON.parse(form.get('meta')); } catch { return bad('meta: invalid JSON'); }
+  const mErr = checkMeta(meta);
+  if (mErr) return bad(mErr);
+  const { slug, title, description, industry, tags, about, scenes, sections } = meta;
 
   const bufs = {};
-  for (const f of FILES) {
-    const v = form.get(f);
-    if (v == null) continue;
-    if (typeof v === 'string') return err(400, f + ': must be a file', false);
-    if (v.size > MAX_FILE) return err(413, f + ': larger than 2 MiB', false);
-    bufs[f] = await v.arrayBuffer();
+  for (const [k, v] of form.entries()) {
+    if (['meta', 'publisher', 'compiler', 'checked_at'].includes(k)) continue;
+    if (!FILES.includes(k)) return bad('C.' + k + ': file not accepted (only scene.dom, scene.pdp, scene.dpv, scene-<i>.png)');
+    if (typeof v === 'string') return bad(k + ': must be a file');
+    if (v.size > MAX_FILE) return bad(k + ': larger than 2 MiB');
+    bufs[k] = await v.arrayBuffer();
   }
-  for (const f of ['scene.dom', 'scene.pdp', 'preview.png', 'clip.png']) if (!bufs[f]) return err(400, f + ' required', false);
-  const nshots = shotNames(bufs).length;
-  if (nshots < MIN_SHOTS || !SHOTS.slice(0, nshots).every((f) => bufs[f])) return err(400, 'shot-1.png..shot-N.png required, N >= ' + MIN_SHOTS + ', no gaps', false);
-  const bad = checkLpdp(bufs['scene.pdp']);
-  if (bad) return err(400, bad, false);
-  for (const f of Object.keys(bufs).filter((f) => f.endsWith('.png'))) {
-    const b = checkPng(bufs[f], f === 'clip.png');
-    if (b) return err(400, f + ': ' + b, false);
+  for (const f of ['scene.dom', 'scene.pdp']) if (!bufs[f]) return bad(f + ' required');
+  const pdpErr = checkLpdp(bufs['scene.pdp']);
+  if (pdpErr) return bad(pdpErr);
+  for (const [i, f] of SCENE_PNGS.entries()) {
+    if (i < scenes.length && !bufs[f]) return bad('C.' + f + ': required (one image per scene)');
+    if (i >= scenes.length && bufs[f]) return bad('C.' + f + ': no scene ' + (i + 1) + ' (scenes has ' + scenes.length + ')');
+    const e = bufs[f] && checkPng(bufs[f]);
+    if (e) return bad('C.' + f + ': ' + e);
   }
+  if (!(await env.DB.prepare('SELECT 1 AS x FROM publishers WHERE id = ?').bind(publisher).first()))
+    return err(404, 'publisher ' + publisher + ' not found', false);
 
   const cur = await env.DB.prepare('SELECT latest, created, publisher FROM templates WHERE slug = ?').bind(slug).first();
   if (cur && cur.publisher !== publisher) return err(403, slug + ' belongs to publisher ' + cur.publisher, false);
   let version = meta.version;
-  if (version === undefined || version === null || version === '') {
+  if (!version) {
     if (cur) { const [a, b, c] = semv(cur.latest); version = a + '.' + b + '.' + (c + 1); } else version = '1.0.0';
-  } else if (typeof version !== 'string' || !SEMVER.test(version)) return err(400, 'meta.version must be x.y.z', false);
+  }
   if (await env.DB.prepare('SELECT 1 AS x FROM versions WHERE slug = ? AND version = ?').bind(slug, version).first())
     return err(409, slug + '@' + version + ' exists', false);
 
@@ -206,15 +238,18 @@ async function push(env, request, url) {
     await env.FILES.put('templates/' + slug + '/' + version + '/' + f, buf, { httpMetadata: { contentType: contentType(f) } });
   }
   const now = new Date().toISOString();
+  // E: made here, never taken from meta.
+  const specs = { ...SIZE, scenes: scenes.length, loop_ms: scenes.reduce((n, s) => n + s.ms, 0),
+    pdp_bytes: files['scene.pdp'].bytes, dpv_bytes: files['scene.dpv'] ? files['scene.dpv'].bytes : 0, runtime: RUNTIME, compiler };
   // The Lumix server's signature: this version passed our compiler and the card runtime (verified by the pusher).
-  const m = { title, description, about, sections: sections.map((s) => ({ title: s.title, body: s.body })), tags, size, w, h, verified: { compiler, runtime, checked_at: checked_at || now } };
+  const m = { title, description, industry, tags, about, scenes, sections, specs, verified: { compiler, runtime: RUNTIME, checked_at: checked || now } };
   const tagsJ = JSON.stringify(tags);
   const stmts = [env.DB.prepare('INSERT INTO versions (slug, version, files, compiler, meta, created, publisher) VALUES (?, ?, ?, ?, ?, ?, ?)')
     .bind(slug, version, JSON.stringify(files), compiler, JSON.stringify(m), now, publisher)];
   if (!cur || cmpVer(version, cur.latest) > 0) {
     stmts.push(
       env.DB.prepare('INSERT OR REPLACE INTO templates (slug, latest, title, description, tags, size, w, h, created, updated, publisher) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-        .bind(slug, version, title, description, tagsJ, size, w, h, cur ? cur.created : now, now, publisher),
+        .bind(slug, version, title, description, tagsJ, SIZE.size, SIZE.w, SIZE.h, cur ? cur.created : now, now, publisher),
       env.DB.prepare('DELETE FROM templates_fts WHERE slug = ?').bind(slug),
       env.DB.prepare('INSERT INTO templates_fts (slug, title, description, tags) VALUES (?, ?, ?, ?)').bind(slug, title, description, tags.join(' ')),
     );
@@ -263,8 +298,9 @@ export default {
       if (request.method !== 'GET' && request.method !== 'HEAD') return err(405, 'method not allowed');
       if (path === '/' || path === '/v1') {
         const c = await env.DB.prepare('SELECT (SELECT count(*) FROM templates) t, (SELECT count(*) FROM publishers) p').first();
-        return json({ service: 'Lumix templates', runtime: 'flux-1.7.4', templates: c.t, publishers: c.p,
-          api: ['/v1/search?q=&tags=&publisher=&page=', '/v1/t/<slug>[@version]', '/v1/publishers', '/v1/p/<id>', '/f/<slug>/<version>/<file>'] });
+        return json({ service: 'Lumix templates', runtime: RUNTIME, templates: c.t, publishers: c.p,
+          industries: INDUSTRIES, sections: SECTION_TITLES, rules: 'https://github.com/btm2021/lumix.vn-store-template/blob/main/RULES.md',
+          api: ['/v1/search?q=&tags=&industry=&publisher=&page=', '/v1/t/<slug>[@version]', '/v1/publishers', '/v1/p/<id>', '/f/<slug>/<version>/<file>'] });
       }
       if (path === '/v1/search') return await search(env, url);
       if (path === '/v1/publishers') return await publishers(env);

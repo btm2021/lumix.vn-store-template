@@ -39,25 +39,48 @@
   },
   {
    "slug": "cua-hang-dien-thoai",
-   "version": "1.0.0",
-   "tag": "cua-hang-dien-thoai@1.0.0",
+   "version": "2.0.0",
+   "tag": "cua-hang-dien-thoai@2.0.0",
    "title": "Cửa hàng điện thoại, điện máy",
-   "description": "Bộ 6 cảnh cho cửa hàng điện thoại: logo, hai sản phẩm có giá gạch ngang, trả góp 0%, đếm ngược flash sale và liên hệ kèm QR.",
+   "description": "Bộ sáu cảnh cho cửa hàng điện thoại gồm logo, hai sản phẩm giảm giá, trả góp 0%, đếm ngược flash sale và liên hệ kèm QR.",
+   "industry": "dien-thoai",
    "tags": [
-    "lpdp-v5",
     "dien-thoai",
     "dien-may",
-    "ads",
+    "tra-gop",
+    "flash-sale",
     "qr"
    ],
    "size": "2x3",
    "w": 192,
    "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
    "path": "templates/cua-hang-dien-thoai",
    "files": {
-    "preview.png": {
-     "sha256": "0410137e37b419f127c4eb0fa96ca543840235f672a2e8c454a5cd7ff184e116",
-     "bytes": 3623
+    "scene-1.png": {
+     "sha256": "3bc9068007d33123394caee2eda17497206ca6040c60235f96f5d88e72172ea5",
+     "bytes": 3590
+    },
+    "scene-2.png": {
+     "sha256": "edaf00518bcad536de94c30a6d2d34e11404b422a4f10bc80ed0b578a42b79cf",
+     "bytes": 3350
+    },
+    "scene-3.png": {
+     "sha256": "a7311adb47e7ae978b8304f1a3a9989ed2d67145d4e050a80330d3a4dbd35479",
+     "bytes": 3370
+    },
+    "scene-4.png": {
+     "sha256": "0cfba4616a2e783c19393f2ca00049dca24dbf417bf586a0cfe9ae355f3c86be",
+     "bytes": 3540
+    },
+    "scene-5.png": {
+     "sha256": "ebd0b94ed2fcb09a7cca35540df211c5a6c1411ad6b3efb963f48dbd3ce26a7a",
+     "bytes": 3427
+    },
+    "scene-6.png": {
+     "sha256": "af27aaa92c248771f5f8078c7473a07d37b10b4ee11a15ee3ef226baa9119869",
+     "bytes": 4657
     },
     "scene.dom": {
      "sha256": "0fb972a86d7dfd9274264f76a49f745d66e6e2f2558c2394b98425115e5da6d6",
@@ -313,25 +336,47 @@
   },
   {
    "slug": "quan-ca-phe-tron-goi",
-   "version": "1.0.0",
-   "tag": "quan-ca-phe-tron-goi@1.0.0",
+   "version": "2.0.0",
+   "tag": "quan-ca-phe-tron-goi@2.0.0",
    "title": "Quán cà phê trọn gói",
-   "description": "Bộ 6 cảnh cho quán cà phê: chào khách, ba trang menu có giá, món nổi bật giảm giá và giờ mở cửa kèm mã QR.",
+   "description": "Bộ sáu cảnh cho quán cà phê gồm chào khách, ba trang menu có giá, món mới giảm giá và giờ mở cửa kèm mã QR.",
+   "industry": "cafe",
    "tags": [
-    "lpdp-v5",
-    "fnb",
     "ca-phe",
     "menu",
+    "khuyen-mai",
     "qr"
    ],
    "size": "2x3",
    "w": 192,
    "h": 64,
+   "scenes_n": 6,
+   "loop_ms": 30000,
    "path": "templates/quan-ca-phe-tron-goi",
    "files": {
-    "preview.png": {
-     "sha256": "ce5f999ae7fd146ed1c4b371ef4330592113b334f8b19d9a3ab8efb68bc850fc",
-     "bytes": 3721
+    "scene-1.png": {
+     "sha256": "3dca0a245a986420a55196fb972cb47e1150f2046082c3ea30f9a546fba64de6",
+     "bytes": 3694
+    },
+    "scene-2.png": {
+     "sha256": "b81df86cc72e77101bf8536c4b35010bd93fa7c62298625d1b4bce864728d876",
+     "bytes": 2996
+    },
+    "scene-3.png": {
+     "sha256": "9838ac4b4d33b5a12eeae18034e87160fcd363b86d23c07a19f877f27b6b6320",
+     "bytes": 3316
+    },
+    "scene-4.png": {
+     "sha256": "b70e2200639d59104f34a96882f815ee6c18eee34f4b4ac2950a08d3079eb188",
+     "bytes": 3016
+    },
+    "scene-5.png": {
+     "sha256": "4be7f77ea389a1b03a0f5136009b86b91dc8c07dbbf3e7c4b710b750a67af250",
+     "bytes": 4497
+    },
+    "scene-6.png": {
+     "sha256": "de0ae3d0483f4235d8194612005b5c5945d4b5670fe164aa97694db96796ef63",
+     "bytes": 4478
     },
     "scene.dom": {
      "sha256": "16776b8f5cc4e670d9ff9bf12fc8026dc2f15e03285255bf1126ee918f8d7b8e",

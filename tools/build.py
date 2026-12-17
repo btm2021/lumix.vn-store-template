@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build every templates/<slug>/scene.dom with the card 1.7.4 compiler, check it on the card runtime (dpv_play, twice,
-no cutoffs, same hashes), write scene.pdp + scene.dpv next to it and regenerate registry.json.
+no cutoffs, same hashes), check meta.json + scene-<i>.png against the hard rules (RULES.md), write scene.pdp + scene.dpv
+next to it and regenerate registry.json.
 
   python3 -I -B tools/build.py [slug ...]        # build + check + registry
   python3 -I -B tools/build.py --check           # check only, write nothing
@@ -12,6 +13,112 @@ ROOT = Path(__file__).resolve().parent.parent
 CR = Path(os.environ.get('LUMIX_CR', Path.home() / 'Desktop/lumix.compiler-runtime'))
 PLAY = CR / 'v2/build/dpv_play'
 SEQ = '0,500,1000,2000,4000,8000'
+
+# ---- hard rules (RULES.md); template.lumix.vn checks the same and answers 400 naming the rule ----
+INDUSTRIES = ('cafe', 'nha-hang', 'ban-le', 'dien-thoai', 'thoi-trang', 'my-pham', 'y-te', 'giao-duc', 'tai-chinh',
+              'bat-dong-san', 'su-kien', 'le-tet', 'thong-tin', 'khac')
+SECTION_TITLES = ('Dùng cho ai', 'Tuỳ biến', 'Thông số kỹ thuật', 'Lưu ý khi dùng')
+META_KEYS = ('slug', 'version', 'title', 'description', 'industry', 'tags', 'about', 'scenes', 'sections')
+TAG = re.compile(r'[a-z0-9]+(-[a-z0-9]+)*')
+MAX_FILE = 2 << 20
+
+
+def _str(v, lo, hi):
+    return isinstance(v, str) and v.strip() == v and lo <= len(v) <= hi
+
+
+def check_meta(m):
+    """None if meta follows rules A-D, else 'A.title: ...' (rule letter + field), as the server says it."""
+    if not isinstance(m, dict):
+        return 'meta: object required'
+    for k in m:
+        if k not in META_KEYS:
+            return f'E.{k}: not accepted (set by the server or unknown)'
+    if not isinstance(m.get('slug'), str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}', m['slug']):
+        return 'slug: a-z 0-9 -, 1..64'
+    if 'version' in m and not (isinstance(m['version'], str) and re.fullmatch(r'\d+\.\d+\.\d+', m['version'])):
+        return 'version: x.y.z'
+    if not _str(m.get('title'), 4, 60):
+        return 'A.title: 4..60 characters, no outer spaces'
+    d = m.get('description')
+    if not _str(d, 20, 160):
+        return 'A.description: 20..160 characters, no outer spaces'
+    if not re.search(r'[.!?…]$', d) or re.search(r'[.!?…]\s', d) or '\n' in d:
+        return 'A.description: exactly one sentence (ends with . ! ? …, no other sentence end)'
+    if m.get('industry') not in INDUSTRIES:
+        return 'A.industry: one of ' + ', '.join(INDUSTRIES)
+    t = m.get('tags')
+    if not isinstance(t, list) or not 1 <= len(t) <= 8:
+        return 'A.tags: 1..8 tags'
+    if not all(isinstance(x, str) and len(x) <= 32 and TAG.fullmatch(x) for x in t):
+        return 'A.tags: lowercase a-z 0-9, words joined by -'
+    if len(set(t)) != len(t):
+        return 'A.tags: duplicate tag'
+    a = m.get('about')
+    if not isinstance(a, str):
+        return 'B.about: string required'
+    paras = [p.strip() for p in re.split(r'\n[ \t]*\n', a)]
+    if not 2 <= len(paras) <= 4 or not all(paras):
+        return 'B.about: 2..4 paragraphs separated by one blank line'
+    if not 300 <= len(a.strip()) <= 1500:
+        return f'B.about: 300..1500 characters (got {len(a.strip())})'
+    sc = m.get('scenes')
+    if not isinstance(sc, list) or not 1 <= len(sc) <= 8:
+        return 'C.scenes: 1..8 scenes'
+    for i, s in enumerate(sc):
+        at = f'C.scenes[{i}]'
+        if not isinstance(s, dict) or set(s) - {'title', 'body', 'ms'}:
+            return at + ': {title, body, ms} only'
+        if not _str(s.get('title'), 2, 40):
+            return at + '.title: 2..40 characters'
+        if not _str(s.get('body'), 40, 300):
+            return at + '.body: 40..300 characters (what it shows + effects)'
+        ms = s.get('ms')
+        if not isinstance(ms, int) or isinstance(ms, bool) or not 1000 <= ms <= 60000:
+            return at + '.ms: integer 1000..60000'
+    se = m.get('sections')
+    if not isinstance(se, list) or len(se) != 4:
+        return 'D.sections: exactly 4 blocks: ' + ' / '.join(SECTION_TITLES)
+    for i, s in enumerate(se):
+        at = f'D.sections[{i}]'
+        if not isinstance(s, dict) or set(s) - {'title', 'body'}:
+            return at + ': {title, body} only'
+        if s.get('title') != SECTION_TITLES[i]:
+            return f'{at}.title: must be "{SECTION_TITLES[i]}"'
+        if not _str(s.get('body'), 80, 800):
+            return at + '.body: 80..800 characters'
+    return None
+
+
+def check_images(d, n):
+    """None if d holds exactly scene-1..n.png (PNG, 3:1 IHDR, <= 2 MiB) and no other image, else 'C.<file>: ...'."""
+    want = {f'scene-{i}.png' for i in range(1, n + 1)}
+    for p in sorted(d.glob('*.png')):
+        if p.name not in want:
+            return f'C.{p.name}: file not accepted (only scene-1..{n}.png)'
+    for f in sorted(want):
+        p = d / f
+        if not p.is_file():
+            return f'C.{f}: required (one image per scene)'
+        b = p.read_bytes()
+        if len(b) > MAX_FILE:
+            return f'C.{f}: larger than 2 MiB'
+        if b[:8] != b'\x89PNG\r\n\x1a\n' or b[12:16] != b'IHDR':
+            return f'C.{f}: not a PNG'
+        w, h = int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
+        if not h or w != 3 * h:
+            return f'C.{f}: must be 3:1 (got {w}x{h})'
+    return None
+
+
+def check_template(d):
+    """meta.json of templates/<slug> after the rules, or SystemExit naming the broken rule."""
+    meta = json.loads((d / 'meta.json').read_text(encoding='utf-8'))
+    e = check_meta(meta) or (meta['slug'] != d.name and 'slug: must equal the directory name') or check_images(d, len(meta['scenes']))
+    if e:
+        raise SystemExit(f'{d.name}: {e}')
+    return meta
+
 
 def sh(*a, **k):
     return subprocess.run([str(x) for x in a], capture_output=True, text=True, **k)
@@ -26,8 +133,7 @@ def run_play(pdp, dpv):
 
 def build(slug, out, write):
     d = ROOT / 'templates' / slug
-    meta = json.loads((d / 'meta.json').read_text(encoding='utf-8'))
-    assert meta['slug'] == slug and meta.get('w') == 192 and meta.get('h') == 64 and 'lpdp-v5' in meta.get('tags', []), f'{slug}: meta.json'
+    meta = check_template(d)
     base = out / slug
     r = sh(sys.executable, '-I', '-B', CR / 'v2/compiler/dom2pdp.py', d / 'scene.dom', '-o', base, '--embed')
     if r.returncode:
@@ -42,12 +148,13 @@ def build(slug, out, write):
         for n in ('scene.pdp', 'scene.dpv'):
             if n in files: (d / n).write_bytes(files[n])
             elif (d / n).exists(): (d / n).unlink()
-    for n in ('preview.png',):
-        if (d / n).exists(): files[n] = (d / n).read_bytes()
-    print(f'ok {slug}: .pdp {len(files["scene.pdp"])} B' + (f', .dpv {len(files["scene.dpv"])} B' if 'scene.dpv' in files else ''))
+    for i in range(1, len(meta['scenes']) + 1):
+        files[f'scene-{i}.png'] = (d / f'scene-{i}.png').read_bytes()
+    print(f'ok {slug}: {len(meta["scenes"])} scenes, .pdp {len(files["scene.pdp"])} B' + (f', .dpv {len(files["scene.dpv"])} B' if 'scene.dpv' in files else ''))
     ver = meta.get('version', '1.0.0')
-    return {'slug': slug, 'version': ver, 'tag': f'{slug}@{ver}', 'title': meta['title'], 'description': meta.get('description', ''),
-            'tags': meta['tags'], 'size': meta.get('size', '2x3'), 'w': 192, 'h': 64, 'path': f'templates/{slug}',
+    return {'slug': slug, 'version': ver, 'tag': f'{slug}@{ver}', 'title': meta['title'], 'description': meta['description'],
+            'industry': meta['industry'], 'tags': meta['tags'], 'size': '2x3', 'w': 192, 'h': 64, 'scenes_n': len(meta['scenes']),
+            'loop_ms': sum(s['ms'] for s in meta['scenes']), 'path': f'templates/{slug}',
             'files': {n: {'sha256': hashlib.sha256(b).hexdigest(), 'bytes': len(b)} for n, b in sorted(files.items())}}
 
 def main():

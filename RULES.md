@@ -1,0 +1,92 @@
+# Luật cứng "dàn bài mẫu"
+
+Mỗi mẫu trên store (template.lumix.vn) phải theo đúng luật dưới đây. Server kiểm khi push: **sai một mục = HTTP 400**, lỗi
+bắt đầu bằng tên mục (vd `A.description: ...`, `C.scene-3.png: ...`, `D.sections[2].title: ...`). Không có ngoại lệ,
+không nhận định dạng cũ, không clip. `tools/build.py` (repo này) kiểm cùng luật cục bộ trước khi push; MCP `lumix_push` kiểm cảnh (`ms`, `at_ms`) rồi để server kiểm phần còn lại.
+
+## A. Tên, mô tả, ngành, tag
+- `title`: 4–60 ký tự.
+- `description`: **đúng 1 câu**, 20–160 ký tự, kết thúc bằng `.` `!` `?` hoặc `…`, không có dấu kết câu nào khác ở giữa (dấu chấm trong số như `1.250.000đ` thì được).
+- `industry`: đúng 1 mã trong danh sách cố định (server trả ở `GET /` → `industries`):
+  `cafe`, `nha-hang`, `ban-le`, `dien-thoai`, `thoi-trang`, `my-pham`, `y-te`, `giao-duc`, `tai-chinh`, `bat-dong-san`, `su-kien`, `le-tet`, `thong-tin`, `khac`.
+- `tags`: 1–8 tag, không trùng, chữ thường không dấu, từ nối bằng `-` (`a-z 0-9`, vd `tra-gop`).
+- Mọi chuỗi không có khoảng trắng thừa ở đầu/cuối.
+
+## B. Bài giới thiệu
+- `about`: 2–4 đoạn, cách nhau bằng **một** dòng trống, tổng 300–1500 ký tự.
+
+## C. Cảnh và ảnh cảnh
+- `scenes`: 1–8 cảnh, **đúng thứ tự phát**. Mỗi cảnh chỉ có `{title, body, ms}`:
+  - `title` 2–40 ký tự;
+  - `body` 40–300 ký tự: cảnh **hiển thị gì** + **hiệu ứng gì** (chữ, giá, hình, chuyển cảnh, hạt…);
+  - `ms` thời lượng, số nguyên 1000–60000.
+- Mỗi cảnh **bắt buộc** một ảnh `scene-<i>.png` (i từ 1, liên tục, đủ số cảnh, không thừa): PNG, tỉ lệ **đúng 3:1** (kiểm IHDR; MCP sinh 768×256), ≤ 2 MiB.
+  Ảnh cảnh 1 là ảnh đại diện (cover).
+- Ảnh chụp ở mốc giữa cảnh (tổng `ms` các cảnh trước + `ms/2`); MCP nhận `at_ms` để dời mốc (phải nằm trong cảnh), `at_ms` không gửi lên server.
+- File nhận: `scene.dom`, `scene.pdp` (LPDP v5), `scene.dpv` (tuỳ), `scene-<i>.png`. Gửi `preview.png`, `clip.png`, `shot-*.png` hay file khác = 400.
+
+## D. Bốn khối
+- `sections`: **đúng 4 khối, đúng thứ tự, đúng tiêu đề**: `Dùng cho ai`, `Tuỳ biến`, `Thông số kỹ thuật`, `Lưu ý khi dùng`.
+- `body` mỗi khối 80–800 ký tự.
+
+## E. Server tự sinh (client gửi trong meta = 400)
+Khổ (`size` 2x3, `w` 192, `h` 64), số cảnh, tổng thời lượng vòng (tổng `ms`), cỡ `.pdp`/`.dpv`, runtime (`flux-1.7.4`),
+compiler, nhà phát hành, `verified`. meta chỉ có các khoá: `slug`, `version` (tuỳ, x.y.z), `title`, `description`, `industry`,
+`tags`, `about`, `scenes`, `sections`. Nhà phát hành, sha compiler và `checked_at` đi kèm push thành trường riêng
+(`publisher`, `compiler`, `checked_at`), không nằm trong meta.
+
+## API đọc
+- `GET /`: `industries`, `sections` (4 tiêu đề), đường dẫn API.
+- `GET /v1/t/<slug>[@version]`: `title`, `description`, `industry`, `tags`, `about`, `scenes` `[{title, body, ms, image}]`, `sections`,
+  `specs` `{size, w, h, scenes, loop_ms, pdp_bytes, dpv_bytes, runtime, compiler}`, `publisher` `{id, name}`, `verified`, `versions`, `files`.
+- `GET /v1/search?q=&tags=&industry=&publisher=&size=&page=&per=`: item có `cover` (ảnh cảnh 1), `images` (≤ 4 ảnh cảnh đầu), `scenes_n`, `loop_ms`, `industry`.
+
+## Mẫu meta.json hoàn chỉnh
+(rút gọn còn 2 cảnh; đủ 6 cảnh ở `templates/quan-ca-phe-tron-goi/meta.json`; thư mục kèm `scene-1.png`, `scene-2.png`)
+
+```json
+{
+ "slug": "quan-ca-phe-tron-goi",
+ "version": "2.0.0",
+ "title": "Quán cà phê trọn gói",
+ "description": "Bộ sáu cảnh cho quán cà phê gồm chào khách, ba trang menu có giá, món mới giảm giá và giờ mở cửa kèm mã QR.",
+ "industry": "cafe",
+ "tags": [
+  "ca-phe",
+  "menu",
+  "khuyen-mai",
+  "qr"
+ ],
+ "about": "Quán cà phê trọn gói là kịch bản quảng cáo hoàn chỉnh cho bảng LED 192×64 đặt trước quầy hoặc ngoài mặt tiền. Sáu cảnh nối nhau thành vòng 30 giây, mỗi cảnh 5 giây, đổi cảnh bằng rèm kéo, quét ngang và vòng tròn mở; một thanh tiến độ mảnh chạy ở đáy cho khách biết cảnh sắp đổi.\n\nCảnh đầu chào khách bằng tách cà phê bốc khói vẽ từng điểm ảnh, chữ WELCOME nảy vào từng ký tự. Ba cảnh tiếp theo là menu cà phê, trà và trà sữa, bánh và đồ ăn nhẹ, mỗi trang ba món kèm giá, từng dòng hiện dần. Cảnh thứ năm đẩy một món mới có nhãn giảm giá, giá cũ bị gạch rồi giá mới thở màu, pháo giấy rơi.\n\nCảnh cuối ghi giờ mở cửa theo ngày trong tuần và mã QR có đèn chạy quanh để mời khách quét xem menu. Mọi chữ là tiếng Việt có dấu; đổi tên quán, món, giá, giờ và đường dẫn QR trong Studio là xong, không cần vẽ lại.",
+ "scenes": [
+  {
+   "title": "Chào khách",
+   "body": "Tách cà phê vẽ từng điểm ảnh bốc khói bên trái; chữ WELCOME nảy vào từng ký tự, màu chuyển vàng sang cam; tên quán CÀ PHÊ MỘC đổi màu nhẹ, hai dòng \"Chào ngày mới!\" và \"Rang xay mỗi sáng\" hiện dần, hạt lấp lánh quanh chữ.",
+   "ms": 5000
+  },
+  {
+   "title": "Menu cà phê",
+   "body": "Thanh tiêu đề nâu MENU CÀ PHÊ, ba món Cà phê sữa đá 29K, Bạc xỉu 32K, Cà phê muối 36K hiện dần từng dòng, giá xanh lá bên phải, chấm trang đầu sáng vàng; vào cảnh bằng quét ngang từ phải sang trái.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Quán cà phê, trà sữa, tiệm bánh, kiosk đồ uống mang đi cần một bảng LED 192×64 vừa chào khách, vừa giới thiệu menu, vừa kéo khách quét mã. Hợp đặt trên quầy order, cửa kính hoặc biển mặt tiền; chữ đủ lớn để đọc từ 3–5 mét."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên quán và câu chào ở w1, w2, w3; tên món và giá của ba trang menu trong hàm setmenu(); món nổi bật ở h1–h4 (tên, khuyến mãi, giá cũ, giá mới); giờ mở cửa ở o2, o4; đường dẫn QR ở thuộc tính value của <qr>. Đổi thời lượng mỗi cảnh bằng hằng PG (ms) ở cả hai script."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font pixel8 và pixel16 có dấu tiếng Việt. Thư viện: lumix/transition (rèm, quét ngang, vòng tròn), lumix/text (nảy chữ, thở màu), lumix/shape (khung, nhãn MOI, -20%), lumix/qr (ngoặc góc, đèn chạy), hạt sparkles và confetti. Script nền ngân sách 12000 bước, script cảnh 8000 bước; kiểm bằng dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Tên món nên dưới khoảng 22 ký tự để không chạm cột giá. Mã QR được dựng lúc dịch: đổi đường dẫn thì dịch lại cảnh. Đổi PG thì đổi cả hằng 30000 (độ dài vòng) ở hai script cho khớp. Giá cũ và giá mới nên cùng số chữ số để vạch gạch vừa khít."
+  }
+ ]
+}
+```

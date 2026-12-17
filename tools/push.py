@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Push templates/<slug>/ (built by tools/build.py) to template.lumix.vn /v1/push.
-meta.json is sent whole (about, sections: 4 blocks, ...); files: scene.dom/.pdp/.dpv, preview.png, clip.png, shot-*.png.
+Checks meta.json + scene-<i>.png against the hard rules first (tools/build.py check_template, RULES.md); sends meta.json
+as is, the envelope (publisher, compiler sha, checked_at) as separate fields, files scene.dom/.pdp/.dpv + scene-1..N.png.
 Token: env LUMIX_TEMPLATE_TOKEN or macOS Keychain (security -s lumix-templates-push -a lumix); never printed.
-  python3 -I -B tools/push.py [slug ...]"""
-import json, os, subprocess, sys, urllib.request, urllib.error, uuid
+Publisher: env LUMIX_PUBLISHER (default lumix).
+  python3 -I -B tools/push.py slug [slug ...]"""
+import datetime, json, os, subprocess, sys, urllib.request, urllib.error, uuid
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build import check_template  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 API = os.environ.get('LUMIX_TEMPLATE_API', 'https://template.lumix.vn')
@@ -16,14 +21,12 @@ def token():
 
 def push(slug, tok, compiler):
     d = ROOT / 'templates' / slug
-    meta = json.loads((d / 'meta.json').read_text(encoding='utf-8'))
-    meta.setdefault('compiler', compiler)
-    meta.setdefault('publisher', 'lumix')
-    meta.setdefault('runtime', 'flux-1.7.4')
+    meta = check_template(d)
     b = uuid.uuid4().hex
-    parts = [f'--{b}\r\nContent-Disposition: form-data; name="meta"\r\n\r\n'.encode() + json.dumps(meta).encode() + b'\r\n']
-    shots = sorted((p.name for p in d.glob('shot-*.png')), key=lambda n: int(n[5:-4]) if n[5:-4].isdigit() else 0)
-    for n in ['scene.dom', 'scene.pdp', 'scene.dpv', 'preview.png', 'clip.png'] + shots:
+    fields = {'meta': json.dumps(meta, ensure_ascii=False), 'publisher': os.environ.get('LUMIX_PUBLISHER', 'lumix'),
+              'compiler': compiler, 'checked_at': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}
+    parts = [f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n'.encode() + v.encode() + b'\r\n' for k, v in fields.items()]
+    for n in ['scene.dom', 'scene.pdp', 'scene.dpv'] + [f'scene-{i}.png' for i in range(1, len(meta['scenes']) + 1)]:
         if (d / n).exists():
             parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{n}"; filename="{n}"\r\nContent-Type: application/octet-stream\r\n\r\n'.encode()
                          + (d / n).read_bytes() + b'\r\n')
@@ -38,10 +41,13 @@ def push(slug, tok, compiler):
         print(f'{slug}: HTTP {e.code} {e.read().decode(errors="replace")[:200]}')
 
 def main():
+    if len(sys.argv) < 2:
+        raise SystemExit(__doc__)
     reg = json.loads((ROOT / 'registry.json').read_text(encoding='utf-8'))
-    slugs = sys.argv[1:] or [t['slug'] for t in reg['templates']]
+    for s in sys.argv[1:]:
+        check_template(ROOT / 'templates' / s)  # all slugs pass the rules before the first request
     tok = token()
-    for s in slugs:
+    for s in sys.argv[1:]:
         push(s, tok, reg.get('compiler', ''))
 
 if __name__ == '__main__':
