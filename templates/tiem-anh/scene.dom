@@ -1,0 +1,198 @@
+<!-- dom 2.0 -->
+<!-- Tiệm ảnh 192x64, 6 cảnh x 5 s, cổ điển: dải phim. (1) dải phim đen có lỗ răng cưa và ranh khung chạy ngang liên tục; (2) hai máy ảnh thật trượt vào như hai khung phim; (3) tấm ảnh dán góc kèm bảng giá;
+     (4) ảnh máy cũ và chữ Phục chế ảnh cũ viết tay; (5) ba khung phim đánh số 24, 25, 26: Chụp, Rửa, In; (6) khung kem ghi địa chỉ cạnh ảnh máy Rollei. Font Pinyon, Playball, Playfair, Lora (OFL). -->
+<description>
+template: {id: tpl-tiem-anh, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "PY"; src: url("assets/fonts/PinyonScript-Regular.ttf"); }
+@font-face { font-family: "PL"; src: url("assets/fonts/Playball-Regular.ttf"); }
+@font-face { font-family: "PB"; src: url("assets/fonts/PlayfairDisplay-Bold.ttf"); }
+@font-face { font-family: "LO"; src: url("assets/fonts/Lora-Bold.ttf"); }
+.p { }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<div id="d_a1" rect="0,9,192,32"><text id="a1" class="p" style="font-family: PY; font-size: 22px; color: #efe0bd; text-align: center">Tiệm ảnh</text></div>
+<div id="d_a2" rect="0,38,192,15"><text id="a2" class="p" style="font-family: PB; font-size: 10px; color: #d9b062; text-align: center">LONG HOA · 1975</text></div>
+<div id="d_ya" rect="0,0,80,64"><img id="ya" class="p" src="assets/yashica" width="80" height="64"/></div><div id="d_ro" rect="82,0,48,64"><img id="ro" class="p" src="assets/rollei" width="48" height="64"/></div>
+<div id="d_b1" rect="134,2,58,24"><text id="b1" class="p" style="font-family: PL; font-size: 16px; color: #efe0bd; text-align: center">Chụp</text></div>
+<div id="d_b2" rect="134,20,58,24"><text id="b2" class="p" style="font-family: PB; font-size: 13px; color: #d9b062; text-align: center">phim</text></div>
+<div id="d_b3" rect="134,38,58,24"><text id="b3" class="p" style="font-family: PL; font-size: 16px; color: #efe0bd; text-align: center">thật</text></div>
+<div id="d_ha" rect="4,8,96,40"><img id="ha" class="p" src="assets/hang" width="96" height="40"/></div>
+<div id="d_p0" rect="2,48,102,20"><text id="p0" class="p" style="font-family: PY; font-size: 14px; color: #efe0bd; text-align: center">Studio xưa</text></div>
+<div id="d_p1" rect="106,3,84,16"><text id="p1" class="p" style="font-family: PB; font-size: 10px; color: #7a1c1c; text-align: center">BẢNG GIÁ</text></div>
+<div id="d_q0" rect="106,19,54,15"><text id="q0" class="p" style="font-family: LO; font-size: 10px; color: #2a160a">Ảnh thẻ</text></div>
+<div id="d_q0p" rect="158,19,32,17"><text id="q0p" class="p" style="font-family: PB; font-size: 11px; color: #7a1c1c; text-align: center">25K</text></div>
+<div id="d_q1" rect="106,33,54,15"><text id="q1" class="p" style="font-family: LO; font-size: 10px; color: #2a160a">In 13x18</text></div>
+<div id="d_q1p" rect="158,33,32,17"><text id="q1p" class="p" style="font-family: PB; font-size: 11px; color: #7a1c1c; text-align: center">60K</text></div>
+<div id="d_q2" rect="106,47,54,15"><text id="q2" class="p" style="font-family: LO; font-size: 10px; color: #2a160a">Phục chế</text></div>
+<div id="d_q2p" rect="158,47,32,17"><text id="q2p" class="p" style="font-family: PB; font-size: 11px; color: #7a1c1c; text-align: center">120K</text></div>
+<div id="d_ma" rect="4,0,64,64"><img id="ma" class="p" src="assets/may" width="64" height="64"/></div>
+<div id="d_r1" rect="72,5,116,28"><text id="r1" class="p" style="font-family: PY; font-size: 19px; color: #efe0bd; text-align: center">Phục chế</text></div>
+<div id="d_r2" rect="72,5,116,28"><text id="r2" class="p" style="font-family: PY; font-size: 19px; color: #d9b062; text-align: center">ảnh cũ</text></div>
+<div id="d_r3" rect="72,42,116,14"><text id="r3" class="p" style="font-family: LO; font-size: 9px; color: #efe0bd; text-align: center">xoá nếp gấp, tô màu lại</text></div>
+<div id="d_s0" rect="6,18,54,26"><text id="s0" class="p" style="font-family: PL; font-size: 16px; color: #2a160a; text-align: center">Chụp</text></div>
+<div id="d_n0" rect="6,11,54,13"><text id="n0" class="p" style="font-family: PB; font-size: 8px; color: #7a1c1c; text-align: center">24</text></div>
+<div id="d_s1" rect="69,18,54,26"><text id="s1" class="p" style="font-family: PL; font-size: 16px; color: #2a160a; text-align: center">Rửa</text></div>
+<div id="d_n1" rect="69,11,54,13"><text id="n1" class="p" style="font-family: PB; font-size: 8px; color: #7a1c1c; text-align: center">25</text></div>
+<div id="d_s2" rect="132,18,54,26"><text id="s2" class="p" style="font-family: PL; font-size: 16px; color: #2a160a; text-align: center">In</text></div>
+<div id="d_n2" rect="132,11,54,13"><text id="n2" class="p" style="font-family: PB; font-size: 8px; color: #7a1c1c; text-align: center">26</text></div>
+<div id="d_sx0" rect="0,44,192,14"><text id="sx0" class="p" style="font-family: LO; font-size: 9px; color: #efe0bd; text-align: center">lấy ảnh ngay trong 1 giờ</text></div>
+<div id="d_c0" rect="6,3,132,21"><text id="c0" class="p" style="font-family: PB; font-size: 14px; color: #7a1c1c; text-align: center">LONG HOA</text></div>
+<div id="d_c1" rect="6,20,132,16"><text id="c1" class="p" style="font-family: LO; font-size: 11px; color: #2a160a; text-align: center">Hẻm 25 Nguyễn Huệ</text></div>
+<div id="d_c2" rect="6,33,132,15"><text id="c2" class="p" style="font-family: LO; font-size: 10px; color: #2a160a; text-align: center">8h - 20h mỗi ngày</text></div>
+<div id="d_c3" rect="6,44,132,15"><text id="c3" class="p" style="font-family: LO; font-size: 10px; color: #7a1c1c; text-align: center">ĐT 090 123 4567</text></div>
+<div id="d_rr" rect="142,0,48,64"><img id="rr" class="p" src="assets/rollei" width="48" height="64"/></div>
+<div id="fd" rect="0,0,192,64" style="background: #000000"></div>
+<script for="cv" budget="6000">
+const PG = 5000;
+let tt = 0;
+let pg = 0;
+let sc = 0;
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  pg = tt / PG;
+  sc = ((tt % PG) / 50) % 48;
+}
+function draw() {
+  if (pg == 0) {
+    clear(#120c08);
+    fill(0, 11, 192, 42, #2a1d14);
+    fill(0, 9, 192, 1, #8f6a26);
+    fill(0, 54, 192, 1, #8f6a26);
+  }
+  if (pg == 1) {
+    clear(#2a1d14);
+    fill(0, 0, 192, 1, #8f6a26);
+    fill(0, 63, 192, 1, #8f6a26);
+    fill(0, 0, 1, 64, #8f6a26);
+    fill(191, 0, 1, 64, #8f6a26);
+    fill(132, 3, 1, 58, #8f6a26);
+  }
+  if (pg == 2) {
+    clear(#efe0bd);
+    fill(1, 1, 190, 1, #2a160a);
+    fill(1, 62, 190, 1, #2a160a);
+    fill(1, 1, 1, 62, #2a160a);
+    fill(190, 1, 1, 62, #2a160a);
+    fill(2, 2, 102, 48, #2a160a);
+    fill(104, 2, 1, 60, #b08a50);
+    fill(108, 16, 82, 1, #b08a50);
+  }
+  if (pg == 3) {
+    clear(#3a2a1c);
+    fill(70, 4, 118, 1, #8f6a26);
+    fill(70, 59, 118, 1, #8f6a26);
+    fill(70, 4, 1, 56, #8f6a26);
+    fill(187, 4, 1, 56, #8f6a26);
+    fill(70, 38, 118, 1, #8f6a26);
+  }
+  if (pg == 4) {
+    clear(#120c08);
+    fill(0, 9, 192, 1, #8f6a26);
+    fill(0, 54, 192, 1, #8f6a26);
+    fill(6, 11, 54, 34, #efe0bd);
+    fill(69, 11, 54, 34, #efe0bd);
+    fill(132, 11, 54, 34, #efe0bd);
+  }
+  if (pg == 5) {
+    clear(#efe0bd);
+    fill(2, 2, 138, 1, #2a160a);
+    fill(2, 61, 138, 1, #2a160a);
+    fill(2, 2, 1, 60, #2a160a);
+    fill(139, 2, 1, 60, #2a160a);
+    fill(5, 5, 132, 1, #b08a50);
+    fill(5, 58, 132, 1, #b08a50);
+    fill(5, 5, 1, 54, #b08a50);
+    fill(136, 5, 1, 54, #b08a50);
+    fill(140, 0, 52, 64, #2a160a);
+  }
+
+  if (pg == 0 || pg == 4) {
+    for (i in 1..11) {
+      fill(i * 16 - (sc % 16), 2, 8, 5, #efe0bd);
+      fill(i * 16 - (sc % 16), 57, 8, 5, #efe0bd);
+    }
+  }
+  if (pg == 0) {
+    for (i in 1..3) {
+      fill(i * 48 - sc, 11, 2, 42, #120c08);
+    }
+    if (sc > 3) { fill(192 - sc, 11, 2, 42, #120c08); }
+  }
+}
+</script>
+</scene>
+<script budget="12000">
+const PG = 5000;
+let tt = 0;
+let page = -1;
+let ph = 0;
+let pph = 0;
+function ev(t: int): bool { return pph < t && ph >= t; }
+function sx(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.x, a, b, ms, 1); }
+function sy(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.y, a, b, ms, 1); }
+function fi(e: el, ms: time) { tween(e.alpha, 0, 255, ms, 0); }
+function fo(e: el, ms: time) { tween(e.alpha, 255, 0, ms, 0); }
+function vis(e: el) { e.alpha = 255; }
+
+function scene0() {
+  if (ev(0)) { fi(#a1, 700ms); }
+  if (ev(1200)) { fi(#a2, 600ms); }
+}
+function scene1() {
+  if (ev(0)) { sx(#ya, -80, 0, 600ms); }
+  if (ev(300)) { sy(#ro, -64, 0, 600ms); }
+  if (ev(900)) { fi(#b1, 400ms); }
+  if (ev(1300)) { fi(#b2, 400ms); }
+  if (ev(1700)) { fi(#b3, 400ms); }
+}
+function scene2() {
+  if (ev(0)) { sy(#ha, -40, 8, 600ms); fi(#p1, 400ms); }
+  if (ev(500)) { fi(#p0, 500ms); }
+  if (ev(900)) { fi(#q0, 350ms); fi(#q0p, 350ms); }
+  if (ev(1300)) { fi(#q1, 350ms); fi(#q1p, 350ms); }
+  if (ev(1700)) { fi(#q2, 350ms); fi(#q2p, 350ms); }
+}
+function scene3() {
+  if (ev(0)) { sx(#ma, -64, 4, 600ms); }
+  if (ev(500)) { fi(#r1, 500ms); }
+  if (ev(1200)) { fi(#r2, 500ms); #r2.y = 5; sy(#r2, -10, 22, 500ms); }
+  if (ev(2000)) { fi(#r3, 500ms); }
+}
+function scene4() {
+  if (ev(0)) { fi(#n0, 300ms); fi(#s0, 500ms); }
+  if (ev(600)) { fi(#n1, 300ms); fi(#s1, 500ms); }
+  if (ev(1200)) { fi(#n2, 300ms); fi(#s2, 500ms); }
+  if (ev(2000)) { fi(#sx0, 600ms); }
+}
+function scene5() {
+  if (ev(0)) { sx(#rr, 200, 142, 600ms); fi(#c0, 500ms); }
+  if (ev(600)) { fi(#c1, 450ms); }
+  if (ev(1100)) { fi(#c2, 450ms); }
+  if (ev(1600)) { fi(#c3, 450ms); }
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  let p = tt / PG;
+  if (p != page) {
+    page = p; pph = -1;
+    for (e in all(".p")) { e.alpha = 0; }
+    tween(#fd.alpha, 255, 0, 420ms, 0);
+  }
+  ph = tt % PG;
+  if (pph < PG - 420 && ph >= PG - 420) { tween(#fd.alpha, 0, 255, 420ms, 0); }
+  switch (page) {
+    case 0: scene0();
+    case 1: scene1();
+    case 2: scene2();
+    case 3: scene3();
+    case 4: scene4();
+    default: scene5();
+  }
+  pph = ph;
+}
+</script>

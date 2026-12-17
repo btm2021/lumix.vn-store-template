@@ -1,0 +1,66 @@
+{
+ "slug": "tiem-cat-toc-barber",
+ "version": "1.0.0",
+ "title": "Tiệm cắt tóc nam kiểu xưa",
+ "description": "Sáu cảnh cổ điển cho tiệm cắt tóc nam: hai cột barber đỏ kem xanh chạy chéo, bảng giá sơn tay, ảnh tiệm xưa, phiếu số có cuống xé và địa chỉ.",
+ "industry": "khac",
+ "tags": [
+  "barber",
+  "cat-toc-nam",
+  "co-dien",
+  "vintage",
+  "bang-gia",
+  "bang-hieu"
+ ],
+ "about": "Tiệm cắt tóc nam kiểu xưa dựng cả bảng LED 192×64 quanh hai cột barber đỏ, kem, xanh chạy chéo liên tục ở hai mép, còn phần giữa đổi bố cục theo từng cảnh. Sáu cảnh nối nhau thành vòng 30 giây, mỗi cảnh 5 giây; đổi cảnh bằng ba dải màu đỏ, kem, xanh quét ngang như các dải trên cột barber.\n\nCảnh mở đầu là bảng hiệu chữ slab BARBER có bóng đổ trên nền xanh navy viền đồng. Cảnh hai đặt ảnh tiệm xưa nâu đậm bên trái và ba dịch vụ trượt vào từ phải. Cảnh ba là bảng giá sơn tay nền đỏ đô, chữ kem đổ bóng, giá vàng đồng bên phải.\n\nCảnh bốn đảo bố cục: câu khẩu hiệu lớn bên trái, ảnh cắt tóc bên phải. Cảnh năm là phiếu số kiểu tiệm xưa với cuống phiếu xé ra bên phải kèm giờ mở cửa. Cảnh cuối ghi địa chỉ và số điện thoại. Chữ tiếng Việt đủ dấu, đổi tên tiệm, giá và địa chỉ trong scene.dom là xong.",
+ "scenes": [
+  {
+   "title": "Bảng hiệu slab",
+   "body": "Chữ BARBER kiểu slab kem đổ bóng đỏ rơi từ trên xuống nền navy viền đồng, sau đó ÔNG THỢ HAI màu đồng và dòng nghiêng cắt tóc cạo mặt từ 1965 hiện ra; hai cột barber chạy chéo hai bên.",
+   "ms": 5000
+  },
+  {
+   "title": "Ảnh tiệm xưa",
+   "body": "Ảnh tiệm cắt tóc nâu đậm trượt vào bên trái; ba dịch vụ CẮT TÓC, CẠO MẶT, GỘI ĐẦU trượt vào từ phải, mỗi dòng có chấm đỏ đứng trước và vạch đồng ngăn dọc.",
+   "ms": 5000
+  },
+  {
+   "title": "Bảng giá sơn tay",
+   "body": "Bảng đỏ đô viền kem và đồng với tiêu đề BẢNG GIÁ đổ bóng; ba dòng cắt tóc nam, cạo mặt, gội đầu hiện dần, giá 60K, 40K, 30K màu đồng ở bên phải, vạch kẻ mảnh dưới mỗi dòng.",
+   "ms": 5000
+  },
+  {
+   "title": "Khẩu hiệu và ảnh kéo",
+   "body": "Ảnh cắt tóc nâu trượt vào bên phải; bên trái khẩu hiệu Gọn gàng cỡ lớn trượt từ trái, dòng nghiêng đỏ như ngày cưới và chữ kéo thủ công hiện sau, nền kem viền đỏ xanh.",
+   "ms": 5000
+  },
+  {
+   "title": "Phiếu số và cuống xé",
+   "body": "Phiếu kem viền đỏ với MỜI SỐ 07 tiếp theo, bên trái giờ mở cửa 7h - 20h cả Chủ nhật; gần cuối cảnh cuống phiếu bên phải trượt ra khỏi tấm như vừa được xé.",
+   "ms": 5000
+  },
+  {
+   "title": "Địa chỉ",
+   "body": "Chữ ĐẾN NGAY slab vàng đồng đổ bóng, rồi địa chỉ và số điện thoại hiện dần trong khung đôi nâu; hai cột barber vẫn chạy ở hai bên đến hết vòng.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Tiệm cắt tóc nam, barber shop, tiệm cạo mặt, hớt tóc truyền thống hay tiệm có thêm nhóm dịch vụ chăm sóc râu tóc. Hợp bảng LED mặt tiền hoặc cửa kính, chữ lớn có độ tương phản cao để đọc từ 4–6 mét."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên tiệm ở t0a, t0b, t0c; ba dịch vụ ở s1a đến s1c; bảng giá ở b1 đến b3p; khẩu hiệu ở q1 đến q3; phiếu số ở tk1, tk2, tk3, sn; giờ mở cửa ở o1 đến o3; địa chỉ ở a1 đến a3. Màu ba dải cột barber nằm trong hàm pc của script canvas."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Alfa Slab One, Playfair Display, Cormorant Garamond, Lora (OFL, có dấu tiếng Việt). Hai cột barber tự vẽ bằng canvas, chạy chéo ba màu; ba ảnh thật đổi tông nâu. Hai script, ba mươi giây, đổi cảnh bằng ba dải màu; kiểm bằng dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Từ khoá ở cột giá nên dưới 16 ký tự, giá không quá năm ký tự. Khẩu hiệu cảnh bốn tối đa khoảng 10 ký tự ở cỡ chữ lớn. Hai cột barber chạy liên tục và đổi nhịp bằng biến sh trong canvas; nếu thấy mỏi mắt có thể giảm tốc bằng cách tăng số 70 trong dòng sh."
+  }
+ ]
+}

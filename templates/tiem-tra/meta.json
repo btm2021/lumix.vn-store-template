@@ -1,0 +1,66 @@
+{
+ "slug": "tiem-tra",
+ "version": "1.0.0",
+ "title": "Tiệm trà giấy dó ấn đỏ",
+ "description": "Sáu cảnh cổ điển cho tiệm trà: ấn đỏ chữ dọc, đồi chè bậc thang, ba hộp trà, ba bước pha bậc thang, câu thơ trà và địa chỉ.",
+ "industry": "cafe",
+ "tags": [
+  "tiem-tra",
+  "tra",
+  "tra-dao",
+  "co-dien",
+  "giay-do",
+  "an-do"
+ ],
+ "about": "Tiệm trà giấy dó ấn đỏ mang không khí tiệm trà xưa lên bảng LED 192×64: nền giấy dó kem, mực nâu, ấn đỏ vuông và nền xanh rêu như tán lá chè. Sáu cảnh nối nhau thành vòng 30 giây, mỗi cảnh 5 giây, chuyển cảnh bằng mờ dần qua đen thật chậm.\n\nCảnh mở đầu có ấn đỏ vuông ghi THANH TÂM, câu Thưởng trà đạo viết tay ở giữa và hai cột chữ TIỆM, TRÀ xếp dọc từng chữ bên phải, rơi lần lượt như dòng đối. Cảnh hai ghép ảnh đồi chè bậc thang với ba dòng thư pháp. Cảnh ba là ảnh người hái chè cạnh ba hộp trà tự vẽ ghi sen, lài, cúc kèm giá.\n\nCảnh bốn là ảnh bộ ấm chén có hơi nước bay lên, bên trái ba bước pha thụt lề dần như bậc thang. Cảnh năm trên nền xanh rêu chỉ có câu Một chén trà ấm, một đời thân tình; cảnh cuối ghi địa chỉ, giờ mở cửa cạnh ảnh lá trà khô. Chữ tiếng Việt đủ dấu; đổi tên tiệm, loại trà, giá và địa chỉ trong scene.dom là xong.",
+ "scenes": [
+  {
+   "title": "Ấn đỏ và chữ dọc",
+   "body": "Ấn đỏ vuông ghi THANH TÂM bên trái giấy dó kem, câu Thưởng trà đạo viết tay hiện giữa; hai cột chữ TIỆM và TRÀ xếp dọc từng chữ rơi lần lượt bên phải.",
+   "ms": 5000
+  },
+  {
+   "title": "Đồi chè bậc thang",
+   "body": "Ảnh đồi chè bậc thang trượt vào từ phải; bên trái nền xanh rêu viền vàng đồng, ba dòng Đồi chè, xanh mướt, hái sáng sớm hiện lần lượt, hai dòng đầu viết tay.",
+   "ms": 5000
+  },
+  {
+   "title": "Ba hộp trà",
+   "body": "Ảnh người hái chè trượt vào từ trái; bên phải ba hộp trà nâu nắp vàng với nhãn kem SEN, LÀI, CÚC và giá 80K, 60K, 90K hiện lần lượt.",
+   "ms": 5000
+  },
+  {
+   "title": "Ba bước pha trà",
+   "body": "Ảnh bộ ấm chén sứ trượt vào từ phải, hơi nước bay lên; bên trái ba ô đỏ đánh số và ba bước Tráng ấm, Hãm 3 phút, Rót mời thụt lề dần như bậc thang.",
+   "ms": 5000
+  },
+  {
+   "title": "Câu thơ trà",
+   "body": "Nền xanh rêu viền vàng hai lớp: Một chén trà ấm hiện chậm từ đen, rồi một đời thân tình màu vàng đồng hiện sau, không có ảnh để chữ nổi bật.",
+   "ms": 5000
+  },
+  {
+   "title": "Địa chỉ và lá trà",
+   "body": "Giấy dó kem viền nâu ghi THANH TÂM, 34 Hàng Bồ Hà Nội, mở cửa 7h - 21h và số điện thoại đỏ đô; ảnh lá trà khô trượt vào từ mép phải trong khung nâu.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Tiệm trà, quán trà đạo, cửa hàng trà ướp hoa, trà đồi chè và trà thảo mộc muốn bảng LED tinh tế, chậm rãi. Hợp mặt tiền hoặc cửa kính quầy, chữ mực nâu trên giấy dó kem đọc rõ từ 3–5 mét."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: ấn đỏ ở s1, s2; chữ cảnh một ở a1, a2, hai cột chữ dọc ở va0 đến va3 và vb0 đến vb2; chữ cảnh hai ở b1 đến b3; ba hộp trà ở t0 đến t2p; ba bước ở sn0 đến st2; câu thơ ở e1, e2; địa chỉ ở c0 đến c3. Hộp trà vẽ trong canvas; hơi nước là hạt hoi, chỉ hiện ở cảnh bốn."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Playfair Display SC, Cormorant Garamond, Dancing Script (OFL, có dấu tiếng Việt). Nền canvas tự vẽ giấy dó, ấn, ba hộp trà và viền; bốn ảnh đồi chè, người hái chè, bộ ấm chén và lá trà thật. Hai script, ba mươi giây; kiểm bằng dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Chữ dọc dùng Cormorant Garamond vì dấu của Playfair SC bị mất ở cỡ nhỏ; nếu đổi chữ có dấu hãy kiểm lại ảnh cảnh một. Tên loại trà trên hộp nên dưới 5 ký tự. Hơi nước hạt chỉ rõ trên nền ảnh sáng; đổi vị trí ở thuộc tính rect của hạt hoi nếu thay ảnh bộ ấm chén."
+  }
+ ]
+}

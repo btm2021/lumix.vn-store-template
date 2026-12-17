@@ -1,0 +1,66 @@
+{
+ "slug": "hieu-sach-cu",
+ "version": "1.0.0",
+ "title": "Hiệu sách cũ bìa da xanh",
+ "description": "Sáu cảnh cổ điển cho hiệu sách cũ: bìa da xanh mở như cuốn sách, hai trang giấy cũ, kệ gạch, tranh minh hoạ, phiếu giá viết tay và con dấu ex-libris.",
+ "industry": "ban-le",
+ "tags": [
+  "sach-cu",
+  "hieu-sach",
+  "co-dien",
+  "vintage",
+  "thu-phap",
+  "ex-libris"
+ ],
+ "about": "Hiệu sách cũ bìa da xanh biến bảng LED 192×64 thành một cuốn sách đang mở. Sáu cảnh nối nhau thành vòng 30 giây, mỗi cảnh 5 giây; cảnh đầu là bìa da xanh viền vàng mở đôi ra hai bên, cảnh cuối là con dấu ex-libris rồi bìa khép lại để vòng lặp liền mạch.\n\nHai trang giấy kem ở cảnh hai đặt một trang bản thảo chép tay bên trái và chữ cái đầu đỏ cỡ lớn bên phải, như trang sách cổ in kiểu drop cap. Cảnh ba là bức tường gạch với kệ sách thật, chín gáy sách nhiều màu mọc lên từ đáy; cảnh bốn thả hai trang minh hoạ từ trên xuống kèm dòng bản in quý.\n\nPhiếu giá ở cảnh năm giống tấm phiếu thư viện kẻ dòng xanh, giá viết bằng mực xanh viết tay. Mọi chữ tiếng Việt đủ dấu; đổi tên hiệu, giá và địa chỉ trong scene.dom là xong, ảnh bản thảo và kệ sách là ảnh thật có ghi nguồn.",
+ "scenes": [
+  {
+   "title": "Bìa da xanh mở đôi",
+   "body": "Bìa da xanh viền vàng với tên MỰC XƯA, HIỆU SÁCH CŨ và mua bán đổi; chữ mờ đi rồi hai nửa bìa trượt ra hai bên như mở sách, lộ hai trang giấy kem.",
+   "ms": 5000
+  },
+  {
+   "title": "Hai trang giấy cũ",
+   "body": "Trang bản thảo chép tay mờ vào bên trái; bên phải chữ S đỏ cỡ lớn hiện ra, hai dòng ách cũ giữ hồn chữ xưa trượt vào cạnh nó, rồi dòng hơn 5.000 đầu sách.",
+   "ms": 5000
+  },
+  {
+   "title": "Kệ gạch và gáy sách",
+   "body": "Ảnh kệ sách bên tường gạch trượt vào bên trái; tiêu đề KỆ SÁCH CŨ và câu thư pháp đồng giá 30K hiện ra, chín gáy sách nhiều màu mọc lần lượt từ đáy lên.",
+   "ms": 5000
+  },
+  {
+   "title": "Tranh minh hoạ",
+   "body": "Hai trang minh hoạ bản thảo cổ thả xuống từ trên, khung vàng bao quanh; giữa hai tranh các dòng BẢN IN QUÝ, minh hoạ vẽ tay, từ năm 1562 hiện dần.",
+   "ms": 5000
+  },
+  {
+   "title": "Phiếu giá viết tay",
+   "body": "Phiếu thư viện kem kẻ dòng xanh nhạt, đầu phiếu đỏ; tiêu đề Bảng giá và bốn dòng sách kèm giá viết tay mực xanh hiện lần lượt, giá đỏ bên phải.",
+   "ms": 5000
+  },
+  {
+   "title": "Ex-libris và khép bìa",
+   "body": "Tấm nhãn ex-libris kem viền đôi hiện chữ EX LIBRIS, tên Mực Xưa thư pháp đỏ và địa chỉ giờ mở cửa; cuối cảnh hai nửa bìa khép lại nối với cảnh đầu.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Hiệu sách cũ, tiệm sách cổ, nhà sách đồng giá, quán cà phê sách hoặc thư quán muốn một bảng LED mang không khí cuốn sách mở. Hợp đặt ở cửa kính hay trong tiệm, chữ đủ lớn để đọc từ 2–4 mét."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tên hiệu ở t0a, t0b, t0c; chữ trang phải ở dc, r1 đến r4; tiêu đề kệ ở h2, s2; chữ giữa hai tranh ở c1 đến c3; tiêu đề và bốn dòng giá viết tay ở k0, k1a đến k4b; nhãn ex-libris ở e1 đến e3. Bìa mở khép theo biến op trong script canvas."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Playfair Display Black và SC, Cormorant Garamond, Lora, Mansalva, Great Vibes (OFL, có dấu tiếng Việt). Nền canvas tự vẽ bìa da, hai trang giấy, phiếu kẻ dòng và nhãn ex-libris; bốn ảnh bản thảo và kệ sách là ảnh thật. Hai script, ba mươi giây; kiểm bằng dpv_play: 0 lần cắt ngân sách."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Tên hiệu ở bìa nên dưới 9 ký tự chữ hoa để không chạm khung vàng. Dòng giá viết tay dài hơn khoảng 16 ký tự sẽ chạm cột giá. Bìa mở và khép lệch nhịp với biến op, nên nếu đổi thời lượng cảnh đầu hay cuối hãy sửa mốc 3300 và 3600 ms trong canvas."
+  }
+ ]
+}

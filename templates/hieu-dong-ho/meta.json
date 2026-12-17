@@ -1,0 +1,66 @@
+{
+ "slug": "hieu-dong-ho",
+ "version": "1.0.0",
+ "title": "Hiệu đồng hồ mặt số cổ",
+ "description": "Sáu cảnh cổ điển cho hiệu đồng hồ: mặt số lớn kim giây quét vòng, bánh răng đồng thật, quả lắc đung đưa, bảng giá sửa chữa và địa chỉ.",
+ "industry": "ban-le",
+ "tags": [
+  "dong-ho",
+  "sua-dong-ho",
+  "hieu-dong-ho",
+  "co-dien",
+  "vintage",
+  "qua-lac"
+ ],
+ "about": "Hiệu đồng hồ mặt số cổ đặt chính chiếc đồng hồ lên bảng LED 192×64: mặt số kem, số vạch đen và kim giây đỏ đô quét một vòng mỗi cảnh. Sáu cảnh nối nhau thành vòng 30 giây, mỗi cảnh 5 giây, nền xanh rêu, nâu gỗ và vàng đồng, đổi cảnh bằng mờ dần qua đen.\n\nCảnh mở đầu có mặt số lớn ở giữa, chữ Hiệu đồng hồ thư pháp bên trái và tên tiệm bên phải. Cảnh hai ghép ảnh bánh răng đồng thật với dòng Sửa chữa đồng hồ cơ. Cảnh ba đặt ảnh tủ đồng hồ quả lắc cạnh một quả lắc vẽ bằng canvas đung đưa qua lại liên tục.\n\nCảnh bốn là bảng giá bốn dòng có đường chấm dẫn bên cạnh ảnh đồng hồ đeo tay cổ; cảnh năm ghép ảnh đồng hồ treo tường với câu Thời gian là vàng; cảnh cuối là mặt đồng hồ nhỏ chỉ 10:10 cùng địa chỉ và giờ mở cửa. Chữ tiếng Việt đủ dấu; đổi tên tiệm, bảng giá và địa chỉ trong scene.dom là xong.",
+ "scenes": [
+  {
+   "title": "Mặt số kim giây",
+   "body": "Mặt số kem viền vàng đồng với mười hai chấm giờ, kim giờ kim phút chỉ 10:08 và kim giây đỏ quét một vòng; chữ Hiệu đồng hồ trượt từ trái, tên Thụy Khanh trượt từ phải.",
+   "ms": 5000
+  },
+  {
+   "title": "Bánh răng đồng",
+   "body": "Ảnh bộ máy bánh răng đồng thật trượt vào từ trái, bên phải khung nâu viền vàng với dòng Sửa chữa thư pháp, đồng hồ cơ và bảo hành 12 tháng hiện lần lượt.",
+   "ms": 5000
+  },
+  {
+   "title": "Quả lắc đung đưa",
+   "body": "Ảnh tủ đồng hồ quả lắc thả từ trên xuống bên trái; chữ Quả lắc, gõ nhịp từ xưa ở giữa, bên phải quả lắc vàng vẽ bằng canvas đung đưa qua lại liên tục.",
+   "ms": 5000
+  },
+  {
+   "title": "Bảng giá chấm dẫn",
+   "body": "Bốn dòng Thay pin, Lau dầu, Thay kính, Đánh bóng hiện lần lượt kèm giá, nối nhau bằng đường chấm dẫn; ảnh đồng hồ đeo tay vàng trong khung vàng trượt vào bên phải.",
+   "ms": 5000
+  },
+  {
+   "title": "Thời gian là vàng",
+   "body": "Ảnh đồng hồ treo tường cổ trượt vào từ trái; hai dòng Thời gian, là vàng thư pháp lớn và dòng nhỏ giữ giờ chuẩn từ 1968 hiện lần lượt trên nền xanh rêu.",
+   "ms": 5000
+  },
+  {
+   "title": "Địa chỉ mặt số nhỏ",
+   "body": "Mặt đồng hồ nhỏ chỉ 10:10 bên trái trong khung kem; bên phải tên Thụy Khanh, 8 Hàng Đồng Hà Nội, giờ 8h - 19h và số điện thoại đỏ đô hiện lần lượt.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Hiệu đồng hồ, tiệm sửa đồng hồ, cửa hàng đồng hồ cổ và đồng hồ cao cấp muốn bảng LED vừa hoài niệm vừa chính xác. Hợp mặt tiền hoặc trong tủ kính, mặt số kem và chữ đồng đọc rõ từ 3–5 mét."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: chữ cảnh một ở t1 đến t5; chữ cảnh hai ở u1 đến u3; chữ quả lắc ở v1, v2; bảng giá ở w0 đến w3p; câu Thời gian là vàng ở x1 đến x3; địa chỉ ở y0 đến y3. Mặt số và kim vẽ bằng canvas từ sin, cos; giờ phút chỉ là hai số góc trong hàm vẽ mặt số."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Great Vibes, Cormorant SC, Playfair Display Bold, Vollkorn Bold (OFL, có dấu tiếng Việt). Nền canvas tự vẽ hai mặt số, quả lắc, đường chấm dẫn; bốn ảnh bánh răng, tủ đồng hồ, đồng hồ treo và đồng hồ đeo tay thật. Hai script, ba mươi giây; kiểm bằng dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Mặt số chỉ minh hoạ một giờ cố định chứ không đồng bộ giờ thật. Nếu đổi thời lượng cảnh hãy sửa số 5000 trong dòng tính sa để kim giây vẫn vừa một vòng. Giữ tên tiệm dưới 11 ký tự để không chạm mép mặt số."
+  }
+ ]
+}

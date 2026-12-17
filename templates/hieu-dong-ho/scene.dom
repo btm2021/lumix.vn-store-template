@@ -1,0 +1,489 @@
+<!-- dom 2.0 -->
+<!-- Hiệu đồng hồ 192x64, 6 cảnh x 5 s, cổ điển: mặt đồng hồ tự vẽ. (1) mặt số lớn giữa, kim giây quét vòng, hai cột chữ hai bên; (2) ảnh bánh răng đồng thật bên trái; (3) tủ đồng hồ quả lắc và quả lắc tự vẽ đung đưa; (4) bảng giá có đường chấm dẫn và ảnh đồng hồ quả quýt;
+     (5) ảnh đồng hồ treo tường và câu Thời gian là vàng; (6) mặt đồng hồ nhỏ chỉ 10:10 và địa chỉ. Font Cormorant SC, Playfair, Vollkorn, Great Vibes (OFL). -->
+<description>
+template: {id: tpl-hieu-dong-ho, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "GV"; src: url("assets/fonts/GreatVibes-Regular.ttf"); }
+@font-face { font-family: "CS"; src: url("assets/fonts/CormorantSC-Bold.ttf"); }
+@font-face { font-family: "PB"; src: url("assets/fonts/PlayfairDisplay-Bold.ttf"); }
+@font-face { font-family: "VO"; src: url("assets/fonts/Vollkorn-Bold.ttf"); }
+.p { }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<div id="d_t1" rect="2,3,64,28"><text id="t1" class="p" style="font-family: GV; font-size: 21px; color: #efe0bd; text-align: center">Hiệu</text></div><div id="d_t2" rect="2,28,64,28"><text id="t2" class="p" style="font-family: GV; font-size: 19px; color: #c9a24a; text-align: center">đồng hồ</text></div>
+<div id="d_t3" rect="129,9,62,16"><text id="t3" class="p" style="font-family: CS; font-size: 9px; color: #efe0bd; text-align: center">THỤY KHANH</text></div><div id="d_t4" rect="129,28,62,16"><text id="t4" class="p" style="font-family: VO; font-size: 10px; color: #c9a24a; text-align: center">từ năm 1968</text></div><div id="d_t5" rect="129,43,62,15"><text id="t5" class="p" style="font-family: VO; font-size: 8px; color: #efe0bd; text-align: center">Sửa · Bán · Đổi</text></div>
+<div id="d_bn" rect="0,0,96,64"><img id="bn" class="p" src="assets/banh" width="96" height="64"/></div>
+<div id="d_u1" rect="102,4,86,28"><text id="u1" class="p" style="font-family: GV; font-size: 20px; color: #efe0bd; text-align: center">Sửa chữa</text></div><div id="d_u2" rect="102,31,86,17"><text id="u2" class="p" style="font-family: PB; font-size: 11px; color: #c9a24a; text-align: center">đồng hồ cơ</text></div><div id="d_u3" rect="102,46,86,15"><text id="u3" class="p" style="font-family: VO; font-size: 9px; color: #efe0bd; text-align: center">bảo hành 12 tháng</text></div>
+<div id="d_tu" rect="2,0,44,64"><img id="tu" class="p" src="assets/tu" width="44" height="64"/></div>
+<div id="d_v1" rect="50,6,110,28"><text id="v1" class="p" style="font-family: GV; font-size: 20px; color: #efe0bd; text-align: center">Quả lắc</text></div><div id="d_v2" rect="50,34,110,16"><text id="v2" class="p" style="font-family: VO; font-size: 10px; color: #c9a24a; text-align: center">gõ nhịp từ xưa</text></div>
+<div id="d_w0" rect="6,6,56,18"><text id="w0" class="p" style="font-family: VO; font-size: 11px; color: #efe0bd">Thay pin</text></div>
+<div id="d_w0p" rect="100,6,38,17"><text id="w0p" class="p" style="font-family: PB; font-size: 11px; color: #c9a24a; text-align: right">30K</text></div>
+<div id="d_w1" rect="6,19,56,18"><text id="w1" class="p" style="font-family: VO; font-size: 11px; color: #efe0bd">Lau dầu</text></div>
+<div id="d_w1p" rect="100,19,38,17"><text id="w1p" class="p" style="font-family: PB; font-size: 11px; color: #c9a24a; text-align: right">80K</text></div>
+<div id="d_w2" rect="6,32,56,18"><text id="w2" class="p" style="font-family: VO; font-size: 11px; color: #efe0bd">Thay kính</text></div>
+<div id="d_w2p" rect="100,32,38,17"><text id="w2p" class="p" style="font-family: PB; font-size: 11px; color: #c9a24a; text-align: right">120K</text></div>
+<div id="d_w3" rect="6,45,62,18"><text id="w3" class="p" style="font-family: VO; font-size: 11px; color: #efe0bd">Đánh bóng</text></div>
+<div id="d_w3p" rect="100,45,38,17"><text id="w3p" class="p" style="font-family: PB; font-size: 11px; color: #c9a24a; text-align: right">150K</text></div>
+<div id="d_vg" rect="142,8,48,48"><img id="vg" class="p" src="assets/vang" width="48" height="48"/></div>
+<div id="d_ch" rect="0,0,64,64"><img id="ch" class="p" src="assets/cho" width="64" height="64"/></div>
+<div id="d_x1" rect="70,3,120,30"><text id="x1" class="p" style="font-family: GV; font-size: 22px; color: #efe0bd; text-align: center">Thời gian</text></div><div id="d_x2" rect="70,28,120,30"><text id="x2" class="p" style="font-family: GV; font-size: 22px; color: #c9a24a; text-align: center">là vàng</text></div><div id="d_x3" rect="68,52,124,15"><text id="x3" class="p" style="font-family: VO; font-size: 9px; color: #efe0bd; text-align: center">giữ giờ chuẩn từ 1968</text></div>
+<div id="d_y0" rect="68,4,120,20"><text id="y0" class="p" style="font-family: CS; font-size: 14px; color: #6e1520; text-align: center">THỤY KHANH</text></div><div id="d_y1" rect="68,21,120,16"><text id="y1" class="p" style="font-family: VO; font-size: 10px; color: #2a160a; text-align: center">8 Hàng Đồng, Hà Nội</text></div><div id="d_y2" rect="68,33,120,16"><text id="y2" class="p" style="font-family: VO; font-size: 10px; color: #2a160a; text-align: center">8h - 19h mỗi ngày</text></div><div id="d_y3" rect="68,44,120,16"><text id="y3" class="p" style="font-family: VO; font-size: 10px; color: #6e1520; text-align: center">ĐT 028 3822 1234</text></div>
+<div id="fd" rect="0,0,192,64" style="background: #000000"></div>
+<script for="cv" budget="6000">
+const PG = 5000;
+let tt = 0;
+let pg = 0;
+let sa = 0;
+let sw = 0;
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  pg = tt / PG;
+  sa = (tt % PG) * 360 / PG;
+  sw = int(sin(fix((tt % 2400) * 360 / 2400)) * 22);
+}
+function draw() {
+  if (pg == 0) {
+    clear(#1c2a1e);
+    fill(1, 1, 190, 1, #8f6a26);
+    fill(1, 62, 190, 1, #8f6a26);
+    fill(1, 1, 1, 62, #8f6a26);
+    fill(190, 1, 1, 62, #8f6a26);
+    
+  }
+  if (pg == 1) {
+    clear(#3a2616);
+    fill(96, 0, 2, 64, #c9a24a);
+    fill(100, 3, 89, 1, #8f6a26);
+    fill(100, 60, 89, 1, #8f6a26);
+    fill(100, 3, 1, 58, #8f6a26);
+    fill(188, 3, 1, 58, #8f6a26);
+  }
+  if (pg == 2) {
+    clear(#1c2a1e);
+    fill(1, 1, 190, 1, #8f6a26);
+    fill(1, 62, 190, 1, #8f6a26);
+    fill(1, 1, 1, 62, #8f6a26);
+    fill(190, 1, 1, 62, #8f6a26);
+    fill(160, 0, 4, 3, #c9a24a);
+    fill(46, 12, 1, 40, #8f6a26);
+  }
+  if (pg == 3) {
+    clear(#3a2616);
+    fill(1, 1, 190, 1, #c9a24a);
+    fill(1, 62, 190, 1, #c9a24a);
+    fill(1, 1, 1, 62, #c9a24a);
+    fill(190, 1, 1, 62, #c9a24a);
+    fill(140, 6, 52, 1, #c9a24a);
+    fill(140, 57, 52, 1, #c9a24a);
+    fill(140, 6, 1, 52, #c9a24a);
+    fill(191, 6, 1, 52, #c9a24a);
+  }
+  if (pg == 4) {
+    clear(#1c2a1e);
+    fill(1, 1, 190, 1, #8f6a26);
+    fill(1, 62, 190, 1, #8f6a26);
+    fill(1, 1, 1, 62, #8f6a26);
+    fill(190, 1, 1, 62, #8f6a26);
+    fill(66, 0, 1, 64, #8f6a26);
+  }
+  if (pg == 5) {
+    clear(#efe0bd);
+    fill(2, 2, 188, 1, #2a160a);
+    fill(2, 61, 188, 1, #2a160a);
+    fill(2, 2, 1, 60, #2a160a);
+    fill(189, 2, 1, 60, #2a160a);
+    fill(5, 5, 182, 1, #8f6a26);
+    fill(5, 58, 182, 1, #8f6a26);
+    fill(5, 5, 1, 54, #8f6a26);
+    fill(186, 5, 1, 54, #8f6a26);
+    fill(66, 5, 1, 54, #8f6a26);
+  }
+
+  if (pg == 0) {
+    fill(96, 1, 1, 1, #c9a24a);
+    fill(88, 2, 17, 1, #c9a24a);
+    fill(85, 3, 23, 1, #c9a24a);
+    fill(83, 4, 27, 1, #c9a24a);
+    fill(81, 5, 31, 1, #c9a24a);
+    fill(79, 6, 35, 1, #c9a24a);
+    fill(78, 7, 37, 1, #c9a24a);
+    fill(76, 8, 41, 1, #c9a24a);
+    fill(75, 9, 43, 1, #c9a24a);
+    fill(74, 10, 45, 1, #c9a24a);
+    fill(73, 11, 47, 1, #c9a24a);
+    fill(72, 12, 49, 1, #c9a24a);
+    fill(72, 13, 49, 1, #c9a24a);
+    fill(71, 14, 51, 1, #c9a24a);
+    fill(70, 15, 53, 1, #c9a24a);
+    fill(69, 16, 55, 1, #c9a24a);
+    fill(69, 17, 55, 1, #c9a24a);
+    fill(68, 18, 57, 1, #c9a24a);
+    fill(68, 19, 57, 1, #c9a24a);
+    fill(67, 20, 59, 1, #c9a24a);
+    fill(67, 21, 59, 1, #c9a24a);
+    fill(67, 22, 59, 1, #c9a24a);
+    fill(66, 23, 61, 1, #c9a24a);
+    fill(66, 24, 61, 1, #c9a24a);
+    fill(66, 25, 61, 1, #c9a24a);
+    fill(66, 26, 61, 1, #c9a24a);
+    fill(65, 27, 63, 1, #c9a24a);
+    fill(65, 28, 63, 1, #c9a24a);
+    fill(65, 29, 63, 1, #c9a24a);
+    fill(65, 30, 63, 1, #c9a24a);
+    fill(65, 31, 63, 1, #c9a24a);
+    fill(65, 32, 63, 1, #c9a24a);
+    fill(65, 33, 63, 1, #c9a24a);
+    fill(65, 34, 63, 1, #c9a24a);
+    fill(65, 35, 63, 1, #c9a24a);
+    fill(65, 36, 63, 1, #c9a24a);
+    fill(65, 37, 63, 1, #c9a24a);
+    fill(66, 38, 61, 1, #c9a24a);
+    fill(66, 39, 61, 1, #c9a24a);
+    fill(66, 40, 61, 1, #c9a24a);
+    fill(66, 41, 61, 1, #c9a24a);
+    fill(67, 42, 59, 1, #c9a24a);
+    fill(67, 43, 59, 1, #c9a24a);
+    fill(67, 44, 59, 1, #c9a24a);
+    fill(68, 45, 57, 1, #c9a24a);
+    fill(68, 46, 57, 1, #c9a24a);
+    fill(69, 47, 55, 1, #c9a24a);
+    fill(69, 48, 55, 1, #c9a24a);
+    fill(70, 49, 53, 1, #c9a24a);
+    fill(71, 50, 51, 1, #c9a24a);
+    fill(72, 51, 49, 1, #c9a24a);
+    fill(72, 52, 49, 1, #c9a24a);
+    fill(73, 53, 47, 1, #c9a24a);
+    fill(74, 54, 45, 1, #c9a24a);
+    fill(75, 55, 43, 1, #c9a24a);
+    fill(76, 56, 41, 1, #c9a24a);
+    fill(78, 57, 37, 1, #c9a24a);
+    fill(79, 58, 35, 1, #c9a24a);
+    fill(81, 59, 31, 1, #c9a24a);
+    fill(83, 60, 27, 1, #c9a24a);
+    fill(85, 61, 23, 1, #c9a24a);
+    fill(88, 62, 17, 1, #c9a24a);
+    fill(96, 63, 1, 1, #c9a24a);
+    fill(96, 3, 1, 1, #efe0bd);
+    fill(88, 4, 17, 1, #efe0bd);
+    fill(85, 5, 23, 1, #efe0bd);
+    fill(83, 6, 27, 1, #efe0bd);
+    fill(81, 7, 31, 1, #efe0bd);
+    fill(80, 8, 33, 1, #efe0bd);
+    fill(78, 9, 37, 1, #efe0bd);
+    fill(77, 10, 39, 1, #efe0bd);
+    fill(76, 11, 41, 1, #efe0bd);
+    fill(75, 12, 43, 1, #efe0bd);
+    fill(74, 13, 45, 1, #efe0bd);
+    fill(73, 14, 47, 1, #efe0bd);
+    fill(73, 15, 47, 1, #efe0bd);
+    fill(72, 16, 49, 1, #efe0bd);
+    fill(71, 17, 51, 1, #efe0bd);
+    fill(71, 18, 51, 1, #efe0bd);
+    fill(70, 19, 53, 1, #efe0bd);
+    fill(70, 20, 53, 1, #efe0bd);
+    fill(69, 21, 55, 1, #efe0bd);
+    fill(69, 22, 55, 1, #efe0bd);
+    fill(68, 23, 57, 1, #efe0bd);
+    fill(68, 24, 57, 1, #efe0bd);
+    fill(68, 25, 57, 1, #efe0bd);
+    fill(68, 26, 57, 1, #efe0bd);
+    fill(67, 27, 59, 1, #efe0bd);
+    fill(67, 28, 59, 1, #efe0bd);
+    fill(67, 29, 59, 1, #efe0bd);
+    fill(67, 30, 59, 1, #efe0bd);
+    fill(67, 31, 59, 1, #efe0bd);
+    fill(67, 32, 59, 1, #efe0bd);
+    fill(67, 33, 59, 1, #efe0bd);
+    fill(67, 34, 59, 1, #efe0bd);
+    fill(67, 35, 59, 1, #efe0bd);
+    fill(67, 36, 59, 1, #efe0bd);
+    fill(67, 37, 59, 1, #efe0bd);
+    fill(68, 38, 57, 1, #efe0bd);
+    fill(68, 39, 57, 1, #efe0bd);
+    fill(68, 40, 57, 1, #efe0bd);
+    fill(68, 41, 57, 1, #efe0bd);
+    fill(69, 42, 55, 1, #efe0bd);
+    fill(69, 43, 55, 1, #efe0bd);
+    fill(70, 44, 53, 1, #efe0bd);
+    fill(70, 45, 53, 1, #efe0bd);
+    fill(71, 46, 51, 1, #efe0bd);
+    fill(71, 47, 51, 1, #efe0bd);
+    fill(72, 48, 49, 1, #efe0bd);
+    fill(73, 49, 47, 1, #efe0bd);
+    fill(73, 50, 47, 1, #efe0bd);
+    fill(74, 51, 45, 1, #efe0bd);
+    fill(75, 52, 43, 1, #efe0bd);
+    fill(76, 53, 41, 1, #efe0bd);
+    fill(77, 54, 39, 1, #efe0bd);
+    fill(78, 55, 37, 1, #efe0bd);
+    fill(80, 56, 33, 1, #efe0bd);
+    fill(81, 57, 31, 1, #efe0bd);
+    fill(83, 58, 27, 1, #efe0bd);
+    fill(85, 59, 23, 1, #efe0bd);
+    fill(88, 60, 17, 1, #efe0bd);
+    fill(96, 61, 1, 1, #efe0bd);
+    for (k in 0..11) { fill(96 + int(sin(fix(k * 30)) * 25) - 1, 32 - int(cos(fix(k * 30)) * 25) - 1, 3, 3, #2a160a); }
+    for (i in 0..20) { fill(96 + int(sin(fix(304)) * i * 3 / 4) - 1, 32 - int(cos(fix(304)) * i * 3 / 4) - 1, 3, 3, #2a160a); }
+    for (i in 0..24) { fill(96 + int(sin(fix(48)) * i) - 1, 32 - int(cos(fix(48)) * i) - 1, 2, 2, #2a160a); }
+    for (i in 0..26) { fill(96 + int(sin(fix(sa)) * i), 32 - int(cos(fix(sa)) * i), 1, 1, #6e1520); }
+    fill(95, 31, 3, 3, #6e1520);
+  }
+  if (pg == 2) {
+    for (i in 0..43) { fill(162 + sw * i / 44, 2 + i, 1, 1, #c9a24a); }
+    for (j in 0..11) { fill(162 + sw - 6, 46 + j, 13, 1, #c9a24a); }
+  }
+  if (pg == 3) {
+    fill(62, 17, 1, 1, #8f6a26);
+    fill(66, 17, 1, 1, #8f6a26);
+    fill(70, 17, 1, 1, #8f6a26);
+    fill(74, 17, 1, 1, #8f6a26);
+    fill(78, 17, 1, 1, #8f6a26);
+    fill(82, 17, 1, 1, #8f6a26);
+    fill(86, 17, 1, 1, #8f6a26);
+    fill(90, 17, 1, 1, #8f6a26);
+    fill(94, 17, 1, 1, #8f6a26);
+    fill(98, 17, 1, 1, #8f6a26);
+    fill(102, 17, 1, 1, #8f6a26);
+    fill(106, 17, 1, 1, #8f6a26);
+    fill(110, 17, 1, 1, #8f6a26);
+    fill(114, 17, 1, 1, #8f6a26);
+    fill(118, 17, 1, 1, #8f6a26);
+    fill(122, 17, 1, 1, #8f6a26);
+    fill(126, 17, 1, 1, #8f6a26);
+    fill(130, 17, 1, 1, #8f6a26);
+    fill(134, 17, 1, 1, #8f6a26);
+    fill(62, 30, 1, 1, #8f6a26);
+    fill(66, 30, 1, 1, #8f6a26);
+    fill(70, 30, 1, 1, #8f6a26);
+    fill(74, 30, 1, 1, #8f6a26);
+    fill(78, 30, 1, 1, #8f6a26);
+    fill(82, 30, 1, 1, #8f6a26);
+    fill(86, 30, 1, 1, #8f6a26);
+    fill(90, 30, 1, 1, #8f6a26);
+    fill(94, 30, 1, 1, #8f6a26);
+    fill(98, 30, 1, 1, #8f6a26);
+    fill(102, 30, 1, 1, #8f6a26);
+    fill(106, 30, 1, 1, #8f6a26);
+    fill(110, 30, 1, 1, #8f6a26);
+    fill(114, 30, 1, 1, #8f6a26);
+    fill(118, 30, 1, 1, #8f6a26);
+    fill(122, 30, 1, 1, #8f6a26);
+    fill(126, 30, 1, 1, #8f6a26);
+    fill(130, 30, 1, 1, #8f6a26);
+    fill(134, 30, 1, 1, #8f6a26);
+    fill(62, 43, 1, 1, #8f6a26);
+    fill(66, 43, 1, 1, #8f6a26);
+    fill(70, 43, 1, 1, #8f6a26);
+    fill(74, 43, 1, 1, #8f6a26);
+    fill(78, 43, 1, 1, #8f6a26);
+    fill(82, 43, 1, 1, #8f6a26);
+    fill(86, 43, 1, 1, #8f6a26);
+    fill(90, 43, 1, 1, #8f6a26);
+    fill(94, 43, 1, 1, #8f6a26);
+    fill(98, 43, 1, 1, #8f6a26);
+    fill(102, 43, 1, 1, #8f6a26);
+    fill(106, 43, 1, 1, #8f6a26);
+    fill(110, 43, 1, 1, #8f6a26);
+    fill(114, 43, 1, 1, #8f6a26);
+    fill(118, 43, 1, 1, #8f6a26);
+    fill(122, 43, 1, 1, #8f6a26);
+    fill(126, 43, 1, 1, #8f6a26);
+    fill(130, 43, 1, 1, #8f6a26);
+    fill(134, 43, 1, 1, #8f6a26);
+    fill(62, 56, 1, 1, #8f6a26);
+    fill(66, 56, 1, 1, #8f6a26);
+    fill(70, 56, 1, 1, #8f6a26);
+    fill(74, 56, 1, 1, #8f6a26);
+    fill(78, 56, 1, 1, #8f6a26);
+    fill(82, 56, 1, 1, #8f6a26);
+    fill(86, 56, 1, 1, #8f6a26);
+    fill(90, 56, 1, 1, #8f6a26);
+    fill(94, 56, 1, 1, #8f6a26);
+    fill(98, 56, 1, 1, #8f6a26);
+    fill(102, 56, 1, 1, #8f6a26);
+    fill(106, 56, 1, 1, #8f6a26);
+    fill(110, 56, 1, 1, #8f6a26);
+    fill(114, 56, 1, 1, #8f6a26);
+    fill(118, 56, 1, 1, #8f6a26);
+    fill(122, 56, 1, 1, #8f6a26);
+    fill(126, 56, 1, 1, #8f6a26);
+    fill(130, 56, 1, 1, #8f6a26);
+    fill(134, 56, 1, 1, #8f6a26);
+  }
+  if (pg == 5) {
+    fill(36, 8, 1, 1, #c9a24a);
+    fill(29, 9, 15, 1, #c9a24a);
+    fill(26, 10, 21, 1, #c9a24a);
+    fill(24, 11, 25, 1, #c9a24a);
+    fill(23, 12, 27, 1, #c9a24a);
+    fill(21, 13, 31, 1, #c9a24a);
+    fill(20, 14, 33, 1, #c9a24a);
+    fill(19, 15, 35, 1, #c9a24a);
+    fill(18, 16, 37, 1, #c9a24a);
+    fill(17, 17, 39, 1, #c9a24a);
+    fill(17, 18, 39, 1, #c9a24a);
+    fill(16, 19, 41, 1, #c9a24a);
+    fill(15, 20, 43, 1, #c9a24a);
+    fill(15, 21, 43, 1, #c9a24a);
+    fill(14, 22, 45, 1, #c9a24a);
+    fill(14, 23, 45, 1, #c9a24a);
+    fill(13, 24, 47, 1, #c9a24a);
+    fill(13, 25, 47, 1, #c9a24a);
+    fill(13, 26, 47, 1, #c9a24a);
+    fill(13, 27, 47, 1, #c9a24a);
+    fill(12, 28, 49, 1, #c9a24a);
+    fill(12, 29, 49, 1, #c9a24a);
+    fill(12, 30, 49, 1, #c9a24a);
+    fill(12, 31, 49, 1, #c9a24a);
+    fill(12, 32, 49, 1, #c9a24a);
+    fill(12, 33, 49, 1, #c9a24a);
+    fill(12, 34, 49, 1, #c9a24a);
+    fill(12, 35, 49, 1, #c9a24a);
+    fill(12, 36, 49, 1, #c9a24a);
+    fill(13, 37, 47, 1, #c9a24a);
+    fill(13, 38, 47, 1, #c9a24a);
+    fill(13, 39, 47, 1, #c9a24a);
+    fill(13, 40, 47, 1, #c9a24a);
+    fill(14, 41, 45, 1, #c9a24a);
+    fill(14, 42, 45, 1, #c9a24a);
+    fill(15, 43, 43, 1, #c9a24a);
+    fill(15, 44, 43, 1, #c9a24a);
+    fill(16, 45, 41, 1, #c9a24a);
+    fill(17, 46, 39, 1, #c9a24a);
+    fill(17, 47, 39, 1, #c9a24a);
+    fill(18, 48, 37, 1, #c9a24a);
+    fill(19, 49, 35, 1, #c9a24a);
+    fill(20, 50, 33, 1, #c9a24a);
+    fill(21, 51, 31, 1, #c9a24a);
+    fill(23, 52, 27, 1, #c9a24a);
+    fill(24, 53, 25, 1, #c9a24a);
+    fill(26, 54, 21, 1, #c9a24a);
+    fill(29, 55, 15, 1, #c9a24a);
+    fill(36, 56, 1, 1, #c9a24a);
+    fill(36, 10, 1, 1, #efe0bd);
+    fill(29, 11, 15, 1, #efe0bd);
+    fill(27, 12, 19, 1, #efe0bd);
+    fill(25, 13, 23, 1, #efe0bd);
+    fill(23, 14, 27, 1, #efe0bd);
+    fill(22, 15, 29, 1, #efe0bd);
+    fill(21, 16, 31, 1, #efe0bd);
+    fill(20, 17, 33, 1, #efe0bd);
+    fill(19, 18, 35, 1, #efe0bd);
+    fill(18, 19, 37, 1, #efe0bd);
+    fill(18, 20, 37, 1, #efe0bd);
+    fill(17, 21, 39, 1, #efe0bd);
+    fill(16, 22, 41, 1, #efe0bd);
+    fill(16, 23, 41, 1, #efe0bd);
+    fill(16, 24, 41, 1, #efe0bd);
+    fill(15, 25, 43, 1, #efe0bd);
+    fill(15, 26, 43, 1, #efe0bd);
+    fill(15, 27, 43, 1, #efe0bd);
+    fill(14, 28, 45, 1, #efe0bd);
+    fill(14, 29, 45, 1, #efe0bd);
+    fill(14, 30, 45, 1, #efe0bd);
+    fill(14, 31, 45, 1, #efe0bd);
+    fill(14, 32, 45, 1, #efe0bd);
+    fill(14, 33, 45, 1, #efe0bd);
+    fill(14, 34, 45, 1, #efe0bd);
+    fill(14, 35, 45, 1, #efe0bd);
+    fill(14, 36, 45, 1, #efe0bd);
+    fill(15, 37, 43, 1, #efe0bd);
+    fill(15, 38, 43, 1, #efe0bd);
+    fill(15, 39, 43, 1, #efe0bd);
+    fill(16, 40, 41, 1, #efe0bd);
+    fill(16, 41, 41, 1, #efe0bd);
+    fill(16, 42, 41, 1, #efe0bd);
+    fill(17, 43, 39, 1, #efe0bd);
+    fill(18, 44, 37, 1, #efe0bd);
+    fill(18, 45, 37, 1, #efe0bd);
+    fill(19, 46, 35, 1, #efe0bd);
+    fill(20, 47, 33, 1, #efe0bd);
+    fill(21, 48, 31, 1, #efe0bd);
+    fill(22, 49, 29, 1, #efe0bd);
+    fill(23, 50, 27, 1, #efe0bd);
+    fill(25, 51, 23, 1, #efe0bd);
+    fill(27, 52, 19, 1, #efe0bd);
+    fill(29, 53, 15, 1, #efe0bd);
+    fill(36, 54, 1, 1, #efe0bd);
+    for (k in 0..11) { fill(36 + int(sin(fix(k * 30)) * 18) - 1, 32 - int(cos(fix(k * 30)) * 18) - 1, 3, 3, #2a160a); }
+    for (i in 0..13) { fill(36 + int(sin(fix(305)) * i * 3 / 4) - 1, 32 - int(cos(fix(305)) * i * 3 / 4) - 1, 3, 3, #2a160a); }
+    for (i in 0..17) { fill(36 + int(sin(fix(60)) * i) - 1, 32 - int(cos(fix(60)) * i) - 1, 2, 2, #2a160a); }
+    fill(35, 31, 3, 3, #6e1520);
+  }
+}
+</script>
+</scene>
+<script budget="12000">
+const PG = 5000;
+let tt = 0;
+let page = -1;
+let ph = 0;
+let pph = 0;
+function ev(t: int): bool { return pph < t && ph >= t; }
+function sx(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.x, a, b, ms, 1); }
+function sy(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.y, a, b, ms, 1); }
+function fi(e: el, ms: time) { tween(e.alpha, 0, 255, ms, 0); }
+function fo(e: el, ms: time) { tween(e.alpha, 255, 0, ms, 0); }
+function vis(e: el) { e.alpha = 255; }
+
+function scene0() {
+  if (ev(0)) { sx(#t1, -64, 2, 600ms); sx(#t3, 200, 127, 600ms); }
+  if (ev(400)) { sx(#t2, -64, 2, 600ms); fi(#t4, 500ms); }
+  if (ev(1100)) { fi(#t5, 500ms); }
+}
+function scene1() {
+  if (ev(0)) { sx(#bn, -96, 0, 700ms); }
+  if (ev(600)) { fi(#u1, 500ms); }
+  if (ev(1200)) { fi(#u2, 500ms); }
+  if (ev(1800)) { fi(#u3, 500ms); }
+}
+function scene2() {
+  if (ev(0)) { sy(#tu, -64, 0, 600ms); }
+  if (ev(500)) { fi(#v1, 500ms); }
+  if (ev(1200)) { fi(#v2, 500ms); }
+}
+function scene3() {
+  if (ev(0)) { sx(#vg, 200, 142, 600ms); }
+  if (ev(300)) { fi(#w0, 350ms); fi(#w0p, 350ms); }
+  if (ev(750)) { fi(#w1, 350ms); fi(#w1p, 350ms); }
+  if (ev(1200)) { fi(#w2, 350ms); fi(#w2p, 350ms); }
+  if (ev(1650)) { fi(#w3, 350ms); fi(#w3p, 350ms); }
+}
+function scene4() {
+  if (ev(0)) { sx(#ch, -64, 0, 600ms); }
+  if (ev(500)) { fi(#x1, 500ms); }
+  if (ev(1100)) { fi(#x2, 500ms); }
+  if (ev(1900)) { fi(#x3, 500ms); }
+}
+function scene5() {
+  if (ev(0)) { fi(#y0, 500ms); }
+  if (ev(500)) { fi(#y1, 450ms); }
+  if (ev(1000)) { fi(#y2, 450ms); }
+  if (ev(1500)) { fi(#y3, 450ms); }
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  let p = tt / PG;
+  if (p != page) {
+    page = p; pph = -1;
+    for (e in all(".p")) { e.alpha = 0; }
+    tween(#fd.alpha, 255, 0, 420ms, 0);
+  }
+  ph = tt % PG;
+  if (pph < PG - 420 && ph >= PG - 420) { tween(#fd.alpha, 0, 255, 420ms, 0); }
+  switch (page) {
+    case 0: scene0();
+    case 1: scene1();
+    case 2: scene2();
+    case 3: scene3();
+    case 4: scene4();
+    default: scene5();
+  }
+  pph = ph;
+}
+</script>

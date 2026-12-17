@@ -1,0 +1,220 @@
+<!-- dom 2.0 -->
+<!-- Tiệm trà 192x64, 6 cảnh x 5 s, cổ điển: giấy dó và ấn đỏ. (1) ấn đỏ vuông bên trái, chữ Thưởng trà đạo viết tay và hai cột chữ TIỆM, TRÀ xếp dọc từng chữ bên phải; (2) ảnh đồi chè bên phải; (3) ảnh hái chè và ba hộp trà; (4) bộ ấm chén có hơi nước và ba bước pha thụt lề bậc thang;
+     (5) câu thơ trà trên nền xanh rêu; (6) lá trà và địa chỉ. Font Playfair SC, Cormorant Garamond, Dancing Script (OFL). -->
+<description>
+template: {id: tpl-tiem-tra, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "PS"; src: url("assets/fonts/PlayfairDisplaySC-Bold.ttf"); }
+@font-face { font-family: "CG"; src: url("assets/fonts/CormorantGaramond-Bold.ttf"); }
+@font-face { font-family: "DS"; src: url("assets/fonts/DancingScript-Bold.ttf"); }
+.p { }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<div id="d_s1" rect="14,21,36,14"><text id="s1" class="p" style="font-family: PS; font-size: 8px; color: #f4e4d0; text-align: center">THANH</text></div><div id="d_s2" rect="14,32,36,14"><text id="s2" class="p" style="font-family: PS; font-size: 8px; color: #f4e4d0; text-align: center">TÂM</text></div>
+<div id="d_a1" rect="54,4,86,28"><text id="a1" class="p" style="font-family: DS; font-size: 19px; color: #3a2616; text-align: center">Thưởng</text></div><div id="d_a2" rect="54,30,86,28"><text id="a2" class="p" style="font-family: DS; font-size: 19px; color: #9a1f1f; text-align: center">trà đạo</text></div>
+<div id="d_va0" rect="148,2,18,22"><text id="va0" class="p" style="font-family: CG; font-size: 16px; color: #5a3a20; text-align: center">T</text></div>
+<div id="d_va1" rect="148,15,18,22"><text id="va1" class="p" style="font-family: CG; font-size: 16px; color: #5a3a20; text-align: center">I</text></div>
+<div id="d_va2" rect="148,28,18,22"><text id="va2" class="p" style="font-family: CG; font-size: 16px; color: #5a3a20; text-align: center">Ệ</text></div>
+<div id="d_va3" rect="148,41,18,22"><text id="va3" class="p" style="font-family: CG; font-size: 16px; color: #5a3a20; text-align: center">M</text></div>
+<div id="d_vb0" rect="168,8,18,22"><text id="vb0" class="p" style="font-family: CG; font-size: 16px; color: #9a1f1f; text-align: center">T</text></div>
+<div id="d_vb1" rect="168,21,18,22"><text id="vb1" class="p" style="font-family: CG; font-size: 16px; color: #9a1f1f; text-align: center">R</text></div>
+<div id="d_vb2" rect="168,34,18,22"><text id="vb2" class="p" style="font-family: CG; font-size: 16px; color: #9a1f1f; text-align: center">À</text></div>
+<div id="d_do" rect="96,0,96,64"><img id="do" class="p" src="assets/doi" width="96" height="64"/></div>
+<div id="d_b1" rect="4,3,88,24"><text id="b1" class="p" style="font-family: DS; font-size: 17px; color: #f4e4d0; text-align: center">Đồi chè</text></div><div id="d_b2" rect="4,21,88,24"><text id="b2" class="p" style="font-family: DS; font-size: 17px; color: #d9b062; text-align: center">xanh mướt</text></div><div id="d_b3" rect="4,43,88,17"><text id="b3" class="p" style="font-family: CG; font-size: 12px; color: #f4e4d0; text-align: center">hái sáng sớm</text></div>
+<div id="d_ha" rect="0,0,64,64"><img id="ha" class="p" src="assets/hai" width="64" height="64"/></div>
+<div id="d_t0" rect="74,21,26,13"><text id="t0" class="p" style="font-family: PS; font-size: 8px; color: #5a3a20; text-align: center">SEN</text></div>
+<div id="d_t0p" rect="72,39,30,16"><text id="t0p" class="p" style="font-family: CG; font-size: 11px; color: #f4e4d0; text-align: center">80K</text></div>
+<div id="d_t1" rect="114,21,26,13"><text id="t1" class="p" style="font-family: PS; font-size: 8px; color: #5a3a20; text-align: center">LÀI</text></div>
+<div id="d_t1p" rect="112,39,30,16"><text id="t1p" class="p" style="font-family: CG; font-size: 11px; color: #f4e4d0; text-align: center">60K</text></div>
+<div id="d_t2" rect="154,21,26,13"><text id="t2" class="p" style="font-family: PS; font-size: 8px; color: #5a3a20; text-align: center">CÚC</text></div>
+<div id="d_t2p" rect="152,39,30,16"><text id="t2p" class="p" style="font-family: CG; font-size: 11px; color: #f4e4d0; text-align: center">90K</text></div>
+<div id="d_bo" rect="112,0,80,64"><img id="bo" class="p" src="assets/bo" width="80" height="64"/></div><particles id="hoi" class="p" rect="130,0,50,28" emit="bottom" angle="-90" spread="22" speed="8" life="2400" fade="in-out" colors="#f4efe6,#d8d0c0" count="10" seed="7" blend="add"/>
+<div id="sq0" class="p" rect="8,9,13,13" style="background: #9a1f1f"></div>
+<div id="d_sn0" rect="8,7,13,16"><text id="sn0" class="p" style="font-family: PS; font-size: 10px; color: #f4e4d0; text-align: center">1</text></div>
+<div id="d_st0" rect="25,8,78,18"><text id="st0" class="p" style="font-family: CG; font-size: 13px; color: #5a3a20">Tráng ấm</text></div>
+<div id="sq1" class="p" rect="14,26,13,13" style="background: #9a1f1f"></div>
+<div id="d_sn1" rect="14,24,13,16"><text id="sn1" class="p" style="font-family: PS; font-size: 10px; color: #f4e4d0; text-align: center">2</text></div>
+<div id="d_st1" rect="31,25,72,18"><text id="st1" class="p" style="font-family: CG; font-size: 13px; color: #5a3a20">Hãm 3 phút</text></div>
+<div id="sq2" class="p" rect="20,43,13,13" style="background: #9a1f1f"></div>
+<div id="d_sn2" rect="20,41,13,16"><text id="sn2" class="p" style="font-family: PS; font-size: 10px; color: #f4e4d0; text-align: center">3</text></div>
+<div id="d_st2" rect="37,42,66,18"><text id="st2" class="p" style="font-family: CG; font-size: 13px; color: #5a3a20">Rót mời</text></div>
+<div id="d_e1" rect="0,6,192,30"><text id="e1" class="p" style="font-family: DS; font-size: 21px; color: #f4e4d0; text-align: center">Một chén trà ấm</text></div><div id="d_e2" rect="0,32,192,26"><text id="e2" class="p" style="font-family: DS; font-size: 17px; color: #d9b062; text-align: center">một đời thân tình</text></div>
+<div id="d_la" rect="140,8,48,48"><img id="la" class="p" src="assets/la" width="48" height="48"/></div>
+<div id="d_c0" rect="6,3,130,22"><text id="c0" class="p" style="font-family: PS; font-size: 15px; color: #9a1f1f; text-align: center">THANH TÂM</text></div><div id="d_c1" rect="6,19,130,18"><text id="c1" class="p" style="font-family: CG; font-size: 13px; color: #5a3a20; text-align: center">34 Hàng Bồ, Hà Nội</text></div><div id="d_c2" rect="6,31,130,18"><text id="c2" class="p" style="font-family: CG; font-size: 13px; color: #5a3a20; text-align: center">mở cửa 7h - 21h</text></div><div id="d_c3" rect="6,43,130,17"><text id="c3" class="p" style="font-family: CG; font-size: 12px; color: #9a1f1f; text-align: center">ĐT 090 456 7890</text></div>
+<div id="fd" rect="0,0,192,64" style="background: #000000"></div>
+<script for="cv" budget="6000">
+const PG = 5000;
+let tt = 0;
+let pg = 0;
+
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  pg = tt / PG;
+
+}
+function draw() {
+  if (pg == 0) {
+    clear(#ede0c0);
+    fill(2, 2, 188, 1, #5a3a20);
+    fill(2, 61, 188, 1, #5a3a20);
+    fill(2, 2, 1, 60, #5a3a20);
+    fill(189, 2, 1, 60, #5a3a20);
+    fill(5, 5, 182, 1, #b08a50);
+    fill(5, 58, 182, 1, #b08a50);
+    fill(5, 5, 1, 54, #b08a50);
+    fill(186, 5, 1, 54, #b08a50);
+    fill(14, 14, 36, 36, #9a1f1f);
+    fill(16, 16, 32, 1, #e0b8a0);
+    fill(16, 47, 32, 1, #e0b8a0);
+    fill(16, 16, 1, 32, #e0b8a0);
+    fill(47, 16, 1, 32, #e0b8a0);
+    fill(142, 5, 1, 54, #b08a50);
+  }
+  if (pg == 1) {
+    clear(#26331f);
+    fill(94, 0, 2, 64, #d9b062);
+    fill(2, 2, 90, 1, #a67c28);
+    fill(2, 61, 90, 1, #a67c28);
+    fill(2, 2, 1, 60, #a67c28);
+    fill(91, 2, 1, 60, #a67c28);
+  }
+  if (pg == 2) {
+    clear(#ede0c0);
+    fill(1, 1, 190, 1, #5a3a20);
+    fill(1, 62, 190, 1, #5a3a20);
+    fill(1, 1, 1, 62, #5a3a20);
+    fill(190, 1, 1, 62, #5a3a20);
+    fill(66, 0, 2, 64, #5a3a20);
+    fill(70, 8, 34, 48, #5a3a20);
+    fill(72, 10, 30, 5, #d9b062);
+    fill(74, 19, 26, 18, #ede0c0);
+    fill(72, 50, 30, 2, #d9b062);
+    fill(110, 8, 34, 48, #5a3a20);
+    fill(112, 10, 30, 5, #d9b062);
+    fill(114, 19, 26, 18, #ede0c0);
+    fill(112, 50, 30, 2, #d9b062);
+    fill(150, 8, 34, 48, #5a3a20);
+    fill(152, 10, 30, 5, #d9b062);
+    fill(154, 19, 26, 18, #ede0c0);
+    fill(152, 50, 30, 2, #d9b062);
+  }
+  if (pg == 3) {
+    clear(#ede0c0);
+    fill(2, 2, 106, 1, #5a3a20);
+    fill(2, 61, 106, 1, #5a3a20);
+    fill(2, 2, 1, 60, #5a3a20);
+    fill(107, 2, 1, 60, #5a3a20);
+    fill(5, 5, 100, 1, #b08a50);
+    fill(5, 58, 100, 1, #b08a50);
+    fill(5, 5, 1, 54, #b08a50);
+    fill(104, 5, 1, 54, #b08a50);
+    fill(108, 0, 84, 64, #5a3a20);
+  }
+  if (pg == 4) {
+    clear(#26331f);
+    fill(3, 3, 186, 1, #d9b062);
+    fill(3, 60, 186, 1, #d9b062);
+    fill(3, 3, 1, 58, #d9b062);
+    fill(188, 3, 1, 58, #d9b062);
+    fill(6, 6, 180, 1, #a67c28);
+    fill(6, 57, 180, 1, #a67c28);
+    fill(6, 6, 1, 52, #a67c28);
+    fill(185, 6, 1, 52, #a67c28);
+  }
+  if (pg == 5) {
+    clear(#ede0c0);
+    fill(2, 2, 188, 1, #5a3a20);
+    fill(2, 61, 188, 1, #5a3a20);
+    fill(2, 2, 1, 60, #5a3a20);
+    fill(189, 2, 1, 60, #5a3a20);
+    fill(5, 5, 182, 1, #b08a50);
+    fill(5, 58, 182, 1, #b08a50);
+    fill(5, 5, 1, 54, #b08a50);
+    fill(186, 5, 1, 54, #b08a50);
+    fill(136, 6, 52, 1, #5a3a20);
+    fill(136, 57, 52, 1, #5a3a20);
+    fill(136, 6, 1, 52, #5a3a20);
+    fill(187, 6, 1, 52, #5a3a20);
+  }
+
+}
+</script>
+</scene>
+<script budget="12000">
+const PG = 5000;
+let tt = 0;
+let page = -1;
+let ph = 0;
+let pph = 0;
+function ev(t: int): bool { return pph < t && ph >= t; }
+function sx(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.x, a, b, ms, 1); }
+function sy(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.y, a, b, ms, 1); }
+function fi(e: el, ms: time) { tween(e.alpha, 0, 255, ms, 0); }
+function fo(e: el, ms: time) { tween(e.alpha, 255, 0, ms, 0); }
+function vis(e: el) { e.alpha = 255; }
+
+function scene0() {
+  if (ev(0)) { fi(#s1, 500ms); fi(#s2, 500ms); }
+  if (ev(500)) { fi(#a1, 500ms); }
+  if (ev(1000)) { fi(#a2, 500ms); }
+  if (ev(1500)) { fi(#va0, 300ms); }
+  if (ev(1720)) { fi(#va1, 300ms); }
+  if (ev(1940)) { fi(#va2, 300ms); }
+  if (ev(2160)) { fi(#va3, 300ms); }
+  if (ev(1700)) { fi(#vb0, 300ms); }
+  if (ev(1920)) { fi(#vb1, 300ms); }
+  if (ev(2140)) { fi(#vb2, 300ms); }
+}
+function scene1() {
+  if (ev(0)) { sx(#do, 200, 96, 700ms); }
+  if (ev(500)) { fi(#b1, 450ms); }
+  if (ev(1100)) { fi(#b2, 450ms); }
+  if (ev(1800)) { fi(#b3, 450ms); }
+}
+function scene2() {
+  if (ev(0)) { sx(#ha, -64, 0, 600ms); }
+  if (ev(500)) { fi(#t0, 350ms); fi(#t0p, 350ms); }
+  if (ev(900)) { fi(#t1, 350ms); fi(#t1p, 350ms); }
+  if (ev(1300)) { fi(#t2, 350ms); fi(#t2p, 350ms); }
+}
+function scene3() {
+  if (ev(0)) { sx(#bo, 200, 112, 700ms); #hoi.alpha = 255; }
+  if (ev(400)) { vis(#sq0); fi(#sn0, 350ms); fi(#st0, 400ms); }
+  if (ev(900)) { vis(#sq1); fi(#sn1, 350ms); fi(#st1, 400ms); }
+  if (ev(1400)) { vis(#sq2); fi(#sn2, 350ms); fi(#st2, 400ms); }
+}
+function scene4() {
+  if (ev(0)) { fi(#e1, 800ms); }
+  if (ev(1100)) { fi(#e2, 700ms); }
+}
+function scene5() {
+  if (ev(0)) { sx(#la, 200, 140, 600ms); fi(#c0, 500ms); }
+  if (ev(600)) { fi(#c1, 450ms); }
+  if (ev(1100)) { fi(#c2, 450ms); }
+  if (ev(1600)) { fi(#c3, 450ms); }
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  let p = tt / PG;
+  if (p != page) {
+    page = p; pph = -1;
+    for (e in all(".p")) { e.alpha = 0; }
+    tween(#fd.alpha, 255, 0, 420ms, 0);
+  }
+  ph = tt % PG;
+  if (pph < PG - 420 && ph >= PG - 420) { tween(#fd.alpha, 0, 255, 420ms, 0); }
+  switch (page) {
+    case 0: scene0();
+    case 1: scene1();
+    case 2: scene2();
+    case 3: scene3();
+    case 4: scene4();
+    default: scene5();
+  }
+  pph = ph;
+}
+</script>

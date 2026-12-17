@@ -1,0 +1,195 @@
+<!-- dom 2.0 -->
+<!-- Tiệm may áo dài 192x64, 6 cảnh x 5 s, phong cách cổ điển: rạp hát mở rèm nhung. (1) tám dải rèm đỏ đô kéo ra hai bên lộ biển hiệu thư pháp;
+     (2) chân dung giữa khung vàng, hai cột chữ đối xứng; (3) thước dây ngà chạy ngang; (4) tem bảng giá viền đỏ đô; (5) hai tấm bưu ảnh nâu đậm
+     trượt vào từ hai phía; (6) địa chỉ rồi rèm khép lại. Đổi cảnh bằng mờ dần qua đen; cảnh 1 và 6 dùng rèm. Font Great Vibes, Playfair Display, Cormorant, Lora (OFL). -->
+<description>
+template: {id: tpl-tiem-may-ao-dai, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "GV"; src: url("assets/fonts/GreatVibes-Regular.ttf"); }
+@font-face { font-family: "PS"; src: url("assets/fonts/PlayfairDisplaySC-Bold.ttf"); }
+@font-face { font-family: "PB"; src: url("assets/fonts/PlayfairDisplay-Bold.ttf"); }
+@font-face { font-family: "CGI"; src: url("assets/fonts/CormorantGaramond-BoldItalic.ttf"); }
+@font-face { font-family: "LO"; src: url("assets/fonts/Lora-Bold.ttf"); }
+.p { }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<div id="d_t0a" rect="0,-2,192,46"><text id="t0a" class="p" style="font-family: GV; font-size: 34px; color: #d9ad4f; text-align: center">Tiệm may</text></div>
+<div id="d_t0b" rect="0,32,192,20"><text id="t0b" class="p" style="font-family: PS; font-size: 12px; color: #f3e6c8; text-align: center">ÁO DÀI LAN HƯƠNG</text></div>
+<div id="d_t0c" rect="0,45,192,17"><text id="t0c" class="p" style="font-family: CGI; font-size: 12px; color: #d9ad4f; text-align: center">từ năm 1978</text></div>
+<div id="d_pc" rect="74,4,44,56"><img id="pc" class="p" src="assets/chandung" width="44" height="56"/></div>
+<div id="d_l1" rect="6,10,64,24"><text id="l1" class="p" style="font-family: PB; font-size: 15px; color: #f3e6c8; text-align: center">MAY ĐO</text></div>
+<div id="d_l2" rect="6,32,64,18"><text id="l2" class="p" style="font-family: CGI; font-size: 13px; color: #d9ad4f; text-align: center">trong 7 ngày</text></div>
+<div id="d_r1" rect="122,10,64,24"><text id="r1" class="p" style="font-family: PB; font-size: 15px; color: #f3e6c8; text-align: center">LỤA TƠ</text></div>
+<div id="d_r2" rect="122,32,64,18"><text id="r2" class="p" style="font-family: CGI; font-size: 13px; color: #d9ad4f; text-align: center">thêu tay</text></div>
+<div id="d_h2" rect="0,3,192,18"><text id="h2" class="p" style="font-family: PS; font-size: 12px; color: #f3e6c8; text-align: center">ĐO TỪNG ĐƯỜNG KIM</text></div>
+<div id="d_s2" rect="0,41,192,24"><text id="s2" class="p" style="font-family: GV; font-size: 17px; color: #d9ad4f; text-align: center">mũi chỉ gửi trọn tấm lòng</text></div>
+<div id="d_hp" rect="18,4,156,16"><text id="hp" class="p" style="font-family: PS; font-size: 10px; color: #7a1626; text-align: center">BẢNG GIÁ MAY</text></div>
+<div id="d_n1" rect="26,20,90,15"><text id="n1" class="p" style="font-family: LO; font-size: 10px; color: #2b1810">Áo dài lụa trơn</text></div>
+<div id="d_p1" rect="116,19,50,17"><text id="p1" class="p" style="font-family: PB; font-size: 11px; color: #7a1626; text-align: right">650K</text></div>
+<div id="d_n2" rect="26,32,90,15"><text id="n2" class="p" style="font-family: LO; font-size: 10px; color: #2b1810">Áo dài gấm thêu</text></div>
+<div id="d_p2" rect="116,31,50,17"><text id="p2" class="p" style="font-family: PB; font-size: 11px; color: #7a1626; text-align: right">1.250K</text></div>
+<div id="d_n3" rect="26,44,90,15"><text id="n3" class="p" style="font-family: LO; font-size: 10px; color: #2b1810">Áo dài cưới</text></div>
+<div id="d_p3" rect="116,43,50,17"><text id="p3" class="p" style="font-family: PB; font-size: 11px; color: #7a1626; text-align: right">2.800K</text></div>
+<div id="d_xa" rect="10,6,48,52"><img id="xa" class="p" src="assets/xua" width="48" height="52"/></div>
+<div id="d_ho" rect="134,6,48,52"><img id="ho" class="p" src="assets/hoa" width="48" height="52"/></div>
+<div id="d_y1" rect="60,8,72,29"><text id="y1" class="p" style="font-family: PB; font-size: 20px; color: #f3e6c8; text-align: center">1978</text></div>
+<div id="d_y2" rect="60,34,72,18"><text id="y2" class="p" style="font-family: CGI; font-size: 13px; color: #d9ad4f; text-align: center">giữ nếp áo xưa</text></div>
+<div id="d_a1" rect="0,4,192,20"><text id="a1" class="p" style="font-family: PS; font-size: 13px; color: #d9ad4f; text-align: center">GHÉ TIỆM</text></div>
+<div id="d_a2" rect="0,25,192,16"><text id="a2" class="p" style="font-family: LO; font-size: 11px; color: #f3e6c8; text-align: center">12 Hàng Gai, Hoàn Kiếm, Hà Nội</text></div>
+<div id="d_a3" rect="0,41,192,19"><text id="a3" class="p" style="font-family: PB; font-size: 12px; color: #d9ad4f; text-align: center">8:00-19:00 · ĐT 0903 123 456</text></div>
+<div id="la0" rect="0,0,24,64" style="background: #7a1626"></div>
+<div id="la1" rect="24,0,24,64" style="background: #5c0f1d"></div>
+<div id="la2" rect="48,0,24,64" style="background: #7a1626"></div>
+<div id="la3" rect="72,0,24,64" style="background: #5c0f1d"></div>
+<div id="ra0" rect="96,0,24,64" style="background: #5c0f1d"></div>
+<div id="ra1" rect="120,0,24,64" style="background: #7a1626"></div>
+<div id="ra2" rect="144,0,24,64" style="background: #5c0f1d"></div>
+<div id="ra3" rect="168,0,24,64" style="background: #7a1626"></div>
+<div id="fd" rect="0,0,192,64" style="background: #000000"></div>
+<script for="cv" budget="6000">
+const PG = 5000;
+let tt = 0;
+let pg = 0;
+let sh = 0;
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  pg = tt / PG;
+  sh = pg == 2 ? tt / 30 : 0;
+}
+function draw() {
+  if (pg == 0) {
+    clear(#24150d);
+    fill(1,1,190,1,#d9ad4f); fill(1,62,190,1,#d9ad4f); fill(1,1,1,62,#d9ad4f); fill(190,1,1,62,#d9ad4f);
+    fill(4,4,184,1,#8f6a26); fill(4,59,184,1,#8f6a26); fill(4,4,1,56,#8f6a26); fill(187,4,1,56,#8f6a26);
+    fill(0,0,3,3,#d9ad4f); fill(189,0,3,3,#d9ad4f); fill(0,61,3,3,#d9ad4f); fill(189,61,3,3,#d9ad4f);
+  }
+  if (pg == 1) {
+    clear(#2b1810);
+    fill(1,1,190,1,#f3e6c8); fill(1,62,190,1,#f3e6c8); fill(1,1,1,62,#f3e6c8); fill(190,1,1,62,#f3e6c8);
+    fill(72, 2, 48, 60, #d9ad4f);
+    fill(73, 3, 46, 58, #2b1810);
+    fill(8, 8, 56, 1, #8f6a26); fill(8, 52, 56, 1, #8f6a26);
+    fill(128, 8, 56, 1, #8f6a26); fill(128, 52, 56, 1, #8f6a26);
+  }
+  if (pg == 2) {
+    clear(#3a2412);
+    fill(1,1,190,1,#8f6a26); fill(1,62,190,1,#8f6a26); fill(1,1,1,62,#8f6a26); fill(190,1,1,62,#8f6a26);
+    fill(0, 22, 192, 22, #efe0b4);
+    fill(0, 22, 192, 1, #b8893a);
+    fill(0, 43, 192, 1, #b8893a);
+    for (i in 0..49) {
+      let x = i * 4 - sh % 4;
+      fill(x, 23, 1, 3 + (((sh / 4 + i) % 5 == 0) ? 3 : 0), #5a3a18);
+      fill(x, 41 - 2 - (((sh / 4 + i) % 5 == 0) ? 3 : 0), 1, 3 + (((sh / 4 + i) % 5 == 0) ? 3 : 0), #5a3a18);
+    }
+  }
+  if (pg == 3) {
+    clear(#1e2b1b);
+    fill(14, 2, 164, 60, #f3e6c8);
+    fill(16, 4, 160, 56, #f3e6c8);
+    fill(16, 4, 160, 1, #7a1626); fill(16, 59, 160, 1, #7a1626); fill(16, 4, 1, 56, #7a1626); fill(175, 4, 1, 56, #7a1626);
+    fill(18, 6, 156, 1, #b8893a); fill(18, 57, 156, 1, #b8893a); fill(18, 6, 1, 52, #b8893a); fill(173, 6, 1, 52, #b8893a);
+    fill(30, 17, 132, 1, #7a1626); fill(30, 19, 132, 1, #7a1626);
+    for (r in 0..3) {
+      for (i in 0..14) { fill(80 + i * 3, 29 + r * 12, 1, 1, #7a5a30); }
+    }
+    fill(8, 29, 6, 6, #1e2b1b); fill(178, 29, 6, 6, #1e2b1b);
+  }
+  if (pg == 4) {
+    clear(#26331f);
+    fill(1,1,190,1,#8f6a26); fill(1,62,190,1,#8f6a26); fill(1,1,1,62,#8f6a26); fill(190,1,1,62,#8f6a26);
+    fill(8, 4, 52, 56, #f3e6c8);
+    fill(132, 4, 52, 56, #f3e6c8);
+    fill(64, 32, 64, 1, #d9ad4f); fill(64, 53, 64, 1, #d9ad4f);
+  }
+  if (pg == 5) {
+    clear(#4a0f19);
+    fill(1,1,190,1,#d9ad4f); fill(1,62,190,1,#d9ad4f); fill(1,1,1,62,#d9ad4f); fill(190,1,1,62,#d9ad4f);
+    fill(4,4,184,1,#8f6a26); fill(4,59,184,1,#8f6a26); fill(4,4,1,56,#8f6a26); fill(187,4,1,56,#8f6a26);
+    fill(0,0,3,3,#d9ad4f); fill(189,0,3,3,#d9ad4f); fill(0,61,3,3,#d9ad4f); fill(189,61,3,3,#d9ad4f);
+    fill(40, 23, 112, 1, #8f6a26);
+  }
+  if (pg == 2) {
+    for (k in 0..6) {
+      let wx = k * 40 - sh % 40 + 6;
+      text(wx, 30, pad(((sh / 40 + k) % 9) * 10 + 10, 2), #7a1626);
+    }
+  }
+}
+</script>
+</scene>
+<script budget="12000">
+const PG = 5000;
+let tt = 0;
+let page = -1;
+let ph = 0;
+let pph = 0;
+function ev(t: int): bool { return pph < t && ph >= t; }
+function sx(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.x, a, b, ms, 1); }
+function sy(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.y, a, b, ms, 1); }
+function fi(e: el, ms: time) { tween(e.alpha, 0, 255, ms, 0); }
+function opn(e: el, x: int, d: int, ms: time) { tween(e.x, x, x + d, ms, 1); }
+function cls(e: el, x: int, d: int, ms: time) { tween(e.x, x + d, x, ms, 1); }
+function scene0() {
+  if (ev(0)) { #fd.alpha = 0; vis(#t0a); vis(#t0b); vis(#t0c); }
+  if (ev(500)) {
+    opn(#la0, 0, -110, 1500ms); opn(#la1, 24, -110, 1400ms); opn(#la2, 48, -110, 1300ms); opn(#la3, 72, -110, 1200ms);
+    opn(#ra0, 96, 110, 1200ms); opn(#ra1, 120, 110, 1300ms); opn(#ra2, 144, 110, 1400ms); opn(#ra3, 168, 110, 1500ms);
+  }
+}
+function scene1() {
+  if (ev(0)) { fi(#pc, 800ms); }
+  if (ev(500)) { sx(#l1, -70, 6, 500ms); sx(#r1, 200, 122, 500ms); }
+  if (ev(1100)) { fi(#l2, 600ms); fi(#r2, 600ms); }
+}
+function scene2() {
+  if (ev(0)) { fi(#h2, 600ms); }
+  if (ev(900)) { sy(#s2, 70, 41, 600ms); }
+}
+function scene3() {
+  if (ev(0)) { fi(#hp, 400ms); }
+  if (ev(500)) { fi(#n1, 400ms); fi(#p1, 400ms); }
+  if (ev(1000)) { fi(#n2, 400ms); fi(#p2, 400ms); }
+  if (ev(1500)) { fi(#n3, 400ms); fi(#p3, 400ms); }
+}
+function scene4() {
+  if (ev(0)) { sx(#xa, -50, 10, 700ms); sx(#ho, 192, 134, 700ms); }
+  if (ev(800)) { fi(#y1, 600ms); }
+  if (ev(1300)) { fi(#y2, 600ms); }
+}
+function scene5() {
+  if (ev(0)) { fi(#a1, 500ms); }
+  if (ev(500)) { fi(#a2, 500ms); }
+  if (ev(1000)) { fi(#a3, 500ms); }
+  if (ev(3800)) {
+    cls(#la0, 0, -110, 1000ms); cls(#la1, 24, -110, 1000ms); cls(#la2, 48, -110, 1000ms); cls(#la3, 72, -110, 1000ms);
+    cls(#ra0, 96, 110, 1000ms); cls(#ra1, 120, 110, 1000ms); cls(#ra2, 144, 110, 1000ms); cls(#ra3, 168, 110, 1000ms);
+  }
+}
+function vis(e: el) { e.alpha = 255; }
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  let p = tt / PG;
+  if (p != page) {
+    page = p; pph = -1;
+    for (e in all(".p")) { e.alpha = 0; }
+    if (page > 0) { tween(#fd.alpha, 255, 0, 420ms, 0); }
+  }
+  ph = tt % PG;
+  if (page < 5 && page > 0 && pph < PG - 420 && ph >= PG - 420) { tween(#fd.alpha, 0, 255, 420ms, 0); }
+  if (page == 0 && pph < PG - 420 && ph >= PG - 420) { tween(#fd.alpha, 0, 255, 420ms, 0); }
+  switch (page) {
+    case 0: scene0();
+    case 1: scene1();
+    case 2: scene2();
+    case 3: scene3();
+    case 4: scene4();
+    default: scene5();
+  }
+  pph = ph;
+}
+</script>
