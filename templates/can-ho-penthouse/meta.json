@@ -1,0 +1,65 @@
+{
+ "slug": "can-ho-penthouse",
+ "version": "1.0.0",
+ "title": "Căn hộ penthouse: tầng 68",
+ "description": "Sáu cảnh nền xanh đêm chữ vàng cho căn hộ penthouse: thang máy đếm lên tầng 68, tên đối xứng, mặt bằng nét mảnh, toàn cảnh đêm, thông số và mã QR nhà mẫu.",
+ "industry": "bat-dong-san",
+ "tags": [
+  "penthouse",
+  "can-ho",
+  "bat-dong-san",
+  "sang-trong",
+  "luxury"
+ ],
+ "about": "Căn hộ penthouse: tầng 68 là kịch bản quảng cáo cho dự án căn hộ hạng sang và penthouse, dựng cho bảng LED 192×64 đặt ở văn phòng bán hàng hoặc mặt dựng nhà mẫu. Sáu cảnh nối nhau thành vòng 30,5 giây, nền xanh đêm với chữ vàng kim, đổi cảnh bằng hai tấm rèm đen có viền vàng.\n\nCảnh đầu là bảng tầng thang máy đếm từ 1 lên 68 trong khi ảnh thành phố về đêm trượt xuống như đang bay lên. Tiếp theo là tên THE ASCENT trượt ra hai bên một đường kẻ dọc, mặt bằng căn hộ vẽ bằng nét mảnh với các phòng hiện dần, toàn cảnh thành phố về đêm khổ rộng và lưới bốn thông số ngăn bằng hai đường kẻ cắt nhau.\n\nCảnh cuối mời khách tham quan nhà mẫu bằng mã QR. Chữ tiếng Việt có dấu, font Playfair Display, Cormorant Garamond, Josefin Sans, Montserrat (OFL); ảnh thật từ Wikimedia Commons, ghi nguồn trong CREDITS.md.",
+ "scenes": [
+  {
+   "title": "Thang máy lên tầng 68",
+   "body": "Ảnh thành phố về đêm trượt xuống chậm như thang máy đang lên; bảng tầng bên phải đếm từ 1 đến 68 rồi chớp sáng, mũi tên nhỏ nhấp nháy dưới số, đường kẻ dọc ngăn bảng với ảnh.",
+   "ms": 5500
+  },
+  {
+   "title": "The Ascent",
+   "body": "Đường kẻ vàng mọc từ giữa ra hai phía; chữ THE trượt sang trái, ASCENT trượt sang phải và có vệt sáng quét; PENTHOUSE và TẦNG 68 hiện đối xứng bên dưới, hai đường chỉ chạy ra hai bên.",
+   "ms": 5000
+  },
+  {
+   "title": "Mặt bằng căn hộ",
+   "body": "Khung mặt bằng vẽ dần bằng nét vàng rồi các vách ngăn chia phòng, nhãn KHÁCH, BẾP, NGỦ, WC hiện lần lượt; bên phải con số 420 mét vuông nảy lên cạnh một kẻ dọc.",
+   "ms": 5000
+  },
+  {
+   "title": "Toàn cảnh 360 độ",
+   "body": "Ảnh toàn cảnh thành phố về đêm khổ rộng trôi chậm sang trái, đáy ảnh tối dần; câu chữ nghiêng Tầm nhìn 360 độ hiện ở góc trái dưới, đáy ảnh tối dần để chữ nổi.",
+   "ms": 5000
+  },
+  {
+   "title": "Bốn thông số",
+   "body": "Ảnh đêm ở bên trái mờ dần vào nền tối; bên phải lưới 2×2 gồm 68 tầng, 420 mét vuông, 4 phòng, 1 hồ bơi hiện lần lượt, hai đường kẻ dọc và ngang vẽ ra cắt nhau ở giữa.",
+   "ms": 5000
+  },
+  {
+   "title": "Tham quan nhà mẫu",
+   "body": "Mã QR trong ô champagne có khung vàng vẽ dần; bên phải lời mời THAM QUAN, tên nhà mẫu, số hẹn riêng và địa chỉ hiện lần lượt trên một đường chỉ vàng.",
+   "ms": 5500
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Chủ đầu tư và sàn bất động sản bán căn hộ hạng sang, penthouse, biệt thự trên cao; văn phòng bán hàng, nhà mẫu và sảnh toà nhà. Hợp bảng LED 192×64 nhìn từ 2–4 mét."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: số tầng cuối (hằng 67 trong hàm đếm, cộng 1) và nhãn ở cảnh 1; tên dự án và dòng phụ ở cảnh 2; nhãn phòng và diện tích ở cảnh 3; câu chữ ở cảnh 4; bốn thông số trong vòng lặp cells ở cảnh 5; địa chỉ, số hẹn và đường dẫn QR (thuộc tính value của qr) ở cảnh 6. Ảnh thay bằng file .bin cùng kích thước."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Playfair Display, Cormorant Garamond, Josefin Sans, Montserrat (OFL, có dấu tiếng Việt). Số tầng là chữ động chỉ gồm chữ số; mặt bằng, kẻ dọc và mũi tên vẽ bằng canvas; ảnh cảnh 1 cao gấp đôi khung và trượt bằng thuộc tính y. Vòng lặp 30,5 giây; dpv_play: 0 lần cắt ngân sách, hai lần chạy cùng kết quả."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Số tầng tối đa hai chữ số; mặt bằng vẽ cố định theo toạ độ, đổi bố cục phòng phải sửa các lệnh fill trong script canvas cảnh 3. Nhãn lưới dưới 8 ký tự. Ảnh mẫu là bản chỉnh sửa từ Wikimedia Commons, xem CREDITS.md; thay bằng ảnh phối cảnh của dự án khi dùng thật."
+  }
+ ]
+}
