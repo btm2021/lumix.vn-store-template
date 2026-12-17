@@ -1,0 +1,67 @@
+{
+ "slug": "studio-podcast-dang-phat-song",
+ "version": "1.0.0",
+ "title": "Studio podcast đang phát sóng",
+ "description": "Studio podcast phá cách: bảng ON AIR nhấp nháy, số tập khổng lồ, màn hình điện thoại đang phát, bảng xếp hạng khách mời và chữ nhảy theo nhịp.",
+ "industry": "khac",
+ "tags": [
+  "podcast",
+  "studio",
+  "thu-am",
+  "am-thanh",
+  "khach-moi",
+  "qr",
+  "sang-tao"
+ ],
+ "about": "Studio podcast đang phát sóng là kịch bản quảng cáo 30 giây cho bảng LED 192×64 đặt ở cửa studio thu âm, quán cà phê có góc podcast hoặc không gian sáng tạo. Mỗi cảnh là một cách nhìn về buổi thu: bảng ON AIR, số tập khổng lồ, màn hình trình phát và bảng xếp hạng lượt nghe.\n\nCảnh đầu là khối đỏ ON AIR nhấp nháy như đèn phát sóng, cột sóng âm nhảy ở đáy và ảnh người dẫn chương trình đeo tai nghe. Cảnh hai là số 07 khổng lồ cắt mép phía sau dải vàng tên tập. Cảnh ba giả lập màn hình điện thoại: ảnh bìa, tên chương trình, thanh tiến độ chạy cùng đồng hồ 00:00 đến 32:15.\n\nCảnh bốn là bảng xếp hạng ba khách mời với số lượt nghe nhảy lên, cảnh năm là bốn chữ NGHE, KỂ, CƯỜI, NGẪM nảy vào lần lượt trên nền sóng âm tối. Cảnh cuối mời thu âm gói ba tiếng kèm mã QR. Đổi cảnh bằng mười hai cột sóng nhiều màu dâng lên rồi trượt đi. Chữ có dấu tiếng Việt, ảnh thật từ Wikimedia Commons.",
+ "scenes": [
+  {
+   "title": "Đèn ON AIR",
+   "body": "Khối đỏ ON AIR nhấp nháy sáng tối như đèn phát sóng, dòng PODCAST TRỰC TIẾP vàng trượt lên, ảnh người dẫn chương trình đeo tai nghe trượt vào từ phải, cột sóng âm nhảy ở đáy màn hình.",
+   "ms": 5000
+  },
+  {
+   "title": "Số tập khổng lồ",
+   "body": "Số 07 cỡ lớn cắt mép nằm mờ phía sau, dải vàng TẬP 07 HẾT KIỆT SỨC trượt từ phải rồi dòng khách mời trượt lên từ dưới, phát biểu đề tài của tập.",
+   "ms": 5000
+  },
+  {
+   "title": "Màn hình trình phát",
+   "body": "Giả lập màn hình điện thoại với ảnh bìa, tên chương trình, thanh tiến độ có chấm đỏ chạy cùng đồng hồ 00:00 đến 32:15 và nút tạm dừng, bên phải chữ NGHE NGAY vàng đỏ trượt vào.",
+   "ms": 5000
+  },
+  {
+   "title": "Bảng xếp hạng khách mời",
+   "body": "Ba dòng xếp hạng CEO STARTUP, NHÀ VĂN, ĐẦU BẾP trượt vào lần lượt, số lượt nghe nhảy lên tới 12K, 9K, 7K, ảnh bàn thu âm nhiều micro trượt vào từ phải.",
+   "ms": 5000
+  },
+  {
+   "title": "Chữ nhảy theo nhịp",
+   "body": "Bốn chữ cỡ cực lớn NGHE, KỂ, CƯỜI, NGẪM lần lượt nảy vào từ trên hoặc dưới, mỗi chữ một màu đỏ, vàng, trắng trên nền sóng âm tối đang chạy.",
+   "ms": 5000
+  },
+  {
+   "title": "Đặt lịch thu âm",
+   "body": "Nền ảnh studio tối đi, chữ THU ÂM trắng, dòng GÓI 3 TIẾNG TỪ 499K vàng nhấp nháy, dòng STUDIO ĐỦ MIC ĐỦ GIÓ và mã QR trắng bên phải để quét đặt lịch.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Studio podcast, phòng thu âm cho thuê, quán cà phê có góc ghi âm, không gian làm việc sáng tạo và đài radio cộng đồng muốn thu hút người dẫn chương trình mới. Hợp để đặt ở cửa kính, quầy lễ tân hoặc sảnh chờ."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: số tập và tên tập ở cảnh 2 (phần tử g07, ytx, yst); tên chương trình pt1, pt2 và thời lượng tối đa 1935 giây (32:15) ở cảnh 3; ba khách mời gn0 đến gn2 cùng số lượt nghe 12, 9, 7 ở cảnh 4; bốn chữ kw0 đến kw3 ở cảnh 5; giá gói, địa chỉ QR trong thuộc tính value của qr. Hình sóng âm do canvas cv vẽ."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Paytone One và Barlow Condensed (OFL), có dấu tiếng Việt, số động chỉ dùng ký tự ASCII. Không dùng gói thư viện: sóng âm vẽ bằng canvas, đồng hồ và lượt nghe đếm bằng script, đổi cảnh bằng mười hai cột màu, 12000 bước mỗi khung. Bốn ảnh thật 6 bit từ Wikimedia Commons. Vòng 30 giây, sáu cảnh mỗi cảnh 5 giây."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Ảnh minh hoạ không phải studio của bạn, hãy thay bằng ảnh thật rồi giữ đúng kích thước ảnh. Đồng hồ cảnh 3 chỉ chạy tới 32:15, đổi hằng số 1935 trong script nếu tập dài hơn. Ảnh CC BY và CC BY-SA cần ghi tác giả khi phát hành, xem CREDITS.md."
+  }
+ ]
+}

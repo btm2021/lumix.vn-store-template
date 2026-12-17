@@ -1,0 +1,120 @@
+<!-- dom 2.0 -->
+<!-- Rạp mini: đếm ngược phim, letterbox phụ đề, vé xé cuống, bắp nước, lịch chiếu, QR. -->
+<description>
+template: {id: tpl-rap-chieu-phim-mini-dem-nguoc, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "BG"; src: url("assets/fonts/Bungee-Regular.ttf"); }
+@font-face { font-family: "BGn"; src: url("assets/fonts/Bungee-Regular.ttf"); unicode-range: U+0020-007E; }
+@font-face { font-family: "BC"; src: url("assets/fonts/BarlowCondensed-Bold.ttf"); }
+.p { }
+.cur { }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<div id="d_dg" rect="70,-6,60,74"><text id="dg" class="p" max="1" style="font-family: BGn; font-size: 52px; color: #ffffff">5</text></div><div id="d_rm" rect="6,4,160,22"><text id="rm" class="p" style="font-family: BG; font-size: 16px; color: #ffd166">RẠP MINI</text></div><div id="d_r2" rect="6,27,170,22"><text id="r2" class="p" style="font-family: BG; font-size: 14px; color: #ffffff">ĐÊM NGƯỢC</text></div><div id="rb" class="p" rect="6,50,120,13" style="background: #c1121f"></div><div id="d_rt" rect="9,48,120,16"><text id="rt" class="p" style="font-family: BC; font-size: 12px; color: #ffffff">20 GHẾ · CHIẾU RIÊNG</text></div><div id="maxw" class="p" rect="0,11,192,42"><img id="i_maxw" src="assets/maxw" width="192" height="42"/></div><div id="d_sub" rect="4,52,186,16"><text id="sub" class="p" style="font-family: BC; font-size: 13px; color: #ffd166">PHIM HAY, GHẾ ÊM, BẮP THƠM.</text></div><div id="d_ttl" rect="4,0,186,14"><text id="ttl" class="p" style="font-family: BC; font-size: 12px; color: #ffffff">MỌI SUẤT CHIẾU · PHỤ ĐỀ VIỆT</text></div><div id="tk" class="p" rect="6,-60,112,46" style="background: #ffd166"></div><div id="d_tkt" rect="12,-60,106,18"><text id="tkt" class="p" style="font-family: BG; font-size: 13px; color: #c1121f">VÉ XEM PHIM</text></div><div id="d_t2" rect="12,-60,100,18"><text id="t2" class="p" style="font-family: BC; font-size: 15px; color: #0b0506">GHẾ H7 · 19:30</text></div><div id="d_t3" rect="12,-60,100,14"><text id="t3" class="p" style="font-family: BC; font-size: 11px; color: #0b0506">PHÒNG MINI 20 GHẾ</text></div><div id="st" class="p" rect="118,-60,64,46" style="background: #ffd166"></div><div id="bc0" class="p" rect="124,-60,4,24" style="background: #0b0506"></div><div id="bc1" class="p" rect="131,-60,2,24" style="background: #0b0506"></div><div id="bc2" class="p" rect="138,-60,2,24" style="background: #0b0506"></div><div id="bc3" class="p" rect="145,-60,4,24" style="background: #0b0506"></div><div id="bc4" class="p" rect="152,-60,2,24" style="background: #0b0506"></div><div id="bc5" class="p" rect="159,-60,2,24" style="background: #0b0506"></div><div id="bc6" class="p" rect="166,-60,4,24" style="background: #0b0506"></div><div id="bc7" class="p" rect="173,-60,2,24" style="background: #0b0506"></div><div id="d_st2" rect="122,-60,60,16"><text id="st2" class="p" style="font-family: BC; font-size: 11px; color: #0b0506">ĐÊM NAY</text></div><div id="pop" class="p" rect="0,0,64,64"><img id="i_pop" src="assets/pop" width="64" height="64"/></div><div id="d_pb" rect="70,0,76,24"><text id="pb" class="p" style="font-family: BG; font-size: 14px; color: #ffd166">BẮP</text></div><div id="d_pn" rect="70,20,76,24"><text id="pn" class="p" style="font-family: BG; font-size: 14px; color: #ffffff">+ NƯỚC</text></div><div id="d_pr" rect="70,40,76,28"><text id="pr" class="p" max="4" style="font-family: BGn; font-size: 22px; color: #c1121f">0K</text></div><div id="reel" class="p" rect="148,0,44,64"><img id="i_reel" src="assets/reel" width="44" height="64"/></div><div id="rw0" class="p" rect="-200,2,142,19" style="background: #2a0a10"></div><div id="rc0" class="p" rect="-200,2,36,19" style="background: #ffd166"></div><div id="d_rtm0" rect="-200,2,36,19"><text id="rtm0" class="p" style="font-family: BGn; font-size: 10px; color: #0b0506">19:00</text></div><div id="d_rmv0" rect="-200,1,92,20"><text id="rmv0" class="p" style="font-family: BC; font-size: 14px; color: #ffffff">MƯA ĐÊM</text></div><div id="d_rg0" rect="-200,1,40,20"><text id="rg0" class="p" style="font-family: BGn; font-size: 10px; color: #ffd166">CÒN 6</text></div><div id="rw1" class="p" rect="-200,23,142,19" style="background: #2a0a10"></div><div id="rc1" class="p" rect="-200,23,36,19" style="background: #ffd166"></div><div id="d_rtm1" rect="-200,23,36,19"><text id="rtm1" class="p" style="font-family: BGn; font-size: 10px; color: #0b0506">20:30</text></div><div id="d_rmv1" rect="-200,22,92,20"><text id="rmv1" class="p" style="font-family: BC; font-size: 14px; color: #ffffff">LẶNG LẼ</text></div><div id="d_rg1" rect="-200,22,40,20"><text id="rg1" class="p" style="font-family: BGn; font-size: 10px; color: #ffd166">CÒN 12</text></div><div id="rw2" class="p" rect="-200,44,142,19" style="background: #2a0a10"></div><div id="rc2" class="p" rect="-200,44,36,19" style="background: #ffd166"></div><div id="d_rtm2" rect="-200,44,36,19"><text id="rtm2" class="p" style="font-family: BGn; font-size: 10px; color: #0b0506">22:00</text></div><div id="d_rmv2" rect="-200,43,92,20"><text id="rmv2" class="p" style="font-family: BC; font-size: 14px; color: #ffffff">TÌNH CA</text></div><div id="d_rg2" rect="-200,43,40,20"><text id="rg2" class="p" style="font-family: BGn; font-size: 10px; color: #ffd166">CÒN 3</text></div><div id="gilda" class="p" rect="144,0,48,64"><img id="i_gilda" src="assets/gilda" width="48" height="64"/></div><div id="maxbg" class="p" rect="0,0,192,64"><img id="i_maxbg" src="assets/maxbg" width="192" height="64"/></div><div id="d_c1" rect="6,2,132,26"><text id="c1" class="p" style="font-family: BG; font-size: 19px; color: #ffffff">ĐẶT VÉ</text></div><div id="d_c2" rect="6,28,132,20"><text id="c2" class="p" style="font-family: BC; font-size: 16px; color: #ffd166">CHIẾU RIÊNG TỪ 99K</text></div><div id="d_c3" rect="6,45,132,18"><text id="c3" class="p" style="font-family: BC; font-size: 12px; color: #ffffff">MANG THEO NGƯỜI THƯƠNG</text></div><div id="q10" class="p" rect="140,6,50,50"><qr id="qr" value="HTTPS://LUMIX.VN" style="color: #000000; background: #ffffff"/></div><div id="cu0" class="cur" rect="-96,0,96,64" style="background: #c1121f"></div><div id="cu1" class="cur" rect="192,0,96,64" style="background: #c1121f"></div><script for="cv" budget="9000">
+let tt = 0;
+let pg = 0;
+function init() { }
+function update(dt: time) { tt = (tt + int(dt)) % 30000; pg = tt / 5000; }
+function draw() {
+  clear(#0b0506);
+  if (pg == 0) {
+    let ph = tt % 5000;
+    fill(0, 31, 192, 1, #666666);
+    fill(95, 0, 1, 64, #666666);
+    fill(62, 0, 1, 64, #333333);
+    fill(130, 0, 1, 64, #333333);
+    fill(0, 0, 192, 2, #444444);
+    fill(0, 62, 192, 2, #444444);
+    if (ph < 2200) { let sw = muldiv(ph % 500, 192, 500); fill(sw, 0, 3, 64, #8a8a8a); }
+  }
+  if (pg == 2) { for (i in 0..16) { fill(i * 12, 0, 5, 64, #2a0a10); } }
+}
+</script>
+
+</scene>
+<script budget="12000">
+const PG = 5000;
+const LOOP = 30000;
+let tt = 0;
+let page = -1;
+let ph = 0;
+let pph = 0;
+let q = 0;
+let pq = 0;
+function ev(t: int): bool { return pph < t && ph >= t; }
+function sx(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.x, a, b, ms, 1); }
+function sy(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.y, a, b, ms, 1); }
+function vis(e: el) { e.alpha = 255; }
+function gone(e: el) { e.alpha = 0; }
+function scene0() {
+  if (ph < 1900) { #dg.text = pad(5 - ph / 380, 1); }
+  if (ev(0)) { vis(#dg); }
+  if (ev(1900)) { gone(#dg); }
+  if (ev(1950)) { sx(#rm, -200, 6, 250ms); }
+  if (ev(2000)) { sx(#r2, 200, 6, 250ms); }
+  if (ev(2050)) { sx(#rb, -200, 6, 250ms); sx(#rt, -200, 9, 250ms); }
+}
+function scene1() {
+  if (ev(0)) { sy(#maxw, 70, 11, 400ms); }
+  if (ev(500)) { sx(#sub, 200, 4, 300ms); }
+  if (ev(900)) { sx(#ttl, -200, 4, 300ms); }
+}
+function scene2() {
+  if (ev(0)) { sy(#tk, -60, 10, 380ms); }
+  if (ev(150)) { sy(#tkt, -60, 12, 380ms); }
+  if (ev(250)) { sy(#t2, -60, 28, 380ms); }
+  if (ev(350)) { sy(#t3, -60, 44, 380ms); }
+  if (ev(450)) { sy(#st, -60, 10, 380ms); sy(#st2, -60, 42, 380ms); }
+  if (ev(500)) { sy(#bc0, -60, 16, 380ms); sy(#bc1, -60, 16, 380ms); sy(#bc2, -60, 16, 380ms); sy(#bc3, -60, 16, 380ms); sy(#bc4, -60, 16, 380ms); sy(#bc5, -60, 16, 380ms); sy(#bc6, -60, 16, 380ms); sy(#bc7, -60, 16, 380ms); }
+  if (ev(1400)) { tween(#st.x, 118, 130, 300ms, 1); tween(#st.y, 10, 15, 300ms, 1); tween(#st2.x, 122, 134, 300ms, 1); tween(#st2.y, 42, 47, 300ms, 1); tween(#bc0.x, 124, 136, 300ms, 1); tween(#bc1.x, 131, 143, 300ms, 1); tween(#bc2.x, 138, 150, 300ms, 1); tween(#bc3.x, 145, 157, 300ms, 1); tween(#bc4.x, 152, 164, 300ms, 1); tween(#bc5.x, 159, 171, 300ms, 1); tween(#bc6.x, 166, 178, 300ms, 1); tween(#bc7.x, 173, 185, 300ms, 1); }
+}
+function scene3() {
+  if (ev(0)) { sx(#pop, -70, 0, 340ms); }
+  if (ev(250)) { sx(#pb, 200, 70, 280ms); }
+  if (ev(450)) { sx(#pn, 200, 70, 280ms); }
+  if (ev(700)) { vis(#pr); }
+  if (ph >= 700 && ph < 2000) { #pr.text = pad(muldiv(ph - 700, 29, 1300), 1) + "K"; }
+  if (ev(2000)) { #pr.text = "29K"; }
+  if (ev(1200)) { sx(#reel, 200, 148, 300ms); }
+}
+function scene4() {
+  if (ev(0)) { sx(#rw0, -200, 0, 280ms); sx(#rc0, -200, 0, 280ms); sx(#rtm0, -200, 0, 280ms); sx(#rmv0, -200, 40, 280ms); sx(#rg0, -200, 106, 280ms); }
+  if (ev(250)) { sx(#rw1, -200, 0, 280ms); sx(#rc1, -200, 0, 280ms); sx(#rtm1, -200, 0, 280ms); sx(#rmv1, -200, 40, 280ms); sx(#rg1, -200, 106, 280ms); }
+  if (ev(500)) { sx(#rw2, -200, 0, 280ms); sx(#rc2, -200, 0, 280ms); sx(#rtm2, -200, 0, 280ms); sx(#rmv2, -200, 40, 280ms); sx(#rg2, -200, 106, 280ms); }
+  if (ev(900)) { sx(#gilda, 200, 144, 300ms); }
+}
+function scene5() {
+  if (ev(0)) { vis(#maxbg); }
+  if (ev(100)) { sx(#c1, -140, 6, 300ms); }
+  if (ev(350)) { sx(#c2, -140, 6, 300ms); }
+  if (ev(600)) { sx(#c3, -140, 6, 300ms); vis(#q10); }
+  if (ph >= 2000) { #c2.color = (ph / 400) % 2 == 0 ? #ffd166 : #ffffff; }
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % LOOP;
+  pq = q;
+  q = (tt + 300) % PG;
+  if (q < pq) { pq = -1; }
+  if (pq < 0 && q >= 0) { tween(#cu0.x, -96, 0, 240ms, 1); tween(#cu1.x, 192, 96, 240ms, 1); }
+  if (pq < 340 && q >= 340) { tween(#cu0.x, 0, -96, 260ms, 1); tween(#cu1.x, 96, 192, 260ms, 1); }
+  let p = tt / PG;
+  if (p != page) {
+    page = p; pph = -1;
+    for (e in all(".p")) { e.alpha = 0; }
+  }
+  ph = tt % PG;
+  switch (page) {
+    case 0: scene0();
+    case 1: scene1();
+    case 2: scene2();
+    case 3: scene3();
+    case 4: scene4();
+    default: scene5();
+  }
+  pph = ph;
+}
+</script>

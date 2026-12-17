@@ -1,0 +1,128 @@
+<!-- dom 2.0 -->
+<!-- Xe điện nạp đầy pin 192x64, 6 cảnh x 5 s, sáng tạo: pin là cả khung hình, chữ khổng lồ, rèm chớp ngang. -->
+<description>
+template: {id: tpl-xe-dien-nap-day-pin, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "KN"; src: url("assets/fonts/Kanit-ExtraBold.ttf"); }
+@font-face { font-family: "KNd"; src: url("assets/fonts/Kanit-ExtraBold.ttf"); unicode-range: U+0020, U+0025, U+0030-0039; }
+@font-face { font-family: "BC"; src: url("assets/fonts/BarlowCondensed-Bold.ttf"); }
+.p { }
+</style>
+<scene size="192x64">
+<div id="d_cnt" rect="4,-6,138,72"><text id="cnt" class="p" max="5" style="font-family: KNd; font-size: 54px; color: #ffffff">0%</text></div><div id="d_x0a" rect="144,4,48,22"><text id="x0a" class="p" style="font-family: BC; font-size: 20px; color: #b6ff00">XE</text></div><div id="d_x0b" rect="144,22,48,22"><text id="x0b" class="p" style="font-family: BC; font-size: 20px; color: #b6ff00">ĐIỆN</text></div><div id="d_x0c" rect="144,38,48,16"><text id="x0c" class="p" style="font-family: BC; font-size: 13px; color: #00e5ff">ĐẦY PIN</text></div><div id="c0" class="p" rect="2,53,21,9" style="background: #ff3b30"></div><div id="c1" class="p" rect="25,53,21,9" style="background: #ff5a2a"></div><div id="c2" class="p" rect="48,53,21,9" style="background: #ff8a00"></div><div id="c3" class="p" rect="71,53,21,9" style="background: #ffb800"></div><div id="c4" class="p" rect="94,53,21,9" style="background: #ffe000"></div><div id="c5" class="p" rect="117,53,21,9" style="background: #c8ec00"></div><div id="c6" class="p" rect="140,53,21,9" style="background: #7be000"></div><div id="c7" class="p" rect="163,53,21,9" style="background: #18d860"></div><div id="cn" class="p" rect="187,55,5,5" style="background: #ffffff"></div><div id="st0" class="p" rect="-60,4,56,2" style="background: #b6ff00"></div><div id="st1" class="p" rect="-60,15,40,3" style="background: #00e5ff"></div><div id="st2" class="p" rect="-60,27,70,2" style="background: #ffffff"></div><div id="st3" class="p" rect="-60,39,48,3" style="background: #b6ff00"></div><div id="st4" class="p" rect="-60,52,60,2" style="background: #00e5ff"></div><div id="d_n60" rect="-2,-17,92,82"><text id="n60" class="p" style="font-family: KN; font-size: 56px; color: #b6ff00">60</text></div><div id="d_kmh" rect="4,45,70,20"><text id="kmh" class="p" style="font-family: BC; font-size: 15px; color: #ffffff">KM/H</text></div><div id="d_s3g" rect="50,49,42,15"><text id="s3g" class="p" style="font-family: BC; font-size: 12px; color: #00e5ff">3 GIÂY</text></div><div id="bmw" class="p" rect="92,0,100,64"><img id="i_bmw" src="assets/bmw" width="100" height="64"/></div><div id="bl" class="p" rect="88,0,4,64" style="background: #b6ff00"></div><div id="chop" class="p" rect="0,0,52,64"><img id="i_chop" src="assets/chop" width="52" height="64"/></div><div id="d_xang" rect="58,8,130,50"><text id="xang" class="p" style="font-family: KN; font-size: 40px; color: #ffffff">XĂNG</text></div><div id="strk" class="p" rect="-200,25,100,5" style="background: #ff3b30"></div><div id="d_dien" rect="58,6,134,56"><text id="dien" class="p" style="font-family: KN; font-size: 46px; color: #b6ff00">ĐIỆN</text></div><div id="d_khoi" rect="58,46,134,16"><text id="khoi" class="p" style="font-family: BC; font-size: 14px; color: #00e5ff">KHÔNG KHÓI · KHÔNG ỒN</text></div><div id="rb" class="p" rect="8,12,32,52" style="background: #ff3b30"></div><div id="lb" class="p" rect="46,56,32,8" style="background: #b6ff00"></div><div id="d_rt1" rect="10,12,30,16"><text id="rt1" class="p" style="font-family: BC; font-size: 14px; color: #000000">XĂNG</text></div><div id="d_rt2" rect="10,26,30,18"><text id="rt2" class="p" style="font-family: BC; font-size: 16px; color: #000000">1,2TR</text></div><div id="d_lt1" rect="46,37,34,18"><text id="lt1" class="p" style="font-family: BC; font-size: 17px; color: #b6ff00">150K</text></div><div id="d_lt2" rect="46,26,34,13"><text id="lt2" class="p" style="font-family: BC; font-size: 11px; color: #b6ff00">ĐIỆN</text></div><div id="d_t3a" rect="88,0,102,16"><text id="t3a" class="p" style="font-family: BC; font-size: 15px; color: #00e5ff">TIẾT KIỆM</text></div><div id="d_t3b" rect="86,-2,106,66"><text id="t3b" class="p" style="font-family: KN; font-size: 42px; color: #b6ff00">-85%</text></div><div id="d_t3c" rect="90,49,100,15"><text id="t3c" class="p" style="font-family: BC; font-size: 13px; color: #ffffff">MỖI THÁNG ĐI LẠI</text></div><div id="seat" class="p" rect="0,0,64,40"><img id="i_seat" src="assets/seat" width="64" height="40"/></div><div id="red" class="p" rect="64,24,64,40"><img id="i_red" src="assets/red" width="64" height="40"/></div><div id="park" class="p" rect="128,0,64,40"><img id="i_park" src="assets/park" width="64" height="40"/></div><div id="la" class="p" rect="0,40,64,24" style="background: #b6ff00"></div><div id="lb4" class="p" rect="64,0,64,24" style="background: #00e5ff"></div><div id="lc" class="p" rect="128,40,64,24" style="background: #ff8a00"></div><div id="d_la1" rect="3,40,60,14"><text id="la1" class="p" style="font-family: BC; font-size: 12px; color: #000000">E-MOTO</text></div><div id="d_la2" rect="3,44,60,20"><text id="la2" class="p" style="font-family: KN; font-size: 15px; color: #000000">24 TR</text></div><div id="d_lb1" rect="67,1,60,14"><text id="lb1" class="p" style="font-family: BC; font-size: 12px; color: #000000">XE GA ĐIỆN</text></div><div id="d_lb2" rect="67,6,60,20"><text id="lb2" class="p" style="font-family: KN; font-size: 15px; color: #000000">17,9 TR</text></div><div id="d_lc1" rect="131,40,60,14"><text id="lc1" class="p" style="font-family: BC; font-size: 12px; color: #000000">XE MÁY ĐIỆN</text></div><div id="d_lc2" rect="131,44,60,20"><text id="lc2" class="p" style="font-family: KN; font-size: 15px; color: #000000">12,5 TR</text></div><div id="d_k1" rect="4,-4,130,52"><text id="k1" class="p" style="font-family: KN; font-size: 34px; color: #b6ff00">THỬ XE</text></div><div id="d_k2" rect="4,29,130,28"><text id="k2" class="p" style="font-family: KN; font-size: 18px; color: #ffffff">MIỄN PHÍ</text></div><div id="d_k3" rect="4,48,130,16"><text id="k3" class="p" style="font-family: BC; font-size: 14px; color: #00e5ff">0909 123 456</text></div><div id="q5" class="p" rect="136,6,52,52"><qr id="qr" value="HTTPS://LUMIX.VN" style="color: #000000; background: #ffffff"/></div><particles id="sp" class="p" preset="sparkles" rect="0,0,192,64" count="8" seed="3"/><div id="w0" rect="-400,0,192,16" style="background: #b6ff00"></div><div id="w1" rect="-400,16,192,16" style="background: #ffffff"></div><div id="w2" rect="-400,32,192,16" style="background: #b6ff00"></div><div id="w3" rect="-400,48,192,16" style="background: #00e5ff"></div>
+</scene>
+<script budget="12000">
+const PG = 5000;
+const LOOP = 30000;
+let tt = 0;
+let page = -1;
+let ph = 0;
+let pph = 0;
+let q = 0;
+let pq = 0;
+function ev(t: int): bool { return pph < t && ph >= t; }
+function sx(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.x, a, b, ms, 1); }
+function sy(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.y, a, b, ms, 1); }
+function vis(e: el) { e.alpha = 255; }
+function gone(e: el) { e.alpha = 0; }
+function shut_in() {
+  tween(w0.x, -192, 0, 200ms, 1);
+  tween(w1.x, 192, 0, 200ms, 1);
+  tween(w2.x, -192, 0, 200ms, 1);
+  tween(w3.x, 192, 0, 200ms, 1);
+}
+function shut_out() {
+  tween(w0.x, 0, 192, 240ms, 1);
+  tween(w1.x, 0, -192, 240ms, 1);
+  tween(w2.x, 0, 192, 240ms, 1);
+  tween(w3.x, 0, -192, 240ms, 1);
+}
+function scene0() {
+  let c = 0;
+  if (ph > 200) { c = min((ph - 200) / 16, 100); }
+  if (ph < 1900) { #cnt.text = pad(c, 1) + "%"; }
+  if (ev(0)) { vis(#cnt); #cnt.text = "0%"; #cnt.color = #ffffff; vis(#cn); }
+  if (ev(200)) { vis(#c0); }
+  if (ev(400)) { vis(#c1); }
+  if (ev(600)) { vis(#c2); }
+  if (ev(800)) { vis(#c3); }
+  if (ev(1000)) { vis(#c4); }
+  if (ev(1200)) { vis(#c5); }
+  if (ev(1400)) { vis(#c6); }
+  if (ev(1600)) { vis(#c7); }
+  if (ev(1800)) { #cnt.text = "100%"; #cnt.color = #b6ff00; }
+  if (ev(1950)) { sx(#x0a, 200, 144, 240ms); }
+  if (ev(2100)) { sx(#x0b, 200, 144, 240ms); }
+  if (ev(2250)) { sx(#x0c, 200, 144, 240ms); }
+  if (ev(2400)) { #sp.alpha = 255; }
+}
+function scene1() {
+  if (ev(0)) {
+    vis(#st0); vis(#st1); vis(#st2); vis(#st3); vis(#st4);
+    tween(#st0.x, 192, -60, 520ms, 2);
+    tween(#st1.x, 192, -60, 380ms, 2);
+    tween(#st2.x, 192, -70, 600ms, 2);
+    tween(#st3.x, 192, -60, 450ms, 2);
+    tween(#st4.x, 192, -60, 560ms, 2);
+  }
+  if (ev(250)) { sy(#n60, 70, -17, 360ms); }
+  if (ev(650)) { sy(#kmh, 70, 45, 240ms); }
+  if (ev(800)) { sx(#s3g, 100, 50, 260ms); }
+  if (ev(900)) { sx(#bmw, 200, 92, 360ms); vis(#bl); tween(#bl.x, 196, 88, 360ms, 1); }
+}
+function scene2() {
+  if (ev(0)) { sx(#chop, -52, 0, 300ms); sx(#xang, 200, 58, 280ms); }
+  if (ev(700)) { vis(#strk); tween(#strk.x, 52, 160, 300ms, 0); }
+  if (ev(1200)) { gone(#xang); gone(#strk); sy(#dien, -60, 6, 260ms); }
+  if (ev(1800)) { sx(#khoi, 200, 58, 300ms); }
+  if (ev(3200)) { tween(#dien.x, 58, 62, 140ms, 7); }
+}
+function scene3() {
+  if (ev(0)) { sy(#rb, 64, 12, 520ms); }
+  if (ev(400)) { sy(#lb, 64, 56, 300ms); }
+  if (ev(620)) { vis(#rt1); vis(#rt2); }
+  if (ev(800)) { vis(#lt1); vis(#lt2); }
+  if (ev(1200)) { sx(#t3a, 200, 88, 260ms); sy(#t3b, 74, -2, 340ms); }
+  if (ev(1800)) { sx(#t3c, 200, 90, 260ms); }
+}
+function scene4() {
+  if (ev(0)) { sx(#seat, -64, 0, 280ms); sy(#red, 70, 24, 280ms); sx(#park, 200, 128, 280ms); }
+  if (ev(500)) { sy(#la, 70, 40, 220ms); sy(#lb4, -30, 0, 220ms); sy(#lc, 70, 40, 220ms); }
+  if (ev(700)) { vis(#la1); vis(#la2); vis(#lb1); vis(#lb2); vis(#lc1); vis(#lc2); }
+  if (ev(2600)) { #la2.color = #ffffff; #lb2.color = #ffffff; #lc2.color = #ffffff; }
+  if (ev(2900)) { #la2.color = #000000; #lb2.color = #000000; #lc2.color = #000000; }
+}
+function scene5() {
+  if (ev(0)) { sx(#k1, -140, 4, 300ms); }
+  if (ev(250)) { sx(#k2, 200, 4, 300ms); }
+  if (ev(500)) { sy(#k3, 70, 48, 260ms); vis(#q5); }
+  if (ev(900)) { #sp.alpha = 255; }
+  if (ph >= 1800) { #k1.color = (ph / 350) % 2 == 0 ? #b6ff00 : #ffffff; }
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % LOOP;
+  pq = q;
+  q = (tt + 300) % PG;
+  if (q < pq) { shut_in(); }
+  if (pq < 300 && q >= 300) { shut_out(); }
+  let p = tt / PG;
+  if (p != page) {
+    page = p; pph = -1;
+    for (e in all(".p")) { e.alpha = 0; }
+    #sp.alpha = 0;
+  }
+  ph = tt % PG;
+  switch (page) {
+    case 0: scene0();
+    case 1: scene1();
+    case 2: scene2();
+    case 3: scene3();
+    case 4: scene4();
+    default: scene5();
+  }
+  pph = ph;
+}
+</script>
