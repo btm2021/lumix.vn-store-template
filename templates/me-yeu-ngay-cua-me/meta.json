@@ -1,0 +1,63 @@
+{
+ "slug": "me-yeu-ngay-cua-me",
+ "version": "1.0.0",
+ "title": "Mẹ yêu Ngày của Mẹ",
+ "description": "Năm cảnh cho shop hoa và quà tặng Ngày của Mẹ gồm nhịp tim điện tâm đồ, ảnh mẹ con trong ô cửa vòm, bó cẩm chướng, ruy băng giảm giá và mã QR.",
+ "industry": "le-tet",
+ "tags": [
+  "ngay-cua-me",
+  "me-yeu",
+  "hoa-tuoi",
+  "cam-chuong",
+  "qua-tang",
+  "giam-gia",
+  "tri-an",
+  "qr"
+ ],
+ "about": "Mẫu Ngày của Mẹ mang cảm giác ấm áp của một tấm thiệp tự tay làm: nền kem ấm, chữ Sriracha màu san hô và nâu rượu vang, ảnh hoa và ảnh mẹ con thật. Năm cảnh nối nhau thành vòng 30 giây, mỗi cảnh 6 giây; giữa các cảnh, một lớp kem mờ phủ lên rồi tan đi như thở nhẹ.\n\nCảnh mở đầu là đường điện tim chạy ngang màn hình như nhịp tim đầu đời, đến cuối chữ Mẹ nổi lên cùng dòng Nhịp tim đầu đời của con. Cảnh hai là ảnh mẹ ôm con trong ô cửa vòm với lời Cảm ơn Mẹ vì đã yêu con trọn đời. Cảnh ba là bó cẩm chướng cạnh danh sách quà với tim nhỏ đầu mỗi dòng.\n\nCảnh bốn dựng một dải ruy băng san hô quét ngang trên nền hoa hồng, ghi Giảm 15% cả tuần và dòng tặng thiệp tay. Cảnh cuối là mã QR, chữ Đặt hoa cho Mẹ và số điện thoại.",
+ "scenes": [
+  {
+   "title": "Nhịp tim đầu đời",
+   "body": "Đường điện tim san hô chạy từ trái sang phải dọc đáy màn hình trong hơn hai giây, rồi chữ Mẹ nổi lên từ dưới và dòng Nhịp tim đầu đời của con trượt vào, tim nhỏ bay lên.",
+   "ms": 6000
+  },
+  {
+   "title": "Cảm ơn Mẹ",
+   "body": "Ảnh mẹ ôm con trong ô cửa vòm trượt vào từ trái; chữ Cảm ơn Mẹ, dòng vì đã yêu con trọn đời và dòng Chủ nhật thứ hai tháng 5 trượt vào từ phải, hạt lấp lánh.",
+   "ms": 6000
+  },
+  {
+   "title": "Quà cho Mẹ",
+   "body": "Ảnh bó cẩm chướng hồng trượt vào từ phải; ba dòng Cẩm chướng 199K, Thiệp tay 29K, Hoa hồng 299K lần lượt trượt vào từ trái, mỗi dòng có một trái tim san hô đứng đầu.",
+   "ms": 6000
+  },
+  {
+   "title": "Ruy băng giảm giá",
+   "body": "Nền ảnh hoa hồng hồng phấn; dải ruy băng san hô có hai viền vàng quét từ trái sang phải, chữ Giảm 15% cả tuần rơi vào dải, nhãn vàng Tặng thiệp tay gói quà đẹp trượt lên từ dưới.",
+   "ms": 6000
+  },
+  {
+   "title": "Đặt hoa cho Mẹ",
+   "body": "Mã QR nền trắng cạnh chữ Đặt hoa cho Mẹ, số điện thoại và dòng Giao tận nhà đúng giờ trượt vào lần lượt, tim nhỏ bay nhẹ.",
+   "ms": 6000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Shop hoa tươi, tiệm quà tặng, cửa hàng bánh và nhà hàng chạy chiến dịch Ngày của Mẹ, Ngày Phụ nữ hoặc dịp tri ân. Nền kem ấm hợp mặt tiền ban ngày; nếu đặt trong cửa hàng tối, giảm độ sáng bảng khoảng một phần ba để màu kem không chói."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: chữ cảnh một ở a1, a2; lời cảm ơn ở b1–b3; ba món quà ở g1–g3 và giá ở v1–v3; ruy băng ở p1, p2; số điện thoại ở q2, đường dẫn QR ở thuộc tính value của thẻ qr. Đường điện tim là hai mảng số ya và ha trong script của canvas, chỉnh để đổi dáng nhịp."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Sriracha và Itim có dấu tiếng Việt, giấy phép OFL. Ảnh mẹ con 56×64 cắt hình vòm, bó cẩm chướng 60×64 và nền hoa hồng 192×64 là ảnh thật đã xử lý. Đường điện tim vẽ trên canvas với 96 cột, mỗi cột 2 điểm ảnh; tim và hạt lấp lánh do runtime vẽ; tổng 30 giây, 0 lần cắt ngân sách."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Nền sáng nên chữ vàng gần như không đọc được; hãy giữ chữ ở màu san hô hoặc nâu như trong mẫu. Tên món dưới khoảng 12 ký tự và giá dưới 6 ký tự để vừa hàng. Ảnh mẹ con cắt hình vòm đã gắn sẵn nền kem nên nếu đổi màu nền cảnh phải dựng lại tệp ảnh. Mã QR dựng lúc dịch: đổi đường dẫn thì dịch lại cảnh."
+  }
+ ]
+}

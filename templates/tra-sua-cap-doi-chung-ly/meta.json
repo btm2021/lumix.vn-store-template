@@ -1,0 +1,68 @@
+{
+ "slug": "tra-sua-cap-doi-chung-ly",
+ "version": "1.0.0",
+ "title": "Trà sữa cặp đôi chung ly",
+ "description": "Sáu cảnh cho quán trà sữa cặp đôi gồm màn chia đôi Anh và Em, trái tim nhịp đập, vé combo đôi, ảnh cặp đôi, giờ vàng giảm 30% và mã QR.",
+ "industry": "cafe",
+ "tags": [
+  "tra-sua",
+  "cap-doi",
+  "ly-doi",
+  "combo",
+  "gio-vang",
+  "ngot-ngao",
+  "dat-mon",
+  "qr"
+ ],
+ "about": "Mẫu quán trà sữa dành cho các cặp đôi, kể câu chuyện hai người một ly bằng bố cục chia đôi màn hình: nửa trái xanh navy cho Anh, nửa phải hồng cho Em. Chữ Lobster và Mali sweet đi cùng nền mận đậm. Sáu cảnh nối nhau thành vòng 30 giây, mỗi cảnh 5 giây; giữa các cảnh, hai tấm navy và hồng khép từ hai bên vào giữa rồi mở ra như hai người lại gần nhau.\n\nCảnh mở đầu chia màn hình làm hai: chữ Anh trên nền navy, chữ Em trên nền hồng, hai ly trà sữa tách từ một bức ảnh trượt vào từ hai phía và gặp nhau ở giữa. Cảnh hai cho ảnh hai ly cạnh một trái tim hồng đập theo nhịp, kèm dòng Hai ly một trái tim. Cảnh ba là vé combo đôi vẽ trên canvas với đường răng cưa, giá 69K mỗi cặp.\n\nCảnh bốn là ảnh cặp đôi cầm ly ngày lễ, câu hỏi Chiều nay đi uống với ai hiện từng chữ. Cảnh năm là giờ vàng 14h đến 17h giảm 30% ly thứ hai cạnh ly matcha; cảnh cuối là mã QR, chữ Đặt ly đôi và số điện thoại.",
+ "scenes": [
+  {
+   "title": "Anh và Em",
+   "body": "Màn hình chia hai nửa navy và hồng; chữ Anh và Em trượt vào hai bên, hai ly trà sữa cắt từ một ảnh trượt từ hai phía vào gặp nhau ở giữa rồi tim và hạt lấp lánh bay lên.",
+   "ms": 5000
+  },
+  {
+   "title": "Hai ly một trái tim",
+   "body": "Ảnh hai ly trà sữa trượt vào từ trái; bên phải một trái tim hồng đập theo nhịp 1,1 giây bằng cách đổi hai cỡ ảnh, dòng Hai ly và dòng một trái tim trượt lên bên dưới.",
+   "ms": 5000
+  },
+  {
+   "title": "Vé combo đôi",
+   "body": "Vé màu kem có khấc tròn và đường răng cưa vẽ trên canvas; chữ COMBO ĐÔI, dòng 2 ly trà sữa + 1 bánh, Uống cùng nhau trượt vào từ trái và nhãn 69K mỗi cặp trượt vào ở phần cuống vé.",
+   "ms": 5000
+  },
+  {
+   "title": "Chiều nay đi uống với ai?",
+   "body": "Ảnh hai người cầm ly ngày lễ trượt vào từ trái; chữ Chiều nay trượt vào, câu đi uống với ai hiện từng chữ, dòng vàng Ly đôi giảm 30% trượt vào cuối, tim bay lên.",
+   "ms": 5000
+  },
+  {
+   "title": "Giờ vàng cặp đôi",
+   "body": "Ảnh ly matcha bo góc trượt vào từ phải; chữ hồng Giờ vàng, khung giờ vàng 14h – 17h và dòng Giảm 30% ly thứ hai trượt vào lần lượt từ trái, hạt lấp lánh.",
+   "ms": 5000
+  },
+  {
+   "title": "Đặt ly đôi",
+   "body": "Mã QR nền kem cạnh chữ Đặt ly đôi, số điện thoại và dòng vàng Giao hai ly một lúc trượt vào lần lượt, tim nhỏ bay nhẹ.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Quán trà sữa, cà phê, kem và tiệm bánh nhắm đến khách trẻ đi theo cặp, nhất là quanh Valentine và 20/10. Nền mận đậm chữ sáng đọc rõ từ 3–6 mét, hợp bảng LED ở mặt tiền và quầy order."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: chữ Anh, Em ở an, ae; hai ly ở cl, cr; chữ cảnh hai ở b1, b2; vé combo ở k1–k6 và hình vé trong hàm draw của canvas; câu hỏi cảnh bốn ở các lệnh gán text của d2 trong hàm scene3, ưu đãi ở d3; giờ vàng ở e1–e3; số điện thoại ở q2, đường dẫn QR ở thuộc tính value của thẻ qr."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Lobster, Mali Bold và Baloo 2 ExtraBold có dấu tiếng Việt, giấy phép OFL. Hai ly trà sữa là hai nửa của một ảnh thật, mỗi nửa 44×64; ảnh hai ly 96×64, ảnh cặp đôi 96×64 và ly matcha 60×64 là ảnh thật đã xử lý; trái tim hai cỡ dựng bằng công thức; vé vẽ trên canvas; tổng 30 giây, 0 lần cắt ngân sách."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Nếu đổi chữ Anh và Em thành tên khác, giữ dưới khoảng 6 ký tự để vừa nửa màn hình. Mỗi lần gán text của d2 phải kết thúc bằng một dấu cách để chữ cuối không bị cắt. Vé combo vẽ trên canvas nên đổi kích thước vé phải sửa cả tọa độ chữ. Mã QR dựng lúc dịch: đổi đường dẫn thì dịch lại cảnh."
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "slug": "qua-tang-20-10-thiep-hoa",
+ "version": "1.0.0",
+ "title": "Quà tặng 20/10 thiệp và hoa lavender",
+ "description": "Sáu cảnh cho shop hoa và thiệp 20/10 gồm cánh đồng oải hương, thiệp tách đôi mở ra, gợi ý quà, lời chúc viết tay, ưu đãi và mã QR.",
+ "industry": "le-tet",
+ "tags": [
+  "20-10",
+  "phu-nu-viet-nam",
+  "thiep",
+  "hoa-tuoi",
+  "lavender",
+  "qua-tang",
+  "loi-chuc",
+  "qr"
+ ],
+ "about": "Mẫu quà tặng ngày Phụ nữ Việt Nam 20/10 dùng tông tím lavender sang trọng và dịu dàng. Chữ Playfair Display nghiêng đậm màu vàng và trắng nổi trên nền tím mận, ảnh hoa thật xen với nền bokeh hồng. Sáu cảnh nối nhau thành vòng 30 giây, mỗi cảnh 5 giây; giữa các cảnh, hai tấm rèm tím khép từ trên xuống và từ dưới lên rồi mở ra.\n\nCảnh mở đầu là cánh đồng oải hương trượt ngang với chữ 20·10 và dòng Tri ân phái đẹp. Cảnh hai là tấm thiệp bìa tím ghi 20 và 10 ở hai nửa, tách đôi mở ra hai trang có ảnh cẩm chướng và lời Chúc mừng ngày 20/10. Cảnh ba gợi ý ba món quà kèm giá trên nền bokeh hồng.\n\nCảnh bốn là trang thư kẻ dòng, lời chúc Chúc mẹ chị em luôn rạng rỡ mãi xinh tươi hiện từng từ. Cảnh năm là ưu đãi Mua 2 tặng 1 thiệp cạnh bó hoa hồng; cảnh cuối là mã QR, số điện thoại và dòng giao hoa 60 phút.",
+ "scenes": [
+  {
+   "title": "Cánh đồng oải hương",
+   "body": "Ảnh cánh đồng oải hương tím trượt ngang chầm chậm; chữ 20·10 trượt lên từ dưới và dòng vàng Tri ân phái đẹp trượt vào từ phải trên dải tối mờ, hạt lấp lánh.",
+   "ms": 5000
+  },
+  {
+   "title": "Thiệp tách đôi",
+   "body": "Bìa thiệp tím có chữ 20 ở nửa trái và 10 ở nửa phải, hai nửa tách ra hai bên màn hình để lộ trang trong có ảnh cẩm chướng hồng và lời Chúc mừng ngày 20/10 Gửi người thương.",
+   "ms": 5000
+  },
+  {
+   "title": "Gợi ý quà tặng",
+   "body": "Nền bokeh hồng; ba thanh tím lần lượt trượt vào từ hai phía, mỗi thanh có ảnh nhỏ, tên Hoa hồng pastel, Cẩm tú cầu tím, Cẩm chướng hồng và giá vàng ở bên phải.",
+   "ms": 5000
+  },
+  {
+   "title": "Lời chúc viết tay",
+   "body": "Trang thư màu lavender nhạt kẻ dòng với lề hồng; ba dòng Chúc mẹ chị em, luôn rạng rỡ, mãi xinh tươi hiện từng từ bằng chữ nghiêng tím và hồng, cánh hoa rơi.",
+   "ms": 5000
+  },
+  {
+   "title": "Mua 2 tặng 1 thiệp",
+   "body": "Ảnh bó hoa hồng trượt vào từ phải; chữ vàng Mua 2 trượt lên từ dưới, dòng tặng 1 thiệp và gạch chân hồng trượt vào từ trái, hạt lấp lánh.",
+   "ms": 5000
+  },
+  {
+   "title": "Gửi hoa tri ân",
+   "body": "Mã QR nền kem trên nền bokeh hồng; dòng vàng Gửi hoa tri ân, số điện thoại và dòng Giao hoa 60 phút trượt vào lần lượt, cánh hoa rơi nhẹ.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Shop hoa tươi, tiệm quà tặng, cửa hàng thiệp và studio cắm hoa chạy chiến dịch 20/10, 8/3 hoặc Ngày của Mẹ. Tông tím nhạt hợp mặt tiền buổi tối; chữ vàng sáng đọc rõ từ 3–6 mét, hợp cả quầy thu ngân trong nhà."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: tiêu đề cảnh một ở a1, a2; hai nửa bìa thiệp và số 20, 10 ở ca, cb, ta, tb; chữ trang trong ở d1–d3; tên quà và giá ở n1–n3, z1–z3; lời chúc ở các lệnh gán text của k1–k3 trong hàm scene3; ưu đãi ở m1, m2; số điện thoại ở q2, đường dẫn QR ở thuộc tính value của thẻ qr."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Playfair Display Bold Italic và Quicksand Bold có dấu tiếng Việt, giấy phép OFL. Ảnh oải hương 288×64, cẩm chướng 62×64, ba ảnh nhỏ 36×18 và bó hoa hồng 80×64 là ảnh thật đã xử lý. Nền bokeh dùng gói bg/bokeh tông hồng; giấy kẻ dòng vẽ trên canvas; tổng 30 giây, 0 lần cắt ngân sách."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Lời chúc gồm ba dòng, mỗi dòng nên dưới khoảng 18 ký tự và luôn kết thúc bằng một dấu cách để chữ cuối không bị cắt. Tên quà dưới khoảng 16 ký tự, giá dưới 6 ký tự. Số 20 và 10 trên bìa thiệp nằm ở hai khối chữ riêng, chỉnh vị trí cùng lúc với hai nửa bìa. Mã QR dựng lúc dịch: đổi đường dẫn thì dịch lại cảnh."
+  }
+ ]
+}

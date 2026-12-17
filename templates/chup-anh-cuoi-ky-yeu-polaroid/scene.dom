@@ -1,0 +1,128 @@
+<!-- dom 2.0 -->
+<!-- Chụp ảnh cưới kỷ yếu kiểu polaroid 192x64, 6 cảnh x 5 s lặp mãi, nền tím mận, chữ Pacifico + Mali + Baloo 2 (OFL):
+     (1) ba tấm polaroid xoè như quạt rơi xuống; (2) cuộn phim 35mm trượt ngang qua sáu khung ảnh; (3) ba gói chụp với ảnh bo góc;
+     (4) ảnh cặp đôi trong khung trái tim, câu chúc hiện từng từ; (5) ưu đãi giảm 20% cạnh nhẫn cưới; (6) QR đặt lịch.
+     Đổi cảnh bằng cú nháy đèn flash trắng tan dần. -->
+<description>
+template: {id: tpl-chup-anh-cuoi-ky-yeu-polaroid, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "PC"; src: url("assets/fonts/Pacifico-Regular.ttf"); }
+@font-face { font-family: "ML"; src: url("assets/fonts/Mali-Bold.ttf"); }
+@font-face { font-family: "BL"; src: url("assets/fonts/Baloo2-ExtraBold.ttf"); }
+@font-face { font-family: "PCd"; src: url("assets/fonts/Pacifico-Regular.ttf"); unicode-range: U+0020-007E, U+00E0, U+00EA, U+00F9, U+0111, U+01B0, U+1EE3, U+1EE5; }
+.p { }
+.w { }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<div id="d_a1" rect="4,4,94,28"><text id="a1" class="p" style="font-family: PC; font-size: 15px; color: #fff4ea">Khoảnh khắc</text></div>
+<div id="d_a2" rect="8,32,94,26"><text id="a2" class="p" style="font-family: PC; font-size: 14px; color: #ff9ec4">của đôi mình</text></div>
+<div id="d_po1" rect="96,4,52,58"><img id="po1" class="p" src="assets/po1" width="52" height="58"/></div><div id="d_po2" rect="118,4,52,58"><img id="po2" class="p" src="assets/po2" width="52" height="58"/></div><div id="d_po3" rect="140,4,52,58"><img id="po3" class="p" src="assets/po3" width="52" height="58"/></div>
+<div id="d_pano" rect="0,0,384,64"><img id="pano" class="p" src="assets/pano" width="384" height="64"/></div>
+<div id="d_b1" rect="6,46,180,21"><text id="b1" class="p" style="font-family: BL; font-size: 12px; color: #fff4ea; text-align: center">Album cưới · trọn đời</text></div>
+<div id="pc1" class="p" rect="2,2,62,60" style="background: #3d2b55"></div><div id="pc2" class="p" rect="65,2,62,60" style="background: #3d2b55"></div><div id="pc3" class="p" rect="128,2,62,60" style="background: #3d2b55"></div>
+<div id="d_k1" rect="16,6,34,30"><img id="k1" class="p" src="assets/k1" width="34" height="30"/></div><div id="d_k2" rect="79,6,34,30"><img id="k2" class="p" src="assets/k2" width="34" height="30"/></div><div id="d_k3" rect="142,6,34,30"><img id="k3" class="p" src="assets/k3" width="34" height="30"/></div>
+<div id="d_n1" rect="2,36,62,18"><text id="n1" class="p" style="font-family: ML; font-size: 13px; color: #fff4ea; text-align: center">Ảnh cưới</text></div>
+<div id="d_n2" rect="65,36,62,18"><text id="n2" class="p" style="font-family: ML; font-size: 13px; color: #fff4ea; text-align: center">Kỷ yếu</text></div>
+<div id="d_n3" rect="128,36,62,18"><text id="n3" class="p" style="font-family: ML; font-size: 13px; color: #fff4ea; text-align: center">Couple</text></div>
+<div id="d_v1" rect="2,50,62,19"><text id="v1" class="p" style="font-family: BL; font-size: 11px; color: #ffd27a; text-align: center">2.9tr</text></div>
+<div id="d_v2" rect="65,50,62,19"><text id="v2" class="p" style="font-family: BL; font-size: 11px; color: #ffd27a; text-align: center">1.5tr</text></div>
+<div id="d_v3" rect="128,50,62,19"><text id="v3" class="p" style="font-family: BL; font-size: 11px; color: #ffd27a; text-align: center">990K</text></div>
+<div id="d_hp" rect="2,3,64,58"><img id="hp" class="p" src="assets/hp" width="64" height="58"/></div>
+<div id="d_w1" rect="70,0,122,30"><text id="w1" class="p" max="24" style="font-family: PCd; font-size: 16px; color: #fff4ea"></text></div>
+<div id="d_w2" rect="70,21,122,30"><text id="w2" class="p" max="24" style="font-family: PCd; font-size: 16px; color: #ff9ec4"></text></div>
+<div id="d_w3" rect="70,50,122,14"><text id="w3" class="p" style="font-family: ML; font-size: 10px; color: #ffd27a">Phố cổ · biển xanh</text></div>
+<div id="d_rg" rect="4,5,54,54"><img id="rg" class="p" src="assets/rg" width="54" height="54"/></div>
+<div id="d_r1" rect="62,2,130,40"><text id="r1" class="p" style="font-family: PC; font-size: 22px; color: #ff9ec4">Giảm 20%</text></div>
+<div id="d_r2" rect="62,44,130,18"><text id="r2" class="p" style="font-family: BL; font-size: 10px; color: #fff4ea">Đặt lịch trong tháng này</text></div>
+<div id="d_qr" rect="6,5,54,54"><qr id="qr" class="p" value="HTTPS://LUMIX.VN" style="color: #2a1b3d; background: #fff4ea"/></div>
+<div id="d_q1" rect="66,2,126,33"><text id="q1" class="p" style="font-family: PC; font-size: 18px; color: #ff9ec4">Đặt lịch chụp</text></div>
+<div id="d_q2" rect="68,31,124,24"><text id="q2" class="p" style="font-family: BL; font-size: 14px; color: #fff4ea">0909 123 456</text></div>
+<div id="d_q3" rect="68,50,124,18"><text id="q3" class="p" style="font-family: BL; font-size: 10px; color: #ffd27a">Tư vấn miễn phí</text></div>
+<particles id="hr0" class="p" preset="hearts" rect="0,0,192,64" count="10" seed="9"/>
+<particles id="sp0" class="p" preset="sparkles" rect="0,0,192,64" count="12" seed="5"/>
+<div id="wf" class="w" rect="0,0,192,64" style="background: #ffffff"></div>
+<script for="cv" budget="12000">
+let tt = 0;
+function update(dt: time) { tt = (tt + int(dt)) % 30000; }
+function draw() { clear(#2a1b3d); }
+</script>
+</scene>
+<script budget="12000">
+const PG = 5000;
+let tt = 0;
+let page = -1;
+let ph = 0;
+let pph = 0;
+let nk = 0;
+
+function ev(t: int): bool { return pph < t && ph >= t; }
+function sx(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.x, a, b, ms, 1); }
+function sy(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.y, a, b, ms, 1); }
+function vis(e: el) { e.alpha = 255; }
+function gone(e: el) { e.alpha = 0; }
+function fall(e: el, y1: int, ms: time) { e.alpha = 255; tween(e.y, -70, y1 + 6, ms, 1); }
+function settle(e: el, y1: int) { tween(e.y, y1 + 6, y1, 140ms, 1); }
+function scene0() {
+  if (ev(0)) { vis(#a1); sx(#a1, -100, 4, 380ms); }
+  if (ev(250)) { vis(#a2); sx(#a2, -100, 8, 380ms); }
+  if (ev(600)) { fall(#po1, 4, 420ms); }
+  if (ev(1000)) { settle(#po1, 4); fall(#po2, 4, 420ms); }
+  if (ev(1400)) { settle(#po2, 4); fall(#po3, 4, 420ms); }
+  if (ev(1800)) { settle(#po3, 4); vis(#hr0); vis(#sp0); }
+}
+function scene1() {
+  if (ev(0)) { vis(#pano); tween(#pano.x, 0, -192, 4600ms, 0); vis(#b1); }
+  if (ev(600)) { vis(#sp0); }
+}
+function scene2() {
+  if (ev(0)) { vis(#pc1); vis(#pc2); vis(#pc3); }
+  if (ev(100)) { sy(#k1, 70, 6, 380ms); sy(#n1, 90, 36, 380ms); sy(#v1, 100, 50, 380ms); }
+  if (ev(500)) { sy(#k2, 70, 6, 380ms); sy(#n2, 90, 36, 380ms); sy(#v2, 100, 50, 380ms); }
+  if (ev(900)) { sy(#k3, 70, 6, 380ms); sy(#n3, 90, 36, 380ms); sy(#v3, 100, 50, 380ms); vis(#sp0); }
+}
+function scene3() {
+  if (ev(0)) { sx(#hp, -64, 2, 420ms); vis(#hr0); }
+  if (ev(500)) { vis(#w1); #w1.text = "Yêu là "; }
+  if (ev(800)) { #w1.text = "Yêu là được "; }
+  if (ev(1200)) { vis(#w2); #w2.text = "chụp "; }
+  if (ev(1500)) { #w2.text = "chụp cùng "; }
+  if (ev(1800)) { #w2.text = "chụp cùng nhau "; }
+  if (ev(2200)) { sx(#w3, 230, 70, 380ms); }
+}
+function scene4() {
+  if (ev(0)) { sx(#rg, -54, 4, 420ms); }
+  if (ev(300)) { sx(#r1, 230, 62, 400ms); }
+  if (ev(700)) { sx(#r2, 230, 62, 400ms); vis(#sp0); }
+}
+function scene5() {
+  if (ev(0)) { vis(#qr); }
+  if (ev(150)) { sx(#q1, 230, 66, 380ms); }
+  if (ev(450)) { sx(#q2, 230, 68, 380ms); }
+  if (ev(750)) { sx(#q3, 230, 68, 380ms); vis(#hr0); }
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  let k = ((tt + 0) % 30000) / PG;
+  if (k != nk) { nk = k;  }
+  let p = tt / PG;
+  if (p != page) {
+    page = p; pph = -1;
+    for (e in all(".p")) { e.alpha = 0; }
+    #wf.alpha = 255; tween(#wf.alpha, 255, 0, 380ms, 0);
+  }
+  ph = tt % PG;
+  switch (page) {
+    case 0: scene0();
+    case 1: scene1();
+    case 2: scene2();
+    case 3: scene3();
+    case 4: scene4();
+    default: scene5();
+  }
+  pph = ph;
+}
+</script>

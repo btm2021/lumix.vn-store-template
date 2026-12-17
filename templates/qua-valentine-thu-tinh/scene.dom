@@ -1,0 +1,160 @@
+<!-- dom 2.0 -->
+<!-- Quà Valentine thư tình 192x64, 6 cảnh x 5 s lặp mãi, nền rượu vang đỏ, chữ Pacifico + Lobster + Baloo 2 (OFL):
+     (1) phong thư: nắp mở, lá thư trồi lên, tim bay; (2) trang thư kẻ dòng, lời viết tay hiện từng chữ; (3) hộp socola cạnh ảnh; (4) ba bánh tim thả xuống
+     nảy; (5) combo 14/2 với tem đỏ và ba dòng tim; (6) QR đặt quà, viền mềm đỏ. Đổi cảnh bằng hai tấm rèm nhung khép rồi mở. -->
+<description>
+template: {id: tpl-qua-valentine-thu-tinh, version: 1.0.0, lang: "2.0", target: led}
+frames: [K3]
+license: "Lumix, template"
+</description>
+<style>
+@font-face { font-family: "PC"; src: url("assets/fonts/Pacifico-Regular.ttf"); }
+@font-face { font-family: "LB"; src: url("assets/fonts/Lobster-Regular.ttf"); }
+@font-face { font-family: "BL"; src: url("assets/fonts/Baloo2-ExtraBold.ttf"); }
+@font-face { font-family: "LBd"; src: url("assets/fonts/Lobster-Regular.ttf"); unicode-range: U+0020-007E, U+00E0, U+00F9, U+01A1, U+01B0, U+1EA5, U+1ECD, U+1EED; }
+.p { }
+.w { }
+</style>
+<scene size="192x64">
+<div id="nen" rect="0,0,192,64"><canvas id="cv"></canvas></div>
+<div id="eb" class="p" rect="60,22,112,42" style="background: #f7d9d6"></div>
+<div id="d_fo" rect="60,-2,112,24"><img id="fo" class="p" src="assets/flapo" width="112" height="24"/></div>
+<div id="lt" class="p" rect="72,40,88,56" style="background: #fff8f0"></div>
+<div id="d_lt1" rect="72,42,88,20"><text id="lt1" class="p" style="font-family: LB; font-size: 14px; color: #c01040; text-align: center">Gửi người</text></div>
+<div id="d_lt2" rect="72,57,88,20"><text id="lt2" class="p" style="font-family: LB; font-size: 14px; color: #c01040; text-align: center">em thương</text></div>
+<div id="ep" class="p" rect="60,38,112,26" style="background: #efc6c6"></div>
+<div id="ee" class="p" rect="60,38,112,1" style="background: #d9a5ad"></div>
+<div id="d_lt3" rect="60,43,112,20"><text id="lt3" class="p" style="font-family: LB; font-size: 13px; color: #8a1230; text-align: center">Quà Valentine 14/2</text></div>
+<div id="d_fc" rect="60,22,112,24"><img id="fc" class="p" src="assets/flapc" width="112" height="24"/></div>
+<div id="d_d14" rect="0,14,60,40"><text id="d14" class="p" style="font-family: PC; font-size: 22px; color: #ff8fa8">14/2</text></div>
+<div id="d_l1" rect="48,2,140,22"><text id="l1" class="p" max="30" style="font-family: LBd; font-size: 15px; color: #8a1230"></text></div>
+<div id="d_l2" rect="48,18,140,22"><text id="l2" class="p" max="30" style="font-family: LBd; font-size: 15px; color: #8a1230"></text></div>
+<div id="d_l3" rect="48,34,140,22"><text id="l3" class="p" max="30" style="font-family: LBd; font-size: 15px; color: #8a1230"></text></div>
+<div id="d_big" rect="0,8,50,56"><text id="big" class="p" style="font-family: PC; font-size: 22px; color: #e0103a">14/2</text></div>
+<div id="d_sl" rect="154,27,34,34"><img id="sl" class="p" src="assets/seal" width="34" height="34"/></div>
+<div id="d_hi" rect="166,40,9,8"><img id="hi" class="p" src="assets/ht" width="9" height="8"/></div>
+<div id="d_chc" rect="0,0,76,64"><img id="chc" class="p" src="assets/choc" width="76" height="64"/></div>
+<div id="d_c1" rect="80,-4,112,34"><text id="c1" class="p" style="font-family: PC; font-size: 19px; color: #ff8fa8">Socola tim</text></div>
+<div id="d_c2" rect="80,29,112,22"><text id="c2" class="p" style="font-family: BL; font-size: 12px; color: #fff1e8">12 viên · 189K</text></div>
+<div id="d_c3" rect="80,46,112,16"><text id="c3" class="p" style="font-family: BL; font-size: 9px; color: #ffcf70">dâu · mật ong · trà xanh</text></div>
+<div id="d_hc1" rect="4,-2,56,50"><img id="hc1" class="p" src="assets/hc1" width="56" height="50"/></div><div id="d_hc2" rect="68,-2,56,50"><img id="hc2" class="p" src="assets/hc2" width="56" height="50"/></div><div id="d_hc3" rect="130,-2,60,52"><img id="hc3" class="p" src="assets/petal" width="60" height="52"/></div>
+<div id="d_q1" rect="4,49,56,17"><text id="q1" class="p" style="font-family: BL; font-size: 10px; color: #fff1e8; text-align: center">Quy · 39K</text></div>
+<div id="d_q2" rect="68,49,56,17"><text id="q2" class="p" style="font-family: BL; font-size: 10px; color: #fff1e8; text-align: center">Cake · 189K</text></div>
+<div id="d_q3" rect="132,49,56,17"><text id="q3" class="p" style="font-family: BL; font-size: 10px; color: #fff1e8; text-align: center">Hồng · 99K</text></div>
+<div id="d_b1" rect="6,10,9,8"><img id="b1" class="p" src="assets/ht" width="9" height="8"/></div><div id="d_b2" rect="6,28,9,8"><img id="b2" class="p" src="assets/ht" width="9" height="8"/></div><div id="d_b3" rect="6,46,9,8"><img id="b3" class="p" src="assets/ht" width="9" height="8"/></div>
+<div id="d_r1" rect="20,3,126,22"><text id="r1" class="p" style="font-family: LB; font-size: 14px; color: #fff1e8">Hoa hồng 11 bông</text></div>
+<div id="d_r2" rect="20,21,126,22"><text id="r2" class="p" style="font-family: LB; font-size: 14px; color: #fff1e8">Socola tim 12 viên</text></div>
+<div id="d_r3" rect="20,39,126,22"><text id="r3" class="p" style="font-family: LB; font-size: 14px; color: #fff1e8">Thiệp viết tay</text></div>
+<div id="d_sl2" rect="146,2,40,40"><img id="sl2" class="p" src="assets/seal2" width="40" height="40"/></div>
+<div id="d_sa" rect="146,10,40,16"><text id="sa" class="p" style="font-family: BL; font-size: 9px; color: #fff1e8; text-align: center">COMBO</text></div>
+<div id="d_sb" rect="146,20,40,20"><text id="sb" class="p" style="font-family: LB; font-size: 13px; color: #fff1e8; text-align: center">399K</text></div>
+<div id="d_sc" rect="144,38,46,27"><text id="sc" class="p" style="font-family: PC; font-size: 15px; color: #ffcf70; text-align: center">-14%</text></div>
+<div id="d_qr" rect="6,5,54,54"><qr id="qr" class="p" value="HTTPS://LUMIX.VN" style="color: #3a0614; background: #fff1e8"/></div>
+<div id="d_e1" rect="68,-1,124,32"><text id="e1" class="p" style="font-family: PC; font-size: 17px; color: #ff8fa8">Đặt quà ngay</text></div>
+<div id="d_e2" rect="68,28,124,24"><text id="e2" class="p" style="font-family: BL; font-size: 14px; color: #fff1e8">0909 123 456</text></div>
+<div id="d_e3" rect="68,46,124,17"><text id="e3" class="p" style="font-family: BL; font-size: 10px; color: #ffcf70">Giao ẩn danh đúng 14/2</text></div>
+<particles id="hr0" class="p" preset="hearts" rect="0,0,192,64" count="12" seed="4"/>
+<particles id="sp0" class="p" preset="sparkles" rect="40,0,112,40" count="8" seed="2"/>
+<div id="wa" class="w" rect="-96,0,96,64" style="background: #c8102e"></div>
+<div id="wb" class="w" rect="192,0,96,64" style="background: #a00c24"></div>
+<script for="cv" budget="12000">
+import { setup, step, paint } from "border/soft-frame";
+const PG = 5000;
+let tt = 0;
+let pg = 0;
+function init() { setup(cv.w, cv.h, 1, 3, 4000); }
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  pg = tt / PG;
+  step(dt);
+}
+function draw() {
+  if (pg == 1) {
+    clear(#f9ded8);
+    fill(44, 0, 1, 64, #ff9aa8);
+    fill(0, 17, 192, 1, #eab0bb);
+    fill(0, 33, 192, 1, #eab0bb);
+    fill(0, 49, 192, 1, #eab0bb);
+  } else {
+    clear(#3a0614);
+    if (pg == 5) { paint(); }
+  }
+}
+</script>
+</scene>
+<script budget="12000">
+const PG = 5000;
+let tt = 0;
+let page = -1;
+let ph = 0;
+let pph = 0;
+let nk = 0;
+function ev(t: int): bool { return pph < t && ph >= t; }
+function sx(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.x, a, b, ms, 1); }
+function sy(e: el, a: int, b: int, ms: time) { e.alpha = 255; tween(e.y, a, b, ms, 1); }
+function vis(e: el) { e.alpha = 255; }
+function gone(e: el) { e.alpha = 0; }
+function fall(e: el, y1: int, ms: time) { e.alpha = 255; tween(e.y, -60, y1 + 6, ms, 1); }
+function settle(e: el, y1: int) { tween(e.y, y1 + 6, y1, 140ms, 1); }
+function scene0() {
+  if (ev(0)) { vis(#eb); vis(#ep); vis(#ee); vis(#fc); vis(#d14); sy(#eb, 70, 22, 380ms); sy(#ep, 86, 38, 380ms); sy(#ee, 86, 38, 380ms); sy(#fc, 70, 22, 380ms); }
+  if (ev(900)) { gone(#fc); vis(#fo); vis(#lt); sy(#lt, 40, 4, 900ms); sy(#lt1, 42, 6, 900ms); sy(#lt2, 57, 21, 900ms); vis(#sp0); }
+  if (ev(2100)) { sx(#lt3, 220, 60, 420ms); vis(#hr0); }
+}
+function scene1() {
+  if (ev(0)) { vis(#big); sx(#big, -50, 0, 360ms); vis(#sl); sx(#sl, 200, 154, 360ms); vis(#hi); sx(#hi, 212, 166, 360ms); }
+  if (ev(400)) { vis(#l1); #l1.text = "Thương "; }
+  if (ev(650)) { #l1.text = "Thương gửi "; }
+  if (ev(900)) { #l1.text = "Thương gửi em "; }
+  if (ev(1200)) { vis(#l2); #l2.text = "mùa "; }
+  if (ev(1450)) { #l2.text = "mùa Valentine "; }
+  if (ev(1750)) { vis(#l3); #l3.text = "ngọt ngào "; }
+  if (ev(2050)) { #l3.text = "ngọt ngào nhất. "; vis(#hr0); }
+}
+function scene2() {
+  if (ev(0)) { sx(#chc, -76, 0, 420ms); }
+  if (ev(300)) { sx(#c1, 230, 80, 400ms); }
+  if (ev(600)) { sx(#c2, 230, 80, 400ms); }
+  if (ev(900)) { sx(#c3, 230, 80, 400ms); vis(#hr0); }
+}
+function scene3() {
+  if (ev(0)) { fall(#hc1, -2, 380ms); }
+  if (ev(400)) { settle(#hc1, -2); fall(#hc2, -2, 380ms); sy(#q1, 70, 49, 300ms); }
+  if (ev(800)) { settle(#hc2, -2); fall(#hc3, -2, 380ms); sy(#q2, 70, 49, 300ms); }
+  if (ev(1200)) { settle(#hc3, -2); sy(#q3, 70, 49, 300ms); vis(#sp0); }
+}
+function scene4() {
+  if (ev(0)) { vis(#b1); sx(#b1, -20, 6, 300ms); sx(#r1, -140, 20, 360ms); }
+  if (ev(350)) { vis(#b2); sx(#b2, -20, 6, 300ms); sx(#r2, -140, 20, 360ms); }
+  if (ev(700)) { vis(#b3); sx(#b3, -20, 6, 300ms); sx(#r3, -140, 20, 360ms); }
+  if (ev(1100)) { vis(#sl2); sx(#sl2, 200, 146, 360ms); sx(#sa, 200, 146, 360ms); sx(#sb, 200, 146, 360ms); }
+  if (ev(1500)) { sy(#sc, 70, 38, 360ms); vis(#sp0); }
+}
+function scene5() {
+  if (ev(0)) { vis(#qr); }
+  if (ev(150)) { sx(#e1, 230, 68, 380ms); }
+  if (ev(450)) { sx(#e2, 230, 68, 380ms); }
+  if (ev(750)) { sx(#e3, 230, 68, 380ms); vis(#hr0); }
+}
+function update(dt: time) {
+  tt = (tt + int(dt)) % 30000;
+  let k = ((tt + 250) % 30000) / PG;
+  if (k != nk) { nk = k; tween(wa.x, -96, 0, 250ms, 1); tween(wb.x, 192, 96, 250ms, 1); }
+  let p = tt / PG;
+  if (p != page) {
+    page = p; pph = -1;
+    for (e in all(".p")) { e.alpha = 0; }
+    tween(wa.x, 0, -96, 250ms, 1); tween(wb.x, 96, 192, 250ms, 1);
+  }
+  ph = tt % PG;
+  switch (page) {
+    case 0: scene0();
+    case 1: scene1();
+    case 2: scene2();
+    case 3: scene3();
+    case 4: scene4();
+    default: scene5();
+  }
+  pph = ph;
+}
+</script>

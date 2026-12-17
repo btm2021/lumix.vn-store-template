@@ -1,0 +1,68 @@
+{
+ "slug": "qua-valentine-thu-tinh",
+ "version": "1.0.0",
+ "title": "Quà Valentine thư tình ngọt ngào",
+ "description": "Sáu cảnh cho tiệm quà Valentine gồm phong thư mở nắp, trang thư viết tay, hộp socola, ba bánh hình tim, combo 14/2 và mã QR đặt quà.",
+ "industry": "le-tet",
+ "tags": [
+  "valentine",
+  "14-2",
+  "qua-tang",
+  "socola",
+  "thu-tinh",
+  "hoa-hong",
+  "ngot-ngao",
+  "qr"
+ ],
+ "about": "Quà Valentine thư tình biến bảng LED 192×64 thành một lá thư gửi người yêu. Nền rượu vang đỏ đậm, chữ viết tay Pacifico và Lobster màu hồng phấn, kem và vàng, sáu cảnh nối nhau thành vòng 30 giây, mỗi cảnh 5 giây. Mỗi lần đổi cảnh, hai tấm rèm nhung đỏ khép lại giữa màn hình rồi mở ra như kéo màn sân khấu.\n\nCảnh mở đầu là một phong thư kem có dấu niêm phong hình trái tim, nắp thư bật mở và lá thư trồi lên cùng dòng Gửi người em thương, tim nhỏ bay lên. Cảnh hai là trang thư kẻ dòng, chữ 14/2 khổng lồ bên trái và lời viết tay Thương gửi em mùa Valentine ngọt ngào nhất hiện từng chữ. Tiếp đến là ảnh hộp socola cạnh giá 12 viên, rồi ba trái tim bằng ảnh thật thả xuống và nảy.\n\nCảnh combo 14/2 kẻ ba dòng quà tặng với tim nhỏ làm gạch đầu dòng và tem đỏ giảm 14%; cảnh cuối là mã QR đặt quà, số điện thoại, dòng giao ẩn danh và viền đỏ mềm, tim bay liên tục.",
+ "scenes": [
+  {
+   "title": "Phong thư mở nắp",
+   "body": "Phong thư kem trượt lên, nắp có dấu niêm phong tim đỏ bật mở, lá thư trồi lên với dòng Gửi người em thương rồi dòng Quà Valentine 14/2 hiện ở mặt thư; tim và hạt lấp lánh bay.",
+   "ms": 5000
+  },
+  {
+   "title": "Trang thư viết tay",
+   "body": "Nền giấy hồng kem kẻ dòng, chữ 14/2 khổng lồ trượt vào bên trái và dấu tem đỏ bên phải; ba dòng Thương gửi em, mùa Valentine, ngọt ngào nhất hiện dần từng chữ, tim bay.",
+   "ms": 5000
+  },
+  {
+   "title": "Hộp socola tim",
+   "body": "Ảnh hộp socola có viên tim đỏ trượt vào từ trái; tiêu đề Socola tim, giá 12 viên 189K và dòng vị dâu, mật ong, trà xanh lần lượt trượt vào từ phải, tim nhỏ bay lên.",
+   "ms": 5000
+  },
+  {
+   "title": "Ba bánh hình tim",
+   "body": "Ba ảnh thật trong khung trái tim gồm quy cam, bánh kem tim và tim cánh hồng thả từ trên xuống, mỗi tim nảy một nhịp; tên món và giá hiện dưới từng tim, hạt lấp lánh.",
+   "ms": 5000
+  },
+  {
+   "title": "Combo 14/2",
+   "body": "Ba dòng Hoa hồng 11 bông, Socola tim 12 viên, Thiệp viết tay trượt vào với tim nhỏ đứng đầu dòng; tem đỏ COMBO 399K trượt ra từ phải và nhãn giảm 14% màu vàng nổi lên.",
+   "ms": 5000
+  },
+  {
+   "title": "Đặt quà ngay",
+   "body": "Mã QR kem trên nền rượu vang, chữ Đặt quà ngay, số điện thoại và dòng Giao ẩn danh đúng 14/2 trượt vào lần lượt; viền đỏ mềm thở quanh màn hình và tim bay lên.",
+   "ms": 5000
+  }
+ ],
+ "sections": [
+  {
+   "title": "Dùng cho ai",
+   "body": "Tiệm quà tặng, tiệm hoa, tiệm socola, tiệm bánh và shop thiết kế thiệp muốn chạy chiến dịch Valentine 14/2 trên bảng LED mặt tiền hoặc quầy thu ngân. Nền tối chữ sáng nên đọc rõ từ 3–6 mét, hợp cả khung giờ chiều tối khi khách đi mua quà."
+  },
+  {
+   "title": "Tuỳ biến",
+   "body": "Trong scene.dom: dòng trên thư ở lt1, lt2 và địa chỉ thư ở lt3; lời viết tay ở các lệnh gán text của l1, l2, l3 trong hàm scene1; tên món và giá ở c1–c3, q1–q3; ba dòng combo ở r1–r3, giá ở sb, giảm giá ở sc; số điện thoại ở e2, đường dẫn QR ở thuộc tính value của thẻ qr."
+  },
+  {
+   "title": "Thông số kỹ thuật",
+   "body": "Font Pacifico, Lobster và Baloo 2 ExtraBold có dấu tiếng Việt, giấy phép OFL. Phong thư dựng từ hộp màu và hai ảnh nắp thư; trang giấy kẻ dòng và viền border/soft-frame vẽ trên một canvas. Ảnh socola và ba ảnh trái tim cắt từ ảnh thật; hạt hearts và sparkles do runtime vẽ; tổng 30 giây, 0 lần cắt ngân sách."
+  },
+  {
+   "title": "Lưu ý khi dùng",
+   "body": "Lời viết tay gồm ba dòng ngắn, mỗi dòng nên dưới khoảng 15 ký tự và luôn kết thúc bằng một dấu cách để chữ cuối không bị cắt. Tên món dưới khoảng 11 ký tự để vừa dưới trái tim. Mã QR được dựng lúc dịch: đổi đường dẫn thì dịch lại cảnh."
+  }
+ ]
+}
