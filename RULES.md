@@ -23,7 +23,7 @@ không nhận định dạng cũ, không clip. `tools/build.py` (repo này) ki�
 - Mỗi cảnh **bắt buộc** một ảnh `scene-<i>.png` (i từ 1, liên tục, đủ số cảnh, không thừa): PNG, tỉ lệ **đúng 3:1** (kiểm IHDR; MCP sinh 768×256), ≤ 2 MiB.
   Ảnh cảnh 1 là ảnh đại diện (cover).
 - Ảnh chụp ở mốc giữa cảnh (tổng `ms` các cảnh trước + `ms/2`); MCP nhận `at_ms` để dời mốc (phải nằm trong cảnh), `at_ms` không gửi lên server.
-- File nhận: `scene.dom`, `scene.pdp` (LPDP v5), `scene.dpv` (tuỳ), `scene-<i>.png`. Gửi `preview.png`, `clip.png`, `shot-*.png` hay file khác = 400.
+- File nhận: `scene.dom`, `scene.pdp` (LPDP v5), `scene.dpv` (tuỳ), `scene-<i>.png`, và `assets/<đường dẫn>` (mục F, tuỳ). Gửi `preview.png`, `clip.png`, `shot-*.png` hay file khác = 400.
 
 ## D. Bốn khối
 - `sections`: **đúng 4 khối, đúng thứ tự, đúng tiêu đề**: `Dùng cho ai`, `Tuỳ biến`, `Thông số kỹ thuật`, `Lưu ý khi dùng`.
@@ -35,14 +35,25 @@ compiler, nhà phát hành, `verified`. meta chỉ có các khoá: `slug`, `vers
 `tags`, `about`, `scenes`, `sections`. Nhà phát hành, sha compiler và `checked_at` đi kèm push thành trường riêng
 (`publisher`, `compiler`, `checked_at`), không nằm trong meta.
 
+## F. Assets (tuỳ chọn)
+`scene.dom` nhắc tới font và ảnh nướng (`@font-face src="assets/fonts/X.ttf"`, `<img src="assets/tt1">`); compiler (Studio chạy dom2pdp trong trình duyệt) cần đủ chúng để dịch lại ra đúng `.pdp`. Mẫu không có assets vẫn hợp lệ. Gửi trong cùng `POST /v1/push`, mỗi tệp một trường multipart tên `assets/<đường dẫn>` (đường dẫn tương đối trong thư mục mẫu, vd `assets/fonts/coiny/Coiny-Regular.ttf`).
+- Đường dẫn khớp `^assets/([A-Za-z0-9._-]+/){0,3}[A-Za-z0-9._-]+$`: tối đa 3 cấp thư mục, không rỗng, không đoạn `.` hay `..`. Sai = `F.<tên>: path ...`.
+- Đuôi chỉ `.ttf` `.bin` `.png` `.txt` (phân biệt hoa thường). Sai = `F.<tên>: extension ...`.
+- Mỗi tệp ≤ 2 MiB (`F.<tên>: larger than 2 MiB`); tối đa 40 tệp (`F.assets: at most 40 files`) và tổng ≤ 6 MiB mỗi phiên bản (`F.assets: at most 6 MiB in total`).
+- `.ttf` phải bắt đầu bằng `00 01 00 00`, `true` hoặc `OTTO` (`F.<tên>: not a TrueType/OpenType font`); `.png` đúng chữ ký PNG (`F.<tên>: not a PNG`; không đòi tỉ lệ 3:1). Không kiểm gì thêm.
+- Lưu R2 ở `templates/<slug>/<version>/<đường dẫn>`; `sha256` + `bytes` vào cột `files` như tệp khác. Dung lượng assets không tính vào `specs`.
+- Đọc: `GET /v1/t/<slug>[@version]` trả `files["assets/<đường dẫn>"] = {sha256, bytes, url}`; `GET /f/<slug>/<version>/assets/<đường dẫn>` trả tệp (CORS mở, `Cache-Control: public, max-age=31536000, immutable`, ETag, edge cache). `Content-Type`: `.ttf` `font/ttf`, `.png` `image/png`, `.txt` `text/plain; charset=utf-8`, còn lại `application/octet-stream`. Không có tệp / đường dẫn lạ = 404.
+- `tools/push.py` chỉ gửi tập đủ để dịch ra đúng `.pdp` + `.dpv`: mọi `.ttf`, `.bin` và `.txt` (giấy phép OFL của font) dưới `templates/<slug>/assets/`; **không gửi `.png`**. Lý do: dịch `scene.dom` chỉ với `.ttf` + `.bin` cho `.pdp` và `.dpv` trùng từng byte (sha256) với bản đã build ở cả 75 mẫu có assets; `.png` là nguồn của `.bin` nên compiler không đọc. Server vẫn nhận `.png`. `tools/build.py` kiểm cùng luật F trên tập này.
+
 ## API đọc
 - `GET /`: `industries`, `sections` (4 tiêu đề), đường dẫn API.
 - `GET /v1/t/<slug>[@version]`: `title`, `description`, `industry`, `tags`, `about`, `scenes` `[{title, body, ms, image}]`, `sections`,
-  `specs` `{size, w, h, scenes, loop_ms, pdp_bytes, dpv_bytes, runtime, compiler}`, `publisher` `{id, name}`, `verified`, `versions`, `files`.
+  `specs` `{size, w, h, scenes, loop_ms, pdp_bytes, dpv_bytes, runtime, compiler}`, `publisher` `{id, name}`, `verified`, `versions`, `files` (kể cả `assets/...`, mục F).
+- `GET /f/<slug>/<version>/<file>` và `/f/<slug>/<version>/assets/<đường dẫn>`: nội dung tệp.
 - `GET /v1/search?q=&tags=&industry=&publisher=&size=&page=&per=`: item có `cover` (ảnh cảnh 1), `images` (≤ 4 ảnh cảnh đầu), `scenes_n`, `loop_ms`, `industry`.
 
 ## Mẫu meta.json hoàn chỉnh
-(rút gọn còn 2 cảnh; đủ 6 cảnh ở `templates/quan-ca-phe-tron-goi/meta.json`; thư mục kèm `scene-1.png`, `scene-2.png`)
+(rút gọn còn 2 cảnh; đủ 6 cảnh ở `templates/quan-ca-phe-phin/meta.json`; thư mục kèm `scene-1.png`, `scene-2.png`)
 
 ```json
 {

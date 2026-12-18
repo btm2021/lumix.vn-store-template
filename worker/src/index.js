@@ -1,11 +1,17 @@
 // template.lumix.vn: template catalog (D1) + files (R2). Flux 1.7.4, LPDP v5 only.
 // Hard rules for a template (RULES.md): A title/description/industry/tags, B about, C scenes + scene-<i>.png, D 4 sections,
-// E specs made by the server. Any rule broken = 400 naming the rule and field.
+// E specs made by the server, F assets/ (optional fonts, baked images, licences). Any rule broken = 400 naming the rule and field.
 const MAX_FILE = 2 * 1024 * 1024;
 const MAX_SCENES = 8;
 const SCENE_PNGS = Array.from({ length: MAX_SCENES }, (_, i) => 'scene-' + (i + 1) + '.png');
 const FILES = ['scene.pdp', 'scene.dpv', 'scene.dom', ...SCENE_PNGS];
 const PNG_SIG = [137, 80, 78, 71, 13, 10, 26, 10];
+// F: assets/<path> (fonts, baked images, licences) that scene.dom refers to; the browser compiler needs them to rebuild the .pdp.
+const ASSET_PATH = /^assets\/([A-Za-z0-9._-]+\/){0,3}[A-Za-z0-9._-]+$/;
+const ASSET_EXT = ['.ttf', '.bin', '.png', '.txt'];
+const MAX_ASSETS = 40;
+const MAX_ASSETS_TOTAL = 6 * 1024 * 1024;
+const TTF_MAGIC = ['\0\x01\0\0', 'true', 'OTTO'];
 const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const TAG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
@@ -24,7 +30,12 @@ const err = (status, msg, cors = true) => json({ error: msg }, status, cors);
 
 const semv = (v) => SEMVER.exec(v).slice(1).map(Number);
 const cmpVer = (a, b) => { const x = semv(a), y = semv(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; };
-const contentType = (f) => f.endsWith('.png') ? 'image/png' : f.endsWith('.dom') ? 'text/plain; charset=utf-8' : 'application/octet-stream';
+const contentType = (f) => f.endsWith('.png') ? 'image/png' : f.endsWith('.ttf') ? 'font/ttf'
+  : f.endsWith('.dom') || f.endsWith('.txt') ? 'text/plain; charset=utf-8' : 'application/octet-stream';
+// null if f is an accepted assets/ path, else why not (used by push for the 400 and by getFile for the 404).
+const assetPathErr = (f) => !ASSET_PATH.test(f) || f.split('/').some((s) => s === '.' || s === '..')
+  ? 'path must be assets/<up to 3 dirs>/<file>, characters A-Za-z0-9._-, no . or .. segment'
+  : !ASSET_EXT.some((e) => f.endsWith(e)) ? 'extension must be ' + ASSET_EXT.join(' ') : null;
 const fileUrl = (origin, slug, version, f) => origin + '/f/' + slug + '/' + version + '/' + f;
 
 async function sha256hex(buf) {
@@ -56,9 +67,10 @@ export function checkLpdp(buf) {
 }
 
 // PNG with an IHDR of exactly 3:1 (width = 3 x height).
+const isPng = (u) => u.length >= 8 && PNG_SIG.every((b, i) => u[i] === b);
 export function checkPng(buf) {
   const u = new Uint8Array(buf);
-  if (u.length < 24 || PNG_SIG.some((b, i) => u[i] !== b)) return 'not a PNG';
+  if (u.length < 24 || !isPng(u)) return 'not a PNG';
   const dv = new DataView(u.buffer, u.byteOffset, u.byteLength);
   if (String.fromCharCode(...u.subarray(12, 16)) !== 'IHDR') return 'no IHDR';
   const w = dv.getUint32(16, false), h = dv.getUint32(20, false);
@@ -201,7 +213,7 @@ async function libPreview(tag) {
 }
 
 async function getFile(env, slug, version, f) {
-  if (!SLUG.test(slug) || !SEMVER.test(version) || !FILES.includes(f)) return err(404, 'not found');
+  if (!SLUG.test(slug) || !SEMVER.test(version) || !(FILES.includes(f) || (f.startsWith('assets/') && !assetPathErr(f)))) return err(404, 'not found');
   const obj = await env.FILES.get('templates/' + slug + '/' + version + '/' + f);
   if (!obj) return err(404, 'not found');
   return new Response(obj.body, {
@@ -227,12 +239,21 @@ async function push(env, request, url) {
   const { slug, title, description, industry, tags, about, scenes, sections } = meta;
 
   const bufs = {};
+  let nAssets = 0, assetBytes = 0;
   for (const [k, v] of form.entries()) {
     if (['meta', 'publisher', 'compiler', 'checked_at'].includes(k)) continue;
-    if (!FILES.includes(k)) return bad('C.' + k + ': file not accepted (only scene.dom, scene.pdp, scene.dpv, scene-<i>.png)');
-    if (typeof v === 'string') return bad(k + ': must be a file');
-    if (v.size > MAX_FILE) return bad(k + ': larger than 2 MiB');
+    const asset = k.startsWith('assets/');
+    if (asset) { const pe = assetPathErr(k); if (pe) return bad('F.' + k + ': ' + pe); }
+    else if (!FILES.includes(k)) return bad('C.' + k + ': file not accepted (only scene.dom, scene.pdp, scene.dpv, scene-<i>.png, assets/<path>)');
+    if (typeof v === 'string') return bad((asset ? 'F.' : '') + k + ': must be a file');
+    if (v.size > MAX_FILE) return bad((asset ? 'F.' : '') + k + ': larger than 2 MiB');
     bufs[k] = await v.arrayBuffer();
+    if (!asset) continue;
+    if (++nAssets > MAX_ASSETS) return bad('F.assets: at most ' + MAX_ASSETS + ' files');
+    if ((assetBytes += bufs[k].byteLength) > MAX_ASSETS_TOTAL) return bad('F.assets: at most 6 MiB in total');
+    const u = new Uint8Array(bufs[k]);
+    if (k.endsWith('.ttf') && !TTF_MAGIC.includes(String.fromCharCode(...u.subarray(0, 4)))) return bad('F.' + k + ': not a TrueType/OpenType font');
+    if (k.endsWith('.png') && !isPng(u)) return bad('F.' + k + ': not a PNG');
   }
   for (const f of ['scene.dom', 'scene.pdp']) if (!bufs[f]) return bad(f + ' required');
   const pdpErr = checkLpdp(bufs['scene.pdp']);
@@ -323,7 +344,7 @@ export default {
         const c = await env.DB.prepare('SELECT (SELECT count(*) FROM templates) t, (SELECT count(*) FROM publishers) p').first();
         return json({ service: 'Lumix templates', runtime: RUNTIME, templates: c.t, publishers: c.p,
           industries: INDUSTRIES, sections: SECTION_TITLES, rules: 'https://github.com/btm2021/lumix.vn-store-template/blob/main/RULES.md',
-          api: ['/v1/search?q=&tags=&industry=&publisher=&page=', '/v1/t/<slug>[@version]', '/v1/publishers', '/v1/p/<id>', '/f/<slug>/<version>/<file>'] });
+          api: ['/v1/search?q=&tags=&industry=&publisher=&page=', '/v1/t/<slug>[@version]', '/v1/publishers', '/v1/p/<id>', '/f/<slug>/<version>/<file>', '/f/<slug>/<version>/assets/<path>'] });
       }
       if (path === '/v1/search') return await search(env, url);
       if (path === '/v1/publishers') return await publishers(env);
@@ -331,7 +352,7 @@ export default {
       if (p) return await getPublisher(env, p[1]);
       let m = /^\/v1\/t\/([^/]+)$/.exec(path);
       if (m) return await getTemplate(env, url, m[1]);
-      m = /^\/f\/([^/]+)\/([^/]+)\/([^/]+)$/.exec(path);
+      m = /^\/f\/([^/]+)\/([^/]+)\/([^/]+|assets\/.+)$/.exec(path);
       if (m) return await edge(request, ctx, () => getFile(env, m[1], m[2], m[3]));
       m = /^\/lib\/(.+)\/preview\.png$/.exec(path);
       if (m) return await edge(request, ctx, () => libPreview(m[1]));

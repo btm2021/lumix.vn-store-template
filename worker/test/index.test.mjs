@@ -93,6 +93,12 @@ const M = (o) => ({ meta: { ...META, ...o } });
 const sec = (i, o) => SECTIONS.map((s, j) => (j === i ? { ...s, ...o } : s));
 const scn = (i, o) => META.scenes.map((s, j) => (j === i ? { ...s, ...o } : s));
 
+// F: assets/. bytes(n, head) = n bytes starting with head (ASCII string or byte array).
+const bytes = (n, head = '') => { const u = new Uint8Array(n); u.set((typeof head === 'string' ? [...head].map((c) => c.charCodeAt(0)) : head).slice(0, n)); return u; };
+const TTF = (n = 64, magic = '\0\x01\0\0') => bytes(n, magic);
+const A = (name, data = bytes(8)) => ({ files: { ['assets/' + name]: data } });
+const MiB = 1024 * 1024;
+
 // [request, status, error must start with]
 const CASES = {
   auth: [[pushReq({ token: null }), 401, 'unauthorized'], [pushReq({ token: 'wrong' }), 401, 'unauthorized']],
@@ -148,6 +154,19 @@ const CASES = {
     [pushReq(M({ sections: sec(3, { body: 'b'.repeat(79) }) })), 400, 'D.sections[3].body'],
     [pushReq(M({ sections: sec(3, { body: 'b'.repeat(801) }) })), 400, 'D.sections[3].body'],
     [pushReq(M({ sections: sec(1, { extra: 1 }) })), 400, 'D.sections[1]'], [pushReq(M({ sections: [null, ...SECTIONS.slice(1)] })), 400, 'D.sections[0]'],
+  ],
+  F: [
+    ...['x.exe', 'x', 'fonts/x.otf', 'x.TTF', 'x.dom', 'x.json'].map((n) => [pushReq(A(n)), 400, 'F.assets/' + n + ': extension']),
+    ...['../x.bin', 'a/../x.bin', './x.bin', 'a/./x.bin', '../../x.bin'].map((n) => [pushReq(A(n)), 400, 'F.assets/' + n + ': path']),
+    ...['a/b/c/d/x.bin', 'a b.bin', 'é.bin', 'a//x.bin', 'a%2fx.bin', '.bin/', ''].map((n) => [pushReq(A(n)), 400, 'F.assets/' + n + ': path']),
+    [pushReq({ files: { assets: bytes(8) } }), 400, 'C.assets: file not accepted'], [pushReq({ files: { 'assets.bin': bytes(8) } }), 400, 'C.assets.bin: file not accepted'],
+    [pushReq(A('big.bin', bytes(2 * MiB + 1))), 400, 'F.assets/big.bin: larger than 2 MiB'],
+    [pushReq({ files: Object.fromEntries(Array.from({ length: 41 }, (_, i) => ['assets/f' + i + '.bin', bytes(4)])) }), 400, 'F.assets: at most 40 files'],
+    [pushReq({ files: Object.fromEntries(Array.from({ length: 4 }, (_, i) => ['assets/f' + i + '.bin', bytes(1.6 * MiB)])) }), 400, 'F.assets: at most 6 MiB in total'],
+    [pushReq(A('a.ttf', TTF(64, 'abcd'))), 400, 'F.assets/a.ttf: not a TrueType/OpenType font'], [pushReq(A('a.ttf', TTF(3))), 400, 'F.assets/a.ttf: not a TrueType'],
+    [pushReq(A('a.ttf', bytes(0))), 400, 'F.assets/a.ttf: not a TrueType'], [pushReq(A('a.ttf', TTF(64, '\0\x01\0\x01'))), 400, 'F.assets/a.ttf: not a TrueType'],
+    [pushReq(A('a.png', bytes(64, 'GIF89a'))), 400, 'F.assets/a.png: not a PNG'], [pushReq(A('a.png', bytes(5, SIG))), 400, 'F.assets/a.png: not a PNG'],
+    [pushReq(A('a.png', SIG.subarray(0, 7))), 400, 'F.assets/a.png: not a PNG'],
   ],
   E: ['size', 'w', 'h', 'runtime', 'compiler', 'publisher', 'verified', 'specs', 'checked_at', 'scenes_n', 'loop_ms', 'about2']
     .map((k) => [pushReq(M({ [k]: k === 'w' ? 192 : 'x' })), 400, 'E.' + k]),
@@ -280,6 +299,52 @@ test('push, versions, get, file, search', async () => {
   assert.deepEqual(root.industries, INDUSTRIES);
   assert.deepEqual(root.sections, SECTION_TITLES);
   assert.equal(INDUSTRIES.length, 14);
+});
+
+test('assets: push, files in /v1/t, /f/.../assets/..., limits that pass, absent assets', async () => {
+  const { env } = makeEnv();
+  const ASSETS = {
+    'assets/fonts/coiny/Coiny-Regular.ttf': TTF(300), 'assets/fonts/a/b/c.ttf': TTF(10, 'true'), 'assets/o.ttf': TTF(10, 'OTTO'),
+    'assets/hai-ly.bin': bytes(1000, 'LBIN'), 'assets/img/x.png': png(10, 7), 'assets/fonts/coiny/OFL.txt': new TextEncoder().encode('SIL Open Font License'),
+  };
+  const none = await body(await call(env, pushReq(M({ slug: 'no-assets' }))));
+  assert.deepEqual(Object.keys(none.files).sort(), ['scene-1.png', 'scene-2.png', 'scene.dom', 'scene.pdp']);
+  let r = await call(env, pushReq({ files: ASSETS }));
+  assert.equal(r.status, 201);
+  const e = await body(r);
+  for (const [k, v] of Object.entries(ASSETS)) {
+    const f = e.files[k];
+    assert.equal(f.bytes, v.byteLength, k);
+    assert.equal(f.url, BASE + '/f/demo-tet/1.0.0/' + k);
+    assert.match(f.sha256, /^[0-9a-f]{64}$/);
+    assert.ok(env.FILES.m.has('templates/demo-tet/1.0.0/' + k), k);
+  }
+  assert.equal(Object.keys(e.files).length, 4 + Object.keys(ASSETS).length);
+  assert.deepEqual(e.specs, { ...none.specs, compiler: 'abc1234' }); // assets are not in specs
+  assert.deepEqual((await body(await call(env, '/v1/t/demo-tet@1.0.0'))).files, e.files);
+
+  for (const [k, v] of Object.entries(ASSETS)) {
+    r = await call(env, '/f/demo-tet/1.0.0/' + k);
+    assert.equal(r.status, 200, k);
+    assert.equal(r.headers.get('Content-Type'), k.endsWith('.ttf') ? 'font/ttf' : k.endsWith('.png') ? 'image/png' : k.endsWith('.txt') ? 'text/plain; charset=utf-8' : 'application/octet-stream');
+    assert.equal(r.headers.get('Cache-Control'), 'public, max-age=31536000, immutable');
+    assert.equal(r.headers.get('Access-Control-Allow-Origin'), '*');
+    assert.equal(r.headers.get('ETag'), '"e"');
+    assert.deepEqual(new Uint8Array(await r.arrayBuffer()), v, k);
+  }
+  for (const p of ['/f/demo-tet/1.0.0/assets/nope.bin', '/f/demo-tet/1.0.1/assets/hai-ly.bin', '/f/other/1.0.0/assets/hai-ly.bin', '/f/demo-tet/1.0.0/assets/',
+    '/f/demo-tet/1.0.0/assets', '/f/demo-tet/1.0.0/assets/x.exe', '/f/demo-tet/1.0.0/assets/%2e%2e/hai-ly.bin', '/f/demo-tet/1.0.0/assets/..%2Fscene.pdp',
+    '/f/demo-tet/1.0.0/assets/a b.bin', '/f/demo-tet/1.0.0/assets/a/b/c/d/x.bin', '/f/demo-tet/1.0.0/assets//hai-ly.bin', '/f/demo-tet/1.0.0/assets/fonts/coiny/', '/f/demo-tet/x/assets/hai-ly.bin',
+    '/f/demo-tet/1.0.0/xassets/hai-ly.bin'])
+    assert.equal((await call(env, p)).status, 404, p);
+  assert.equal((await call(env, '/f/no-assets/1.0.0/assets/hai-ly.bin')).status, 404);
+  assert.ok((await body(await call(env, '/'))).api.includes('/f/<slug>/<version>/assets/<path>'));
+
+  // limits that pass: 40 files, 3 dirs deep, 3 x 2 MiB = 6 MiB
+  r = await call(env, pushReq({ ...M({ slug: 'many' }), files: Object.fromEntries(Array.from({ length: 40 }, (_, i) => ['assets/a/b/c/f' + i + '.bin', bytes(1)])) }));
+  assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
+  r = await call(env, pushReq({ ...M({ slug: 'big' }), files: Object.fromEntries([0, 1, 2].map((i) => ['assets/b' + i + '.bin', bytes(2 * MiB)])) }));
+  assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
 });
 
 const pubReq = (b, token = TOKEN) => new Request(BASE + '/v1/publishers', {

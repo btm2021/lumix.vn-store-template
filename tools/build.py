@@ -21,6 +21,11 @@ SECTION_TITLES = ('Dùng cho ai', 'Tuỳ biến', 'Thông số kỹ thuật', 'L
 META_KEYS = ('slug', 'version', 'title', 'description', 'industry', 'tags', 'about', 'scenes', 'sections')
 TAG = re.compile(r'[a-z0-9]+(-[a-z0-9]+)*')
 MAX_FILE = 2 << 20
+# F: assets/ pushed with the template (see RULES.md F). The server also takes .png; push.py leaves them out (not needed to build).
+ASSET_PATH = re.compile(r'assets/([A-Za-z0-9._-]+/){0,3}[A-Za-z0-9._-]+')
+ASSET_PUSH_EXT = ('.ttf', '.bin', '.txt')
+MAX_ASSETS, MAX_ASSETS_TOTAL = 40, 6 << 20
+TTF_MAGIC = (b'\0\1\0\0', b'true', b'OTTO')
 
 
 def _str(v, lo, hi):
@@ -111,10 +116,36 @@ def check_images(d, n):
     return None
 
 
+def asset_files(d):
+    """[(name, path)] of what push.py sends from templates/<slug>/assets: .ttf .bin .txt, name = 'assets/' + relative path."""
+    a = d / 'assets'
+    return sorted(('assets/' + p.relative_to(a).as_posix(), p) for p in a.rglob('*') if p.is_file() and p.suffix in ASSET_PUSH_EXT) if a.is_dir() else []
+
+
+def check_assets(d):
+    """None if the assets to push follow rule F (same as the server), else 'F.<name>: ...'."""
+    fs = asset_files(d)
+    if len(fs) > MAX_ASSETS:
+        return f'F.assets: at most {MAX_ASSETS} files (got {len(fs)})'
+    total = 0
+    for n, p in fs:
+        if not ASSET_PATH.fullmatch(n) or any(s in ('.', '..') for s in n.split('/')):
+            return f'F.{n}: path must be assets/<up to 3 dirs>/<file>, characters A-Za-z0-9._-, no . or .. segment'
+        b = p.read_bytes()
+        total += len(b)
+        if len(b) > MAX_FILE:
+            return f'F.{n}: larger than 2 MiB'
+        if n.endswith('.ttf') and b[:4] not in TTF_MAGIC:
+            return f'F.{n}: not a TrueType/OpenType font'
+    if total > MAX_ASSETS_TOTAL:
+        return f'F.assets: at most 6 MiB in total (got {total})'
+    return None
+
+
 def check_template(d):
     """meta.json of templates/<slug> after the rules, or SystemExit naming the broken rule."""
     meta = json.loads((d / 'meta.json').read_text(encoding='utf-8'))
-    e = check_meta(meta) or (meta['slug'] != d.name and 'slug: must equal the directory name') or check_images(d, len(meta['scenes']))
+    e = check_meta(meta) or (meta['slug'] != d.name and 'slug: must equal the directory name') or check_images(d, len(meta['scenes'])) or check_assets(d)
     if e:
         raise SystemExit(f'{d.name}: {e}')
     return meta
