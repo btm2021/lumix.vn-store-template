@@ -53,7 +53,7 @@ compiler, nhà phát hành, `verified`. meta chỉ có các khoá: `slug`, `vers
 - `GET /v1/search?q=&tags=&industry=&publisher=&size=&page=&per=`: item có `cover` (ảnh cảnh 1), `images` (≤ 4 ảnh cảnh đầu), `scenes_n`, `loop_ms`, `industry`.
 
 ## Mẫu meta.json hoàn chỉnh
-(rút gọn còn 2 cảnh; đủ 6 cảnh ở `templates/quan-ca-phe-phin/meta.json`; thư mục kèm `scene-1.png`, `scene-2.png`)
+(rút gọn còn 2 cảnh; thư mục kèm `scene-1.png`, `scene-2.png`)
 
 ```json
 {
