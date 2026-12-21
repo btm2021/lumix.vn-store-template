@@ -2,7 +2,7 @@
 """Push templates/<slug>/ (built by tools/build.py) to template.lumix.vn /v1/push.
 Checks meta.json + scene-<i>.png against the hard rules first (tools/build.py check_template, RULES.md); sends meta.json
 as is, the envelope (publisher, compiler sha, checked_at) as separate fields, files scene.dom/.pdp/.dpv + scene-1..N.png
-+ assets/ (.ttf .bin .txt: what scene.dom needs to be compiled again, RULES.md F; .png under assets/ are not sent).
++ assets/ (.ttf .bin .jpg .txt: what scene.dom needs to be compiled again, RULES.md F; .png under assets/ are not sent).
 --dry-run: check and list the files with sizes, no token, no request.
 Token: env LUMIX_TEMPLATE_TOKEN or macOS Keychain (security -s lumix-templates-push -a lumix); never printed.
 Publisher: env LUMIX_PUBLISHER (default lumix).

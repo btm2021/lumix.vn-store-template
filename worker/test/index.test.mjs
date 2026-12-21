@@ -161,8 +161,8 @@ const CASES = {
     ...['a/b/c/d/x.bin', 'a b.bin', 'é.bin', 'a//x.bin', 'a%2fx.bin', '.bin/', ''].map((n) => [pushReq(A(n)), 400, 'F.assets/' + n + ': path']),
     [pushReq({ files: { assets: bytes(8) } }), 400, 'C.assets: file not accepted'], [pushReq({ files: { 'assets.bin': bytes(8) } }), 400, 'C.assets.bin: file not accepted'],
     [pushReq(A('big.bin', bytes(2 * MiB + 1))), 400, 'F.assets/big.bin: larger than 2 MiB'],
-    [pushReq({ files: Object.fromEntries(Array.from({ length: 41 }, (_, i) => ['assets/f' + i + '.bin', bytes(4)])) }), 400, 'F.assets: at most 40 files'],
-    [pushReq({ files: Object.fromEntries(Array.from({ length: 4 }, (_, i) => ['assets/f' + i + '.bin', bytes(1.6 * MiB)])) }), 400, 'F.assets: at most 6 MiB in total'],
+    [pushReq({ files: Object.fromEntries(Array.from({ length: 161 }, (_, i) => ['assets/f' + i + '.bin', bytes(4)])) }), 400, 'F.assets: at most 160 files'],
+    [pushReq({ files: Object.fromEntries(Array.from({ length: 11 }, (_, i) => ['assets/f' + i + '.bin', bytes(1.6 * MiB)])) }), 400, 'F.assets: at most 16 MiB in total'],
     [pushReq(A('a.ttf', TTF(64, 'abcd'))), 400, 'F.assets/a.ttf: not a TrueType/OpenType font'], [pushReq(A('a.ttf', TTF(3))), 400, 'F.assets/a.ttf: not a TrueType'],
     [pushReq(A('a.ttf', bytes(0))), 400, 'F.assets/a.ttf: not a TrueType'], [pushReq(A('a.ttf', TTF(64, '\0\x01\0\x01'))), 400, 'F.assets/a.ttf: not a TrueType'],
     [pushReq(A('a.png', bytes(64, 'GIF89a'))), 400, 'F.assets/a.png: not a PNG'], [pushReq(A('a.png', bytes(5, SIG))), 400, 'F.assets/a.png: not a PNG'],
@@ -210,7 +210,7 @@ test('push, versions, get, file, search', async () => {
   assert.equal(e.about, META.about);
   assert.equal(e.industry, 'le-tet');
   assert.deepEqual(e.sections, SECTIONS);
-  assert.deepEqual(e.scenes, META.scenes.map((s, i) => ({ ...s, image: BASE + '/f/demo-tet/1.0.0/scene-' + (i + 1) + '.png' })));
+  assert.deepEqual(e.scenes, META.scenes.map((s, i) => { const u = BASE + '/f/demo-tet/1.0.0/scene-' + (i + 1) + '.png'; return { ...s, image: u, images: { ngang: u } }; }));
   assert.deepEqual(e.specs, { size: '2x3', w: 192, h: 64, scenes: 2, loop_ms: 10000, pdp_bytes: 256, dpv_bytes: 0, runtime: 'flux-1.7.4', compiler: 'abc1234' });
   assert.deepEqual(e.publisher, { id: 'lumix', name: 'Lumix' });
   assert.equal(e.verified.compiler, 'abc1234');
@@ -340,7 +340,7 @@ test('assets: push, files in /v1/t, /f/.../assets/..., limits that pass, absent 
   assert.equal((await call(env, '/f/no-assets/1.0.0/assets/hai-ly.bin')).status, 404);
   assert.ok((await body(await call(env, '/'))).api.includes('/f/<slug>/<version>/assets/<path>'));
 
-  // limits that pass: 40 files, 3 dirs deep, 3 x 2 MiB = 6 MiB
+  // limits that pass: 40 files (cap is now 160, see the contract 2 test), 3 dirs deep, 3 x 2 MiB
   r = await call(env, pushReq({ ...M({ slug: 'many' }), files: Object.fromEntries(Array.from({ length: 40 }, (_, i) => ['assets/a/b/c/f' + i + '.bin', bytes(1)])) }));
   assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
   r = await call(env, pushReq({ ...M({ slug: 'big' }), files: Object.fromEntries([0, 1, 2].map((i) => ['assets/b' + i + '.bin', bytes(2 * MiB)])) }));
@@ -410,14 +410,260 @@ test('publishers: create, list, get, push ownership, search filter, verified', a
   for (const x of ['/v1/p/nope', '/v1/p/BAD', '/v1/p/x']) assert.equal((await call(env, x)).status, 404, x);
 });
 
+// Schema before 0002 / before 0003, written out so the migration tests need no git history.
+const SCHEMA_0001 = `
+CREATE TABLE templates (slug TEXT PRIMARY KEY, latest TEXT NOT NULL, title TEXT NOT NULL, description TEXT NOT NULL DEFAULT '',
+  tags TEXT NOT NULL DEFAULT '[]', size TEXT NOT NULL, w INTEGER NOT NULL, h INTEGER NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL);
+CREATE TABLE versions (slug TEXT NOT NULL, version TEXT NOT NULL, files TEXT NOT NULL, compiler TEXT NOT NULL, meta TEXT NOT NULL,
+  created TEXT NOT NULL, PRIMARY KEY (slug, version));`;
+
 test('migrations/0002 on a DB with data from the old schema', () => {
-  const old = execFileSync('git', ['-C', HERE, 'show', '5e8f20e:worker/schema.sql'], { encoding: 'utf8' });
   const db = new DatabaseSync(':memory:');
-  db.exec(old);
+  db.exec(SCHEMA_0001);
   db.exec("INSERT INTO templates VALUES ('a', '1.0.0', 'A', '', '[]', '2x3', 192, 64, 'c', 'u')");
   db.exec("INSERT INTO versions VALUES ('a', '1.0.0', '{}', 'sha', '{}', 'c')");
   db.exec(readFileSync(join(HERE, '..', 'migrations', '0002_publishers.sql'), 'utf8'));
   assert.equal(db.prepare('SELECT publisher FROM templates').get().publisher, 'lumix');
   assert.equal(db.prepare('SELECT publisher FROM versions').get().publisher, 'lumix');
   assert.equal(db.prepare("SELECT name FROM publishers WHERE id = 'lumix'").get().name, 'Lumix');
+});
+
+test('migrations/0003 on a DB with data: old rows keep working, schema.sql matches', async () => {
+  const db = new DatabaseSync(':memory:');
+  db.exec(SCHEMA_0001);
+  db.exec("INSERT INTO templates VALUES ('a', '1.0.0', 'A', 'd', '[\"x\"]', '2x3', 192, 64, 'c', 'u')");
+  const meta = { title: 'A', description: 'd', industry: 'cafe', tags: ['x'], about: 'x', scenes: [SCENE(1)], sections: SECTIONS,
+    specs: { scenes: 1, loop_ms: 5000 }, verified: {} };
+  db.prepare("INSERT INTO versions VALUES ('a', '1.0.0', '{}', 'sha', ?, 'c')").run(JSON.stringify(meta));
+  db.exec(readFileSync(join(HERE, '..', 'migrations', '0002_publishers.sql'), 'utf8'));
+  db.exec(readFileSync(join(HERE, '..', 'migrations', '0003_layouts.sql'), 'utf8'));
+  const row = db.prepare('SELECT * FROM versions').get();
+  assert.equal(row.layouts, '{"ngang":{"w":192,"h":64}}');
+  assert.deepEqual([row.dict_industry, row.also_for, row.style, row.purpose, row.tone, row.description_yaml], ['', '[]', '', '', '', '']);
+  const env = { DB: mockD1(db), FILES: mockR2(), PUSH_TOKEN: TOKEN };
+  const e = await body(await call(env, '/v1/t/a'));
+  assert.deepEqual(e.layouts, { ngang: { w: 192, h: 64 } });
+  assert.equal((await body(await call(env, '/v1/search?layout=ngang'))).total, 1);
+  // a DB migrated this way and a DB made from schema.sql have the same versions columns
+  const fresh = new DatabaseSync(':memory:');
+  fresh.exec(SCHEMA);
+  const cols = (d) => d.prepare("SELECT name, type, \"notnull\", dflt_value FROM pragma_table_info('versions') ORDER BY name").all();
+  assert.deepEqual(cols(db), cols(fresh));
+});
+
+// ---------------------------------------------------------------- contract 2: three layouts
+const L3 = { ngang: { w: 192, h: 64 }, vuong: { w: 128, h: 128 }, doc: { w: 64, h: 192 } };
+const OPT = { dict_industry: 'ca-phe', also_for: ['nha-hang', 'banh-ngot'], style: 'neon-street', purpose: 'khuyen-mai', tone: 'vui' };
+const META3 = { ...META, slug: 'cafe-ba', layouts: L3, ...OPT };
+const DESC = 'name: Cà phê Gió\nlayouts:\n  - ngang\n';
+const DOM3 = new TextEncoder().encode('<description>\n' + DESC + '</description>\n<div>x</div><description>second</description>');
+const lay = (l, n = 2, { w, h, pdpOpts } = {}) => ({
+  [l + '.dom']: new TextEncoder().encode('<div>' + l + '</div>'), [l + '.pdp']: pdp(pdpOpts), [l + '.dpv']: new Uint8Array(12),
+  ...Object.fromEntries(Array.from({ length: n }, (_, i) => ['scene-' + l + '-' + (i + 1) + '.png',
+    l === 'vuong' ? png(w ?? 512, h ?? 512, i) : png(w ?? 256, h ?? 768, i)])),
+});
+const F3 = (n = 2) => ({ 'scene.dom': DOM3, ...lay('vuong', n), ...lay('doc', n) });
+const push3 = (o = {}) => pushReq({ meta: META3, ...o, files: { ...F3(), ...(o.files || {}) } });
+const M3 = (o) => ({ meta: { ...META3, ...o }, files: F3() });
+const without = (o, ...ks) => Object.fromEntries(Object.entries(o).filter(([k]) => !ks.includes(k)));
+const IDEA = new TextEncoder().encode('ten: y tuong\nphong-cach: neon\n');
+
+const CASES2 = {
+  G_files: [
+    [push3({ omit: ['vuong.pdp'] }), 400, 'G.vuong.pdp: missing'], [push3({ omit: ['doc.dom'] }), 400, 'G.doc.dom: missing'],
+    [push3({ omit: ['scene-vuong-2.png'] }), 400, 'G.scene-vuong-2.png: required'], [push3({ omit: ['scene-doc-1.png'] }), 400, 'G.scene-doc-1.png: required'],
+    [push3({ files: { 'scene-doc-3.png': png(256, 768) } }), 400, 'G.scene-doc-3.png: no scene 3'],
+    [push3({ files: { 'scene-vuong-2.png': png(512, 256) } }), 400, 'G.scene-vuong-2.png: aspect must be 1:1'],
+    [push3({ files: { 'scene-doc-2.png': png(256, 512) } }), 400, 'G.scene-doc-2.png: aspect must be 1:3'],
+    [push3({ files: { 'scene-doc-2.png': png(768, 256) } }), 400, 'G.scene-doc-2.png: aspect must be 1:3'],
+    [push3({ files: { 'scene-doc-1.png': bytes(64, 'GIF89a') } }), 400, 'G.scene-doc-1.png: not a PNG'],
+    [push3({ files: { 'scene-vuong-1.png': new Uint8Array(2 * MiB + 1) } }), 400, 'G.scene-vuong-1.png: larger than 2 MiB'],
+    [push3({ files: { 'vuong.pdp': pdp({ magic: 'XXXX' }) } }), 400, 'G.vuong.pdp: bad magic'], [push3({ files: { 'doc.pdp': pdp({ ver: 4 }) } }), 400, 'G.doc.pdp: version must be 5'],
+    [push3({ files: { 'doc.pdp': pdp({ len: 100 }) } }), 400, 'G.doc.pdp too short'], [push3({ files: { 'vuong.dpv': new Uint8Array(2 * MiB + 1) } }), 400, 'G.vuong.dpv: larger than 2 MiB'],
+    [push3({ files: { 'ngang.dom': bytes(4) } }), 400, 'C.ngang.dom: file not accepted'], [push3({ files: { 'scene-ngang-1.png': png() } }), 400, 'C.scene-ngang-1.png: file not accepted'],
+    [push3({ files: { 'scene-doc-9.png': png(256, 768) } }), 400, 'C.scene-doc-9.png: file not accepted'],
+    [push3({ files: { 'scene-1.png': png(256, 768) } }), 400, 'C.scene-1.png: must be 3:1'],
+  ],
+  G_layouts: [
+    [pushReq({ meta: { ...META, layouts: L3 } }), 400, 'G.layouts.vuong: listed in meta.layouts but no vuong files'],
+    [pushReq({ meta: META3, files: without(F3(), 'doc.dom', 'doc.pdp', 'doc.dpv', 'scene-doc-1.png', 'scene-doc-2.png') }), 400, 'G.layouts.doc: listed'],
+    [pushReq({ meta: { ...META3, layouts: { ngang: L3.ngang, doc: L3.doc } }, files: F3() }), 400, 'G.layouts.vuong: vuong files sent but meta.layouts has no vuong'],
+    [pushReq({ files: F3() }), 400, 'G.layouts.vuong: vuong files sent but meta.layouts has no vuong'],
+    ...[[[], 'G.layouts'], ['x', 'G.layouts'], [{ vuong: L3.vuong }, 'G.layouts.ngang: required'], [{ ...L3, tron: { w: 64, h: 64 } }, 'G.layouts.tron'],
+      [{ ...L3, vuong: { w: 128, h: 64 } }, 'G.layouts.vuong: square'], [{ ...L3, doc: { w: 64, h: 127 } }, 'G.layouts.doc: tall'],
+      [{ ...L3, ngang: { w: 100, h: 64 } }, 'G.layouts.ngang: wide'], [{ ...L3, ngang: { w: 192, h: 15 } }, 'G.layouts.ngang: w and h'],
+      [{ ...L3, ngang: { w: 1025, h: 64 } }, 'G.layouts.ngang: w and h'], [{ ...L3, ngang: { w: 192.5, h: 64 } }, 'G.layouts.ngang: w and h'],
+      [{ ...L3, ngang: { w: '192', h: 64 } }, 'G.layouts.ngang: w and h'], [{ ...L3, ngang: { w: 192, h: 64, x: 1 } }, 'G.layouts.ngang: {w, h} only'],
+      [{ ...L3, ngang: 5 }, 'G.layouts.ngang: {w, h} only'], [{ ...L3, ngang: null }, 'G.layouts.ngang: required']]
+      .map(([layouts, prefix]) => [pushReq({ meta: { ...META3, layouts }, files: F3() }), 400, prefix]),
+  ],
+  A_new: [
+    ...[['dict_industry', 'Ca Phe'], ['dict_industry', ''], ['dict_industry', 'a'.repeat(65)], ['dict_industry', 5], ['dict_industry', 'ca_phe'],
+      ['also_for', 'x'], ['also_for', Array.from({ length: 13 }, (_, i) => 's' + i)], ['also_for', ['a', 'a']], ['also_for', ['A']], ['also_for', [1]],
+      ['style', 'Neon'], ['style', 'a'.repeat(41)], ['style', ''], ['purpose', 'quang-cao'], ['purpose', 5], ['tone', 'buon'], ['tone', '']]
+      .map(([k, v]) => [pushReq(M3({ [k]: v })), 400, 'A.' + k + ':']),
+  ],
+};
+for (const [rule, cases] of Object.entries(CASES2)) {
+  test('push rule ' + rule, async () => {
+    const { env } = makeEnv();
+    for (const [req, want, prefix] of cases) {
+      const r = await call(env, req);
+      const e = (await r.json()).error;
+      assert.equal(r.status, want, e);
+      assert.ok(e.startsWith(prefix), prefix + ' <- ' + e);
+    }
+    assert.equal(env.FILES.m.size, 0);
+  });
+}
+
+test('old client: one layout, no new fields, response keeps every old key (and gains the new ones)', async () => {
+  const { env } = makeEnv();
+  const e = await body(await call(env, pushReq()));
+  const OLD_ENTRY = ['slug', 'version', 'title', 'description', 'industry', 'tags', 'about', 'scenes', 'sections', 'specs', 'publisher', 'verified', 'created', 'versions', 'files'];
+  for (const k of OLD_ENTRY) assert.ok(k in e, k);
+  for (const k of ['layouts', 'dict_industry', 'also_for', 'style', 'purpose', 'tone', 'description_yaml']) assert.ok(k in e, k);
+  assert.deepEqual(Object.keys(e.scenes[0]).sort(), ['body', 'image', 'images', 'ms', 'title']);
+  assert.deepEqual(e.layouts, { ngang: { w: 192, h: 64 } });
+  assert.deepEqual([e.dict_industry, e.also_for, e.style, e.purpose, e.tone, e.description_yaml], ['', [], '', '', '', '']);
+  assert.deepEqual(e.scenes[1].images, { ngang: BASE + '/f/demo-tet/1.0.0/scene-2.png' });
+  assert.deepEqual(e.specs, { size: '2x3', w: 192, h: 64, scenes: 2, loop_ms: 10000, pdp_bytes: 256, dpv_bytes: 0, runtime: 'flux-1.7.4', compiler: 'abc1234' });
+  const it = (await body(await call(env, '/v1/search'))).items[0];
+  const OLD_ITEM = ['slug', 'version', 'title', 'description', 'industry', 'tags', 'size', 'w', 'h', 'publisher', 'cover', 'images', 'scenes_n', 'loop_ms', 'created'];
+  for (const k of OLD_ITEM) assert.ok(k in it, k);
+  assert.deepEqual([it.layouts, it.dict_industry, it.style], [['ngang'], '', '']);
+  const root = await body(await call(env, '/'));
+  for (const k of ['service', 'runtime', 'templates', 'publishers', 'industries', 'sections', 'rules', 'api']) assert.ok(k in root, k);
+  assert.equal(root.contract, 2);
+  assert.deepEqual(root.layouts, ['ngang', 'vuong', 'doc']);
+  assert.deepEqual(root.purposes, ['gioi-thieu', 'khuyen-mai', 'bang-gia', 'thong-bao', 'su-kien', 'dat-lich']);
+  assert.deepEqual(root.tones, ['than-mat', 'trang-trong', 'manh', 'vui']);
+});
+
+test('three layouts: push, GET, files, content types, images map', async () => {
+  const { env } = makeEnv();
+  const r = await call(env, push3({ files: { 'idea.yaml': IDEA, 'assets/img/a.jpg': bytes(100, [0xff, 0xd8, 0xff, 0xe0]) } }));
+  assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
+  const e = await body(r);
+  assert.deepEqual(e.layouts, L3);
+  assert.deepEqual([e.dict_industry, e.also_for, e.style, e.purpose, e.tone], ['ca-phe', ['nha-hang', 'banh-ngot'], 'neon-street', 'khuyen-mai', 'vui']);
+  assert.equal(e.description_yaml, '\n' + DESC); // verbatim, first block only
+  const u = (f) => BASE + '/f/cafe-ba/1.0.0/' + f;
+  assert.deepEqual(e.scenes[1].images, { ngang: u('scene-2.png'), vuong: u('scene-vuong-2.png'), doc: u('scene-doc-2.png') });
+  assert.equal(e.scenes[1].image, u('scene-2.png'));
+  for (const f of ['vuong.dom', 'vuong.pdp', 'vuong.dpv', 'doc.dom', 'doc.pdp', 'doc.dpv', 'scene-vuong-1.png', 'scene-doc-2.png', 'idea.yaml', 'assets/img/a.jpg'])
+    assert.equal(e.files[f].url, u(f), f);
+  assert.equal(e.files['idea.yaml'].bytes, IDEA.length);
+  assert.deepEqual(e.specs, { size: '2x3', w: 192, h: 64, scenes: 2, loop_ms: 10000, pdp_bytes: 256, dpv_bytes: 0, runtime: 'flux-1.7.4', compiler: 'abc1234' });
+  assert.deepEqual(await body(await call(env, '/v1/t/cafe-ba@1.0.0')), e);
+  const CT = { 'idea.yaml': 'text/yaml; charset=utf-8', 'assets/img/a.jpg': 'image/jpeg', 'scene-doc-2.png': 'image/png', 'vuong.dom': 'text/plain; charset=utf-8',
+    'doc.pdp': 'application/octet-stream', 'vuong.dpv': 'application/octet-stream' };
+  for (const [f, ct] of Object.entries(CT)) {
+    const g = await call(env, '/f/cafe-ba/1.0.0/' + f);
+    assert.equal(g.status, 200, f);
+    assert.equal(g.headers.get('Content-Type'), ct, f);
+  }
+  assert.deepEqual(new TextDecoder().decode(await (await call(env, '/f/cafe-ba/1.0.0/idea.yaml')).arrayBuffer()), 'ten: y tuong\nphong-cach: neon\n');
+  for (const f of ['scene-doc-3.png', 'scene-ngang-1.png', 'ngang.dom', 'idea.json']) assert.equal((await call(env, '/f/cafe-ba/1.0.0/' + f)).status, 404, f);
+  // one-layout version of the same slug later: only ngang in images
+  const e2 = await body(await call(env, pushReq({ meta: { ...META, slug: 'cafe-ba' } })));
+  assert.equal(e2.version, '1.0.1');
+  assert.deepEqual(Object.keys(e2.scenes[0].images), ['ngang']);
+  assert.deepEqual(e2.layouts, { ngang: { w: 192, h: 64 } });
+});
+
+test('layouts: ngang of another size, vuong only, description_yaml rules', async () => {
+  const { env } = makeEnv();
+  // ngang 8:3: ratio per layouts.ngang, long side may be 1 px off
+  let r = await call(env, pushReq({ meta: { ...META, slug: 'wide', layouts: { ngang: { w: 128, h: 48 } } }, files: { 'scene-1.png': png(267, 100), 'scene-2.png': png(266, 100, 1) } }));
+  assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
+  let e = await body(r);
+  assert.deepEqual([e.specs.size, e.specs.w, e.specs.h], ['128x48', 128, 48]);
+  r = await call(env, pushReq({ meta: { ...META, slug: 'wide2', layouts: { ngang: { w: 128, h: 48 } } }, files: { 'scene-1.png': png(270, 100) } }));
+  assert.equal(r.status, 400);
+  assert.ok((await body(r)).error.startsWith('C.scene-1.png: aspect must be 8:3 (got 270x100)'));
+  r = await call(env, pushReq({ meta: { ...META, slug: 'wide3', layouts: { ngang: { w: 192, h: 64 } } }, files: { 'scene-1.png': png(512, 256) } }));
+  assert.ok((await body(r)).error.startsWith('C.scene-1.png: must be 3:1'));
+  // 2:1 ngang accepts only 2:1 pictures
+  r = await call(env, pushReq({ meta: { ...META, slug: 'two', layouts: { ngang: { w: 128, h: 64 } } } }));
+  assert.equal(r.status, 400);
+  assert.ok((await body(r)).error.startsWith('C.scene-1.png: aspect must be 2:1'));
+  assert.equal((await body(await call(env, '/v1/search?size=128x48'))).total, 1);
+  // only ngang + vuong; doc 1:2 layout checks pictures against its own ratio
+  r = await call(env, pushReq({ meta: { ...META, slug: 'sq', layouts: { ngang: L3.ngang, vuong: L3.vuong, doc: { w: 64, h: 128 } } }, files: { ...without(F3(), 'doc.dom') } }));
+  assert.equal((await body(r)).error.split(':')[0], 'G.doc.dom');
+  r = await call(env, pushReq({ meta: { ...META, slug: 'sq', layouts: { ngang: L3.ngang, vuong: L3.vuong } }, files: { ...lay('vuong') } }));
+  assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
+  assert.deepEqual(Object.keys((await body(r)).layouts), ['ngang', 'vuong']);
+  // description_yaml: absent -> '', exactly 64 KiB passes, one byte more fails, UTF-8 counted in bytes
+  r = await call(env, pushReq({ meta: { ...META, slug: 'nodesc' } }));
+  assert.equal((await body(r)).description_yaml, '');
+  const big = (n) => ({ 'scene.dom': new TextEncoder().encode('<description>' + 'a'.repeat(n) + '</description>') });
+  r = await call(env, pushReq({ meta: { ...META, slug: 'd64' }, files: big(64 * 1024) }));
+  assert.equal(r.status, 201);
+  assert.equal((await body(r)).description_yaml.length, 64 * 1024);
+  r = await call(env, pushReq({ meta: { ...META, slug: 'd64b' }, files: big(64 * 1024 + 1) }));
+  assert.equal(r.status, 400);
+  assert.equal((await body(r)).error, 'G.description_yaml: larger than 64 KiB');
+  r = await call(env, pushReq({ meta: { ...META, slug: 'd64c' }, files: { 'scene.dom': new TextEncoder().encode('<description>' + 'ạ'.repeat(25000) + '</description>') } }));
+  assert.equal((await body(r)).error, 'G.description_yaml: larger than 64 KiB');
+  r = await call(env, pushReq({ meta: { ...META, slug: 'unclosed' }, files: { 'scene.dom': new TextEncoder().encode('<description>abc') } }));
+  assert.equal((await body(r)).description_yaml, '');
+});
+
+test('idea.yaml, .jpg and the new limits', async () => {
+  const { env } = makeEnv();
+  const bad = [
+    [{ 'idea.yaml': new Uint8Array(64 * 1024 + 1).fill(97) }, 'G.idea.yaml: larger than 64 KiB'], [{ 'idea.yaml': new Uint8Array(0) }, 'G.idea.yaml: empty'],
+    [{ 'idea.yaml': new Uint8Array([0x61, 0xff, 0xfe, 0x62]) }, 'G.idea.yaml: not valid UTF-8'],
+    [{ 'assets/a.jpg': bytes(50, 'GIF89a') }, 'F.assets/a.jpg: not a JPEG'], [{ 'assets/a.jpg': new Uint8Array([0xff, 0xd8]) }, 'F.assets/a.jpg: not a JPEG'],
+    [{ 'assets/a.jpg': bytes(50, [0x89, 0x50, 0x4e]) }, 'F.assets/a.jpg: not a JPEG'], [{ 'assets/a.jpg': bytes(2 * MiB + 1, [0xff, 0xd8, 0xff]) }, 'F.assets/a.jpg: larger than 2 MiB'],
+    [{ 'assets/a.jpeg': bytes(50, [0xff, 0xd8, 0xff]) }, 'F.assets/a.jpeg: extension'], [{ 'assets/a.JPG': bytes(50, [0xff, 0xd8, 0xff]) }, 'F.assets/a.JPG: extension'],
+  ];
+  for (const [files, want] of bad) {
+    const r = await call(env, pushReq({ files }));
+    assert.equal(r.status, 400, want);
+    assert.ok((await body(r)).error.startsWith(want), want);
+  }
+  assert.equal(env.FILES.m.size, 0);
+  const JPG = [0xff, 0xd8, 0xff, 0xe0];
+  let r = await call(env, pushReq({ ...M({ slug: 'f160' }), files: Object.fromEntries(Array.from({ length: 160 }, (_, i) => ['assets/c/f' + i + '.bin', bytes(1)])) }));
+  assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
+  r = await call(env, pushReq({ ...M({ slug: 'f161' }), files: Object.fromEntries(Array.from({ length: 161 }, (_, i) => ['assets/c/f' + i + '.jpg', bytes(10, JPG)])) }));
+  assert.equal((await body(r)).error, 'F.assets: at most 160 files');
+  r = await call(env, pushReq({ ...M({ slug: 'm16' }), files: Object.fromEntries(Array.from({ length: 8 }, (_, i) => ['assets/b' + i + '.jpg', bytes(2 * MiB, JPG)])) }));
+  assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
+  r = await call(env, pushReq({ ...M({ slug: 'm16b' }), files: { ...Object.fromEntries(Array.from({ length: 8 }, (_, i) => ['assets/b' + i + '.jpg', bytes(2 * MiB, JPG)])), 'assets/z.bin': bytes(1) } }));
+  assert.equal((await body(r)).error, 'F.assets: at most 16 MiB in total');
+  // the three-layout files are not counted as assets
+  r = await call(env, push3({ files: { ...Object.fromEntries(Array.from({ length: 8 }, (_, i) => ['assets/b' + i + '.jpg', bytes(2 * MiB, JPG)])) } }));
+  assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
+});
+
+test('search: layout, style, dict_industry; old one-layout templates stay findable', async () => {
+  const { env } = makeEnv();
+  const t3 = (slug, o) => push3({ meta: { ...META3, slug, ...o } });
+  for (const req of [
+    t3('a-ba', { style: 'neon-street', dict_industry: 'ca-phe' }),
+    t3('b-ba', { style: 'bao-gia-bang', dict_industry: 'spa' }),
+    pushReq({ meta: { ...META, slug: 'c-cu' } }),
+    pushReq({ meta: { ...META, slug: 'd-ngang', layouts: L3 && { ngang: L3.ngang }, style: 'neon-street', dict_industry: 'ca-phe' } }),
+    pushReq({ meta: { ...META, slug: 'e-vuong', layouts: { ngang: L3.ngang, vuong: L3.vuong } }, files: lay('vuong') }),
+  ]) { const r = await call(env, req); assert.equal(r.status, 201, JSON.stringify(await r.clone().json())); }
+  const slugs = async (q) => (await body(await call(env, '/v1/search' + q))).items.map((i) => i.slug).sort();
+  assert.deepEqual(await slugs('?layout=doc'), ['a-ba', 'b-ba']);
+  assert.deepEqual(await slugs('?layout=vuong'), ['a-ba', 'b-ba', 'e-vuong']);
+  assert.deepEqual(await slugs('?layout=ngang'), ['a-ba', 'b-ba', 'c-cu', 'd-ngang', 'e-vuong']);
+  assert.deepEqual(await slugs('?layout=tron'), []);
+  assert.deepEqual(await slugs('?style=neon-street'), ['a-ba', 'd-ngang']);
+  assert.deepEqual(await slugs('?dict_industry=spa'), ['b-ba']);
+  assert.deepEqual(await slugs('?dict_industry=ca-phe&layout=doc'), ['a-ba']);
+  assert.deepEqual(await slugs('?dict_industry=ca-phe&style=neon-street&layout=ngang'), ['a-ba', 'd-ngang']);
+  assert.deepEqual(await slugs('?style=nope'), []);
+  const items = (await body(await call(env, '/v1/search?layout=doc&style=neon-street'))).items;
+  assert.equal(items.length, 1);
+  assert.deepEqual([items[0].layouts, items[0].dict_industry, items[0].style, items[0].industry], [['ngang', 'vuong', 'doc'], 'ca-phe', 'neon-street', 'le-tet']);
+  // search follows the latest version: a newer one-layout version drops the template from layout=doc
+  assert.equal((await call(env, pushReq({ meta: { ...META, slug: 'a-ba' } }))).status, 201);
+  assert.deepEqual(await slugs('?layout=doc'), ['b-ba']);
 });

@@ -33,6 +33,14 @@ CREATE TABLE IF NOT EXISTS versions (
   meta TEXT NOT NULL,
   created TEXT NOT NULL,
   publisher TEXT NOT NULL DEFAULT 'lumix',
+  -- 0003 (contract 2): layouts, dict_industry, also_for, style, purpose, tone, description_yaml
+  layouts TEXT NOT NULL DEFAULT '{"ngang":{"w":192,"h":64}}',
+  dict_industry TEXT NOT NULL DEFAULT '',
+  also_for TEXT NOT NULL DEFAULT '[]',
+  style TEXT NOT NULL DEFAULT '',
+  purpose TEXT NOT NULL DEFAULT '',
+  tone TEXT NOT NULL DEFAULT '',
+  description_yaml TEXT NOT NULL DEFAULT '',
   PRIMARY KEY (slug, version)
 );
 

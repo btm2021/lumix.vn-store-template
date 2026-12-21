@@ -6,7 +6,7 @@ next to it and regenerate registry.json.
   python3 -I -B tools/build.py [slug ...]        # build + check + registry
   python3 -I -B tools/build.py --check           # check only, write nothing
 Env: LUMIX_CR (compiler-runtime, default ~/Desktop/lumix.compiler-runtime), LUMIX_ROOT (dir holding lumix.dom-lib)."""
-import hashlib, json, os, re, subprocess, sys, tempfile
+import hashlib, json, math, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,13 +18,17 @@ SEQ = '0,500,1000,2000,4000,8000'
 INDUSTRIES = ('cafe', 'nha-hang', 'ban-le', 'dien-thoai', 'thoi-trang', 'my-pham', 'y-te', 'giao-duc', 'tai-chinh',
               'bat-dong-san', 'su-kien', 'le-tet', 'thong-tin', 'khac')
 SECTION_TITLES = ('Dùng cho ai', 'Tuỳ biến', 'Thông số kỹ thuật', 'Lưu ý khi dùng')
-META_KEYS = ('slug', 'version', 'title', 'description', 'industry', 'tags', 'about', 'scenes', 'sections')
+META_KEYS = ('slug', 'version', 'title', 'description', 'industry', 'tags', 'about', 'scenes', 'sections',
+             'layouts', 'dict_industry', 'also_for', 'style', 'purpose', 'tone')  # last six: contract 2, optional
+PURPOSES = ('gioi-thieu', 'khuyen-mai', 'bang-gia', 'thong-bao', 'su-kien', 'dat-lich')
+TONES = ('than-mat', 'trang-trong', 'manh', 'vui')
+DICT_SLUG = re.compile(r'[a-z0-9][a-z0-9-]*')
 TAG = re.compile(r'[a-z0-9]+(-[a-z0-9]+)*')
 MAX_FILE = 2 << 20
 # F: assets/ pushed with the template (see RULES.md F). The server also takes .png; push.py leaves them out (not needed to build).
 ASSET_PATH = re.compile(r'assets/([A-Za-z0-9._-]+/){0,3}[A-Za-z0-9._-]+')
-ASSET_PUSH_EXT = ('.ttf', '.bin', '.txt')
-MAX_ASSETS, MAX_ASSETS_TOTAL = 40, 6 << 20
+ASSET_PUSH_EXT = ('.ttf', '.bin', '.jpg', '.txt')
+MAX_ASSETS, MAX_ASSETS_TOTAL = 160, 16 << 20
 TTF_MAGIC = (b'\0\1\0\0', b'true', b'OTTO')
 
 
@@ -92,13 +96,42 @@ def check_meta(m):
             return f'{at}.title: must be "{SECTION_TITLES[i]}"'
         if not _str(s.get('body'), 80, 800):
             return at + '.body: 80..800 characters'
+    return check_optional(m)
+
+
+def check_optional(m):
+    """Contract 2 optional keys (the server checks them fully; here only the shapes, so a bad value fails before the request)."""
+    L = m.get('layouts')
+    if 'layouts' in m:
+        if not isinstance(L, dict) or not isinstance(L.get('ngang'), dict):
+            return 'G.layouts: object with ngang {w, h} (vuong, doc optional)'
+        for k, v in L.items():
+            if k not in ('ngang', 'vuong', 'doc') or not isinstance(v, dict) or set(v) != {'w', 'h'} \
+                    or not all(isinstance(v[a], int) and not isinstance(v[a], bool) and 16 <= v[a] <= 1024 for a in 'wh'):
+                return f'G.layouts.{k}: {{w, h}} integers 16..1024, key one of ngang, vuong, doc'
+            if (k == 'vuong' and v['w'] != v['h']) or (k == 'doc' and v['h'] < 2 * v['w']) or (k == 'ngang' and v['w'] < 2 * v['h']):
+                return f'G.layouts.{k}: bad shape (vuong w = h, doc h >= 2w, ngang w >= 2h)'
+    for k, hi in (('dict_industry', 64), ('style', 40)):
+        if k in m and not (isinstance(m[k], str) and len(m[k]) <= hi and DICT_SLUG.fullmatch(m[k])):
+            return f'A.{k}: slug a-z 0-9 -, at most {hi}'
+    a = m.get('also_for', [])
+    if not isinstance(a, list) or len(a) > 12 or len(set(map(str, a))) != len(a) \
+            or not all(isinstance(x, str) and len(x) <= 64 and DICT_SLUG.fullmatch(x) for x in a):
+        return 'A.also_for: 0..12 distinct slugs a-z 0-9 -'
+    if 'purpose' in m and m['purpose'] not in PURPOSES:
+        return 'A.purpose: one of ' + ', '.join(PURPOSES)
+    if 'tone' in m and m['tone'] not in TONES:
+        return 'A.tone: one of ' + ', '.join(TONES)
     return None
 
 
-def check_images(d, n):
-    """None if d holds exactly scene-1..n.png (PNG, 3:1 IHDR, <= 2 MiB) and no other image, else 'C.<file>: ...'."""
+def check_images(d, n, ratio=(3, 1)):
+    """None if d holds exactly scene-1..n.png (PNG, IHDR aspect ratio = layouts.ngang, 3:1 by default, <= 2 MiB) and no other
+    scene-<i>.png, else 'C.<file>: ...'. Other layouts' scene-<layout>-<i>.png belong to the workshop tool, not to this check."""
     want = {f'scene-{i}.png' for i in range(1, n + 1)}
     for p in sorted(d.glob('*.png')):
+        if re.fullmatch(r'scene-(vuong|doc)-\d+\.png', p.name):
+            continue
         if p.name not in want:
             return f'C.{p.name}: file not accepted (only scene-1..{n}.png)'
     for f in sorted(want):
@@ -111,8 +144,10 @@ def check_images(d, n):
         if b[:8] != b'\x89PNG\r\n\x1a\n' or b[12:16] != b'IHDR':
             return f'C.{f}: not a PNG'
         w, h = int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
-        if not h or w != 3 * h:
-            return f'C.{f}: must be 3:1 (got {w}x{h})'
+        lw, lh = ratio
+        e = h * lw / lh  # wanted width; exact when the ratio divides, else 1 px of rounding
+        if not h or abs(w - e) > (0 if e == int(e) else 1):
+            return f'C.{f}: ' + ('must be 3:1' if ratio == (3, 1) else f'aspect must be {lw}:{lh}') + f' (got {w}x{h})'
     return None
 
 
@@ -137,15 +172,26 @@ def check_assets(d):
             return f'F.{n}: larger than 2 MiB'
         if n.endswith('.ttf') and b[:4] not in TTF_MAGIC:
             return f'F.{n}: not a TrueType/OpenType font'
+        if n.endswith('.jpg') and b[:3] != b'\xff\xd8\xff':
+            return f'F.{n}: not a JPEG'
     if total > MAX_ASSETS_TOTAL:
-        return f'F.assets: at most 6 MiB in total (got {total})'
+        return f'F.assets: at most 16 MiB in total (got {total})'
     return None
+
+
+def ngang_ratio(meta):
+    """(w, h) reduced of meta.layouts.ngang, (3, 1) when meta has no layouts (the 192x64 default)."""
+    n = (meta.get('layouts') or {}).get('ngang')
+    if not n:
+        return (3, 1)
+    g = math.gcd(n['w'], n['h'])
+    return (n['w'] // g, n['h'] // g)
 
 
 def check_template(d):
     """meta.json of templates/<slug> after the rules, or SystemExit naming the broken rule."""
     meta = json.loads((d / 'meta.json').read_text(encoding='utf-8'))
-    e = check_meta(meta) or (meta['slug'] != d.name and 'slug: must equal the directory name') or check_images(d, len(meta['scenes'])) or check_assets(d)
+    e = check_meta(meta) or (meta['slug'] != d.name and 'slug: must equal the directory name') or check_images(d, len(meta['scenes']), ngang_ratio(meta)) or check_assets(d)
     if e:
         raise SystemExit(f'{d.name}: {e}')
     return meta
