@@ -41,7 +41,7 @@ không nhận định dạng cũ, không clip. `tools/build.py` (repo này) ki�
 - `body` mỗi khối 80–800 ký tự.
 
 ## E. Server tự sinh (client gửi trong meta = 400)
-Khổ (`size`, `w`, `h`: `2x3` 192×64 khi meta không có `layouts`, nếu có thì lấy từ `layouts.ngang`, `size` là `2x3` cho 192×64, còn lại `<w>x<h>`), số cảnh, tổng thời lượng vòng (tổng `ms`), cỡ `.pdp`/`.dpv`, runtime (`flux-1.7.4`),
+Khổ (`size`, `w`, `h`: `2x3` 192×64 khi meta không có `layouts`, nếu có thì lấy từ `layouts.ngang`, `size` là `2x3` cho 192×64, còn lại `<w>x<h>`), số cảnh, tổng thời lượng vòng (tổng `ms`), cỡ `.pdp`/`.dpv`, runtime (`flux-1.7.5`),
 compiler, nhà phát hành, `verified`. meta chỉ có các khoá: `slug`, `version` (tuỳ, x.y.z), `title`, `description`, `industry`,
 `tags`, `about`, `scenes`, `sections`, và (bản 2, tuỳ) `layouts`, `dict_industry`, `also_for`, `style`, `purpose`, `tone`. Khoá khác = `E.<khoá>: not accepted`. Nhà phát hành, sha compiler và `checked_at` đi kèm push thành trường riêng
 (`publisher`, `compiler`, `checked_at`), không nằm trong meta.
