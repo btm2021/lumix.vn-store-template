@@ -1,0 +1,54 @@
+{
+ "kind": "font",
+ "id": "font/xanh-mono",
+ "version": "1.0.0",
+ "name": "Xanh Mono",
+ "alias": [],
+ "class": "mono",
+ "tones": [
+  "co-dien",
+  "ky-thuat",
+  "sang-trong"
+ ],
+ "roles": [
+  "cau-phu",
+  "dien"
+ ],
+ "industries": [
+  "cafe",
+  "thoi-trang",
+  "giao-duc"
+ ],
+ "description": "Đều bề rộng nhưng tương phản như Didone, do nhà thiết kế Việt vẽ, vừa máy chữ vừa thơ.",
+ "use": "Hợp câu thơ, nhãn cà phê ở cỡ lớn; nét mảnh đứt khi chữ thấp.",
+ "tags": [
+  "nguoi-viet",
+  "didone",
+  "may-chu"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/space-mono"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The XanhMono Project Authors (https://github.com/yellow-type-foundry/xanhmono)",
+ "designer": "Yellow Type, Lâm Bảo, Duy Dao",
+ "source": "https://github.com/google/fonts/tree/main/ofl/xanhmono",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.74,
+   "advance": 0.6757,
+   "stem": 0.0433
+  }
+ ]
+}

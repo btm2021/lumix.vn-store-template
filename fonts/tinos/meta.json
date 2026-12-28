@@ -1,0 +1,63 @@
+{
+ "kind": "font",
+ "id": "font/tinos",
+ "version": "1.0.0",
+ "name": "Tinos",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "nghiem-trang",
+  "co-dien"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "thong-tin",
+  "giao-duc",
+  "tai-chinh"
+ ],
+ "description": "Cùng khuôn với Times New Roman, chữ hoa rộng, chữ thường gọn, chân mảnh, quen mắt như công văn và báo in.",
+ "use": "Hợp thông báo hành chính, trích báo; dễ bị xem là phông mặc định nếu làm quảng cáo.",
+ "tags": [
+  "times",
+  "van-ban",
+  "hanh-chinh"
+ ],
+ "pairs": [
+  "font/roboto",
+  "font/noto-serif"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)",
+ "designer": "Steve Matteson",
+ "source": "https://github.com/google/fonts/tree/main/ofl/tinos",
+ "vietnamese": true,
+ "missing": [
+  "★"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.6548,
+   "advance": 1.0182,
+   "stem": 0.0533
+  },
+  {
+   "style": "700",
+   "cap": 0.6548,
+   "advance": 1.077,
+   "stem": 0.0667
+  },
+  {
+   "style": "700i",
+   "cap": 0.6548,
+   "advance": 1.0216,
+   "stem": 0.0667
+  }
+ ]
+}

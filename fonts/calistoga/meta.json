@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/calistoga",
+ "version": "1.0.0",
+ "name": "Calistoga",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "am-ap",
+  "hoai-co",
+  "vui-nhon"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "cafe",
+  "nha-hang",
+  "ban-le"
+ ],
+ "description": "Nét dày hơi uốn, chân cụt cong, dáng biển vẽ tay của quán ăn ven đường nước Mỹ.",
+ "use": "Hợp tên món, giá, lời chào quán; tránh nội dung trang nghiêm.",
+ "tags": [
+  "tiem-banh",
+  "bien-ve",
+  "my"
+ ],
+ "pairs": [
+  "font/nunito",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2019 The Calistoga Project Authors (https://github.com/SorkinType/Calistoga)",
+ "designer": "Yvonne Schüttler, Sorkin Type, Eben Sorkin",
+ "source": "https://github.com/google/fonts/tree/main/ofl/calistoga",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.698,
+   "advance": 0.9349,
+   "stem": 0.1033
+  }
+ ]
+}

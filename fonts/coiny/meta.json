@@ -1,0 +1,55 @@
+{
+ "kind": "font",
+ "id": "font/coiny",
+ "version": "1.0.0",
+ "name": "Coiny",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "vui-nhon",
+  "tre-tho",
+  "mem-mai"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "giao-duc",
+  "nha-hang",
+  "cafe",
+  "le-tet"
+ ],
+ "description": "Nét phồng như kẹo dẻo, chân chữ hơi thắt lại, ngộ nghĩnh và ngọt.",
+ "use": "Hợp kẹo, trà sữa, đồ chơi; tránh mọi nội dung cần tin cậy.",
+ "tags": [
+  "keo-deo",
+  "beo",
+  "tre-em"
+ ],
+ "pairs": [
+  "font/nunito",
+  "font/baloo-2"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2015 Marcelo Magalhaes (marcelommp@gmail.com @marcelommp)",
+ "designer": "Marcelo Magalhães",
+ "source": "https://github.com/google/fonts/tree/main/ofl/coiny",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.685,
+   "advance": 1.0725,
+   "stem": 0.18
+  }
+ ]
+}

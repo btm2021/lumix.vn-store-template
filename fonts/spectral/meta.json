@@ -1,0 +1,61 @@
+{
+ "kind": "font",
+ "id": "font/spectral",
+ "version": "1.0.0",
+ "name": "Spectral",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "sang-trong",
+  "co-dien"
+ ],
+ "roles": [
+  "tieu-de"
+ ],
+ "industries": [
+  "nha-hang",
+  "giao-duc",
+  "bat-dong-san"
+ ],
+ "description": "Chữ rộng, chân dẹt và sắc, kiểu sách Pháp hiện đại, sang mà không phô trương.",
+ "use": "Hợp lời giới thiệu, tên dự án ở cỡ lớn; chữ nhỏ dễ đứt nét ngang.",
+ "tags": [
+  "van-hoc",
+  "paris",
+  "thanh-lich"
+ ],
+ "pairs": [
+  "font/raleway",
+  "font/inter"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)",
+ "designer": "Production Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/spectral",
+ "vietnamese": true,
+ "missing": [
+  "★"
+ ],
+ "width": "rong",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.66,
+   "advance": 1.0819,
+   "stem": 0.0533
+  },
+  {
+   "style": "700",
+   "cap": 0.66,
+   "advance": 1.114,
+   "stem": 0.0567
+  },
+  {
+   "style": "800",
+   "cap": 0.66,
+   "advance": 1.1413,
+   "stem": 0.06
+  }
+ ]
+}

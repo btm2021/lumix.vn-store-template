@@ -1,0 +1,51 @@
+{
+ "kind": "font",
+ "id": "font/alumni-sans-inline-one",
+ "version": "1.0.0",
+ "name": "Alumni Sans Inline One",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "hoai-co",
+  "le-hoi"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "su-kien",
+  "nha-hang"
+ ],
+ "description": "Chữ hẹp đậm có một đường rãnh chạy giữa nét, kiểu áo đội bóng trường đại học Mỹ.",
+ "use": "Hợp tiêu đề sự kiện, quán bia; chữ thấp dưới mười một điểm thì rãnh bị lấp.",
+ "tags": [
+  "rang-chu",
+  "the-thao-hoc-duong",
+  "hep"
+ ],
+ "pairs": [
+  "font/oswald",
+  "font/barlow-condensed"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2014 The Alumni Sans Inline Project Authors (https://github.com/googlefonts/alumni-sans-inline)",
+ "designer": "Robert Leuschke",
+ "source": "https://github.com/google/fonts/tree/main/ofl/alumnisansinlineone",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.591,
+   "advance": 0.6557,
+   "stem": 0.0933
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "kind": "font",
+ "id": "font/chivo-mono",
+ "version": "1.0.0",
+ "name": "Chivo Mono",
+ "alias": [],
+ "class": "mono",
+ "tones": [
+  "ky-thuat",
+  "manh-me"
+ ],
+ "roles": [
+  "con-so",
+  "tieu-de"
+ ],
+ "industries": [
+  "tai-chinh",
+  "dien-thoai",
+  "thong-tin"
+ ],
+ "description": "Đều bề rộng mà có bản đen rất đặc, hiếm phông mã máy nào hô to được như vậy.",
+ "use": "Hợp đồng hồ đếm ngược, tỉ giá nhảy số; chữ cái dàn thưa nên tránh câu dài.",
+ "tags": [
+  "bang-so",
+  "dam",
+  "deu"
+ ],
+ "pairs": [
+  "font/barlow",
+  "font/archivo"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Chivo Project Authors (https://github.com/Omnibus-Type/Chivo)",
+ "designer": "Omnibus-Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/chivomono",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.686,
+   "advance": 0.8746,
+   "stem": 0.1267
+  },
+  {
+   "style": "700",
+   "cap": 0.686,
+   "advance": 0.8746,
+   "stem": 0.1633
+  },
+  {
+   "style": "900",
+   "cap": 0.686,
+   "advance": 0.8746,
+   "stem": 0.2
+  }
+ ]
+}

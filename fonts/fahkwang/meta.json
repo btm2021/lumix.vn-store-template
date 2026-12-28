@@ -1,0 +1,57 @@
+{
+ "kind": "font",
+ "id": "font/fahkwang",
+ "version": "1.0.0",
+ "name": "Fahkwang",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "sang-trong",
+  "toi-gian"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "thoi-trang",
+  "my-pham",
+  "bat-dong-san"
+ ],
+ "description": "Không chân mà tương phản nét như Didone, chữ rộng và thở, dáng nhãn mỹ phẩm cao cấp.",
+ "use": "Hợp tên thương hiệu ngắn ở cỡ lớn; nét ngang mảnh nên không dùng cho câu nhỏ.",
+ "tags": [
+  "tuong-phan",
+  "rong",
+  "khong-chan"
+ ],
+ "pairs": [
+  "font/raleway",
+  "font/montserrat"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Fahkwang Project Authors (https://github.com/cadsondemak/Fah-Kwang)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/fahkwang",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "rong",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 1.084,
+   "stem": 0.0733
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 1.1329,
+   "stem": 0.09
+  }
+ ]
+}

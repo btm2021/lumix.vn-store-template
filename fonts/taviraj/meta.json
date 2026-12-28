@@ -1,0 +1,63 @@
+{
+ "kind": "font",
+ "id": "font/taviraj",
+ "version": "1.0.0",
+ "name": "Taviraj",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "co-dien",
+  "sang-trong"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "nha-hang",
+  "su-kien",
+  "bat-dong-san"
+ ],
+ "description": "Thân chữ rộng, bản đậm bụng căng và chân mảnh, mang vẻ sách in Đông Nam Á.",
+ "use": "Hợp nhà hàng Thái, khách sạn, tiêu đề ngắn; tốn bề ngang nên tránh câu dài.",
+ "tags": [
+  "rong",
+  "tuong-phan",
+  "truyen-thong"
+ ],
+ "pairs": [
+  "font/prompt",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/taviraj",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 0.9882,
+   "stem": 0.05
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 1.0701,
+   "stem": 0.0667
+  },
+  {
+   "style": "900",
+   "cap": 0.7,
+   "advance": 1.0974,
+   "stem": 0.0733
+  }
+ ]
+}

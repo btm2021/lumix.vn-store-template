@@ -1,0 +1,83 @@
+{
+ "kind": "font",
+ "id": "font/be-vietnam-pro",
+ "version": "1.0.0",
+ "name": "Be Vietnam Pro",
+ "alias": [
+  "BeVietnam"
+ ],
+ "class": "sans",
+ "tones": [
+  "hien-dai",
+  "toi-gian"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "ban-le",
+  "giao-duc",
+  "y-te",
+  "tai-chinh",
+  "dien-thoai",
+  "cafe"
+ ],
+ "description": "Phông hiện đại vẽ riêng cho tiếng Việt, dấu đặt cân và thoáng, đọc rõ cả khi chữ nhỏ.",
+ "use": "Lựa chọn mặc định cho câu phụ và nội dung nhiều dấu; tiêu đề cần cá tính thì ghép thêm phông khác.",
+ "tags": [
+  "viet-nam",
+  "da-dung",
+  "ro-dau"
+ ],
+ "pairs": [
+  "font/playfair-display",
+  "font/lora",
+  "font/fraunces"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)",
+ "designer": "Lâm Bảo, Tony Le, ViệtAnh Nguyễn",
+ "source": "https://github.com/google/fonts/tree/main/ofl/bevietnampro",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.74,
+   "advance": 0.9473,
+   "stem": 0.1333
+  },
+  {
+   "style": "600",
+   "cap": 0.74,
+   "advance": 0.9592,
+   "stem": 0.1533
+  },
+  {
+   "style": "700",
+   "cap": 0.74,
+   "advance": 0.9712,
+   "stem": 0.17
+  },
+  {
+   "style": "800",
+   "cap": 0.74,
+   "advance": 0.9831,
+   "stem": 0.1867
+  },
+  {
+   "style": "900",
+   "cap": 0.74,
+   "advance": 0.9951,
+   "stem": 0.2067
+  }
+ ]
+}

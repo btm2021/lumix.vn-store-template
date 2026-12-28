@@ -1,0 +1,65 @@
+{
+ "kind": "font",
+ "id": "font/hanken-grotesk",
+ "version": "1.0.0",
+ "name": "Hanken Grotesk",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "toi-gian",
+  "hien-dai"
+ ],
+ "roles": [
+  "cau-phu",
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "tai-chinh",
+  "y-te",
+  "dien-thoai",
+  "bat-dong-san"
+ ],
+ "description": "Không chân trung tính, đường cong tròn gọn, sạch sẽ như trang chủ một công ty dịch vụ.",
+ "use": "Hợp câu phụ và số đi cạnh phông nhiều cá tính; tự nó làm tiêu đề thì hơi hiền.",
+ "tags": [
+  "trung-tinh",
+  "sach",
+  "thuong-hieu"
+ ],
+ "pairs": [
+  "font/playfair-display",
+  "font/montagu-slab"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)",
+ "designer": "Alfredo Marco Pradil, Hanken Design Co.",
+ "source": "https://github.com/google/fonts/tree/main/ofl/hankengrotesk",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.697,
+   "advance": 0.9184,
+   "stem": 0.1233
+  },
+  {
+   "style": "700",
+   "cap": 0.697,
+   "advance": 0.929,
+   "stem": 0.15
+  },
+  {
+   "style": "900",
+   "cap": 0.697,
+   "advance": 0.9399,
+   "stem": 0.18
+  }
+ ]
+}

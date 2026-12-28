@@ -1,0 +1,73 @@
+{
+ "kind": "font",
+ "id": "font/saira-condensed",
+ "version": "1.0.0",
+ "name": "Saira Condensed",
+ "alias": [
+  "Saira"
+ ],
+ "class": "sans",
+ "tones": [
+  "nang-dong",
+  "ky-thuat"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so",
+  "cau-phu"
+ ],
+ "industries": [
+  "dien-thoai",
+  "su-kien",
+  "ban-le"
+ ],
+ "description": "Hẹp, thân vuông bo góc, dáng số áo và bảng tỉ số sân vận động.",
+ "use": "Hợp tỉ số, giờ, giá trên bảng hẹp; lạnh quá với quán ăn gia đình.",
+ "tags": [
+  "the-thao",
+  "ti-so",
+  "hep"
+ ],
+ "pairs": [
+  "font/barlow",
+  "font/exo-2"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2016 The Saira Project Authors (omnibus.type@gmail.com), with reserved font name \"Saira\".",
+ "designer": "Omnibus-Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/sairacondensed",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.688,
+   "advance": 0.6797,
+   "stem": 0.1167
+  },
+  {
+   "style": "700",
+   "cap": 0.688,
+   "advance": 0.6892,
+   "stem": 0.17
+  },
+  {
+   "style": "800",
+   "cap": 0.688,
+   "advance": 0.6969,
+   "stem": 0.1933
+  },
+  {
+   "style": "900",
+   "cap": 0.688,
+   "advance": 0.7051,
+   "stem": 0.2067
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "kind": "font",
+ "id": "font/merriweather",
+ "version": "1.0.0",
+ "name": "Merriweather",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "nghiem-trang",
+  "am-ap"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "thong-tin",
+  "giao-duc",
+  "tai-chinh",
+  "y-te"
+ ],
+ "description": "Chân dày hơi cong, chữ thường cao và chắc, giọng của tờ báo đáng tin.",
+ "use": "Hợp tin tức, thông báo, lời khuyên; tránh không khí lễ hội.",
+ "tags": [
+  "bao-chi",
+  "de-doc",
+  "tin-cay"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2024 The Merriweather Project Authors (https://github.com/EbenSorkin/Merriweather4) with Reserved Font Name \"Merriweather\".",
+ "designer": "Sorkin Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/merriweather",
+ "vietnamese": true,
+ "missing": [
+  "★"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.743,
+   "advance": 0.9286,
+   "stem": 0.0733
+  },
+  {
+   "style": "700",
+   "cap": 0.743,
+   "advance": 0.9467,
+   "stem": 0.0867
+  },
+  {
+   "style": "900",
+   "cap": 0.743,
+   "advance": 0.959,
+   "stem": 0.0967
+  }
+ ]
+}

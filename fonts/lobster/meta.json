@@ -1,0 +1,55 @@
+{
+ "kind": "font",
+ "id": "font/lobster",
+ "version": "1.0.0",
+ "name": "Lobster",
+ "alias": [],
+ "class": "script",
+ "tones": [
+  "hoai-co",
+  "am-ap",
+  "le-hoi"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "nha-hang",
+  "cafe",
+  "ban-le",
+  "le-tet"
+ ],
+ "description": "Chữ nối đậm, nét thắt nét phình như biển kính quán hải sản, chắc tay nhất trong nhóm chữ nối.",
+ "use": "Hợp tên quán, tên món; đã quá quen nên thương hiệu cần khác biệt thì tìm phông khác.",
+ "tags": [
+  "bien-quan",
+  "dam",
+  "nghieng"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/oswald"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2010 The Lobster Project Authors (https://github.com/impallari/The-Lobster-Font), with Reserved Font Name \"Lobster\".",
+ "designer": "Impallari Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/lobster",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.75,
+   "advance": 0.8003,
+   "stem": 0.07
+  }
+ ]
+}

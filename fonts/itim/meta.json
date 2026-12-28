@@ -1,0 +1,53 @@
+{
+ "kind": "font",
+ "id": "font/itim",
+ "version": "1.0.0",
+ "name": "Itim",
+ "alias": [],
+ "class": "handwriting",
+ "tones": [
+  "am-ap",
+  "tre-tho",
+  "mem-mai"
+ ],
+ "roles": [
+  "cau-phu",
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "giao-duc",
+  "cafe",
+  "nha-hang"
+ ],
+ "description": "Viết tay ngay ngắn, đuôi nét hơi móc, vừa thân mật vừa rõ như chữ cô giáo.",
+ "use": "Hợp thực đơn, giá, lời dặn; một độ đậm nên cần phông khác cho tiêu đề mạnh.",
+ "tags": [
+  "dut-but",
+  "gon",
+  "than-mat"
+ ],
+ "pairs": [
+  "font/nunito",
+  "font/maitree"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright (c) 2015, Cadson Demak (info@cadsondemak.com), Copyright (c) 2014, Pablo Impallari (www.impallari.com|impallari@gmail.com)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/itim",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.637,
+   "advance": 0.9744,
+   "stem": 0.1267
+  }
+ ]
+}

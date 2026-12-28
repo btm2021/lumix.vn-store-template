@@ -1,0 +1,64 @@
+{
+ "kind": "font",
+ "id": "font/shantell-sans",
+ "version": "1.0.0",
+ "name": "Shantell Sans",
+ "alias": [],
+ "class": "handwriting",
+ "tones": [
+  "vui-nhon",
+  "thu-cong",
+  "tre-tho"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "su-kien",
+  "giao-duc",
+  "cafe"
+ ],
+ "description": "Bút dạ nét dày của một nghệ sĩ thị giác, chữ R và Q vẽ rất riêng, tự nhiên và lạc quan.",
+ "use": "Hợp chiến dịch cộng đồng, lớp vẽ, quán trẻ; tránh giọng trang nghiêm.",
+ "tags": [
+  "but-da",
+  "nghe-si",
+  "ca-tinh"
+ ],
+ "pairs": [
+  "font/grandstander",
+  "font/nunito"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2022 The Shantell Sans Project Authors (https://github.com/arrowtype/shantell-sans)",
+ "designer": "Shantell Martin, Arrow Type, Anya Danilova",
+ "source": "https://github.com/google/fonts/tree/main/ofl/shantellsans",
+ "vietnamese": true,
+ "missing": [
+  "★"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.721,
+   "advance": 0.9397,
+   "stem": 0.1333
+  },
+  {
+   "style": "700",
+   "cap": 0.721,
+   "advance": 0.9652,
+   "stem": 0.1667
+  },
+  {
+   "style": "800",
+   "cap": 0.721,
+   "advance": 0.978,
+   "stem": 0.18
+  }
+ ]
+}

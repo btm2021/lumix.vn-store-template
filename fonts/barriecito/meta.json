@@ -1,0 +1,50 @@
+{
+ "kind": "font",
+ "id": "font/barriecito",
+ "version": "1.0.0",
+ "name": "Barriecito",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "thu-cong",
+  "vui-nhon"
+ ],
+ "roles": [
+  "dien",
+  "tieu-de"
+ ],
+ "industries": [
+  "cafe",
+  "su-kien",
+  "thoi-trang"
+ ],
+ "description": "Chữ dày chữ mảnh xen nhau ngẫu nhiên như cắt dán từ báo cũ, tinh quái và bất quy tắc.",
+ "use": "Hợp một từ to làm hình; chữ mảnh biến mất ở cỡ nhỏ, không dùng cho thông tin.",
+ "tags": [
+  "cat-dan",
+  "lech",
+  "pha-cach"
+ ],
+ "pairs": [
+  "font/patrick-hand",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Barriecito Project Authors (https://github.com/Omnibus-Type/Barrio/Barriecito)",
+ "designer": "Omnibus-Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/barriecito",
+ "vietnamese": true,
+ "missing": [
+  "★"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.7093,
+   "advance": 0.7731,
+   "stem": 0.0733
+  }
+ ]
+}

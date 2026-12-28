@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/protest-strike",
+ "version": "1.0.0",
+ "name": "Protest Strike",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "manh-me",
+  "nang-dong"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "ban-le",
+  "su-kien",
+  "dien-thoai"
+ ],
+ "description": "Đậm, hơi hẹp, đầu nét vát như cắt kéo từ giấy đen, giọng khẩu hiệu dứt khoát.",
+ "use": "Hợp câu hô ngắn, giảm giá; vai dịu dàng thì sai giọng.",
+ "tags": [
+  "khau-hieu",
+  "dam",
+  "cat-vat"
+ ],
+ "pairs": [
+  "font/barlow",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Protest Project Authors (https://github.com/octaviopardo/Protest)",
+ "designer": "Octavio Pardo",
+ "source": "https://github.com/google/fonts/tree/main/ofl/proteststrike",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.72,
+   "advance": 0.7738,
+   "stem": 0.1967
+  }
+ ]
+}

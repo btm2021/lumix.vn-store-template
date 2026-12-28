@@ -1,0 +1,64 @@
+{
+ "kind": "font",
+ "id": "font/texturina",
+ "version": "1.0.0",
+ "name": "Texturina",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "ky-bi",
+  "co-dien",
+  "hoai-co"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "su-kien",
+  "nha-hang"
+ ],
+ "description": "Chữ có chân lai chữ Gothic, góc bẻ như khắc dao, gợi bản đồ kho báu và quán bia trung cổ.",
+ "use": "Hợp sự kiện hoá trang, trò chơi, quán rượu; số tụt dòng, không dùng cho giá.",
+ "tags": [
+  "goc-tich",
+  "trung-co",
+  "phieu-luu"
+ ],
+ "pairs": [
+  "font/alegreya-sans",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Texturina Project Authors (https://github.com/Omnibus-Type/Texturina)",
+ "designer": "Guillermo Torres, Omnibus-Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/texturina",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.704,
+   "advance": 1.0363,
+   "stem": 0.0767
+  },
+  {
+   "style": "700",
+   "cap": 0.704,
+   "advance": 1.0516,
+   "stem": 0.0867
+  },
+  {
+   "style": "900",
+   "cap": 0.704,
+   "advance": 1.0661,
+   "stem": 0.0933
+  }
+ ]
+}

@@ -2,6 +2,9 @@
 // Hard rules for a template (RULES.md): A title/description/industry/tags (+ optional dict_industry, also_for, style, purpose, tone),
 // B about, C scenes + scene-<i>.png, D 4 sections, E specs made by the server, F assets/ (optional fonts, baked images, licences),
 // G three layouts (vuong, doc), idea.yaml, description_yaml (all optional: contract 2). Any rule broken = 400 naming the rule and field.
+// H compose.json + meta.uses: a template is a composition of resources.
+// Resources (RESOURCES.md): fonts, borders, backgrounds, effects, shapes, images, motions in one table: /v1/resources, /v1/resource/<id>, /f/r/...
+// Every file, of a template or a resource, is kept once in R2 as blob/<sha256>; the rows map a path to its sha256.
 const MAX_FILE = 2 * 1024 * 1024;
 const MAX_SCENES = 8;
 const SCENE_PNGS = Array.from({ length: MAX_SCENES }, (_, i) => 'scene-' + (i + 1) + '.png');
@@ -11,8 +14,11 @@ const EXTRA_LAYOUTS = ['vuong', 'doc'];
 const layoutPngs = (l) => Array.from({ length: MAX_SCENES }, (_, i) => 'scene-' + l + '-' + (i + 1) + '.png');
 const LAYOUT_FILES = Object.fromEntries(EXTRA_LAYOUTS.map((l) => [l, [l + '.dom', l + '.pdp', l + '.dpv', ...layoutPngs(l)]]));
 const G_FILES = new Set([...EXTRA_LAYOUTS.flatMap((l) => LAYOUT_FILES[l]), 'idea.yaml']);
-const FILES = ['scene.pdp', 'scene.dpv', 'scene.dom', ...SCENE_PNGS, ...G_FILES];
+const FILES = ['compose.json', 'scene.pdp', 'scene.dpv', 'scene.dom', ...SCENE_PNGS, ...G_FILES];
 const MAX_IDEA = 64 * 1024;
+const MAX_COMPOSE = 256 * 1024;
+const MAX_RECIPE = 128 * 1024;
+const MAX_USES = 128;
 const MAX_DESC_YAML = 64 * 1024;
 const DEFAULT_LAYOUTS = { ngang: { w: 192, h: 64 } };
 export const PURPOSES = ['gioi-thieu', 'khuyen-mai', 'bang-gia', 'thong-bao', 'su-kien', 'dat-lich'];
@@ -21,12 +27,13 @@ const PNG_SIG = [137, 80, 78, 71, 13, 10, 26, 10];
 // F: assets/<path> (fonts, baked images, licences) that scene.dom refers to; the browser compiler needs them to rebuild the .pdp.
 const ASSET_PATH = /^assets\/([A-Za-z0-9._-]+\/){0,3}[A-Za-z0-9._-]+$/;
 const ASSET_EXT = ['.ttf', '.bin', '.png', '.jpg', '.txt'];
-const MAX_ASSETS = 160;
+const MAX_ASSETS = 480;
 const MAX_ASSETS_TOTAL = 16 * 1024 * 1024;
 const TTF_MAGIC = ['\0\x01\0\0', 'true', 'OTTO'];
 const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const TAG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
+const SHA = /^[0-9a-f]{64}$/;
 const PUB = /^[a-z0-9][a-z0-9-]{1,31}$/;
 const RUNTIME = 'flux-1.7.5';
 const SIZE = { size: '2x3', w: 192, h: 64 }; // default panel when meta has no layouts (old clients)
@@ -34,7 +41,7 @@ export const INDUSTRIES = ['cafe', 'nha-hang', 'ban-le', 'dien-thoai', 'thoi-tra
   'bat-dong-san', 'su-kien', 'le-tet', 'thong-tin', 'khac'];
 export const SECTION_TITLES = ['Dùng cho ai', 'Tuỳ biến', 'Thông số kỹ thuật', 'Lưu ý khi dùng'];
 const META_KEYS = ['slug', 'version', 'title', 'description', 'industry', 'tags', 'about', 'scenes', 'sections',
-  'layouts', 'dict_industry', 'also_for', 'style', 'purpose', 'tone'];
+  'layouts', 'dict_industry', 'also_for', 'style', 'purpose', 'tone', 'uses'];
 const DICT_SLUG = /^[a-z0-9][a-z0-9-]*$/;
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS', 'Access-Control-Allow-Headers': '*' };
 
@@ -45,6 +52,7 @@ const err = (status, msg, cors = true) => json({ error: msg }, status, cors);
 const semv = (v) => SEMVER.exec(v).slice(1).map(Number);
 const cmpVer = (a, b) => { const x = semv(a), y = semv(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; };
 const contentType = (f) => f.endsWith('.png') ? 'image/png' : f.endsWith('.jpg') ? 'image/jpeg' : f.endsWith('.ttf') ? 'font/ttf'
+  : f.endsWith('.webp') ? 'image/webp' : f.endsWith('.json') ? 'application/json; charset=utf-8'
   : f.endsWith('.yaml') ? 'text/yaml; charset=utf-8'
   : f.endsWith('.dom') || f.endsWith('.txt') ? 'text/plain; charset=utf-8' : 'application/octet-stream';
 // null if f is an accepted assets/ path, else why not (used by push for the 400 and by getFile for the 404).
@@ -58,7 +66,7 @@ async function sha256hex(buf) {
   return Array.from(d, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-// Who pushes: a store account (Supabase Auth) with app_metadata.template_publisher = {id, name, bio}, set by the owner only.
+// Who pushes (templates and resources): a store account (Supabase Auth) with app_metadata.template_publisher = {id, name, bio}, set by the owner only.
 // user_metadata is never read: users edit it themselves, and anyone can sign up. Returns {id, name, key, bio} or a Response.
 async function account(env, request) {
   const auth = request.headers.get('Authorization') || '';
@@ -109,6 +117,16 @@ export function checkPng(buf, lw = 3, lh = 1) {
   return null;
 }
 const isJpeg = (u) => u.length >= 3 && u[0] === 0xff && u[1] === 0xd8 && u[2] === 0xff;
+const ascii = (u, a, b) => String.fromCharCode(...u.subarray(a, b));
+// null, or why the bytes are not what the file name says.
+function wrongType(f, buf) {
+  const u = new Uint8Array(buf);
+  if (f.endsWith('.ttf') && !TTF_MAGIC.includes(ascii(u, 0, 4))) return 'not a TrueType/OpenType font';
+  if (f.endsWith('.png') && !isPng(u)) return 'not a PNG';
+  if (f.endsWith('.jpg') && !isJpeg(u)) return 'not a JPEG';
+  if (f.endsWith('.webp') && (ascii(u, 0, 4) !== 'RIFF' || ascii(u, 8, 12) !== 'WEBP')) return 'not a WebP';
+  return null;
+}
 
 const nchars = (s) => [...s].length;
 const str = (v, lo, hi) => typeof v === 'string' && v.trim() === v && nchars(v) >= lo && nchars(v) <= hi;
@@ -153,6 +171,9 @@ export function checkMeta(m) {
   return checkOptional(m);
 }
 
+// An array of lo..hi different strings that all pass ok.
+const list = (v, lo, hi, ok) => Array.isArray(v) && v.length >= lo && v.length <= hi && new Set(v).size === v.length && v.every((x) => typeof x === 'string' && ok(x));
+
 const isInt = (n) => Number.isInteger(n);
 // Contract 2 optional keys: G.layouts and the A.* keys. Absent keys are fine (old clients).
 function checkOptional(m) {
@@ -181,7 +202,22 @@ function checkOptional(m) {
   if (m.style !== undefined && !(typeof m.style === 'string' && m.style.length <= 40 && DICT_SLUG.test(m.style))) return 'A.style: slug a-z 0-9 -, at most 40';
   if (m.purpose !== undefined && !PURPOSES.includes(m.purpose)) return 'A.purpose: one of ' + PURPOSES.join(', ');
   if (m.tone !== undefined && !TONES.includes(m.tone)) return 'A.tone: one of ' + TONES.join(', ');
+  if (!list(m.uses, 0, MAX_USES, (x) => { const [id, v, more] = x.split('@'); return isResId(id) && SEMVER.test(v) && more === undefined; }))
+    return 'H.uses: 0..' + MAX_USES + ' of <kind>/<slug>@<version>, no duplicate';
   return null;
+}
+
+// H: compose.json says which resources stand where. It may not carry block code, pixel drawings or svg: those are resources.
+function checkCompose(buf, uses) {
+  let bad = null, c;
+  try {
+    c = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(buf), (k, v) => {
+      if (k === 'mon' && !uses.includes(v)) bad ??= 'mon ' + JSON.stringify(v) + ' is not in meta.uses';
+      if (['tao', 'svg', 'tranh_o'].includes(k) || (k === 'khoi' && v && typeof v === 'object')) bad ??= k + ': not accepted, push it as a resource and use "mon"';
+      return v;
+    });
+  } catch { return 'invalid JSON'; }
+  return c && typeof c === 'object' && !Array.isArray(c) ? bad : 'object required';
 }
 
 const sceneUrls = (origin, slug, ver, n) => SCENE_PNGS.slice(0, n).map((f) => fileUrl(origin, slug, ver, f));
@@ -210,6 +246,7 @@ async function search(env, url) {
     const v = p.get(k);
     if (v) { where.push(col + ' = ?'); args.push(v); }
   }
+  if (p.get('uses')) { where.push('t.slug IN (SELECT slug FROM uses WHERE resource = ?)'); args.push(p.get('uses')); }
   if (p.get('layout')) { where.push('EXISTS (SELECT 1 FROM json_each(v.layouts) WHERE key = ?)'); args.push(p.get('layout')); }
   const w = where.length ? ' WHERE ' + where.join(' AND ') : '';
   const from = ' FROM templates t JOIN versions v ON v.slug = t.slug AND v.version = t.latest JOIN publishers p ON p.id = t.publisher';
@@ -253,6 +290,7 @@ async function entry(env, origin, slug, version) {
     files,
     layouts, dict_industry: v.dict_industry, also_for: parseList(v.also_for), style: v.style, purpose: v.purpose, tone: v.tone,
     description_yaml: v.description_yaml,
+    uses: m.uses.length ? await usedResources(env, origin, m.uses) : [],
   };
 }
 
@@ -264,11 +302,8 @@ async function getTemplate(env, url, ref) {
   return e ? json(e) : err(404, 'not found');
 }
 
-// Immutable files (versioned template files, tag-pinned dom-lib previews) are kept in the Cloudflare edge cache too,
-// so after the first request anywhere they never touch R2 / GitHub again. Clients keep them a year (immutable).
-const DOMLIB_RAW = 'https://raw.githubusercontent.com/btm2021/lumix.dom-lib/';
-const LIB_TAG = /^([a-z0-9-]+\/[a-z0-9][a-z0-9-]*)@(\d+\.\d+\.\d+)$/;
-
+// Immutable files are kept in the Cloudflare edge cache too, so after the first request anywhere they never touch D1 / R2 again.
+// Clients keep them a year (immutable).
 async function edge(request, ctx, make) {
   if (request.method !== 'GET' || !ctx || typeof caches === 'undefined') return make();
   const key = new Request(request.url);
@@ -279,22 +314,49 @@ async function edge(request, ctx, make) {
   return res;
 }
 
-async function libPreview(tag) {
-  const m = LIB_TAG.exec(tag);
-  if (!m) return err(404, 'not found');
-  const r = await fetch(DOMLIB_RAW + tag + '/packages/' + m[1] + '/preview.png');
-  if (!r.ok) return err(404, 'not found');
-  return new Response(r.body, { headers: { ...CORS, 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=31536000, immutable' } });
-}
-
 async function getFile(env, slug, version, f) {
   if (!SLUG.test(slug) || !SEMVER.test(version) || !(FILES.includes(f) || (f.startsWith('assets/') && !assetPathErr(f)))) return err(404, 'not found');
-  const obj = await env.FILES.get('templates/' + slug + '/' + version + '/' + f);
+  return serve(env, f, await env.DB.prepare("SELECT json_extract(f.value, '$.sha256') AS sha FROM versions v, json_each(v.files) f WHERE v.slug = ? AND v.version = ? AND f.key = ?")
+    .bind(slug, version, f).first());
+}
+async function getResourceFile(env, id, version, f) {
+  if (!isResId(id)) return err(404, 'not found');
+  return serve(env, f, await env.DB.prepare("SELECT json_extract(f.value, '$.sha256') AS sha FROM resources r, json_each(r.files) f WHERE r.id = ? AND r.version = ? AND json_extract(f.value, '$.path') = ?")
+    .bind(id, version, f).first());
+}
+async function serve(env, f, row) {
+  const obj = row && await env.FILES.get('blob/' + row.sha);
   if (!obj) return err(404, 'not found');
   return new Response(obj.body, {
     headers: { ...CORS, 'Content-Type': contentType(f), 'Cache-Control': 'public, max-age=31536000, immutable', ...(obj.httpEtag ? { ETag: obj.httpEtag } : {}) },
   });
 }
+
+// Which of these contents the store has: Map sha256 -> bytes.
+async function known(env, shas) {
+  const { results } = await env.DB.prepare('SELECT sha256, bytes FROM blobs WHERE sha256 IN (SELECT value FROM json_each(?))').bind(JSON.stringify(shas)).all();
+  return new Map(results.map((r) => [r.sha256, r.bytes]));
+}
+async function checkBlobs(env, request) {
+  let b;
+  try { b = await request.json(); } catch { return err(400, 'body must be JSON'); }
+  if (!Array.isArray(b?.sha256) || b.sha256.length > 1000 || !b.sha256.every((x) => typeof x === 'string' && SHA.test(x))) return err(400, 'sha256: at most 1000 of 64 hex digits');
+  const have = await known(env, b.sha256);
+  return json({ missing: [...new Set(b.sha256)].filter((x) => !have.has(x)) });
+}
+// Store contents under their sha256, those already there are not written again. Returns the statement that records them.
+async function keep(env, bufs, files) {
+  const by = new Map(Object.keys(bufs).map((f) => [files[f].sha256, f])), have = await known(env, [...by.keys()]);
+  const fresh = [...by].filter(([sha]) => !have.has(sha));
+  for (const [sha, f] of fresh) await env.FILES.put('blob/' + sha, bufs[f], { httpMetadata: { contentType: contentType(f) } });
+  return env.DB.prepare("INSERT OR IGNORE INTO blobs (sha256, bytes) SELECT json_extract(value, '$[0]'), json_extract(value, '$[1]') FROM json_each(?)")
+    .bind(JSON.stringify(fresh.map(([sha, f]) => [sha, bufs[f].byteLength])));
+}
+
+const nameTaken = async (env, pub) => (await env.DB.prepare('SELECT 1 AS x FROM publishers WHERE name_key = ? AND id <> ?').bind(pub.key, pub.id).first())
+  ? err(409, 'publisher name ' + pub.name + ' is taken', false) : null;
+const savePublisher = (env, pub, now) => env.DB.prepare('INSERT INTO publishers (id, name, name_key, bio, created) VALUES (?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, name_key = excluded.name_key, bio = excluded.bio')
+  .bind(pub.id, pub.name, pub.key, pub.bio, now);
 
 async function push(env, request, url) {
   const pub = await account(env, request);
@@ -314,29 +376,41 @@ async function push(env, request, url) {
   const { slug, title, description, industry, tags, about, scenes, sections } = meta;
   const layouts = meta.layouts || DEFAULT_LAYOUTS;
 
-  const bufs = {};
-  let nAssets = 0, assetBytes = 0;
+  // F: what the template needs is listed in `assets`; only the contents the store lacks come along, each under its path.
+  let assets = {}, assetBytes = 0;
+  try { if (form.get('assets') !== null) assets = JSON.parse(form.get('assets')); } catch { assets = null; }
+  if (!assets || typeof assets !== 'object' || Array.isArray(assets)) return bad('F.assets: JSON {"assets/<path>": {sha256, bytes}}');
+  if (Object.keys(assets).length > MAX_ASSETS) return bad('F.assets: at most ' + MAX_ASSETS + ' files');
+  for (const [k, a] of Object.entries(assets)) {
+    const pe = assetPathErr(k);
+    if (pe) return bad('F.' + k + ': ' + pe);
+    if (typeof a?.sha256 !== 'string' || !SHA.test(a.sha256) || !isInt(a.bytes) || a.bytes < 0) return bad('F.' + k + ': {sha256, bytes} required');
+    if (a.bytes > MAX_FILE) return bad('F.' + k + ': larger than 2 MiB');
+    assetBytes += a.bytes;
+  }
+  if (assetBytes > MAX_ASSETS_TOTAL) return bad('F.assets: at most 16 MiB in total');
+
+  const bufs = {}, files = {};
   for (const [k, v] of form.entries()) {
-    if (['meta', 'compiler', 'checked_at'].includes(k)) continue;
+    if (['meta', 'compiler', 'checked_at', 'assets'].includes(k)) continue;
     const asset = k.startsWith('assets/');
-    if (asset) { const pe = assetPathErr(k); if (pe) return bad('F.' + k + ': ' + pe); }
-    else if (!FILES.includes(k)) return bad('C.' + k + ': file not accepted (only scene.dom, scene.pdp, scene.dpv, scene-<i>.png, <vuong|doc>.dom/.pdp/.dpv, scene-<vuong|doc>-<i>.png, idea.yaml, assets/<path>)');
-    const pre = asset ? 'F.' : G_FILES.has(k) ? 'G.' : '';
+    if (asset && !Object.hasOwn(assets, k)) return bad('F.' + k + ': not listed in assets');
+    if (!asset && !FILES.includes(k)) return bad('C.' + k + ': file not accepted (only scene.dom, scene.pdp, scene.dpv, scene-<i>.png, <vuong|doc>.dom/.pdp/.dpv, scene-<vuong|doc>-<i>.png, compose.json, idea.yaml, assets/<path>)');
+    const pre = asset ? 'F.' : G_FILES.has(k) ? 'G.' : k === 'compose.json' ? 'H.' : '';
     if (typeof v === 'string') return bad(pre + k + ': must be a file');
     if (k === 'idea.yaml' && v.size > MAX_IDEA) return bad('G.idea.yaml: larger than 64 KiB');
+    if (k === 'compose.json' && v.size > MAX_COMPOSE) return bad('H.compose.json: larger than 256 KB');
     if (v.size > MAX_FILE) return bad(pre + k + ': larger than 2 MiB');
     bufs[k] = await v.arrayBuffer();
+    files[k] = { sha256: await sha256hex(bufs[k]), bytes: bufs[k].byteLength };
     if (k === 'idea.yaml') {
       if (!bufs[k].byteLength) return bad('G.idea.yaml: empty');
       try { new TextDecoder('utf-8', { fatal: true }).decode(bufs[k]); } catch { return bad('G.idea.yaml: not valid UTF-8 text'); }
     }
     if (!asset) continue;
-    if (++nAssets > MAX_ASSETS) return bad('F.assets: at most ' + MAX_ASSETS + ' files');
-    if ((assetBytes += bufs[k].byteLength) > MAX_ASSETS_TOTAL) return bad('F.assets: at most 16 MiB in total');
-    const u = new Uint8Array(bufs[k]);
-    if (k.endsWith('.ttf') && !TTF_MAGIC.includes(String.fromCharCode(...u.subarray(0, 4)))) return bad('F.' + k + ': not a TrueType/OpenType font');
-    if (k.endsWith('.png') && !isPng(u)) return bad('F.' + k + ': not a PNG');
-    if (k.endsWith('.jpg') && !isJpeg(u)) return bad('F.' + k + ': not a JPEG');
+    if (files[k].sha256 !== assets[k].sha256 || files[k].bytes !== assets[k].bytes) return bad('F.' + k + ': sha256 or bytes differ from assets');
+    const wrong = wrongType(k, bufs[k]);
+    if (wrong) return bad('F.' + k + ': ' + wrong);
   }
   for (const f of ['scene.dom', 'scene.pdp']) if (!bufs[f]) return bad(f + ' required');
   const pdpErr = checkLpdp(bufs['scene.pdp']);
@@ -367,8 +441,18 @@ async function push(env, request, url) {
   const dm = /<description>([\s\S]*?)<\/description>/.exec(new TextDecoder().decode(bufs['scene.dom']));
   const descYaml = dm ? dm[1] : '';
   if (new TextEncoder().encode(descYaml).length > MAX_DESC_YAML) return bad('G.description_yaml: larger than 64 KiB');
-  if (await env.DB.prepare('SELECT 1 AS x FROM publishers WHERE name_key = ? AND id <> ?').bind(pub.key, publisher).first())
-    return err(409, 'publisher name ' + pub.name + ' is taken', false);
+  if (!bufs['compose.json']) return bad('H.compose.json: required');
+  const cErr = checkCompose(bufs['compose.json'], meta.uses);
+  if (cErr) return bad('H.compose.json: ' + cErr);
+  const lost = await env.DB.prepare('SELECT u.value FROM json_each(?) u WHERE NOT EXISTS (SELECT 1 FROM resources r WHERE ' + USED + ')').bind(JSON.stringify(meta.uses)).first();
+  if (lost) return bad('H.uses: no resource ' + lost.value);
+  const sent = new Set(Object.values(files).map((f) => f.sha256)), have = await known(env, Object.values(assets).map((a) => a.sha256));
+  for (const [k, { sha256, bytes }] of Object.entries(assets)) {
+    if (!sent.has(sha256) && have.get(sha256) !== bytes) return bad('F.' + k + ': not in the store, send the file');
+    files[k] = { sha256, bytes };
+  }
+  const taken = await nameTaken(env, pub);
+  if (taken) return taken;
 
   const cur = await env.DB.prepare('SELECT latest, created, publisher FROM templates WHERE slug = ?').bind(slug).first();
   if (cur && cur.publisher !== publisher) return err(403, slug + ' belongs to publisher ' + cur.publisher, false);
@@ -379,11 +463,7 @@ async function push(env, request, url) {
   if (await env.DB.prepare('SELECT 1 AS x FROM versions WHERE slug = ? AND version = ?').bind(slug, version).first())
     return err(409, slug + '@' + version + ' exists', false);
 
-  const files = {};
-  for (const [f, buf] of Object.entries(bufs)) {
-    files[f] = { sha256: await sha256hex(buf), bytes: buf.byteLength };
-    await env.FILES.put('templates/' + slug + '/' + version + '/' + f, buf, { httpMetadata: { contentType: contentType(f) } });
-  }
+  const blobs = await keep(env, bufs, files);
   const now = new Date().toISOString();
   // E: made here, never taken from meta.
   const nz = layouts.ngang;
@@ -391,10 +471,9 @@ async function push(env, request, url) {
   const specs = { size, w: nz.w, h: nz.h, scenes: scenes.length, loop_ms: scenes.reduce((n, s) => n + s.ms, 0),
     pdp_bytes: files['scene.pdp'].bytes, dpv_bytes: files['scene.dpv'] ? files['scene.dpv'].bytes : 0, runtime: RUNTIME, compiler };
   // The Lumix server's signature: this version passed our compiler and the card runtime (verified by the pusher).
-  const m = { title, description, industry, tags, about, scenes, sections, specs, verified: { compiler, runtime: RUNTIME, checked_at: checked || now } };
+  const m = { title, description, industry, tags, about, scenes, sections, specs, uses: meta.uses, verified: { compiler, runtime: RUNTIME, checked_at: checked || now } };
   const tagsJ = JSON.stringify(tags);
-  const stmts = [env.DB.prepare('INSERT INTO publishers (id, name, name_key, bio, created) VALUES (?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, name_key = excluded.name_key, bio = excluded.bio')
-    .bind(publisher, pub.name, pub.key, pub.bio, now),
+  const stmts = [blobs, savePublisher(env, pub, now),
   env.DB.prepare('INSERT INTO versions (slug, version, files, compiler, meta, created, publisher, layouts, dict_industry, also_for, style, purpose, tone, description_yaml) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(slug, version, JSON.stringify(files), compiler, JSON.stringify(m), now, publisher, JSON.stringify(layouts), meta.dict_industry || '',
       JSON.stringify(meta.also_for || []), meta.style || '', meta.purpose || '', meta.tone || '', descYaml)];
@@ -404,10 +483,233 @@ async function push(env, request, url) {
         .bind(slug, version, title, description, tagsJ, size, nz.w, nz.h, cur ? cur.created : now, now, publisher),
       env.DB.prepare('DELETE FROM templates_fts WHERE slug = ?').bind(slug),
       env.DB.prepare('INSERT INTO templates_fts (slug, title, description, tags) VALUES (?, ?, ?, ?)').bind(slug, title, description, tags.join(' ')),
+      env.DB.prepare('DELETE FROM uses WHERE slug = ?').bind(slug),
+      env.DB.prepare("INSERT OR IGNORE INTO uses (resource, slug) SELECT substr(value, 1, instr(value, '@') - 1), ? FROM json_each(?)").bind(slug, JSON.stringify(meta.uses)),
     );
   }
   await env.DB.batch(stmts);
   return json(await entry(env, url.origin, slug, version), 201, false);
+}
+
+// ---------------------------------------------------------------- resources (RESOURCES.md). One table, one row per version, latest = 1 on the newest.
+// The words after a code are what a director says; q finds them.
+export const FONT_CLASSES = { serif: 'có chân', slab: 'chân vuông dày', sans: 'không chân', display: 'trưng bày', script: 'thư pháp, chữ nối',
+  handwriting: 'viết tay', mono: 'đều bề rộng', pixel: 'điểm ảnh', stencil: 'khuôn tô' };
+export const RES_TONES = { 'nghiem-trang': 'nghiêm túc, trang trọng, chỉn chu', 'sang-trong': 'sang, cao cấp, tinh tế', 'co-dien': 'cổ điển, sách vở, truyền thống',
+  'hoai-co': 'hoài cổ, biển hiệu xưa, retro', 'hien-dai': 'hiện đại, gọn', 'toi-gian': 'tối giản, trung tính', 'ky-thuat': 'công nghệ, máy móc',
+  'manh-me': 'mạnh, nặng, dứt khoát', 'nang-dong': 'nhanh, thể thao', 'vui-nhon': 'vui, tinh nghịch', 'tre-tho': 'trẻ em, ngây thơ',
+  'am-ap': 'ấm, gần gũi, gia đình', 'mem-mai': 'mềm, tròn, dịu', 'lang-man': 'lãng mạn, bay bổng', 'thu-cong': 'thủ công, viết tay, mộc',
+  'le-hoi': 'lễ hội, tưng bừng', 'ky-bi': 'huyền bí, kỳ ảo' };
+export const FONT_ROLES = ['tieu-de', 'con-so', 'cau-phu', 'dien'];
+export const FONT_WIDTHS = ['hep', 'vua', 'rong'];
+const FONT_LICENSES = ['OFL-1.1', 'Apache-2.0', 'UFL-1.0'];
+const FONT_MARKS = [...'₫•·–—…×°&%→★●'];
+const FONT_STYLE = /^[1-9]00i?$/;
+const KEY = /^[A-Za-z0-9]{1,64}$/;
+const oneSentence = (s) => /[.!?…]$/.test(s) && !/[.!?…]\s/.test(s) && !s.includes('\n');
+const between = (n, lo, hi) => typeof n === 'number' && n >= lo && n <= hi;
+const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+const fontKey = (name) => name.replace(/[^A-Za-z0-9]/g, '');
+const isHttps = (v) => str(v, 9, 300) && /^https:\/\/[^\s"<>]+$/.test(v);
+const ttfName = (m, s) => fontKey(m.name) + '-' + s.style + '.ttf';
+const PICTURE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}\.(png|jpg|webp)$/;
+const PREVIEWS = ['preview.webp', 'preview.png'];
+
+// What each kind adds to the common keys: its keys, its rule, the files it must come with, how many more pictures it may bring.
+function checkFont(m) {
+  if (!fontKey(m.name)) return 'name: at least one of A-Z a-z 0-9';
+  if (!m.tones.length) return 'tones: 1..4 of ' + Object.keys(RES_TONES).join(', ');
+  if (!list(m.alias, 0, 8, (x) => KEY.test(x))) return 'alias: 0..8 names of A-Z a-z 0-9, no duplicate';
+  if (!Object.hasOwn(FONT_CLASSES, m.class)) return 'class: one of ' + Object.keys(FONT_CLASSES).join(', ');
+  if (!list(m.roles, 1, 4, (x) => FONT_ROLES.includes(x))) return 'roles: 1..4 of ' + FONT_ROLES.join(', ');
+  if (!str(m.use, 20, 160) || !oneSentence(m.use)) return 'use: one sentence, 20..160 characters';
+  if (!list(m.pairs, 0, 4, (x) => x.startsWith('font/') && isResId(x) && x !== m.id)) return 'pairs: 0..4 ids of other fonts, no duplicate';
+  if (m.vietnamese !== true) return 'vietnamese: must be true (every style has the 134 accented letters)';
+  if (!list(m.missing, 0, FONT_MARKS.length, (x) => FONT_MARKS.includes(x))) return 'missing: characters of ' + FONT_MARKS.join(' ');
+  if (!FONT_WIDTHS.includes(m.width)) return 'width: one of ' + FONT_WIDTHS.join(', ');
+  if (!Array.isArray(m.styles) || m.styles.length < 1 || m.styles.length > 12) return 'styles: 1..12 styles';
+  for (const [i, s] of m.styles.entries()) {
+    const at = 'styles[' + i + ']';
+    if (!isObj(s) || Object.keys(s).some((k) => !['style', 'cap', 'advance', 'stem'].includes(k))) return at + ': {style, cap, advance, stem} only';
+    if (typeof s.style !== 'string' || !FONT_STYLE.test(s.style)) return at + '.style: 100..900, i at the end for italic';
+    if (m.styles.findIndex((x) => x.style === s.style) !== i) return at + '.style: duplicate';
+    if (!between(s.cap, 0.2, 2)) return at + '.cap: 0.2..2';
+    if (!between(s.advance, 0.1, 5)) return at + '.advance: 0.1..5';
+    if (!between(s.stem, 0.001, 1)) return at + '.stem: 0.001..1';
+  }
+  if (!FONT_LICENSES.includes(m.license)) return 'license: one of ' + FONT_LICENSES.join(', ');
+  for (const k of ['license_url', 'source']) if (!isHttps(m[k])) return k + ': https URL';
+  for (const k of ['copyright', 'designer']) if (!str(m[k], 1, 400)) return k + ': 1..400 characters, no outer spaces';
+  return null;
+}
+function checkImage(m) {
+  if (typeof m.file !== 'string' || !PICTURE.test(m.file) || PREVIEWS.includes(m.file)) return 'file: name of a .png .jpg .webp file';
+  for (const k of ['w', 'h']) if (!isInt(m[k]) || !between(m[k], 1, 8192)) return k + ': integer 1..8192';
+  if (typeof m.focus !== 'string' || !/^(\d\d?|100),(\d\d?|100)$/.test(m.focus)) return 'focus: "x,y" in percent';
+  for (const k of ['license', 'author', 'source']) if (!str(m[k], 1, 300)) return k + ': required, 1..300 characters';
+  return isHttps(m.license_url) ? null : 'license_url: https URL';
+}
+function checkRecipe(m) {
+  const r = m.recipe;
+  if (!isObj(r) || !isObj(r.put) || Object.keys(r).some((k) => !['put', 'khoi', 'tao'].includes(k)) || (r.khoi !== undefined && !isObj(r.khoi)) ||
+    (r.tao !== undefined && !Array.isArray(r.tao))) return 'recipe: {put: {}, khoi?: {}, tao?: []}';
+  if (new TextEncoder().encode(JSON.stringify(r)).length > MAX_RECIPE) return 'recipe: larger than 128 KB';
+  if (!list(m.adjust, 0, 24, (x) => /^[a-z_]{1,24}$/.test(x))) return 'adjust: 0..24 keys of a-z _, no duplicate';
+  return isInt(m.colors) && between(m.colors, 0, 16) ? null : 'colors: integer 0..16';
+}
+const RECIPE = { keys: ['recipe', 'adjust', 'colors'], check: checkRecipe, files: () => [], more: 16 };
+// kind -> [words q finds, rule]
+const KINDS = {
+  font: ['phông chữ', { keys: ['alias', 'class', 'roles', 'use', 'pairs', 'vietnamese', 'missing', 'width', 'styles', 'license', 'license_url', 'copyright', 'designer', 'source'],
+    check: checkFont, files: (m) => [...m.styles.map((s) => ttfName(m, s)), 'LICENSE.txt'], more: 0 }],
+  border: ['viền', RECIPE], background: ['nền', RECIPE], effect: ['hiệu ứng', RECIPE], shape: ['hình', RECIPE],
+  image: ['ảnh', { keys: ['file', 'w', 'h', 'focus', 'license', 'license_url', 'author', 'source'], check: checkImage, files: (m) => [m.file], more: 0 }],
+  motion: ['chuyển động', RECIPE],
+};
+export const RES_KINDS = Object.keys(KINDS);
+const RES_KEYS = ['id', 'version', 'kind', 'name', 'description', 'tags', 'tones', 'industries', 'scope'];
+const isResId = (x) => { const [kind, slug, more] = x.split('/'); return Object.hasOwn(KINDS, kind) && SLUG.test(slug) && more === undefined; };
+
+// The rules every kind shares, then those of its own.
+export function checkResource(m) {
+  if (!isObj(m)) return 'meta: object required';
+  if (!Object.hasOwn(KINDS, m.kind)) return 'kind: one of ' + RES_KINDS.join(', ');
+  const [, own] = KINDS[m.kind];
+  for (const k of Object.keys(m)) if (!RES_KEYS.includes(k) && !own.keys.includes(k)) return k + ': not accepted (set by the server or unknown)';
+  if (typeof m.id !== 'string' || !isResId(m.id) || !m.id.startsWith(m.kind + '/')) return 'id: ' + m.kind + '/<a-z 0-9 -, 1..64>';
+  if (typeof m.version !== 'string' || !SEMVER.test(m.version)) return 'version: x.y.z';
+  if (!str(m.name, 2, 60)) return 'name: 2..60 characters, no outer spaces';
+  if (!str(m.description, 20, 200) || !oneSentence(m.description)) return 'description: one sentence, 20..200 characters';
+  if (!list(m.tags, 0, 12, (x) => x.length <= 32 && TAG.test(x))) return 'tags: 0..12 slugs, no duplicate';
+  if (!list(m.tones, 0, 4, (x) => Object.hasOwn(RES_TONES, x))) return 'tones: 0..4 of ' + Object.keys(RES_TONES).join(', ');
+  if (!list(m.industries, 0, 6, (x) => INDUSTRIES.includes(x))) return 'industries: 0..6 of ' + INDUSTRIES.join(', ');
+  if (m.scope !== undefined && !['shared', 'template'].includes(m.scope)) return 'scope: shared or template';
+  return own.check(m);
+}
+
+// Same hash and kind = same thing. Keys sorted; where it stands, when, with which words and what may be adjusted (keys of `put`) are not part of it.
+const PLACE = new Set(['o', 'id', 'ta', 'rect', 'square', 'tall', 'from', 'to', 'chu']);
+const canon = (v, drop) => JSON.stringify(v, (k, x) => (isObj(x) ? Object.fromEntries(Object.entries(x).filter(([n]) => !drop?.has(n)).sort(([a], [b]) => (a < b ? -1 : 1))) : x));
+const canonRecipe = ({ put, khoi, tao }, adjust) => '{' + [khoi && '"khoi":' + canon(khoi), '"put":' + canon(put, new Set([...PLACE, ...adjust])), tao && '"tao":' + canon(tao)].filter(Boolean).join(',') + '}';
+const hashOf = (m, files) => sha256hex(new TextEncoder().encode([...(m.recipe ? [canonRecipe(m.recipe, m.adjust)] : []),
+  ...files.filter((f) => !PREVIEWS.includes(f.path) && f.path !== 'LICENSE.txt').map((f) => f.sha256).sort()].join('\n')));
+
+const RES_SQL = 'SELECT r.id, r.version, r.latest, r.publisher, p.name AS pname, r.hash, r.meta, r.files, r.created, (SELECT COUNT(*) FROM uses u WHERE u.resource = r.id) AS used';
+const RES_FROM = ' FROM resources r JOIN publishers p ON p.id = r.publisher';
+const USED = "r.id = substr(u.value, 1, instr(u.value, '@') - 1) AND r.version = substr(u.value, instr(u.value, '@') + 1)"; // u.value = <id>@<version>
+function resOut(origin, r) {
+  const m = JSON.parse(r.meta), at = origin + '/f/r/' + r.id + '/' + r.version + '/', files = JSON.parse(r.files).map((f) => ({ ...f, url: at + f.path }));
+  if (m.styles) m.styles = m.styles.map((s) => ({ ...s, url: at + s.file }));
+  return { ...m, publisher: { id: r.publisher, name: r.pname }, created: r.created, used: r.used, hash: r.hash, preview: files.find((f) => PREVIEWS.includes(f.path)).url, files };
+}
+async function usedResources(env, origin, uses) {
+  const { results } = await env.DB.prepare(RES_SQL + ' FROM json_each(?) u JOIN resources r ON ' + USED + ' JOIN publishers p ON p.id = r.publisher ORDER BY u.key').bind(JSON.stringify(uses)).all();
+  return results.map((r) => resOut(origin, r)).map(({ id, version, kind, name, preview }) => ({ id, version, kind, name, preview }));
+}
+
+// Words without marks and case, one space before each: "Có chân" -> " co chan"
+const fold = (s) => ' ' + s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
+
+// Lists leave the recipe out: /v1/resource/<id> has it.
+// ponytail: filters in memory over every latest shared row; fine for a few thousand resources, move to SQL + FTS beyond that.
+async function resources(env, url) {
+  const p = url.searchParams;
+  const page = Math.max(1, parseInt(p.get('page'), 10) || 1);
+  const per = Math.min(500, Math.max(1, parseInt(p.get('per'), 10) || 48));
+  const since = new Date(p.get('since') || 0);
+  if (isNaN(since)) return err(400, 'since: ISO date');
+  const { results } = await env.DB.prepare(RES_SQL + RES_FROM + " WHERE r.latest = 1 AND r.scope = 'shared' AND r.created > ? ORDER BY r.name COLLATE NOCASE, r.id").bind(since.toISOString()).all();
+  const words = fold(p.get('q') || '').split(' ').filter(Boolean);
+  const found = results.map((r) => resOut(url.origin, r)).filter((f) => {
+    if (!words.length) return true;
+    const text = fold([f.name, f.key, ...(f.alias || []), f.description, f.use, ...f.tags, f.kind, KINDS[f.kind][0], f.class, FONT_CLASSES[f.class], ...f.tones, ...f.tones.map((t) => RES_TONES[t])].join(' '));
+    return words.every((w) => text.includes(' ' + w));
+  });
+  // parameter -> [name in facets, values of a resource]
+  const DIMS = { kind: ['kinds', (f) => [f.kind]], tone: ['tones', (f) => f.tones], industry: ['industries', (f) => f.industries], class: ['classes', (f) => [f.class]],
+    role: ['roles', (f) => f.roles], width: ['widths', (f) => [f.width]], publisher: [null, (f) => [f.publisher.id]] };
+  const want = Object.entries(DIMS).map(([k, [, get]]) => [k, get, (p.get(k) || '').split(',').map((s) => s.trim()).filter(Boolean)]);
+  const match = (f, skip) => want.every(([k, get, vs]) => k === skip || !vs.length || (get(f) || []).some((x) => vs.includes(x)));
+  // facets.kinds counts what each kind would give with the other filters kept
+  const facets = {};
+  for (const [k, [name, get]] of Object.entries(DIMS)) {
+    if (!name) continue;
+    const n = facets[name] = {};
+    for (const f of found) if (match(f, k)) for (const v of get(f) || []) if (v) n[v] = (n[v] || 0) + 1;
+  }
+  const items = found.filter((f) => match(f));
+  return json({ total: items.length, page, per, items: items.slice((page - 1) * per, page * per), facets });
+}
+
+async function resource(env, origin, id, version) {
+  const r = await env.DB.prepare(RES_SQL + ', r.recipe' + RES_FROM + ' WHERE r.id = ? AND ' + (version ? 'r.version = ?' : 'r.latest = 1')).bind(...(version ? [id, version] : [id])).first();
+  if (!r) return null;
+  const { results } = await env.DB.prepare('SELECT version FROM resources WHERE id = ?').bind(id).all();
+  return { ...resOut(origin, r), ...(r.recipe ? { recipe: JSON.parse(r.recipe) } : {}), versions: results.map((x) => x.version).sort(cmpVer).reverse() };
+}
+
+async function getResource(env, url, ref) {
+  let id, version;
+  try { [id, version] = decodeURIComponent(ref).split('@'); } catch { return err(404, 'not found'); }
+  const f = isResId(id) && (version === undefined || SEMVER.test(version)) ? await resource(env, url.origin, id, version) : null;
+  return f ? json(f) : err(404, 'not found');
+}
+
+async function pushResource(env, request, url) {
+  const pub = await account(env, request);
+  if (pub instanceof Response) return pub;
+  let form, meta;
+  try { form = await request.formData(); } catch { return err(400, 'body must be multipart/form-data', false); }
+  const bad = (msg) => err(400, msg, false);
+  try { meta = JSON.parse(form.get('meta')); } catch { return bad('meta: invalid JSON'); }
+  const mErr = checkResource(meta);
+  if (mErr) return bad(mErr);
+  const { id, version, kind, name, scope = 'shared', recipe, ...rest } = meta, [, own] = KINDS[kind], names = own.files(meta);
+  const bufs = {}, files = {};
+  for (const [k, v] of form.entries()) {
+    if (k === 'meta') continue;
+    if (!names.includes(k) && !PREVIEWS.includes(k) && !(own.more && PICTURE.test(k)))
+      return bad(k + ': file not accepted (only ' + [...names, PREVIEWS.join(' or '), ...(own.more ? ['pictures .png .jpg .webp'] : [])].join(', ') + ')');
+    if (typeof v === 'string') return bad(k + ': must be a file');
+    if (v.size > MAX_FILE) return bad(k + ': larger than 2 MiB');
+    if (!v.size) return bad(k + ': empty');
+    bufs[k] = await v.arrayBuffer();
+    const wrong = wrongType(k, bufs[k]);
+    if (wrong) return bad(k + ': ' + wrong);
+    files[k] = { path: k, sha256: await sha256hex(bufs[k]), bytes: bufs[k].byteLength };
+  }
+  for (const f of names) if (!files[f]) return bad(f + ': required');
+  if (PREVIEWS.filter((f) => files[f]).length !== 1) return bad('preview.webp: required (or preview.png, not both)');
+  if (Object.keys(files).length > names.length + 1 + own.more) return bad('files: at most ' + own.more + ' pictures besides the preview');
+
+  // The same thing under another name, or this very version again: answer with the one the store has. A later version of its own id may repeat it (new words, same thing).
+  const hash = await hashOf(meta, Object.values(files));
+  const same = await env.DB.prepare('SELECT id, version FROM resources WHERE kind = ? AND hash = ? AND (id <> ? OR version = ?) ORDER BY id = ? DESC, created LIMIT 1').bind(kind, hash, id, version, id).first();
+  if (same) return json(await resource(env, url.origin, same.id, same.version), 200, false);
+  const { results: old } = await env.DB.prepare('SELECT version, publisher FROM resources WHERE id = ? ORDER BY created').bind(id).all();
+  if (old.length && old[0].publisher !== pub.id) return err(403, id + ' belongs to publisher ' + old[0].publisher, false);
+  if (old.some((r) => r.version === version)) return err(409, id + '@' + version + ' exists', false);
+  if (kind === 'font') {
+    rest.key = fontKey(name);
+    // A name must lead to one font only: key and aliases against those of every other font, without case.
+    const taken = await env.DB.prepare("SELECT f.id, n.value FROM resources f, json_each(json_insert(json_extract(f.meta, '$.alias'), '$[#]', json_extract(f.meta, '$.key'))) n " +
+      "WHERE f.kind = 'font' AND f.latest = 1 AND f.id <> ? AND lower(n.value) IN (SELECT lower(value) FROM json_each(?))").bind(id, JSON.stringify([rest.key, ...meta.alias])).first();
+    if (taken) return bad('alias: ' + taken.value + ' already names ' + taken.id);
+    rest.styles = meta.styles.map((s) => { const { path: file, sha256, bytes } = files[ttfName(meta, s)];
+      return { style: s.style, weight: parseInt(s.style, 10), italic: s.style.endsWith('i'), name: rest.key + '-' + s.style, file, sha256, bytes, cap: s.cap, advance: s.advance, stem: s.stem,
+        min_px: Math.max(6, Math.ceil(1 / s.stem)) }; });
+  }
+  const taken = await nameTaken(env, pub);
+  if (taken) return taken;
+
+  const blobs = await keep(env, bufs, files), now = new Date().toISOString(), newest = old.every((r) => cmpVer(version, r.version) > 0);
+  await env.DB.batch([
+    blobs, savePublisher(env, pub, now),
+    ...(newest ? [env.DB.prepare('UPDATE resources SET latest = 0 WHERE id = ?').bind(id)] : []),
+    env.DB.prepare('INSERT INTO resources (id, version, kind, latest, scope, publisher, name, hash, meta, recipe, files, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+      .bind(id, version, kind, newest ? 1 : 0, scope, pub.id, name, hash, JSON.stringify({ id, version, kind, name, scope, ...rest }), recipe ? JSON.stringify(recipe) : '', JSON.stringify(Object.values(files)), now),
+  ]);
+  return json(await resource(env, url.origin, id, version), 201, false);
 }
 
 const PUB_SQL = 'SELECT p.id, p.name, p.bio, p.created, (SELECT COUNT(*) FROM templates t WHERE t.publisher = p.id) AS count FROM publishers p';
@@ -429,25 +731,31 @@ export default {
     try {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
       if (request.method === 'POST' && path === '/v1/push') return await push(env, request, url);
+      if (request.method === 'POST' && path === '/v1/resources') return await pushResource(env, request, url);
+      if (request.method === 'POST' && path === '/v1/blobs/check') return await checkBlobs(env, request);
       if (request.method !== 'GET' && request.method !== 'HEAD') return err(405, 'method not allowed');
       if (path === '/' || path === '/v1') {
-        const c = await env.DB.prepare('SELECT (SELECT count(*) FROM templates) t, (SELECT count(*) FROM publishers) p').first();
-        return json({ service: 'Lumix templates', runtime: RUNTIME, templates: c.t, publishers: c.p,
+        const c = await env.DB.prepare('SELECT (SELECT count(*) FROM templates) t, (SELECT count(*) FROM publishers) p, (SELECT count(*) FROM resources WHERE latest = 1 AND scope = \'shared\') r').first();
+        return json({ service: 'Lumix templates', runtime: RUNTIME, templates: c.t, publishers: c.p, resources: c.r, kinds: RES_KINDS,
           contract: 2, layouts: LAYOUTS, purposes: PURPOSES, tones: TONES,
-          search_params: ['q', 'tags', 'industry', 'publisher', 'size', 'dict_industry', 'style', 'layout', 'page', 'per'],
+          search_params: ['q', 'tags', 'industry', 'publisher', 'size', 'dict_industry', 'style', 'layout', 'uses', 'page', 'per'],
           industries: INDUSTRIES, sections: SECTION_TITLES, rules: 'https://github.com/btm2021/lumix.vn-store-template/blob/main/RULES.md',
-          api: ['/v1/search?q=&tags=&industry=&publisher=&page=', '/v1/t/<slug>[@version]', '/v1/publishers', '/v1/p/<id>', '/f/<slug>/<version>/<file>', '/f/<slug>/<version>/assets/<path>'] });
+          api: ['/v1/search?q=&tags=&industry=&publisher=&page=', '/v1/t/<slug>[@version]', '/v1/publishers', '/v1/p/<id>', '/f/<slug>/<version>/<file>', '/f/<slug>/<version>/assets/<path>',
+            '/v1/resources?kind=&q=&tone=&industry=&publisher=&since=&page=&per=', '/v1/resource/<kind>/<slug>[@version]', '/f/r/<kind>/<slug>/<version>/<file>'] });
       }
       if (path === '/v1/search') return await search(env, url);
+      if (path === '/v1/resources') return await resources(env, url);
       if (path === '/v1/publishers') return await publishers(env);
       let p = /^\/v1\/p\/([^/]+)$/.exec(path);
       if (p) return await getPublisher(env, p[1]);
       let m = /^\/v1\/t\/([^/]+)$/.exec(path);
       if (m) return await getTemplate(env, url, m[1]);
+      m = /^\/v1\/resource\/(.+)$/.exec(path);
+      if (m) return await getResource(env, url, m[1]);
+      m = /^\/f\/r\/([a-z]+\/[a-z0-9-]+)\/(\d+\.\d+\.\d+)\/([^/]+)$/.exec(path);
+      if (m) return await edge(request, ctx, () => getResourceFile(env, m[1], m[2], m[3]));
       m = /^\/f\/([^/]+)\/([^/]+)\/([^/]+|assets\/.+)$/.exec(path);
       if (m) return await edge(request, ctx, () => getFile(env, m[1], m[2], m[3]));
-      m = /^\/lib\/(.+)\/preview\.png$/.exec(path);
-      if (m) return await edge(request, ctx, () => libPreview(m[1]));
       return err(404, 'not found');
     } catch (e) {
       console.error(e);

@@ -1,0 +1,66 @@
+{
+ "kind": "font",
+ "id": "font/sansita-swashed",
+ "version": "1.0.0",
+ "name": "Sansita Swashed",
+ "alias": [],
+ "class": "script",
+ "tones": [
+  "hoai-co",
+  "lang-man",
+  "le-hoi"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "nha-hang",
+  "cafe",
+  "su-kien",
+  "my-pham"
+ ],
+ "description": "Chữ nghiêng đậm, chữ hoa cuộn đuôi như dải lụa, dáng nhãn chai và biển tiệm bánh cũ.",
+ "use": "Hợp tên món, tên tiệm viết hoa đầu từ; đừng viết toàn chữ hoa vì các đuôi chồng nhau.",
+ "tags": [
+  "duoi-bay",
+  "ruou",
+  "nhan-chai"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/raleway"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Sansita Swashed Project Authors (https://github.com/Omnibus-Type/Sansita-Swashed)",
+ "designer": "Omnibus-Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/sansitaswashed",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.77,
+   "advance": 0.8829,
+   "stem": 0.0767
+  },
+  {
+   "style": "700",
+   "cap": 0.771,
+   "advance": 0.9381,
+   "stem": 0.0833
+  },
+  {
+   "style": "900",
+   "cap": 0.772,
+   "advance": 0.9932,
+   "stem": 0.09
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "kind": "font",
+ "id": "font/big-shoulders",
+ "version": "1.0.0",
+ "name": "Big Shoulders",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "manh-me",
+  "hien-dai"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "ban-le",
+  "su-kien",
+  "thong-tin"
+ ],
+ "description": "Hẹp và cao như nhà máy Chicago, thân thẳng đứng, góc trong vuông rõ.",
+ "use": "Hợp tiêu đề dài, giá lớn; vai câu phụ thì chữ khít khó đọc.",
+ "tags": [
+  "chicago",
+  "hep",
+  "cong-nghiep"
+ ],
+ "pairs": [
+  "font/barlow",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)",
+ "designer": "Patric King",
+ "source": "https://github.com/google/fonts/tree/main/ofl/bigshoulders",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.8,
+   "advance": 0.554,
+   "stem": 0.11
+  },
+  {
+   "style": "700",
+   "cap": 0.8,
+   "advance": 0.6,
+   "stem": 0.13
+  },
+  {
+   "style": "900",
+   "cap": 0.8,
+   "advance": 0.6428,
+   "stem": 0.1533
+  }
+ ]
+}

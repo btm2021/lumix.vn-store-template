@@ -1,0 +1,79 @@
+{
+ "kind": "font",
+ "id": "font/fraunces",
+ "version": "1.0.0",
+ "name": "Fraunces",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "am-ap",
+  "hoai-co",
+  "vui-nhon"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "cafe",
+  "nha-hang",
+  "ban-le",
+  "my-pham"
+ ],
+ "description": "Chân mềm phồng như bột nở, nét béo tròn hơi tinh quái, nửa cổ điển nửa đáng yêu.",
+ "use": "Rất hợp tiệm bánh, cà phê, đồ thủ công; tránh ngành cần vẻ khô cứng như ngân hàng.",
+ "tags": [
+  "tiem-banh",
+  "mem",
+  "beo",
+  "old-style"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/nunito"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)",
+ "designer": "Undercase Type, Phaedra Charles, Flavia Zimbardi",
+ "source": "https://github.com/google/fonts/tree/main/ofl/fraunces",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 1.0211,
+   "stem": 0.0633
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 1.0621,
+   "stem": 0.0833
+  },
+  {
+   "style": "800",
+   "cap": 0.7,
+   "advance": 1.0757,
+   "stem": 0.09
+  },
+  {
+   "style": "900",
+   "cap": 0.7,
+   "advance": 1.0893,
+   "stem": 0.0967
+  },
+  {
+   "style": "900i",
+   "cap": 0.7,
+   "advance": 1.0346,
+   "stem": 0.0933
+  }
+ ]
+}

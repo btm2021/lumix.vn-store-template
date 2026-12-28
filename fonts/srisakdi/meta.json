@@ -1,0 +1,58 @@
+{
+ "kind": "font",
+ "id": "font/srisakdi",
+ "version": "1.0.0",
+ "name": "Srisakdi",
+ "alias": [],
+ "class": "script",
+ "tones": [
+  "ky-bi",
+  "lang-man",
+  "co-dien"
+ ],
+ "roles": [
+  "dien",
+  "tieu-de"
+ ],
+ "industries": [
+  "my-pham",
+  "su-kien",
+  "nha-hang"
+ ],
+ "description": "Chữ hoa cuộn vòng như hoa văn cung đình Thái, thân mảnh, đầy vẻ nghi lễ.",
+ "use": "Hợp massage Thái, tiệc tối ở cỡ lớn; chữ hoa khó nhận nên chỉ dùng cho tên đã quen.",
+ "tags": [
+  "hoang-cung",
+  "thai",
+  "cuon-duoi"
+ ],
+ "pairs": [
+  "font/taviraj",
+  "font/raleway"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Srisakdi Project Authors (https://github.com/cadsondemak/Srisakdi)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/srisakdi",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.72,
+   "advance": 1.0331,
+   "stem": 0.0333
+  },
+  {
+   "style": "700",
+   "cap": 0.719,
+   "advance": 1.0669,
+   "stem": 0.0567
+  }
+ ]
+}

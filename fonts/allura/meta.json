@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/allura",
+ "version": "1.0.0",
+ "name": "Allura",
+ "alias": [],
+ "class": "script",
+ "tones": [
+  "lang-man",
+  "sang-trong"
+ ],
+ "roles": [
+  "dien",
+  "tieu-de"
+ ],
+ "industries": [
+  "su-kien",
+  "my-pham",
+  "thoi-trang"
+ ],
+ "description": "Nét ký tên mảnh và nối liền, chữ hoa vươn dài, vẻ thiệp cưới viết tay.",
+ "use": "Chỉ một hai từ cao gần kín bảng; nét mảnh vỡ ở cỡ nhỏ và không viết toàn chữ hoa.",
+ "tags": [
+  "thiep-cuoi",
+  "ky-ten",
+  "bay-buom"
+ ],
+ "pairs": [
+  "font/cormorant-garamond",
+  "font/raleway"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2010 The Allura Project Authors (https://github.com/googlefonts/allura)",
+ "designer": "Robert Leuschke",
+ "source": "https://github.com/google/fonts/tree/main/ofl/allura",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.723,
+   "advance": 0.8919,
+   "stem": 0.03
+  }
+ ]
+}

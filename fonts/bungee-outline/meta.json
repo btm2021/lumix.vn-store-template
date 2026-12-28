@@ -1,0 +1,49 @@
+{
+ "kind": "font",
+ "id": "font/bungee-outline",
+ "version": "1.0.0",
+ "name": "Bungee Outline",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "hoai-co",
+  "ky-thuat"
+ ],
+ "roles": [
+  "dien"
+ ],
+ "industries": [
+  "su-kien",
+  "nha-hang"
+ ],
+ "description": "Chỉ còn đường viền mảnh của Bungee, ruột rỗng, để chồng lớp hoặc làm bóng.",
+ "use": "Dùng làm lớp viền chồng lên Bungee; đứng một mình thì viền mảnh hơn một điểm LED.",
+ "tags": [
+  "vien-rong",
+  "lop-chong",
+  "neon"
+ ],
+ "pairs": [
+  "font/bungee",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)",
+ "designer": "David Jonathan Ross",
+ "source": "https://github.com/google/fonts/tree/main/ofl/bungeeoutline",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.74,
+   "advance": 0.9625,
+   "stem": 0.0133
+  }
+ ]
+}

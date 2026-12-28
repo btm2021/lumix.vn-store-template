@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/black-ops-one",
+ "version": "1.0.0",
+ "name": "Black Ops One",
+ "alias": [],
+ "class": "stencil",
+ "tones": [
+  "manh-me",
+  "ky-thuat"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "su-kien",
+  "dien-thoai"
+ ],
+ "description": "Khuôn tô quân đội rộng và rất đậm, khe ngang dứt khoát, chất phim hành động.",
+ "use": "Hợp bắn súng sơn, game, bảo vệ; tránh y tế, trẻ em và quán ăn.",
+ "tags": [
+  "quan-doi",
+  "nhiem-vu",
+  "game"
+ ],
+ "pairs": [
+  "font/chakra-petch",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2022 The PinyonScript Project Authors (https://github.com/SorkinType/Black-Ops)",
+ "designer": "James Grieshaber, Eben Sorkin",
+ "source": "https://github.com/google/fonts/tree/main/ofl/blackopsone",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.6479,
+   "advance": 1.0796,
+   "stem": 0.18
+  }
+ ]
+}

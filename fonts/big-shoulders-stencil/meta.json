@@ -1,0 +1,69 @@
+{
+ "kind": "font",
+ "id": "font/big-shoulders-stencil",
+ "version": "1.0.0",
+ "name": "Big Shoulders Stencil",
+ "alias": [],
+ "class": "stencil",
+ "tones": [
+  "manh-me",
+  "hoai-co"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "su-kien",
+  "ban-le",
+  "nha-hang"
+ ],
+ "description": "Bản khuôn tô của Big Shoulders, hẹp và cao, vết đứt gọn như chữ phun trên thùng hàng.",
+ "use": "Hợp kho xưởng, quán bia thủ công, giá to; chữ thấp thì khe khuôn bị lấp.",
+ "tags": [
+  "thung-hang",
+  "cong-nghiep",
+  "hep"
+ ],
+ "pairs": [
+  "font/barlow-condensed",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)",
+ "designer": "Patric King",
+ "source": "https://github.com/google/fonts/tree/main/ofl/bigshouldersstencil",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.8,
+   "advance": 0.5559,
+   "stem": 0.1133
+  },
+  {
+   "style": "700",
+   "cap": 0.8,
+   "advance": 0.6028,
+   "stem": 0.1367
+  },
+  {
+   "style": "800",
+   "cap": 0.8,
+   "advance": 0.6246,
+   "stem": 0.1467
+  },
+  {
+   "style": "900",
+   "cap": 0.8,
+   "advance": 0.6463,
+   "stem": 0.1533
+  }
+ ]
+}

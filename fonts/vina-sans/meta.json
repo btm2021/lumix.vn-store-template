@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/vina-sans",
+ "version": "1.0.0",
+ "name": "Vina Sans",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "hoai-co",
+  "manh-me"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "nha-hang",
+  "cafe",
+  "su-kien",
+  "le-tet"
+ ],
+ "description": "Chữ hẹp đặc xen chữ tròn to như biển kẻ tay Hà Nội và Sài Gòn thời trước.",
+ "use": "Rất hợp quán phở, cà phê hoài niệm; nhịp rộng hẹp thất thường nên tránh câu phụ.",
+ "tags": [
+  "bien-hieu-viet",
+  "xen-rong-hep",
+  "pho-co"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/barlow-condensed"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2023 The Vina Sans Project Authors (https://github.com/nguyentype/vinasans)",
+ "designer": "Nguyen Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/vinasans",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.7,
+   "advance": 0.5737,
+   "stem": 0.1833
+  }
+ ]
+}

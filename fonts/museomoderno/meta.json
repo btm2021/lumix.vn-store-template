@@ -1,0 +1,63 @@
+{
+ "kind": "font",
+ "id": "font/museomoderno",
+ "version": "1.0.0",
+ "name": "MuseoModerno",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "hien-dai",
+  "vui-nhon"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "su-kien",
+  "thoi-trang",
+  "cafe"
+ ],
+ "description": "Hình học tròn với chữ G và Q cuộn đuôi lạ mắt, kiểu nhận diện của bảo tàng hiện đại.",
+ "use": "Hợp sự kiện nghệ thuật, thương hiệu trẻ; chữ G dễ bị nhầm nên thử với tên riêng trước.",
+ "tags": [
+  "bao-tang",
+  "vong-tron",
+  "la-mat"
+ ],
+ "pairs": [
+  "font/hanken-grotesk",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The MuseoModerno Project Authors (https://github.com/Omnibus-Type/MuseoModerno)",
+ "designer": "Omnibus-Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/museomoderno",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 0.9804,
+   "stem": 0.15
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 0.9913,
+   "stem": 0.1967
+  },
+  {
+   "style": "900",
+   "cap": 0.7,
+   "advance": 1.0077,
+   "stem": 0.2367
+  }
+ ]
+}

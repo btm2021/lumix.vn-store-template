@@ -1,0 +1,65 @@
+{
+ "kind": "font",
+ "id": "font/podkova",
+ "version": "1.0.0",
+ "name": "Podkova",
+ "alias": [],
+ "class": "slab",
+ "tones": [
+  "thu-cong",
+  "hoai-co"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "cafe",
+  "ban-le",
+  "giao-duc"
+ ],
+ "description": "Nét đều như uốn từ thanh sắt, chân vuông ngắn kiểu móng ngựa, vừa thợ rèn vừa máy chữ.",
+ "use": "Hợp xưởng, tiệm đồ da, quán mộc; hơi khô cho mỹ phẩm.",
+ "tags": [
+  "mong-ngua",
+  "may-chu",
+  "moc"
+ ],
+ "pairs": [
+  "font/nunito",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2011 The Podkova Project Authors (https://github.com/cyrealtype/Podkova)",
+ "designer": "Cyreal",
+ "source": "https://github.com/google/fonts/tree/main/ofl/podkova",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "rong",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.589,
+   "advance": 1.0692,
+   "stem": 0.12
+  },
+  {
+   "style": "700",
+   "cap": 0.589,
+   "advance": 1.0976,
+   "stem": 0.1533
+  },
+  {
+   "style": "800",
+   "cap": 0.589,
+   "advance": 1.1119,
+   "stem": 0.17
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "kind": "font",
+ "id": "font/yeseva-one",
+ "version": "1.0.0",
+ "name": "Yeseva One",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "sang-trong",
+  "lang-man",
+  "hoai-co"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "my-pham",
+  "thoi-trang",
+  "su-kien",
+  "cafe"
+ ],
+ "description": "Thân đậm bụng tròn, chân mảnh cong duyên dáng, nữ tính hơn hẳn các phông Didone khác.",
+ "use": "Hợp mỹ phẩm, hoa, tiệc; giữ cỡ lớn để nét mảnh không gãy.",
+ "tags": [
+  "nu-tinh",
+  "beo-tron",
+  "didone"
+ ],
+ "pairs": [
+  "font/josefin-sans",
+  "font/quicksand"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2012 The Yeseva One Project Authors (lemonad@jovanny.ru), with Reserved Font Name \"Yeseva\".",
+ "designer": "Jovanny Lemonad",
+ "source": "https://github.com/google/fonts/tree/main/ofl/yesevaone",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.7,
+   "advance": 0.9788,
+   "stem": 0.0333
+  }
+ ]
+}

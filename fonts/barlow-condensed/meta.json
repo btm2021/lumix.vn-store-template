@@ -1,0 +1,76 @@
+{
+ "kind": "font",
+ "id": "font/barlow-condensed",
+ "version": "1.0.0",
+ "name": "Barlow Condensed",
+ "alias": [
+  "BarlowCond"
+ ],
+ "class": "sans",
+ "tones": [
+  "nang-dong",
+  "hien-dai",
+  "manh-me"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so",
+  "cau-phu"
+ ],
+ "industries": [
+  "ban-le",
+  "su-kien",
+  "dien-thoai",
+  "thong-tin"
+ ],
+ "description": "Bản hẹp của Barlow, nén được câu dài trên bảng thấp mà nét vẫn thoáng.",
+ "use": "Hợp giá, lịch, câu khuyến mãi dài; để cỡ quá nhỏ thì dấu chồng khít.",
+ "tags": [
+  "hep",
+  "the-thao",
+  "bang-gia"
+ ],
+ "pairs": [
+  "font/bevan",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)",
+ "designer": "Jeremy Tribby",
+ "source": "https://github.com/google/fonts/tree/main/ofl/barlowcondensed",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 0.6428,
+   "stem": 0.1167
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 0.668,
+   "stem": 0.1733
+  },
+  {
+   "style": "800",
+   "cap": 0.7,
+   "advance": 0.682,
+   "stem": 0.2033
+  },
+  {
+   "style": "900",
+   "cap": 0.7,
+   "advance": 0.6938,
+   "stem": 0.23
+  }
+ ]
+}

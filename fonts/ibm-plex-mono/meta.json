@@ -1,0 +1,57 @@
+{
+ "kind": "font",
+ "id": "font/ibm-plex-mono",
+ "version": "1.0.0",
+ "name": "IBM Plex Mono",
+ "alias": [],
+ "class": "mono",
+ "tones": [
+  "ky-thuat",
+  "nghiem-trang"
+ ],
+ "roles": [
+  "con-so",
+  "cau-phu"
+ ],
+ "industries": [
+  "tai-chinh",
+  "dien-thoai",
+  "thong-tin"
+ ],
+ "description": "Đều bề rộng có chân vuông ở i và r, nghiêm chỉnh như phiếu in của kỹ sư.",
+ "use": "Hợp mã đơn, tỉ giá, thông số; câu quảng cáo cảm xúc thì khô.",
+ "tags": [
+  "may-chu",
+  "ky-su",
+  "chan-vuong"
+ ],
+ "pairs": [
+  "font/inter",
+  "font/roboto-slab"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2017 IBM Corp. All rights reserved.",
+ "designer": "Mike Abbink, Bold Monday",
+ "source": "https://github.com/google/fonts/tree/main/ofl/ibmplexmono",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.698,
+   "advance": 0.8596,
+   "stem": 0.1267
+  },
+  {
+   "style": "700",
+   "cap": 0.698,
+   "advance": 0.8596,
+   "stem": 0.16
+  }
+ ]
+}

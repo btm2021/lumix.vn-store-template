@@ -1,0 +1,63 @@
+{
+ "kind": "font",
+ "id": "font/big-shoulders-inline",
+ "version": "1.0.0",
+ "name": "Big Shoulders Inline",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "hoai-co",
+  "le-hoi"
+ ],
+ "roles": [
+  "dien",
+  "tieu-de"
+ ],
+ "industries": [
+  "su-kien",
+  "nha-hang",
+  "thoi-trang"
+ ],
+ "description": "Mỗi nét tách thành ba sợi song song như ống đèn ở cửa rạp hát.",
+ "use": "Chỉ để chữ gần kín bảng; nhỏ hơn thì các sợi nhoè thành màu xám.",
+ "tags": [
+  "net-kep",
+  "den-neon",
+  "rap-hat"
+ ],
+ "pairs": [
+  "font/big-shoulders",
+  "font/barlow-condensed"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)",
+ "designer": "Patric King",
+ "source": "https://github.com/google/fonts/tree/main/ofl/bigshouldersinline",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "700",
+   "cap": 0.8,
+   "advance": 0.6016,
+   "stem": 0.0267
+  },
+  {
+   "style": "800",
+   "cap": 0.8,
+   "advance": 0.6232,
+   "stem": 0.03
+  },
+  {
+   "style": "900",
+   "cap": 0.8,
+   "advance": 0.6448,
+   "stem": 0.03
+  }
+ ]
+}

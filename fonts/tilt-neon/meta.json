@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/tilt-neon",
+ "version": "1.0.0",
+ "name": "Tilt Neon",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "hien-dai",
+  "le-hoi",
+  "mem-mai"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu"
+ ],
+ "industries": [
+  "nha-hang",
+  "cafe",
+  "su-kien"
+ ],
+ "description": "Nét đều bo đầu, uốn đúng như ống thuỷ tinh neon, tròn trịa và sáng sủa.",
+ "use": "Hợp quán bar, cà phê đêm kèm quầng sáng; một độ đậm nên phân cấp bằng cỡ chữ.",
+ "tags": [
+  "ong-neon",
+  "tron",
+  "den"
+ ],
+ "pairs": [
+  "font/quicksand",
+  "font/nunito"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2019 The Tilt Project Authors (https://github.com/googlefonts/Tilt-Fonts)",
+ "designer": "Andy Clymer",
+ "source": "https://github.com/google/fonts/tree/main/ofl/tiltneon",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.702,
+   "advance": 0.8615,
+   "stem": 0.1267
+  }
+ ]
+}

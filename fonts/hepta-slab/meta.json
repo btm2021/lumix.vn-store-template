@@ -1,0 +1,69 @@
+{
+ "kind": "font",
+ "id": "font/hepta-slab",
+ "version": "1.0.0",
+ "name": "Hepta Slab",
+ "alias": [],
+ "class": "slab",
+ "tones": [
+  "manh-me",
+  "hoai-co"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "ban-le",
+  "nha-hang",
+  "su-kien"
+ ],
+ "description": "Slab kiểu xưởng in thế kỷ mười chín, chân dẹt thẳng băng, bản đen đặc như con dấu.",
+ "use": "Hợp tiêu đề và số to; bản đậm nhất dễ bết khi chữ thấp dưới mười điểm.",
+ "tags": [
+  "co-khi",
+  "ap-phich",
+  "chan-bet"
+ ],
+ "pairs": [
+  "font/barlow",
+  "font/roboto"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Hepta Slab Project Authors (https://github.com/mjlagattuta/Hepta-Slab)",
+ "designer": "Mike LaGattuta",
+ "source": "https://github.com/google/fonts/tree/main/ofl/heptaslab",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.752,
+   "advance": 1.0575,
+   "stem": 0.11
+  },
+  {
+   "style": "700",
+   "cap": 0.759,
+   "advance": 1.0705,
+   "stem": 0.16
+  },
+  {
+   "style": "800",
+   "cap": 0.765,
+   "advance": 1.0833,
+   "stem": 0.1933
+  },
+  {
+   "style": "900",
+   "cap": 0.772,
+   "advance": 1.0955,
+   "stem": 0.23
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "kind": "font",
+ "id": "font/barlow",
+ "version": "1.0.0",
+ "name": "Barlow",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "hien-dai",
+  "ky-thuat"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "ban-le",
+  "dien-thoai",
+  "thong-tin",
+  "tai-chinh"
+ ],
+ "description": "Đầu nét hơi bo, thân thẳng như biển báo cao tốc California, gọn và rất dễ đọc.",
+ "use": "Dùng được mọi vai, nhất là câu phụ và số; tên thương hiệu cần cá tính hơn.",
+ "tags": [
+  "bien-bao",
+  "duong-cao-toc",
+  "gon"
+ ],
+ "pairs": [
+  "font/roboto-slab",
+  "font/bitter"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)",
+ "designer": "Jeremy Tribby",
+ "source": "https://github.com/google/fonts/tree/main/ofl/barlow",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 0.8651,
+   "stem": 0.1167
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 0.8716,
+   "stem": 0.17
+  },
+  {
+   "style": "800",
+   "cap": 0.7,
+   "advance": 0.8766,
+   "stem": 0.2
+  },
+  {
+   "style": "900",
+   "cap": 0.7,
+   "advance": 0.8816,
+   "stem": 0.22
+  }
+ ]
+}

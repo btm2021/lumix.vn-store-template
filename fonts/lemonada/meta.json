@@ -1,0 +1,59 @@
+{
+ "kind": "font",
+ "id": "font/lemonada",
+ "version": "1.0.0",
+ "name": "Lemonada",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "vui-nhon",
+  "am-ap",
+  "lang-man"
+ ],
+ "roles": [
+  "tieu-de"
+ ],
+ "industries": [
+  "cafe",
+  "my-pham",
+  "nha-hang"
+ ],
+ "description": "Nghiêng nhẹ, nét tròn dày như rót nước, nằm giữa viết tay và chữ in.",
+ "use": "Hợp quán nước, kem, tiệm hoa mùa hè; số cao thấp không đều, ghi giá nên đổi phông.",
+ "tags": [
+  "nuoc-chanh",
+  "nghieng",
+  "mua-he"
+ ],
+ "pairs": [
+  "font/quicksand",
+  "font/nunito"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2011 The Lemonada Project Authors (https://github.com/Gue3bara/Lemonada)",
+ "designer": "Mohamed Gaber, Eduardo Tunni",
+ "source": "https://github.com/google/fonts/tree/main/ofl/lemonada",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.752,
+   "advance": 0.9571,
+   "stem": 0.1067
+  },
+  {
+   "style": "700",
+   "cap": 0.752,
+   "advance": 0.9942,
+   "stem": 0.1367
+  }
+ ]
+}

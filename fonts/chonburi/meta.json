@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/chonburi",
+ "version": "1.0.0",
+ "name": "Chonburi",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "sang-trong",
+  "hoai-co"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "thoi-trang",
+  "nha-hang",
+  "su-kien",
+  "my-pham"
+ ],
+ "description": "Didone rất rộng, thân dày chân mỏng, dáng bảng hiệu rạp hát và khách sạn thập niên sáu mươi.",
+ "use": "Hợp tên ngắn hai ba tiếng; tốn bề ngang và gạch chữ Đ mảnh, tránh câu dài.",
+ "tags": [
+  "rong",
+  "didone",
+  "rap-hat"
+ ],
+ "pairs": [
+  "font/josefin-sans",
+  "font/montserrat"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/chonburi",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "rong",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.7,
+   "advance": 1.0927,
+   "stem": 0.04
+  }
+ ]
+}

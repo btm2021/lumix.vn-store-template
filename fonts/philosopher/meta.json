@@ -1,0 +1,66 @@
+{
+ "kind": "font",
+ "id": "font/philosopher",
+ "version": "1.0.0",
+ "name": "Philosopher",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "ky-bi",
+  "sang-trong",
+  "mem-mai"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu"
+ ],
+ "industries": [
+  "my-pham",
+  "su-kien",
+  "y-te"
+ ],
+ "description": "Nửa có chân nửa không, đầu nét loe nhẹ và cong lạ, gợi thiền, tinh dầu và truyện cổ tích.",
+ "use": "Hợp spa, yoga, trà; chữ đậm vẫn khá mảnh nên cần cỡ vừa trở lên.",
+ "tags": [
+  "thien",
+  "duong-sinh",
+  "nua-chan"
+ ],
+ "pairs": [
+  "font/raleway",
+  "font/quicksand"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2011 The Philosopher Project Authors (https://github.com/alexeiva/philosopher)",
+ "designer": "Jovanny Lemonad",
+ "source": "https://github.com/google/fonts/tree/main/ofl/philosopher",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.66,
+   "advance": 0.9473,
+   "stem": 0.06
+  },
+  {
+   "style": "700",
+   "cap": 0.66,
+   "advance": 0.9685,
+   "stem": 0.0667
+  },
+  {
+   "style": "700i",
+   "cap": 0.66,
+   "advance": 0.9704,
+   "stem": 0.0667
+  }
+ ]
+}

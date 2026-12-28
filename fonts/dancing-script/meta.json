@@ -1,0 +1,61 @@
+{
+ "kind": "font",
+ "id": "font/dancing-script",
+ "version": "1.0.0",
+ "name": "Dancing Script",
+ "alias": [
+  "Dancing"
+ ],
+ "class": "script",
+ "tones": [
+  "lang-man",
+  "am-ap"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "su-kien",
+  "cafe",
+  "my-pham",
+  "le-tet"
+ ],
+ "description": "Chữ viết liền nhún nhảy, chữ hoa gọn, tự nhiên như lời nhắn kẹp trong bó hoa.",
+ "use": "Hợp tiệm hoa, lời chúc; tránh viết toàn chữ hoa vì chữ rời rạc và dấu Ẵ hiện sai thành Ẫ.",
+ "tags": [
+  "viet-lien",
+  "nhun-nhay",
+  "hoa"
+ ],
+ "pairs": [
+  "font/quicksand",
+  "font/lora"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2016 The Dancing Script Project Authors (https://github.com/googlefonts/DancingScript), with Reserved Font Name 'Dancing Script'.",
+ "designer": "Impallari Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/dancingscript",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.807,
+   "advance": 0.7607,
+   "stem": 0.0367
+  },
+  {
+   "style": "700",
+   "cap": 0.808,
+   "advance": 0.7921,
+   "stem": 0.0467
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/vt323",
+ "version": "1.0.0",
+ "name": "VT323",
+ "alias": [],
+ "class": "pixel",
+ "tones": [
+  "hoai-co",
+  "ky-thuat"
+ ],
+ "roles": [
+  "cau-phu",
+  "con-so",
+  "tieu-de"
+ ],
+ "industries": [
+  "dien-thoai",
+  "su-kien"
+ ],
+ "description": "Chữ của máy đầu cuối DEC thập niên tám mươi, cao gầy, bậc thang rõ ở mọi đường cong.",
+ "use": "Hợp giao diện giả máy tính cổ, đếm giờ; tránh thương hiệu cần vẻ mới.",
+ "tags": [
+  "man-hinh-xanh",
+  "dong-lenh",
+  "terminal"
+ ],
+ "pairs": [
+  "font/space-mono",
+  "font/tiny5"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)",
+ "designer": "Peter Hull",
+ "source": "https://github.com/google/fonts/tree/main/ofl/vt323",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.56,
+   "advance": 0.7143,
+   "stem": 0.14
+  }
+ ]
+}

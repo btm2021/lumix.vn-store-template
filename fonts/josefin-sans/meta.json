@@ -1,0 +1,60 @@
+{
+ "kind": "font",
+ "id": "font/josefin-sans",
+ "version": "1.0.0",
+ "name": "Josefin Sans",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "hoai-co",
+  "sang-trong",
+  "toi-gian"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu"
+ ],
+ "industries": [
+  "thoi-trang",
+  "my-pham",
+  "cafe",
+  "su-kien"
+ ],
+ "description": "Hình học kiểu những năm hai mươi, chữ thường thấp, gạch chữ e chếch, thanh lịch mà hơi điệu.",
+ "use": "Hợp tiệm tóc, thời trang, quán theo lối cổ; chữ thường nhỏ nên phải tăng cỡ.",
+ "tags": [
+  "art-deco",
+  "hinh-hoc",
+  "nhung-nam-20"
+ ],
+ "pairs": [
+  "font/playfair-display",
+  "font/yeseva-one"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2010 The Josefin Sans Project Authors (https://github.com/ThomasJockin/JosefinSansFont-master), with Reserved Font Name \"Josefin Sans\".",
+ "designer": "Santiago Orozco",
+ "source": "https://github.com/google/fonts/tree/main/ofl/josefinsans",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.726,
+   "advance": 0.9572,
+   "stem": 0.12
+  },
+  {
+   "style": "700",
+   "cap": 0.736,
+   "advance": 0.9641,
+   "stem": 0.1533
+  }
+ ]
+}

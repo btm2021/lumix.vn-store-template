@@ -1,0 +1,71 @@
+{
+ "kind": "font",
+ "id": "font/kanit",
+ "version": "1.0.0",
+ "name": "Kanit",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "manh-me",
+  "nang-dong",
+  "hien-dai"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so",
+  "cau-phu"
+ ],
+ "industries": [
+  "ban-le",
+  "dien-thoai",
+  "su-kien"
+ ],
+ "description": "Thân vuông bo góc, đầu nét cắt xéo, bản nghiêng đậm có đà như áo đấu thể thao.",
+ "use": "Hợp giảm giá, thể thao, đồ điện máy; tránh cảnh dịu dàng hoặc cổ kính.",
+ "tags": [
+  "the-thao",
+  "khuyen-mai",
+  "cat-xeo"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Kanit Project Authors (https://github.com/cadsondemak/kanit)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/kanit",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.644,
+   "advance": 0.9699,
+   "stem": 0.1567
+  },
+  {
+   "style": "700",
+   "cap": 0.644,
+   "advance": 0.9924,
+   "stem": 0.1967
+  },
+  {
+   "style": "800",
+   "cap": 0.644,
+   "advance": 1.0057,
+   "stem": 0.2167
+  },
+  {
+   "style": "800i",
+   "cap": 0.644,
+   "advance": 1.0081,
+   "stem": 0.2033
+  }
+ ]
+}

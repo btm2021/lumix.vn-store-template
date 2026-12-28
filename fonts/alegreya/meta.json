@@ -1,0 +1,78 @@
+{
+ "kind": "font",
+ "id": "font/alegreya",
+ "version": "1.0.0",
+ "name": "Alegreya",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "co-dien",
+  "am-ap",
+  "nghiem-trang"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu"
+ ],
+ "industries": [
+  "nha-hang",
+  "cafe",
+  "giao-duc",
+  "su-kien"
+ ],
+ "description": "Chân nhọn cắt xéo như nét bút sắt, chữ nghiêng đậm rất có lực, gợi trang sách văn học và thực đơn quán lâu năm.",
+ "use": "Hợp tên quán, câu dẫn chuyện cỡ vừa; số tụt dòng kiểu cổ nên đừng dùng cho bảng giá.",
+ "tags": [
+  "sach",
+  "truyen",
+  "am-thuc",
+  "net-but"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)",
+ "designer": "Juan Pablo del Peral, HT Fonts",
+ "source": "https://github.com/google/fonts/tree/main/ofl/alegreya",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.658,
+   "advance": 0.9448,
+   "stem": 0.0833
+  },
+  {
+   "style": "700",
+   "cap": 0.658,
+   "advance": 0.9539,
+   "stem": 0.1
+  },
+  {
+   "style": "800",
+   "cap": 0.657,
+   "advance": 0.9645,
+   "stem": 0.1167
+  },
+  {
+   "style": "900",
+   "cap": 0.657,
+   "advance": 0.9757,
+   "stem": 0.1367
+  },
+  {
+   "style": "900i",
+   "cap": 0.657,
+   "advance": 0.9484,
+   "stem": 0.1367
+  }
+ ]
+}

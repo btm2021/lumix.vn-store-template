@@ -1,0 +1,69 @@
+{
+ "kind": "font",
+ "id": "font/vollkorn",
+ "version": "1.0.0",
+ "name": "Vollkorn",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "am-ap",
+  "co-dien",
+  "thu-cong"
+ ],
+ "roles": [
+  "tieu-de"
+ ],
+ "industries": [
+  "nha-hang",
+  "cafe",
+  "ban-le"
+ ],
+ "description": "Chân chữ to bản, nét đậm sần chắc như ổ bánh mì đen, mộc mà vẫn chỉn chu.",
+ "use": "Hợp tiệm bánh, nông sản, quán nướng; số tụt dòng nên ghi giá bằng phông khác.",
+ "tags": [
+  "banh-mi",
+  "nong-san",
+  "moc"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/alegreya-sans"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Vollkorn Project Authors (https://github.com/FAlthausen/Vollkorn-Typeface)",
+ "designer": "Friedrich Althausen",
+ "source": "https://github.com/google/fonts/tree/main/ofl/vollkorn",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.682,
+   "advance": 0.9729,
+   "stem": 0.0733
+  },
+  {
+   "style": "700",
+   "cap": 0.682,
+   "advance": 0.9922,
+   "stem": 0.09
+  },
+  {
+   "style": "900",
+   "cap": 0.682,
+   "advance": 1.0174,
+   "stem": 0.11
+  },
+  {
+   "style": "900i",
+   "cap": 0.682,
+   "advance": 0.9967,
+   "stem": 0.11
+  }
+ ]
+}

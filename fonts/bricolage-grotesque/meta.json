@@ -1,0 +1,63 @@
+{
+ "kind": "font",
+ "id": "font/bricolage-grotesque",
+ "version": "1.0.0",
+ "name": "Bricolage Grotesque",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "hien-dai",
+  "thu-cong"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "cafe",
+  "thoi-trang",
+  "su-kien"
+ ],
+ "description": "Grotesque có khấc mực sâu ở chỗ nối nét, hơi lệch nhịp, kiểu studio thiết kế trẻ.",
+ "use": "Hợp thương hiệu sáng tạo, quán mới mở; khấc mực chỉ thấy khi chữ to.",
+ "tags": [
+  "ca-tinh",
+  "lech",
+  "studio"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/hanken-grotesk"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)",
+ "designer": "Mathieu Triay",
+ "source": "https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.66,
+   "advance": 0.9797,
+   "stem": 0.13
+  },
+  {
+   "style": "700",
+   "cap": 0.66,
+   "advance": 1.0073,
+   "stem": 0.1633
+  },
+  {
+   "style": "800",
+   "cap": 0.66,
+   "advance": 1.0213,
+   "stem": 0.1767
+  }
+ ]
+}

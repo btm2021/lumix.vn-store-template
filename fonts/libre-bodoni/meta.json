@@ -1,0 +1,65 @@
+{
+ "kind": "font",
+ "id": "font/libre-bodoni",
+ "version": "1.0.0",
+ "name": "Libre Bodoni",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "sang-trong",
+  "co-dien"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "thoi-trang",
+  "my-pham",
+  "bat-dong-san"
+ ],
+ "description": "Tương phản mạnh giữa thân đậm và chân mảnh phẳng, dáng Bodoni chuẩn của bìa tạp chí và cửa hiệu thời trang.",
+ "use": "Hợp một dòng tiêu đề to trên nền trơn; tránh nền ảnh rối và chữ nhỏ.",
+ "tags": [
+  "didone",
+  "tap-chi",
+  "tuong-phan"
+ ],
+ "pairs": [
+  "font/montserrat",
+  "font/raleway"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2012 The Libre Bodoni Project Authors (https://github.com/googlefonts/Libre-Bodoni/)",
+ "designer": "Pablo Impallari, Rodrigo Fuenzalida",
+ "source": "https://github.com/google/fonts/tree/main/ofl/librebodoni",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.754,
+   "advance": 0.946,
+   "stem": 0.0367
+  },
+  {
+   "style": "700",
+   "cap": 0.754,
+   "advance": 0.9649,
+   "stem": 0.04
+  },
+  {
+   "style": "700i",
+   "cap": 0.754,
+   "advance": 0.9203,
+   "stem": 0.04
+  }
+ ]
+}

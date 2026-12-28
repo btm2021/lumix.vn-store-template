@@ -1,0 +1,58 @@
+{
+ "kind": "font",
+ "id": "font/montagu-slab",
+ "version": "1.0.0",
+ "name": "Montagu Slab",
+ "alias": [],
+ "class": "slab",
+ "tones": [
+  "sang-trong",
+  "hien-dai"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "ban-le",
+  "bat-dong-san",
+  "cafe"
+ ],
+ "description": "Chân vuông mảnh gắn vào thân đậm, chữ rộng và êm, slab hiếm hoi mang vẻ cao cấp.",
+ "use": "Hợp thương hiệu nội thất, cà phê đặc sản; câu dài tốn chỗ vì chữ rộng.",
+ "tags": [
+  "bien-hieu",
+  "tinh-te",
+  "rong"
+ ],
+ "pairs": [
+  "font/raleway",
+  "font/hanken-grotesk"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2021 The Montagu Slab Project Authors (https://github.com/floriankarsten/montagu-slab)",
+ "designer": "Florian Karsten",
+ "source": "https://github.com/google/fonts/tree/main/ofl/montaguslab",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "rong",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.682,
+   "advance": 1.091,
+   "stem": 0.09
+  },
+  {
+   "style": "700",
+   "cap": 0.682,
+   "advance": 1.1121,
+   "stem": 0.1267
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/bevan",
+ "version": "1.0.0",
+ "name": "Bevan",
+ "alias": [],
+ "class": "slab",
+ "tones": [
+  "hoai-co",
+  "manh-me"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "nha-hang",
+  "ban-le",
+  "su-kien"
+ ],
+ "description": "Slab nặng kiểu áp phích những năm ba mươi, chân bè, bụng chữ tròn đầy.",
+ "use": "Hợp quán nướng, khuyến mãi kiểu cổ; tránh câu dài vì chữ rộng và đặc.",
+ "tags": [
+  "cao-boi",
+  "ap-phich",
+  "in-go"
+ ],
+ "pairs": [
+  "font/barlow-condensed",
+  "font/oswald"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2016 The Bevan Project Authors (https://github.com/googlefonts/BevanFont)",
+ "designer": "Vernon Adams",
+ "source": "https://github.com/google/fonts/tree/main/ofl/bevan",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "rong",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.7773,
+   "advance": 1.0854,
+   "stem": 0.1867
+  }
+ ]
+}

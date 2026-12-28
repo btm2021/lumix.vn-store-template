@@ -1,0 +1,71 @@
+{
+ "kind": "font",
+ "id": "font/phudu",
+ "version": "1.0.0",
+ "name": "Phudu",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "hoai-co",
+  "manh-me",
+  "thu-cong"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "nha-hang",
+  "ban-le",
+  "su-kien",
+  "le-tet"
+ ],
+ "description": "Chữ hoa kẻ tay của biển hiệu và khẩu hiệu Việt Nam xưa, dấu gọn dính sát thân.",
+ "use": "Hợp quán Việt, chợ Tết, hoài niệm phố cũ; chỉ có chữ hoa nên câu phụ dùng phông khác.",
+ "tags": [
+  "bien-ve-tay",
+  "sai-gon",
+  "khau-hieu"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/barlow-condensed"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2022 The Phudu Project Authors (https://github.com/duongtrtype/DTPhudu)",
+ "designer": "Dương Trần",
+ "source": "https://github.com/google/fonts/tree/main/ofl/phudu",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 0.7534,
+   "stem": 0.1567
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 0.7492,
+   "stem": 0.2033
+  },
+  {
+   "style": "800",
+   "cap": 0.7,
+   "advance": 0.7477,
+   "stem": 0.2267
+  },
+  {
+   "style": "900",
+   "cap": 0.7,
+   "advance": 0.7462,
+   "stem": 0.2467
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "kind": "font",
+ "id": "font/league-gothic",
+ "version": "1.0.0",
+ "name": "League Gothic",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "manh-me",
+  "hoai-co"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "su-kien",
+  "ban-le",
+  "thong-tin"
+ ],
+ "description": "Gothic siêu hẹp của báo Mỹ đầu thế kỷ hai mươi, chữ dựng sít như hàng rào.",
+ "use": "Hợp nhét câu dài thành một dòng cao; cần giãn chữ khi đứng xa đọc.",
+ "tags": [
+  "sieu-hep",
+  "ap-phich",
+  "bao-cu"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/roboto-slab"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The League Gothic Project Authors (https://github.com/theleagueof/league-gothic)",
+ "designer": "Tyler Finck, Caroline Hadilaksono, Micah Rich",
+ "source": "https://github.com/google/fonts/tree/main/ofl/leaguegothic",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.735,
+   "advance": 0.4808,
+   "stem": 0.13
+  }
+ ]
+}

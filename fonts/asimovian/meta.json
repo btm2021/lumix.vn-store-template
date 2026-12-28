@@ -1,0 +1,51 @@
+{
+ "kind": "font",
+ "id": "font/asimovian",
+ "version": "1.0.0",
+ "name": "Asimovian",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "ky-thuat",
+  "ky-bi"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "dien-thoai",
+  "su-kien"
+ ],
+ "description": "Nét đều gập góc lạ, chữ T và G đứt gãy như ký hiệu trên tàu vũ trụ.",
+ "use": "Hợp phòng game, sự kiện viễn tưởng; vài chữ khó nhận nên chỉ viết ngắn.",
+ "tags": [
+  "vien-tuong",
+  "vu-tru",
+  "robot"
+ ],
+ "pairs": [
+  "font/chakra-petch",
+  "font/space-grotesk"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2024 The Asimovian Project Authors (https://github.com/carolinashort/asimovian)",
+ "designer": "Carolina Short",
+ "source": "https://github.com/google/fonts/tree/main/ofl/asimovian",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.7,
+   "advance": 0.8848,
+   "stem": 0.1467
+  }
+ ]
+}

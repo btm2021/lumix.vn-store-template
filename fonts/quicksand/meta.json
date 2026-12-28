@@ -1,0 +1,60 @@
+{
+ "kind": "font",
+ "id": "font/quicksand",
+ "version": "1.0.0",
+ "name": "Quicksand",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "mem-mai",
+  "toi-gian",
+  "am-ap"
+ ],
+ "roles": [
+  "cau-phu",
+  "tieu-de"
+ ],
+ "industries": [
+  "cafe",
+  "my-pham",
+  "giao-duc",
+  "y-te"
+ ],
+ "description": "Vòng tròn hình học với đầu nét bo, nhẹ và trong trẻo như bao bì mỹ phẩm thiên nhiên.",
+ "use": "Hợp câu phụ dịu, quán trà, em bé; đứng xa cần dùng bản đậm nhất.",
+ "tags": [
+  "dau-tron",
+  "hinh-hoc",
+  "nhe"
+ ],
+ "pairs": [
+  "font/yeseva-one",
+  "font/lora"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2019 The Quicksand Project Authors (https://github.com/andrew-paglinawan/QuicksandFamily.git), with Reserved Font Name \"Quicksand\"",
+ "designer": "Andrew Paglinawan",
+ "source": "https://github.com/google/fonts/tree/main/ofl/quicksand",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 0.9324,
+   "stem": 0.1067
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 0.936,
+   "stem": 0.15
+  }
+ ]
+}

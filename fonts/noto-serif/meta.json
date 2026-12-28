@@ -1,0 +1,65 @@
+{
+ "kind": "font",
+ "id": "font/noto-serif",
+ "version": "1.0.0",
+ "name": "Noto Serif",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "nghiem-trang"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "thong-tin",
+  "tai-chinh",
+  "giao-duc",
+  "y-te"
+ ],
+ "description": "Chân thẳng gọn, tỉ lệ đều tăm tắp, trung tính như văn bản cơ quan nhưng đủ đậm để làm tiêu đề.",
+ "use": "Hợp thông báo chính thức, bảng tỉ giá; muốn sang hay lạ thì chọn phông khác.",
+ "tags": [
+  "trung-tinh",
+  "cong-so",
+  "ro-rang"
+ ],
+ "pairs": [
+  "font/roboto",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)",
+ "designer": "Google",
+ "source": "https://github.com/google/fonts/tree/main/ofl/notoserif",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.714,
+   "advance": 0.9517,
+   "stem": 0.0733
+  },
+  {
+   "style": "700",
+   "cap": 0.714,
+   "advance": 0.9917,
+   "stem": 0.0833
+  },
+  {
+   "style": "900",
+   "cap": 0.714,
+   "advance": 1.035,
+   "stem": 0.09
+  }
+ ]
+}

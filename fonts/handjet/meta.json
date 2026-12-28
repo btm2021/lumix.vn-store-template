@@ -1,0 +1,63 @@
+{
+ "kind": "font",
+ "id": "font/handjet",
+ "version": "1.0.0",
+ "name": "Handjet",
+ "alias": [],
+ "class": "pixel",
+ "tones": [
+  "ky-thuat",
+  "hoai-co"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "dien-thoai",
+  "su-kien",
+  "thong-tin"
+ ],
+ "description": "Chữ hẹp xếp từ các ô như máy in kim, bản đậm dính thành khối gọn.",
+ "use": "Hợp vé, đồng hồ, trò chơi; dấu tiếng Việt sát chữ nên cần cỡ vừa.",
+ "tags": [
+  "kim-in",
+  "cham-diem",
+  "ve-may-bay"
+ ],
+ "pairs": [
+  "font/space-mono",
+  "font/barlow-condensed"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Handjet Project Authors (https://github.com/rosettatype/Handjet/)",
+ "designer": "Rosetta, David Březina",
+ "source": "https://github.com/google/fonts/tree/main/ofl/handjet",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.6588,
+   "advance": 0.6027,
+   "stem": 0.11
+  },
+  {
+   "style": "700",
+   "cap": 0.6824,
+   "advance": 0.5819,
+   "stem": 0.14
+  },
+  {
+   "style": "900",
+   "cap": 0.7059,
+   "advance": 0.5625,
+   "stem": 0.17
+  }
+ ]
+}

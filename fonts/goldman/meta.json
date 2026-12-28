@@ -1,0 +1,58 @@
+{
+ "kind": "font",
+ "id": "font/goldman",
+ "version": "1.0.0",
+ "name": "Goldman",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "ky-thuat",
+  "manh-me"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "tai-chinh",
+  "dien-thoai",
+  "su-kien"
+ ],
+ "description": "Chữ dẹt, rộng và vuông vắn như phù hiệu ô tô, vết cắt gọn ở góc.",
+ "use": "Hợp tên ngắn, con số lớn trên bảng rất ngang; tốn chỗ nên tránh câu dài.",
+ "tags": [
+  "rat-rong",
+  "vuong-goc",
+  "co-khi"
+ ],
+ "pairs": [
+  "font/chakra-petch",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Goldman Project Authors (https://github.com/magictype/goldman)",
+ "designer": "Jaikishan Patel",
+ "source": "https://github.com/google/fonts/tree/main/ofl/goldman",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "rong",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.588,
+   "advance": 1.3002,
+   "stem": 0.1433
+  },
+  {
+   "style": "700",
+   "cap": 0.588,
+   "advance": 1.365,
+   "stem": 0.2133
+  }
+ ]
+}

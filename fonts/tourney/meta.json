@@ -1,0 +1,63 @@
+{
+ "kind": "font",
+ "id": "font/tourney",
+ "version": "1.0.0",
+ "name": "Tourney",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "nang-dong",
+  "ky-thuat"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "su-kien",
+  "dien-thoai"
+ ],
+ "description": "Chữ khối bát giác viền rỗng ở bản nhẹ, đặc dần ở bản đen, kiểu số áo giải đấu.",
+ "use": "Bản 900 hợp tỉ số, tên giải; các bản nhẹ là chữ rỗng nên chỉ để thật to.",
+ "tags": [
+  "ao-dau",
+  "vien-kep",
+  "giai-dau"
+ ],
+ "pairs": [
+  "font/chakra-petch",
+  "font/saira-condensed"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Tourney Project Authors (https://github.com/Etcetera-Type-Co/Tourney)",
+ "designer": "Tyler Finck, ETC",
+ "source": "https://github.com/google/fonts/tree/main/ofl/tourney",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 0.9224,
+   "stem": 0.0633
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 0.9224,
+   "stem": 0.0867
+  },
+  {
+   "style": "900",
+   "cap": 0.7,
+   "advance": 0.9224,
+   "stem": 0.2
+  }
+ ]
+}

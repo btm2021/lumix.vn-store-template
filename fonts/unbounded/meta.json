@@ -1,0 +1,69 @@
+{
+ "kind": "font",
+ "id": "font/unbounded",
+ "version": "1.0.0",
+ "name": "Unbounded",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "ky-thuat",
+  "hien-dai",
+  "manh-me"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "dien-thoai",
+  "su-kien",
+  "thoi-trang"
+ ],
+ "description": "Chữ dẹt và rất rộng, góc bo như viên nang, vẻ thương hiệu công nghệ tương lai.",
+ "use": "Hợp một từ trải hết bảng ngang; câu trên ba tiếng là hết chỗ.",
+ "tags": [
+  "rat-rong",
+  "bo-tron",
+  "blockchain"
+ ],
+ "pairs": [
+  "font/space-grotesk",
+  "font/lexend"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)",
+ "designer": "NaN",
+ "source": "https://github.com/google/fonts/tree/main/ofl/unbounded",
+ "vietnamese": true,
+ "missing": [
+  "★"
+ ],
+ "width": "rong",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.75,
+   "advance": 1.1651,
+   "stem": 0.17
+  },
+  {
+   "style": "700",
+   "cap": 0.75,
+   "advance": 1.1893,
+   "stem": 0.2
+  },
+  {
+   "style": "800",
+   "cap": 0.75,
+   "advance": 1.2051,
+   "stem": 0.22
+  },
+  {
+   "style": "900",
+   "cap": 0.75,
+   "advance": 1.2212,
+   "stem": 0.2367
+  }
+ ]
+}

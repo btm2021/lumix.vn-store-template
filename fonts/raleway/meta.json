@@ -1,0 +1,70 @@
+{
+ "kind": "font",
+ "id": "font/raleway",
+ "version": "1.0.0",
+ "name": "Raleway",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "sang-trong",
+  "toi-gian"
+ ],
+ "roles": [
+  "cau-phu",
+  "tieu-de"
+ ],
+ "industries": [
+  "thoi-trang",
+  "my-pham",
+  "bat-dong-san"
+ ],
+ "description": "Thanh lịch và thoáng, chữ w bắt chéo làm dấu riêng, hợp giọng nhỏ nhẹ của hàng cao cấp.",
+ "use": "Hợp câu phụ cạnh phông có chân sang; số tụt dòng, tuyệt đối tránh giá và số điện thoại.",
+ "tags": [
+  "thanh-lich",
+  "w-cheo",
+  "mong"
+ ],
+ "pairs": [
+  "font/playfair-display",
+  "font/cormorant-garamond"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2010 The Raleway Project Authors (impallari@gmail.com), with Reserved Font Name \"Raleway\".",
+ "designer": "Matt McInerney, Pablo Impallari, Rodrigo Fuenzalida",
+ "source": "https://github.com/google/fonts/tree/main/ofl/raleway",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.71,
+   "advance": 0.9436,
+   "stem": 0.1
+  },
+  {
+   "style": "600",
+   "cap": 0.71,
+   "advance": 0.9456,
+   "stem": 0.12
+  },
+  {
+   "style": "700",
+   "cap": 0.71,
+   "advance": 0.948,
+   "stem": 0.1433
+  },
+  {
+   "style": "900",
+   "cap": 0.71,
+   "advance": 0.9533,
+   "stem": 0.1933
+  }
+ ]
+}

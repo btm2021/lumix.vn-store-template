@@ -1,0 +1,64 @@
+{
+ "kind": "font",
+ "id": "font/crimson-pro",
+ "version": "1.0.0",
+ "name": "Crimson Pro",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "co-dien",
+  "nghiem-trang"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu"
+ ],
+ "industries": [
+  "giao-duc",
+  "nha-hang",
+  "thong-tin"
+ ],
+ "description": "Dáng Garamond được gọt lại cho màn hình, chân nêm dày vừa phải, bản đậm vẫn giữ vẻ trang sách.",
+ "use": "Hợp tiêu đề nghiêm túc và câu trích; tránh nơi cần cảm giác trẻ hoặc công nghệ.",
+ "tags": [
+  "sach",
+  "bao-chi",
+  "garamond"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/inter"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Crimson Pro Project Authors (https://github.com/Fonthausen/CrimsonPro)",
+ "designer": "Jacques Le Bailly",
+ "source": "https://github.com/google/fonts/tree/main/ofl/crimsonpro",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.5732,
+   "advance": 1.0242,
+   "stem": 0.0833
+  },
+  {
+   "style": "700",
+   "cap": 0.5732,
+   "advance": 1.0661,
+   "stem": 0.0967
+  },
+  {
+   "style": "900",
+   "cap": 0.5732,
+   "advance": 1.1137,
+   "stem": 0.11
+  }
+ ]
+}

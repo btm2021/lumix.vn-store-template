@@ -1,0 +1,63 @@
+{
+ "kind": "font",
+ "id": "font/alegreya-sc",
+ "version": "1.0.0",
+ "name": "Alegreya SC",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "co-dien",
+  "nghiem-trang",
+  "sang-trong"
+ ],
+ "roles": [
+  "tieu-de"
+ ],
+ "industries": [
+  "nha-hang",
+  "su-kien",
+  "ban-le"
+ ],
+ "description": "Chữ thường biến thành chữ hoa nhỏ, chân khắc sắc cạnh, dáng như bảng tên khắc gỗ của nhà hàng có tuổi.",
+ "use": "Hợp tên quán, tên món chính viết ngắn; tránh câu dài và số vì toàn chữ hoa đọc chậm.",
+ "tags": [
+  "chu-hoa-nho",
+  "sach",
+  "bien-hieu"
+ ],
+ "pairs": [
+  "font/alegreya-sans",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)",
+ "designer": "Juan Pablo del Peral, HT Fonts",
+ "source": "https://github.com/google/fonts/tree/main/ofl/alegreyasc",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.658,
+   "advance": 0.9448,
+   "stem": 0.0833
+  },
+  {
+   "style": "800",
+   "cap": 0.657,
+   "advance": 0.9645,
+   "stem": 0.12
+  },
+  {
+   "style": "900",
+   "cap": 0.657,
+   "advance": 0.9757,
+   "stem": 0.14
+  }
+ ]
+}

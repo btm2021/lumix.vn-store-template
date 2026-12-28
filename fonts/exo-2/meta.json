@@ -1,0 +1,71 @@
+{
+ "kind": "font",
+ "id": "font/exo-2",
+ "version": "1.0.0",
+ "name": "Exo 2",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "ky-thuat",
+  "nang-dong"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so",
+  "cau-phu"
+ ],
+ "industries": [
+  "dien-thoai",
+  "su-kien",
+  "ban-le"
+ ],
+ "description": "Nét cong kỹ thuật với vết cắt gọn, bản nghiêng đậm lao về trước như logo hãng xe.",
+ "use": "Hợp xe, gym, đồ điện tử; bản nghiêng chỉ dùng cho chữ ngắn.",
+ "tags": [
+  "xe-hoi",
+  "toc-do",
+  "tuong-lai"
+ ],
+ "pairs": [
+  "font/barlow",
+  "font/chakra-petch"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2013 The Exo 2 Project Authors (https://github.com/googlefonts/Exo-2.0)",
+ "designer": "Natanael Gama",
+ "source": "https://github.com/google/fonts/tree/main/ofl/exo2",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.69,
+   "advance": 0.8885,
+   "stem": 0.1133
+  },
+  {
+   "style": "700",
+   "cap": 0.69,
+   "advance": 0.9187,
+   "stem": 0.1567
+  },
+  {
+   "style": "900",
+   "cap": 0.69,
+   "advance": 0.955,
+   "stem": 0.21
+  },
+  {
+   "style": "900i",
+   "cap": 0.69,
+   "advance": 0.9469,
+   "stem": 0.21
+  }
+ ]
+}

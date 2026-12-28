@@ -1,0 +1,53 @@
+{
+ "kind": "font",
+ "id": "font/bungee",
+ "version": "1.0.0",
+ "name": "Bungee",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "manh-me",
+  "hoai-co",
+  "le-hoi"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "ban-le",
+  "nha-hang",
+  "su-kien",
+  "le-tet"
+ ],
+ "description": "Khối vuông bo góc vẽ riêng cho biển hiệu phố, chỉ có chữ hoa, xếp dọc cũng đều.",
+ "use": "Rất hợp biển LED dọc và tên quán; tránh câu dài vì toàn chữ hoa rộng.",
+ "tags": [
+  "bien-doc",
+  "bien-hieu",
+  "vuong"
+ ],
+ "pairs": [
+  "font/barlow",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)",
+ "designer": "David Jonathan Ross",
+ "source": "https://github.com/google/fonts/tree/main/ofl/bungee",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.72,
+   "advance": 0.9892,
+   "stem": 0.2633
+  }
+ ]
+}

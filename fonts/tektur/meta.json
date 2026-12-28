@@ -1,0 +1,64 @@
+{
+ "kind": "font",
+ "id": "font/tektur",
+ "version": "1.0.0",
+ "name": "Tektur",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "ky-thuat",
+  "manh-me"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "dien-thoai",
+  "su-kien",
+  "ban-le"
+ ],
+ "description": "Khối vuông xén góc đều đặn, bản đen như giáp máy, rõ hơn phần lớn phông viễn tưởng.",
+ "use": "Hợp game, linh kiện, bảo vệ; dùng cho đồ ăn thì mất ngon.",
+ "tags": [
+  "cat-goc",
+  "game",
+  "quan-su"
+ ],
+ "pairs": [
+  "font/chakra-petch",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2023 The Tektur Project Authors (https://www.github.com/hyvyys/Tektur)",
+ "designer": "Adam Jagosz",
+ "source": "https://github.com/google/fonts/tree/main/ofl/tektur",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 0.9079,
+   "stem": 0.14
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 0.9087,
+   "stem": 0.19
+  },
+  {
+   "style": "900",
+   "cap": 0.7,
+   "advance": 0.9096,
+   "stem": 0.2533
+  }
+ ]
+}

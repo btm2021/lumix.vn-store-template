@@ -1,0 +1,59 @@
+{
+ "kind": "font",
+ "id": "font/charm",
+ "version": "1.0.0",
+ "name": "Charm",
+ "alias": [],
+ "class": "script",
+ "tones": [
+  "co-dien",
+  "lang-man",
+  "thu-cong"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu"
+ ],
+ "industries": [
+  "nha-hang",
+  "cafe",
+  "su-kien",
+  "le-tet"
+ ],
+ "description": "Thư pháp bút dẹt đứng thẳng, hẹp, đuôi nét hất nhẹ, có hơi hướng câu đối Á Đông.",
+ "use": "Hợp trà, nhà hàng, lời chúc; dùng bản đậm vì bản thường mất nét ở cỡ nhỏ.",
+ "tags": [
+  "but-det",
+  "a-dong",
+  "hep"
+ ],
+ "pairs": [
+  "font/taviraj",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Charm Project Authors (https://github.com/cadsondemak/charm)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/charm",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.898,
+   "advance": 0.6444,
+   "stem": 0.0433
+  },
+  {
+   "style": "700",
+   "cap": 0.898,
+   "advance": 0.6619,
+   "stem": 0.06
+  }
+ ]
+}

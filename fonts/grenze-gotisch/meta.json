@@ -1,0 +1,63 @@
+{
+ "kind": "font",
+ "id": "font/grenze-gotisch",
+ "version": "1.0.0",
+ "name": "Grenze Gotisch",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "ky-bi",
+  "co-dien"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "su-kien",
+  "nha-hang"
+ ],
+ "description": "Chữ Gothic Đức giản lược, chữ hoa gấp nếp, chữ thường vẫn đọc được, đậm mùi lâu đài và bia hơi.",
+ "use": "Hợp Halloween, quán bia, trò chơi nhập vai; không viết toàn chữ hoa vì rất khó đọc.",
+ "tags": [
+  "chu-den",
+  "halloween",
+  "bia-duc"
+ ],
+ "pairs": [
+  "font/alegreya-sans",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Grenze Gotisch Project Authors (https://github.com/Omnibus-Type/Grenze-Gotisch)",
+ "designer": "Omnibus-Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/grenzegotisch",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.6244,
+   "advance": 0.8686,
+   "stem": 0.0833
+  },
+  {
+   "style": "700",
+   "cap": 0.6309,
+   "advance": 0.8982,
+   "stem": 0.0833
+  },
+  {
+   "style": "900",
+   "cap": 0.638,
+   "advance": 0.9263,
+   "stem": 0.0833
+  }
+ ]
+}

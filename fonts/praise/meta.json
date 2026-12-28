@@ -1,0 +1,53 @@
+{
+ "kind": "font",
+ "id": "font/praise",
+ "version": "1.0.0",
+ "name": "Praise",
+ "alias": [],
+ "class": "script",
+ "tones": [
+  "nang-dong",
+  "manh-me",
+  "le-hoi"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "su-kien",
+  "nha-hang",
+  "ban-le"
+ ],
+ "description": "Chữ cọ đậm nghiêng gắt, nét kết sắc và nhanh, nhiều năng lượng hơn mọi chữ nối khác trong kho.",
+ "use": "Hợp câu hô ngắn, đêm tiệc, thể thao; chữ sát nhau nên giãn thêm khi nhỏ.",
+ "tags": [
+  "co-dam",
+  "lao-toi",
+  "tiec"
+ ],
+ "pairs": [
+  "font/barlow-condensed",
+  "font/oswald"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2014 The Praise Project Authors (https://github.com/googlefonts/praise-script)",
+ "designer": "Robert Leuschke",
+ "source": "https://github.com/google/fonts/tree/main/ofl/praise",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.624,
+   "advance": 0.8018,
+   "stem": 0.05
+  }
+ ]
+}

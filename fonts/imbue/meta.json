@@ -1,0 +1,65 @@
+{
+ "kind": "font",
+ "id": "font/imbue",
+ "version": "1.0.0",
+ "name": "Imbue",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "sang-trong",
+  "hoai-co",
+  "ky-bi"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "thoi-trang",
+  "my-pham",
+  "su-kien"
+ ],
+ "description": "Chữ Didone bị kéo hẹp và cao, thân đậm chân mảnh như sợi tóc, dáng bìa tạp chí thời trang.",
+ "use": "Hợp tiêu đề dài cần nén bề ngang mà vẫn sang; phải để chữ thật cao mới giữ được nét ngang.",
+ "tags": [
+  "tap-chi",
+  "didone",
+  "hep",
+  "cao-gay"
+ ],
+ "pairs": [
+  "font/raleway",
+  "font/josefin-sans"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Imbue Project Authors (https://github.com/Etcetera-Type-Co/Imbue)",
+ "designer": "Tyler Finck, ETC",
+ "source": "https://github.com/google/fonts/tree/main/ofl/imbue",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 0.5463,
+   "stem": 0.05
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 0.5855,
+   "stem": 0.0533
+  },
+  {
+   "style": "900",
+   "cap": 0.7,
+   "advance": 0.6248,
+   "stem": 0.0567
+  }
+ ]
+}

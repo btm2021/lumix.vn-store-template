@@ -1,0 +1,67 @@
+{
+ "kind": "font",
+ "id": "font/lora",
+ "version": "1.0.0",
+ "name": "Lora",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "am-ap",
+  "co-dien"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu"
+ ],
+ "industries": [
+  "cafe",
+  "nha-hang",
+  "giao-duc",
+  "my-pham",
+  "le-tet"
+ ],
+ "description": "Nét lượn nhẹ như cọ, chân bo mềm, đứng giữa sách cổ và trang blog kể chuyện.",
+ "use": "Hợp quán cà phê, câu chuyện thương hiệu; cần tiếng hô mạnh thì chọn phông dày hơn.",
+ "tags": [
+  "ke-chuyen",
+  "net-co",
+  "diu-dang"
+ ],
+ "pairs": [
+  "font/quicksand",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name \"Lora\".",
+ "designer": "Cyreal",
+ "source": "https://github.com/google/fonts/tree/main/ofl/lora",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 0.9662,
+   "stem": 0.07
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 0.9888,
+   "stem": 0.1033
+  },
+  {
+   "style": "700i",
+   "cap": 0.7,
+   "advance": 0.9851,
+   "stem": 0.1
+  }
+ ]
+}

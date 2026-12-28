@@ -1,0 +1,71 @@
+{
+ "kind": "font",
+ "id": "font/bitter",
+ "version": "1.0.0",
+ "name": "Bitter",
+ "alias": [],
+ "class": "slab",
+ "tones": [
+  "am-ap",
+  "nghiem-trang"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "ban-le",
+  "nha-hang",
+  "thong-tin",
+  "giao-duc"
+ ],
+ "description": "Slab gọn nét gần đều, chữ thường cao, đọc rõ ở cỡ nhỏ mà bản đen vẫn đủ nặng để hô.",
+ "use": "Dùng được mọi vai khi cần chân vuông; không hợp cảnh lãng mạn hoặc xa xỉ.",
+ "tags": [
+  "de-doc",
+  "chac",
+  "slab"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/nunito"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2011 The Bitter Project Authors (https://github.com/solmatas/BitterPro)",
+ "designer": "Sol Matas",
+ "source": "https://github.com/google/fonts/tree/main/ofl/bitter",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 0.9573,
+   "stem": 0.0933
+  },
+  {
+   "style": "700",
+   "cap": 0.704,
+   "advance": 0.9515,
+   "stem": 0.12
+  },
+  {
+   "style": "800",
+   "cap": 0.707,
+   "advance": 0.9476,
+   "stem": 0.14
+  },
+  {
+   "style": "900",
+   "cap": 0.71,
+   "advance": 0.9436,
+   "stem": 0.1633
+  }
+ ]
+}

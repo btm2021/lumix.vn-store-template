@@ -1,0 +1,65 @@
+{
+ "kind": "font",
+ "id": "font/lexend-zetta",
+ "version": "1.0.0",
+ "name": "Lexend Zetta",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "sang-trong",
+  "toi-gian",
+  "hien-dai"
+ ],
+ "roles": [
+  "cau-phu",
+  "dien"
+ ],
+ "industries": [
+  "thoi-trang",
+  "my-pham",
+  "bat-dong-san"
+ ],
+ "description": "Lexend giãn khoảng cách rất rộng, mỗi chữ đứng riêng như nhãn khắc trên hộp nước hoa.",
+ "use": "Hợp một hai từ phụ nằm dưới tên thương hiệu; câu dài chắc chắn tràn bảng.",
+ "tags": [
+  "gian-rong",
+  "nhan-hieu",
+  "tho"
+ ],
+ "pairs": [
+  "font/playfair-display",
+  "font/fahkwang"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2019 The Lexend Project Authors (https://github.com/googlefonts/lexend)",
+ "designer": "Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion",
+ "source": "https://github.com/google/fonts/tree/main/ofl/lexendzetta",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "rong",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 1.4407,
+   "stem": 0.1567
+  },
+  {
+   "style": "600",
+   "cap": 0.7,
+   "advance": 1.4505,
+   "stem": 0.1733
+  },
+  {
+   "style": "800",
+   "cap": 0.7,
+   "advance": 1.4741,
+   "stem": 0.21
+  }
+ ]
+}

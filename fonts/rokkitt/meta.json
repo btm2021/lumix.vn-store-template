@@ -1,0 +1,70 @@
+{
+ "kind": "font",
+ "id": "font/rokkitt",
+ "version": "1.0.0",
+ "name": "Rokkitt",
+ "alias": [],
+ "class": "slab",
+ "tones": [
+  "hoai-co",
+  "manh-me"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "ban-le",
+  "nha-hang",
+  "su-kien"
+ ],
+ "description": "Slab hình học, chữ O tròn xoe, chân dày bằng thân, dáng áp phích triển lãm thập niên ba mươi.",
+ "use": "Hợp tiêu đề hoa thường và số to; chữ thường thấp nên câu phụ phải tăng cỡ.",
+ "tags": [
+  "geometric",
+  "ap-phich",
+  "chan-vuong"
+ ],
+ "pairs": [
+  "font/league-spartan",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2016 The Rokkit Project Authors (https://github.com/googlefonts/RokkittFont)",
+ "designer": "Vernon Adams",
+ "source": "https://github.com/google/fonts/tree/main/ofl/rokkitt",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "rong",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.583,
+   "advance": 1.0918,
+   "stem": 0.1233
+  },
+  {
+   "style": "700",
+   "cap": 0.583,
+   "advance": 1.1087,
+   "stem": 0.1533
+  },
+  {
+   "style": "800",
+   "cap": 0.583,
+   "advance": 1.1263,
+   "stem": 0.1733
+  },
+  {
+   "style": "900",
+   "cap": 0.583,
+   "advance": 1.1419,
+   "stem": 0.1933
+  }
+ ]
+}

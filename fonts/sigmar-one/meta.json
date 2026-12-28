@@ -1,0 +1,55 @@
+{
+ "kind": "font",
+ "id": "font/sigmar-one",
+ "version": "1.0.0",
+ "name": "Sigmar One",
+ "alias": [
+  "Sigmar"
+ ],
+ "class": "display",
+ "tones": [
+  "manh-me",
+  "vui-nhon",
+  "le-hoi"
+ ],
+ "roles": [
+  "tieu-de"
+ ],
+ "industries": [
+  "ban-le",
+  "nha-hang",
+  "su-kien",
+  "le-tet"
+ ],
+ "description": "Chữ hoa béo ú, cạnh hơi vẹo như chữ kẻ biển chợ, dấu sắc và mũ cắt nhọn.",
+ "use": "Hợp một tiếng hô lớn; số cao thấp lệch nhau nên giá dùng Paytone One gọn hơn.",
+ "tags": [
+  "sieu-dam",
+  "dam-boc",
+  "khuyen-mai"
+ ],
+ "pairs": [
+  "font/barlow-condensed",
+  "font/nunito"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2011 The Sigmar One Project Authors (contact@sansoxygen.com)",
+ "designer": "Vernon Adams",
+ "source": "https://github.com/google/fonts/tree/main/ofl/sigmarone",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "rong",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.676,
+   "advance": 1.2035,
+   "stem": 0.1967
+  }
+ ]
+}

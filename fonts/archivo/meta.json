@@ -1,0 +1,65 @@
+{
+ "kind": "font",
+ "id": "font/archivo",
+ "version": "1.0.0",
+ "name": "Archivo",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "manh-me",
+  "hien-dai"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "ban-le",
+  "tai-chinh",
+  "thong-tin",
+  "dien-thoai"
+ ],
+ "description": "Grotesque chắc nịch, bản đen rộng ngang và phẳng đầu, giọng tiêu đề báo và thương hiệu lớn.",
+ "use": "Hợp tiêu đề ngắn cần uy lực; bản đen rộng, câu dài nên xuống bản đậm.",
+ "tags": [
+  "grotesque",
+  "tieu-de-bao",
+  "rong"
+ ],
+ "pairs": [
+  "font/inter",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)",
+ "designer": "Omnibus-Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/archivo",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.686,
+   "advance": 1.002,
+   "stem": 0.13
+  },
+  {
+   "style": "700",
+   "cap": 0.686,
+   "advance": 1.032,
+   "stem": 0.16
+  },
+  {
+   "style": "900",
+   "cap": 0.688,
+   "advance": 1.1185,
+   "stem": 0.1967
+  }
+ ]
+}

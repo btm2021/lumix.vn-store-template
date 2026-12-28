@@ -1,0 +1,59 @@
+{
+ "kind": "font",
+ "id": "font/charmonman",
+ "version": "1.0.0",
+ "name": "Charmonman",
+ "alias": [],
+ "class": "script",
+ "tones": [
+  "lang-man",
+  "sang-trong",
+  "co-dien"
+ ],
+ "roles": [
+  "dien",
+  "tieu-de"
+ ],
+ "industries": [
+  "su-kien",
+  "my-pham",
+  "nha-hang",
+  "le-tet"
+ ],
+ "description": "Chữ nghiêng nhẹ với nét khuyết vươn cong rất dài như dải ruy băng.",
+ "use": "Hợp tiệc cưới, lời cảm ơn ở cỡ lớn; phải chừa chỗ hai bên cho đuôi chữ.",
+ "tags": [
+  "duoi-dai",
+  "dieu-da",
+  "thiep"
+ ],
+ "pairs": [
+  "font/charm",
+  "font/raleway"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Charmonman Project Authors (https://github.com/cadsondemak/Charmonman)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/charmonman",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.794,
+   "advance": 0.9183,
+   "stem": 0.0467
+  },
+  {
+   "style": "700",
+   "cap": 0.794,
+   "advance": 0.9264,
+   "stem": 0.0567
+  }
+ ]
+}

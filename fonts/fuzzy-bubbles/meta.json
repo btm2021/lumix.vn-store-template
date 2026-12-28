@@ -1,0 +1,59 @@
+{
+ "kind": "font",
+ "id": "font/fuzzy-bubbles",
+ "version": "1.0.0",
+ "name": "Fuzzy Bubbles",
+ "alias": [],
+ "class": "handwriting",
+ "tones": [
+  "tre-tho",
+  "mem-mai",
+  "vui-nhon"
+ ],
+ "roles": [
+  "cau-phu",
+  "tieu-de"
+ ],
+ "industries": [
+  "giao-duc",
+  "cafe",
+  "y-te"
+ ],
+ "description": "Chữ tròn của cô học trò viết nhật ký, nét dạ đều, đầu bo mềm.",
+ "use": "Hợp lời nhắn, lớp học, tiệm quà; tránh thông báo chính thức.",
+ "tags": [
+  "nhat-ky",
+  "tron",
+  "ngo-nghinh"
+ ],
+ "pairs": [
+  "font/nunito",
+  "font/baloo-2"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2005 The Fuzzy Bubbles Project Authors (https://github.com/googlefonts/fuzzy-bubbles)",
+ "designer": "Robert Leuschke",
+ "source": "https://github.com/google/fonts/tree/main/ofl/fuzzybubbles",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.707,
+   "advance": 0.9355,
+   "stem": 0.0967
+  },
+  {
+   "style": "700",
+   "cap": 0.708,
+   "advance": 0.934,
+   "stem": 0.14
+  }
+ ]
+}

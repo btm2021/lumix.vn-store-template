@@ -1,0 +1,71 @@
+{
+ "kind": "font",
+ "id": "font/montserrat",
+ "version": "1.0.0",
+ "name": "Montserrat",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "hien-dai",
+  "manh-me"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so",
+  "cau-phu"
+ ],
+ "industries": [
+  "bat-dong-san",
+  "thoi-trang",
+  "ban-le",
+  "my-pham"
+ ],
+ "description": "Hình học rộng lấy từ biển hiệu phố cũ Buenos Aires, chữ hoa vuông vắn, tự tin và hiện đại.",
+ "use": "Hợp tiêu đề chữ hoa và số lớn; quen mặt quá nên muốn lạ thì chọn phông khác.",
+ "tags": [
+  "hinh-hoc",
+  "rong",
+  "bien-pho"
+ ],
+ "pairs": [
+  "font/playfair-display",
+  "font/lora"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)",
+ "designer": "Julieta Ulanovsky, Sol Matas, Juan Pablo del Peral, Jacques Le Bailly",
+ "source": "https://github.com/google/fonts/tree/main/ofl/montserrat",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 1.0309,
+   "stem": 0.1167
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 1.0503,
+   "stem": 0.1767
+  },
+  {
+   "style": "800",
+   "cap": 0.7,
+   "advance": 1.0613,
+   "stem": 0.2033
+  },
+  {
+   "style": "900",
+   "cap": 0.7,
+   "advance": 1.0729,
+   "stem": 0.2367
+  }
+ ]
+}

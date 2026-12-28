@@ -1,0 +1,58 @@
+{
+ "kind": "font",
+ "id": "font/mitr",
+ "version": "1.0.0",
+ "name": "Mitr",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "am-ap",
+  "vui-nhon",
+  "manh-me"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "nha-hang",
+  "cafe",
+  "ban-le"
+ ],
+ "description": "Nét rất dày bo mềm, chữ bụ bẫm, thân thiện như biển quán trà sữa.",
+ "use": "Hợp tên món, giá, lời mời vui; bản đậm nhất dễ bít chữ e, a khi quá nhỏ.",
+ "tags": [
+  "beo",
+  "tron",
+  "than-thien"
+ ],
+ "pairs": [
+  "font/quicksand",
+  "font/prompt"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/mitr",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.68,
+   "advance": 0.969,
+   "stem": 0.17
+  },
+  {
+   "style": "700",
+   "cap": 0.68,
+   "advance": 0.9833,
+   "stem": 0.2267
+  }
+ ]
+}

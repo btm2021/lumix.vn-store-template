@@ -1,0 +1,51 @@
+{
+ "kind": "font",
+ "id": "font/borel",
+ "version": "1.0.0",
+ "name": "Borel",
+ "alias": [],
+ "class": "script",
+ "tones": [
+  "tre-tho",
+  "mem-mai",
+  "thu-cong"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu"
+ ],
+ "industries": [
+  "giao-duc",
+  "cafe"
+ ],
+ "description": "Chữ thường nối nét đúng mẫu vở tập viết của học trò Pháp, chữ hoa in đơn giản.",
+ "use": "Hợp trường học, văn phòng phẩm, quán hoài niệm; chừa nhiều chỗ trên dưới cho nét khuyết.",
+ "tags": [
+  "vo-tap-viet",
+  "hoc-tro",
+  "phap"
+ ],
+ "pairs": [
+  "font/patrick-hand",
+  "font/nunito"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2023 The Borel Project Authors (https://github.com/RosaWagner/Borel)",
+ "designer": "Rosalie Wagner",
+ "source": "https://github.com/google/fonts/tree/main/ofl/borel",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.736,
+   "advance": 0.9402,
+   "stem": 0.1167
+  }
+ ]
+}

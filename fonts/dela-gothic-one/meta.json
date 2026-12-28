@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/dela-gothic-one",
+ "version": "1.0.0",
+ "name": "Dela Gothic One",
+ "alias": [
+  "DelaGothic"
+ ],
+ "class": "display",
+ "tones": [
+  "manh-me",
+  "hien-dai"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "su-kien",
+  "ban-le",
+  "thoi-trang"
+ ],
+ "description": "Gothic Nhật siêu đậm, rộng ngang và phẳng lì, chữ đứng như khối bê tông.",
+ "use": "Hợp một hai từ chiếm trọn bảng, số giảm giá; câu dài không đủ chỗ.",
+ "tags": [
+  "sieu-dam",
+  "rong",
+  "nhat-ban"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/archivo"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)",
+ "designer": "artakana",
+ "source": "https://github.com/google/fonts/tree/main/ofl/delagothicone",
+ "vietnamese": true,
+ "missing": [
+  "₫"
+ ],
+ "width": "rong",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.726,
+   "advance": 1.2555,
+   "stem": 0.2067
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "kind": "font",
+ "id": "font/playpen-sans",
+ "version": "1.0.0",
+ "name": "Playpen Sans",
+ "alias": [],
+ "class": "handwriting",
+ "tones": [
+  "tre-tho",
+  "am-ap",
+  "vui-nhon"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "giao-duc",
+  "y-te",
+  "nha-hang"
+ ],
+ "description": "Viết tay nhưng có đủ độ đậm, mỗi chữ hơi khác nhau, vui như bảng tin lớp học.",
+ "use": "Hợp cả tiêu đề lẫn câu phụ cho trẻ em; tránh nơi cần vẻ cao cấp.",
+ "tags": [
+  "nhieu-do-dam",
+  "net-dut",
+  "lop-hoc"
+ ],
+ "pairs": [
+  "font/nunito",
+  "font/baloo-2"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2023 The Playpen Sans Project Authors (https://github.com/TypeTogether/Playpen-Sans)",
+ "designer": "TypeTogether, Laura Meseguer, Veronika Burian, José Scaglione, Kostas Bartsokas, Vera Evstafieva, Tom Grace, Yorlmar Campos",
+ "source": "https://github.com/google/fonts/tree/main/ofl/playpensans",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.802,
+   "advance": 0.8868,
+   "stem": 0.1233
+  },
+  {
+   "style": "700",
+   "cap": 0.802,
+   "advance": 0.8914,
+   "stem": 0.1567
+  },
+  {
+   "style": "800",
+   "cap": 0.802,
+   "advance": 0.8933,
+   "stem": 0.1667
+  }
+ ]
+}

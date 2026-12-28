@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/bungee-inline",
+ "version": "1.0.0",
+ "name": "Bungee Inline",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "hoai-co",
+  "le-hoi",
+  "vui-nhon"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "nha-hang",
+  "su-kien",
+  "ban-le"
+ ],
+ "description": "Bungee khoét một đường sáng giữa thân, y hệt chữ hộp gắn ống neon ở phố ăn đêm.",
+ "use": "Hợp tên quán đêm, sòng trò chơi; đường khoét chỉ rõ khi chữ cao từ mười điểm.",
+ "tags": [
+  "den-ong",
+  "rang-chu",
+  "bien-hieu"
+ ],
+ "pairs": [
+  "font/bungee",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)",
+ "designer": "David Jonathan Ross",
+ "source": "https://github.com/google/fonts/tree/main/ofl/bungeeinline",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.72,
+   "advance": 0.9892,
+   "stem": 0.1233
+  }
+ ]
+}

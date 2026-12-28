@@ -1,0 +1,57 @@
+{
+ "kind": "font",
+ "id": "font/pridi",
+ "version": "1.0.0",
+ "name": "Pridi",
+ "alias": [],
+ "class": "slab",
+ "tones": [
+  "am-ap",
+  "manh-me"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "nha-hang",
+  "cafe",
+  "ban-le"
+ ],
+ "description": "Chân cụt bo tròn, nét dày và bụng chữ hẹp, chắc tay mà vẫn thân tình.",
+ "use": "Hợp tên món, giá, lời mời quán ăn; tránh nơi cần vẻ thanh mảnh.",
+ "tags": [
+  "mem",
+  "beo",
+  "chan-ngan"
+ ],
+ "pairs": [
+  "font/prompt",
+  "font/nunito"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/pridi",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.647,
+   "advance": 0.9673,
+   "stem": 0.1333
+  },
+  {
+   "style": "700",
+   "cap": 0.647,
+   "advance": 0.9807,
+   "stem": 0.18
+  }
+ ]
+}

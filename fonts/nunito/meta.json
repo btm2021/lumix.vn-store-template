@@ -1,0 +1,72 @@
+{
+ "kind": "font",
+ "id": "font/nunito",
+ "version": "1.0.0",
+ "name": "Nunito",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "mem-mai",
+  "am-ap"
+ ],
+ "roles": [
+  "cau-phu",
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "y-te",
+  "giao-duc",
+  "cafe",
+  "my-pham"
+ ],
+ "description": "Đầu nét bo tròn hoàn toàn, đường cong hiền, đọc như lời dặn của cô y tá.",
+ "use": "Hợp phòng khám, trường mầm non, câu phụ thân mật; tránh cảnh cần áp lực và tốc độ.",
+ "tags": [
+  "dau-tron",
+  "hien",
+  "gia-dinh"
+ ],
+ "pairs": [
+  "font/fraunces",
+  "font/baloo-2"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)",
+ "designer": "Vernon Adams, Cyreal, Jacques Le Bailly",
+ "source": "https://github.com/google/fonts/tree/main/ofl/nunito",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.719,
+   "advance": 0.9251,
+   "stem": 0.1
+  },
+  {
+   "style": "700",
+   "cap": 0.721,
+   "advance": 0.941,
+   "stem": 0.13
+  },
+  {
+   "style": "800",
+   "cap": 0.723,
+   "advance": 0.9527,
+   "stem": 0.15
+  },
+  {
+   "style": "900",
+   "cap": 0.723,
+   "advance": 0.9673,
+   "stem": 0.17
+  }
+ ]
+}

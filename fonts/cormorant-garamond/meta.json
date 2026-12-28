@@ -1,0 +1,65 @@
+{
+ "kind": "font",
+ "id": "font/cormorant-garamond",
+ "version": "1.0.0",
+ "name": "Cormorant Garamond",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "sang-trong",
+  "lang-man",
+  "co-dien"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "my-pham",
+  "thoi-trang",
+  "su-kien",
+  "bat-dong-san"
+ ],
+ "description": "Chân cực mảnh, bụng chữ nhỏ, nét hoa vươn cao thanh thoát như thiệp cưới và nhãn nước hoa.",
+ "use": "Chỉ dùng cho một hai từ thật to; nét ngang mất khi chữ thấp và số tụt dòng, đừng ghi giá.",
+ "tags": [
+  "cuoi-hoi",
+  "nuoc-hoa",
+  "net-manh",
+  "cao-cap"
+ ],
+ "pairs": [
+  "font/raleway",
+  "font/montserrat"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)",
+ "designer": "Christian Thalmann",
+ "source": "https://github.com/google/fonts/tree/main/ofl/cormorantgaramond",
+ "vietnamese": true,
+ "missing": [
+  "★"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "600",
+   "cap": 0.625,
+   "advance": 1.0302,
+   "stem": 0.0267
+  },
+  {
+   "style": "700",
+   "cap": 0.625,
+   "advance": 1.0354,
+   "stem": 0.03
+  },
+  {
+   "style": "700i",
+   "cap": 0.625,
+   "advance": 0.9303,
+   "stem": 0.03
+  }
+ ]
+}

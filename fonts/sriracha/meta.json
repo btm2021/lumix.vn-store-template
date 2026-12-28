@@ -1,0 +1,53 @@
+{
+ "kind": "font",
+ "id": "font/sriracha",
+ "version": "1.0.0",
+ "name": "Sriracha",
+ "alias": [],
+ "class": "handwriting",
+ "tones": [
+  "vui-nhon",
+  "thu-cong",
+  "nang-dong"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "nha-hang",
+  "cafe",
+  "ban-le"
+ ],
+ "description": "Viết tay nghiêng bằng bút dạ, nhanh và gọn, cay cay như nhãn chai tương ớt.",
+ "use": "Hợp món ăn vặt, giá, câu mời lẹ; tránh nội dung trang trọng.",
+ "tags": [
+  "tuong-ot",
+  "nghieng",
+  "net-da"
+ ],
+ "pairs": [
+  "font/itim",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright (c) 2015, Cadson Demak (info@cadsondemak.com), Copyright (c) 2014, Pablo Impallari (www.impallari.com|impallari@gmail.com)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/sriracha",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.69,
+   "advance": 0.8871,
+   "stem": 0.1267
+  }
+ ]
+}

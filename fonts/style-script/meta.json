@@ -1,0 +1,54 @@
+{
+ "kind": "font",
+ "id": "font/style-script",
+ "version": "1.0.0",
+ "name": "Style Script",
+ "alias": [],
+ "class": "script",
+ "tones": [
+  "lang-man",
+  "hoai-co",
+  "vui-nhon"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "my-pham",
+  "cafe",
+  "thoi-trang"
+ ],
+ "description": "Chữ đứng nối nhau, chữ hoa cuộn điệu đà, dáng quảng cáo tiệm tóc thập niên năm mươi.",
+ "use": "Hợp tên tiệm, lời chúc ngắn; nét mảnh nên để cao từ nửa bảng trở lên.",
+ "tags": [
+  "tiem-toc",
+  "duyen",
+  "nhun"
+ ],
+ "pairs": [
+  "font/josefin-sans",
+  "font/quicksand"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2013 The Style Script Project Authors (https://github.com/googlefonts/style-script)",
+ "designer": "Robert Leuschke",
+ "source": "https://github.com/google/fonts/tree/main/ofl/stylescript",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.798,
+   "advance": 0.8848,
+   "stem": 0.03
+  }
+ ]
+}

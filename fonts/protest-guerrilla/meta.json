@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/protest-guerrilla",
+ "version": "1.0.0",
+ "name": "Protest Guerrilla",
+ "alias": [],
+ "class": "stencil",
+ "tones": [
+  "thu-cong",
+  "manh-me",
+  "nang-dong"
+ ],
+ "roles": [
+  "dien",
+  "tieu-de"
+ ],
+ "industries": [
+  "su-kien",
+  "thoi-trang"
+ ],
+ "description": "Protest Strike bị chẻ khe ngang lệch nhau như chữ phun sơn qua khuôn giấy rách.",
+ "use": "Hợp thời trang đường phố, đêm nhạc; khe chẻ làm số khó đọc, đừng ghi giá.",
+ "tags": [
+  "graffiti",
+  "khe-ngang",
+  "duong-pho"
+ ],
+ "pairs": [
+  "font/protest-strike",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Protest Project Authors (https://github.com/octaviopardo/Protest)",
+ "designer": "Octavio Pardo",
+ "source": "https://github.com/google/fonts/tree/main/ofl/protestguerrilla",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.72,
+   "advance": 0.7738,
+   "stem": 0.1533
+  }
+ ]
+}

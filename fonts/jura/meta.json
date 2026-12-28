@@ -1,0 +1,59 @@
+{
+ "kind": "font",
+ "id": "font/jura",
+ "version": "1.0.0",
+ "name": "Jura",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "ky-thuat",
+  "ky-bi",
+  "toi-gian"
+ ],
+ "roles": [
+  "cau-phu",
+  "dien"
+ ],
+ "industries": [
+  "dien-thoai",
+  "y-te",
+  "su-kien"
+ ],
+ "description": "Nét mảnh đều, góc bo như ống dẫn, cảm giác phòng thí nghiệm và phim khoa học.",
+ "use": "Hợp câu phụ, đồng hồ, nhãn máy; quá mảnh để đứng xa đọc.",
+ "tags": [
+  "vu-tru",
+  "phong-lab",
+  "nhe"
+ ],
+ "pairs": [
+  "font/tektur",
+  "font/unica-one"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2019 The Jura Project Authors (https://github.com/ossobuffo/jura)",
+ "designer": "Daniel Johnson, Cyreal",
+ "source": "https://github.com/google/fonts/tree/main/ofl/jura",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.6555,
+   "advance": 0.9646,
+   "stem": 0.0933
+  },
+  {
+   "style": "700",
+   "cap": 0.678,
+   "advance": 0.9799,
+   "stem": 0.1233
+  }
+ ]
+}

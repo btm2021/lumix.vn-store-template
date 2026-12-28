@@ -1,0 +1,57 @@
+{
+ "kind": "font",
+ "id": "font/paytone-one",
+ "version": "1.0.0",
+ "name": "Paytone One",
+ "alias": [
+  "Paytone"
+ ],
+ "class": "sans",
+ "tones": [
+  "vui-nhon",
+  "am-ap",
+  "manh-me"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "nha-hang",
+  "ban-le",
+  "giao-duc",
+  "cafe",
+  "le-tet"
+ ],
+ "description": "Nét béo với đuôi chữ hất nhẹ, tròn mà gọn, vui tươi không bị trẻ con hoá.",
+ "use": "Hợp khuyến mãi quán ăn, siêu thị; tránh nội dung sang trọng hoặc buồn.",
+ "tags": [
+  "beo",
+  "mem",
+  "khuyen-mai"
+ ],
+ "pairs": [
+  "font/nunito",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2011 The Paytone Project Authors (https://github.com/googlefonts/paytoneFont)",
+ "designer": "Vernon Adams",
+ "source": "https://github.com/google/fonts/tree/main/ofl/paytoneone",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.688,
+   "advance": 0.9601,
+   "stem": 0.2
+  }
+ ]
+}

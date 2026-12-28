@@ -1,0 +1,57 @@
+{
+ "kind": "font",
+ "id": "font/maitree",
+ "version": "1.0.0",
+ "name": "Maitree",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "am-ap",
+  "mem-mai"
+ ],
+ "roles": [
+  "cau-phu",
+  "tieu-de"
+ ],
+ "industries": [
+  "cafe",
+  "giao-duc",
+  "y-te"
+ ],
+ "description": "Chân cụt bo tròn, chữ rộng và thoáng, hiền lành như bảng ghi của tiệm trà.",
+ "use": "Hợp câu phụ ấm áp và lời mời nhẹ; làm tiêu đề lớn thì hơi nhạt.",
+ "tags": [
+  "chan-tron",
+  "than-thien",
+  "thai"
+ ],
+ "pairs": [
+  "font/nunito",
+  "font/mali"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/maitree",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.695,
+   "advance": 1.0175,
+   "stem": 0.08
+  },
+  {
+   "style": "700",
+   "cap": 0.695,
+   "advance": 1.0655,
+   "stem": 0.1033
+  }
+ ]
+}

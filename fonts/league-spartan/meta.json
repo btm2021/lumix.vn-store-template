@@ -1,0 +1,65 @@
+{
+ "kind": "font",
+ "id": "font/league-spartan",
+ "version": "1.0.0",
+ "name": "League Spartan",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "manh-me",
+  "toi-gian",
+  "hien-dai"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "bat-dong-san",
+  "thoi-trang",
+  "ban-le"
+ ],
+ "description": "Hình học kiểu Futura, chữ o tròn tuyệt đối, bản đen vuông vức như logo thời hiện đại.",
+ "use": "Hợp tên thương hiệu, số lớn; chữ thường thấp nên câu phụ nên dùng phông khác.",
+ "tags": [
+  "hinh-hoc",
+  "futura",
+  "logo"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/lora"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The League Spartan Project Authors (https://github.com/theleagueof/league-spartan)",
+ "designer": "Matt Bailey, Tyler Finck",
+ "source": "https://github.com/google/fonts/tree/main/ofl/leaguespartan",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.66,
+   "advance": 0.893,
+   "stem": 0.1333
+  },
+  {
+   "style": "700",
+   "cap": 0.66,
+   "advance": 0.933,
+   "stem": 0.18
+  },
+  {
+   "style": "900",
+   "cap": 0.66,
+   "advance": 0.9731,
+   "stem": 0.2233
+  }
+ ]
+}

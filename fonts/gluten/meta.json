@@ -1,0 +1,65 @@
+{
+ "kind": "font",
+ "id": "font/gluten",
+ "version": "1.0.0",
+ "name": "Gluten",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "tre-tho",
+  "vui-nhon",
+  "thu-cong"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "giao-duc",
+  "nha-hang",
+  "su-kien"
+ ],
+ "description": "Chữ như nặn từ bột, nét phình không đều, bản đậm gần kín lỗ nhưng rất vui mắt.",
+ "use": "Hợp tiệc trẻ em, bánh kẹo; bản đậm nhất phải để to kẻo thành cục.",
+ "tags": [
+  "bot-nan",
+  "beo",
+  "nghich"
+ ],
+ "pairs": [
+  "font/nunito",
+  "font/mali"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Gluten Project Authors (https://github.com/Etcetera-Type-Co/Gluten)",
+ "designer": "Tyler Finck, ETC",
+ "source": "https://github.com/google/fonts/tree/main/ofl/gluten",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "rong",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.6445,
+   "advance": 1.0314,
+   "stem": 0.1433
+  },
+  {
+   "style": "700",
+   "cap": 0.649,
+   "advance": 1.1039,
+   "stem": 0.1833
+  },
+  {
+   "style": "900",
+   "cap": 0.653,
+   "advance": 1.1764,
+   "stem": 0.22
+  }
+ ]
+}

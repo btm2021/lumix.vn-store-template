@@ -1,0 +1,72 @@
+{
+ "kind": "font",
+ "id": "font/roboto-slab",
+ "version": "1.0.0",
+ "name": "Roboto Slab",
+ "alias": [],
+ "class": "slab",
+ "tones": [
+  "nghiem-trang",
+  "hien-dai"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "tai-chinh",
+  "thong-tin",
+  "dien-thoai",
+  "giao-duc"
+ ],
+ "description": "Khung chữ Roboto thêm chân vuông thẳng, đều và lạnh, vẻ bảng số liệu nghiêm túc.",
+ "use": "Hợp thông số, bảng giá, thông báo; thiếu cá tính cho tên thương hiệu.",
+ "tags": [
+  "ky-thuat-so",
+  "ro-rang",
+  "trung-tinh"
+ ],
+ "pairs": [
+  "font/roboto",
+  "font/barlow"
+ ],
+ "license": "Apache-2.0",
+ "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+ "copyright": "Copyright 2018 The Roboto Slab Project Authors (https://github.com/googlefonts/robotoslab)",
+ "designer": "Christian Robertson",
+ "source": "https://github.com/google/fonts/tree/main/apache/robotoslab",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7109,
+   "advance": 0.9761,
+   "stem": 0.12
+  },
+  {
+   "style": "600",
+   "cap": 0.7109,
+   "advance": 0.9804,
+   "stem": 0.1267
+  },
+  {
+   "style": "700",
+   "cap": 0.7109,
+   "advance": 0.9849,
+   "stem": 0.1333
+  },
+  {
+   "style": "900",
+   "cap": 0.7109,
+   "advance": 0.9978,
+   "stem": 0.1533
+  }
+ ]
+}

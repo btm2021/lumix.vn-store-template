@@ -1,0 +1,58 @@
+{
+ "kind": "font",
+ "id": "font/arima",
+ "version": "1.0.0",
+ "name": "Arima",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "ky-bi",
+  "mem-mai",
+  "lang-man"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu"
+ ],
+ "industries": [
+  "my-pham",
+  "cafe",
+  "su-kien"
+ ],
+ "description": "Đầu nét cong như lá, thân mềm và hơi đung đưa, không khí truyện cổ tích phương Nam.",
+ "use": "Hợp trà, tinh dầu, đêm kể chuyện; nét ngang mảnh nên cần cỡ vừa trở lên.",
+ "tags": [
+  "co-tich",
+  "uon-luon",
+  "an-do"
+ ],
+ "pairs": [
+  "font/quicksand",
+  "font/nunito"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Arima Project Authors (https://github.com/NDISCOVER/Arima-Font)",
+ "designer": "Natanael Gama, Joana Correia, Rosalie Wagner",
+ "source": "https://github.com/google/fonts/tree/main/ofl/arima",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.716,
+   "advance": 0.841,
+   "stem": 0.06
+  },
+  {
+   "style": "700",
+   "cap": 0.726,
+   "advance": 0.8584,
+   "stem": 0.08
+  }
+ ]
+}

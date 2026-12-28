@@ -1,0 +1,53 @@
+{
+ "kind": "font",
+ "id": "font/pacifico",
+ "version": "1.0.0",
+ "name": "Pacifico",
+ "alias": [],
+ "class": "script",
+ "tones": [
+  "am-ap",
+  "vui-nhon",
+  "hoai-co"
+ ],
+ "roles": [
+  "tieu-de"
+ ],
+ "industries": [
+  "cafe",
+  "nha-hang",
+  "ban-le",
+  "le-tet"
+ ],
+ "description": "Nét cọ tròn đều nối liền, thảnh thơi như biển tiệm lướt sóng những năm năm mươi.",
+ "use": "Hợp quán nước, kem, du lịch biển; số nhỏ hơn chữ nên giá phải tăng cỡ riêng.",
+ "tags": [
+  "bien",
+  "luot-song",
+  "nuoc-mat"
+ ],
+ "pairs": [
+  "font/quicksand",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Pacifico Project Authors (https://github.com/googlefonts/Pacifico)",
+ "designer": "Vernon Adams, Jacques Le Bailly, Botjo Nikoltchev, Ani Petrova",
+ "source": "https://github.com/google/fonts/tree/main/ofl/pacifico",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.884,
+   "advance": 0.9155,
+   "stem": 0.11
+  }
+ ]
+}

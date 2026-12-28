@@ -2,11 +2,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
-import worker, { INDUSTRIES, SECTION_TITLES } from '../src/index.js';
+import worker, { INDUSTRIES, SECTION_TITLES, FONT_CLASSES, RES_KINDS, RES_TONES, FONT_ROLES, FONT_WIDTHS } from '../src/index.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SCHEMA = readFileSync(join(HERE, '..', 'schema.sql'), 'utf8');
@@ -88,17 +88,23 @@ const SCENE = (i) => ({ title: 'Cảnh ' + i, body: 'Cảnh số ' + i + ' hiệ
 const SECTIONS = SECTION_TITLES.map((title) => ({ title, body: title + ': ' + 'nội dung khối này đủ dài để qua luật tám mươi ký tự. '.repeat(2).trim() }));
 const META = {
   slug: 'demo-tet', title: 'Chúc mừng năm mới', description: 'Pháo hoa đỏ vàng nổ trên nền đêm cùng lời chúc năm mới.',
-  industry: 'le-tet', tags: ['tet', 'phao-hoa'], about: ABOUT, scenes: [SCENE(1), SCENE(2)], sections: SECTIONS,
+  industry: 'le-tet', tags: ['tet', 'phao-hoa'], about: ABOUT, scenes: [SCENE(1), SCENE(2)], sections: SECTIONS, uses: [],
 };
 const IMGS = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => ['scene-' + (i + 1) + '.png', png(768, 256, i)]));
 const SIGN = { compiler: 'abc1234' };
+const TXT = (s) => new TextEncoder().encode(s);
+const sha = (b) => createHash('sha256').update(b).digest('hex');
 
-function pushReq({ meta = META, token = TOKEN, files = {}, omit = [], sign = {} } = {}) {
+// assets: the `assets` field; made from the files unless given
+function pushReq({ meta = META, token = TOKEN, files = {}, omit = [], sign = {}, assets } = {}) {
   const fd = new FormData();
   if (meta !== undefined) fd.set('meta', typeof meta === 'string' ? meta : JSON.stringify(meta));
+  const own = Object.entries(files).filter(([k]) => k.startsWith('assets/'));
+  assets ??= own.length ? Object.fromEntries(own.map(([k, v]) => [k, { sha256: sha(v), bytes: v.byteLength }])) : undefined;
+  if (assets !== undefined) fd.set('assets', typeof assets === 'string' ? assets : JSON.stringify(assets));
   for (const [k, v] of Object.entries({ ...SIGN, ...sign })) if (v !== undefined) fd.set(k, v);
   const n = typeof meta === 'object' && Array.isArray(meta.scenes) ? meta.scenes.length : 2;
-  const all = { 'scene.dom': new TextEncoder().encode('<div>x</div>'), 'scene.pdp': pdp(), ...IMGS(n), ...files };
+  const all = { 'scene.dom': new TextEncoder().encode('<div>x</div>'), 'scene.pdp': pdp(), 'compose.json': TXT('{"slides":[]}'), ...IMGS(n), ...files };
   for (const [k, v] of Object.entries(all)) if (!omit.includes(k)) fd.set(k, new Blob([v]), k);
   const headers = token === null ? {} : { Authorization: 'Bearer ' + token };
   return new Request(BASE + '/v1/push', { method: 'POST', body: fd, headers });
@@ -178,9 +184,9 @@ const CASES = {
     ...['x.exe', 'x', 'fonts/x.otf', 'x.TTF', 'x.dom', 'x.json'].map((n) => [pushReq(A(n)), 400, 'F.assets/' + n + ': extension']),
     ...['../x.bin', 'a/../x.bin', './x.bin', 'a/./x.bin', '../../x.bin'].map((n) => [pushReq(A(n)), 400, 'F.assets/' + n + ': path']),
     ...['a/b/c/d/x.bin', 'a b.bin', 'é.bin', 'a//x.bin', 'a%2fx.bin', '.bin/', ''].map((n) => [pushReq(A(n)), 400, 'F.assets/' + n + ': path']),
-    [pushReq({ files: { assets: bytes(8) } }), 400, 'C.assets: file not accepted'], [pushReq({ files: { 'assets.bin': bytes(8) } }), 400, 'C.assets.bin: file not accepted'],
+    [pushReq({ files: { assets: bytes(8) } }), 400, 'F.assets: JSON'], [pushReq({ files: { 'assets.bin': bytes(8) } }), 400, 'C.assets.bin: file not accepted'],
     [pushReq(A('big.bin', bytes(2 * MiB + 1))), 400, 'F.assets/big.bin: larger than 2 MiB'],
-    [pushReq({ files: Object.fromEntries(Array.from({ length: 161 }, (_, i) => ['assets/f' + i + '.bin', bytes(4)])) }), 400, 'F.assets: at most 160 files'],
+    [pushReq({ files: Object.fromEntries(Array.from({ length: 481 }, (_, i) => ['assets/f' + i + '.bin', bytes(4)])) }), 400, 'F.assets: at most 480 files'],
     [pushReq({ files: Object.fromEntries(Array.from({ length: 11 }, (_, i) => ['assets/f' + i + '.bin', bytes(1.6 * MiB)])) }), 400, 'F.assets: at most 16 MiB in total'],
     [pushReq(A('a.ttf', TTF(64, 'abcd'))), 400, 'F.assets/a.ttf: not a TrueType/OpenType font'], [pushReq(A('a.ttf', TTF(3))), 400, 'F.assets/a.ttf: not a TrueType'],
     [pushReq(A('a.ttf', bytes(0))), 400, 'F.assets/a.ttf: not a TrueType'], [pushReq(A('a.ttf', TTF(64, '\0\x01\0\x01'))), 400, 'F.assets/a.ttf: not a TrueType'],
@@ -327,7 +333,7 @@ test('assets: push, files in /v1/t, /f/.../assets/..., limits that pass, absent 
     'assets/hai-ly.bin': bytes(1000, 'LBIN'), 'assets/img/x.png': png(10, 7), 'assets/fonts/coiny/OFL.txt': new TextEncoder().encode('SIL Open Font License'),
   };
   const none = await body(await call(env, pushReq(M({ slug: 'no-assets' }))));
-  assert.deepEqual(Object.keys(none.files).sort(), ['scene-1.png', 'scene-2.png', 'scene.dom', 'scene.pdp']);
+  assert.deepEqual(Object.keys(none.files).sort(), ['compose.json', 'scene-1.png', 'scene-2.png', 'scene.dom', 'scene.pdp']);
   let r = await call(env, pushReq({ files: ASSETS }));
   assert.equal(r.status, 201);
   const e = await body(r);
@@ -336,9 +342,9 @@ test('assets: push, files in /v1/t, /f/.../assets/..., limits that pass, absent 
     assert.equal(f.bytes, v.byteLength, k);
     assert.equal(f.url, BASE + '/f/demo-tet/1.0.0/' + k);
     assert.match(f.sha256, /^[0-9a-f]{64}$/);
-    assert.ok(env.FILES.m.has('templates/demo-tet/1.0.0/' + k), k);
+    assert.ok(env.FILES.m.has('blob/' + sha(v)), k);
   }
-  assert.equal(Object.keys(e.files).length, 4 + Object.keys(ASSETS).length);
+  assert.equal(Object.keys(e.files).length, 5 + Object.keys(ASSETS).length);
   assert.deepEqual(e.specs, { ...none.specs, compiler: 'abc1234' }); // assets are not in specs
   assert.deepEqual((await body(await call(env, '/v1/t/demo-tet@1.0.0'))).files, e.files);
 
@@ -359,7 +365,7 @@ test('assets: push, files in /v1/t, /f/.../assets/..., limits that pass, absent 
   assert.equal((await call(env, '/f/no-assets/1.0.0/assets/hai-ly.bin')).status, 404);
   assert.ok((await body(await call(env, '/'))).api.includes('/f/<slug>/<version>/assets/<path>'));
 
-  // limits that pass: 40 files (cap is now 160, see the contract 2 test), 3 dirs deep, 3 x 2 MiB
+  // limits that pass: 40 files (cap is now 480, see the contract 2 test), 3 dirs deep, 3 x 2 MiB
   r = await call(env, pushReq({ ...M({ slug: 'many' }), files: Object.fromEntries(Array.from({ length: 40 }, (_, i) => ['assets/a/b/c/f' + i + '.bin', bytes(1)])) }));
   assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
   r = await call(env, pushReq({ ...M({ slug: 'big' }), files: Object.fromEntries([0, 1, 2].map((i) => ['assets/b' + i + '.bin', bytes(2 * MiB)])) }));
@@ -447,7 +453,7 @@ test('migrations/0003 on a DB with data: old rows keep working, schema.sql match
   const db = new DatabaseSync(':memory:');
   db.exec(SCHEMA_0001);
   db.exec("INSERT INTO templates VALUES ('a', '1.0.0', 'A', 'd', '[\"x\"]', '2x3', 192, 64, 'c', 'u')");
-  const meta = { title: 'A', description: 'd', industry: 'cafe', tags: ['x'], about: 'x', scenes: [SCENE(1)], sections: SECTIONS,
+  const meta = { title: 'A', description: 'd', industry: 'cafe', uses: [], tags: ['x'], about: 'x', scenes: [SCENE(1)], sections: SECTIONS,
     specs: { scenes: 1, loop_ms: 5000 }, verified: {} };
   db.prepare("INSERT INTO versions VALUES ('a', '1.0.0', '{}', 'sha', ?, 'c')").run(JSON.stringify(meta));
   db.exec(readFileSync(join(HERE, '..', 'migrations', '0002_publishers.sql'), 'utf8'));
@@ -455,6 +461,7 @@ test('migrations/0003 on a DB with data: old rows keep working, schema.sql match
   const row = db.prepare('SELECT * FROM versions').get();
   assert.equal(row.layouts, '{"ngang":{"w":192,"h":64}}');
   assert.deepEqual([row.dict_industry, row.also_for, row.style, row.purpose, row.tone, row.description_yaml], ['', '[]', '', '', '', '']);
+  db.exec(readFileSync(join(HERE, '..', 'migrations', '0004_resources.sql'), 'utf8'));
   const env = { DB: mockD1(db), FILES: mockR2(), ...AUTH };
   const e = await body(await call(env, '/v1/t/a'));
   assert.deepEqual(e.layouts, { ngang: { w: 192, h: 64 } });
@@ -642,10 +649,10 @@ test('idea.yaml, .jpg and the new limits', async () => {
   }
   assert.equal(env.FILES.m.size, 0);
   const JPG = [0xff, 0xd8, 0xff, 0xe0];
-  let r = await call(env, pushReq({ ...M({ slug: 'f160' }), files: Object.fromEntries(Array.from({ length: 160 }, (_, i) => ['assets/c/f' + i + '.bin', bytes(1)])) }));
+  let r = await call(env, pushReq({ ...M({ slug: 'f160' }), files: Object.fromEntries(Array.from({ length: 480 }, (_, i) => ['assets/c/f' + i + '.bin', bytes(1)])) }));
   assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
-  r = await call(env, pushReq({ ...M({ slug: 'f161' }), files: Object.fromEntries(Array.from({ length: 161 }, (_, i) => ['assets/c/f' + i + '.jpg', bytes(10, JPG)])) }));
-  assert.equal((await body(r)).error, 'F.assets: at most 160 files');
+  r = await call(env, pushReq({ ...M({ slug: 'f161' }), files: Object.fromEntries(Array.from({ length: 481 }, (_, i) => ['assets/c/f' + i + '.jpg', bytes(10, JPG)])) }));
+  assert.equal((await body(r)).error, 'F.assets: at most 480 files');
   r = await call(env, pushReq({ ...M({ slug: 'm16' }), files: Object.fromEntries(Array.from({ length: 8 }, (_, i) => ['assets/b' + i + '.jpg', bytes(2 * MiB, JPG)])) }));
   assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
   r = await call(env, pushReq({ ...M({ slug: 'm16b' }), files: { ...Object.fromEntries(Array.from({ length: 8 }, (_, i) => ['assets/b' + i + '.jpg', bytes(2 * MiB, JPG)])), 'assets/z.bin': bytes(1) } }));
@@ -681,4 +688,238 @@ test('search: layout, style, dict_industry; old one-layout templates stay findab
   // search follows the latest version: a newer one-layout version drops the template from layout=doc
   assert.equal((await call(env, pushReq({ meta: { ...META, slug: 'a-ba' } }))).status, 201);
   assert.deepEqual(await slugs('?layout=doc'), ['b-ba']);
+});
+
+// ---------------------------------------------------------------- resources (RESOURCES.md)
+const webp = (tag = 0) => bytes(64, [82, 73, 70, 70, tag, 0, 0, 0, 87, 69, 66, 80]);
+const ST = (style = '700', o = {}) => ({ style, cap: 0.7, advance: 1, stem: 0.1, ...o });
+const COMMON = { version: '1.0.0', description: 'Thân đậm chân mảnh, giọt mực tròn ở đầu nét, vẻ sang trọng của tạp chí.', tags: ['didone', 'spa'], tones: ['sang-trong', 'co-dien'], industries: ['my-pham'] };
+const FONT = { ...COMMON, id: 'font/playfair-display', kind: 'font', name: 'Playfair Display', alias: ['Playfair', 'PlayfairI'], class: 'serif', roles: ['tieu-de', 'dien'],
+  use: 'Hợp spa, thời trang ở cỡ lớn; tránh ghi giá.', pairs: ['font/be-vietnam-pro'], vietnamese: true, missing: ['★', '●'], width: 'vua',
+  styles: [ST('700'), ST('900i', { stem: 0.03 })], license: 'OFL-1.1', license_url: 'https://openfontlicense.org', copyright: 'Copyright 2017 X', designer: 'Claus Eggers Sørensen',
+  source: 'https://github.com/google/fonts/tree/main/ofl/playfairdisplay' };
+const BORDER = { ...COMMON, id: 'border/trien', kind: 'border', name: 'Viền triện', description: 'Hồi văn vuông góc chạy quanh màn, chất tiệm xưa.', recipe: { put: { vien: 'triện', mau: ['#ffb400'] } }, adjust: ['mau', 'toc'], colors: 1 };
+const IMAGE = { ...COMMON, id: 'image/pho-bo', kind: 'image', name: 'Tô phở bò', file: 'pho.jpg', w: 640, h: 480, focus: '50,40', license: 'CC BY-SA 4.0', license_url: 'https://creativecommons.org/licenses/by-sa/4.0', author: 'A', source: 'https://x.org/pho' };
+// The files a resource needs; a TTF's bytes follow the font and the style, so two fonts are two contents.
+function resFiles(m) {
+  if (m?.kind === 'image') return { 'preview.webp': webp(), [m.file]: bytes(40, [0xff, 0xd8, 0xff]) };
+  if (m?.kind !== 'font') return { 'preview.webp': webp() };
+  const key = String(m.name).replace(/[^A-Za-z0-9]/g, ''), styles = Array.isArray(m.styles) ? m.styles : [];
+  return { ...Object.fromEntries(styles.map((s) => [key + '-' + s?.style + '.ttf', bytes(64, '\0\x01\0\0' + key.slice(0, 40) + s?.style)])), 'preview.png': png(960, 320), 'LICENSE.txt': TXT('OFL') };
+}
+function resReq({ meta = FONT, token = TOKEN, files = {}, omit = [] } = {}) {
+  const fd = new FormData();
+  fd.set('meta', typeof meta === 'string' ? meta : JSON.stringify(meta));
+  for (const [k, v] of Object.entries({ ...resFiles(meta), ...files })) if (!omit.includes(k)) fd.set(...(typeof v === 'string' ? [k, v] : [k, new Blob([v]), k]));
+  return new Request(BASE + '/v1/resources', { method: 'POST', body: fd, headers: token === null ? {} : { Authorization: 'Bearer ' + token } });
+}
+const R = (base) => (o) => ({ meta: { ...base, ...o } });
+const F = R(FONT), B = R(BORDER), I = R(IMAGE);
+const put = async (env, o, want = 201) => { const r = await call(env, resReq(o)); assert.equal(r.status, want, JSON.stringify(await r.clone().json())); return r.json(); };
+const P9 = 'PlayfairDisplay-900i.ttf';
+const fields = (of, list) => list.map(([k, v, at]) => [resReq(of({ [k]: v })), 400, (at || k) + ':']);
+
+const RES_CASES = {
+  auth: [[resReq({ token: null }), 401, 'unauthorized'], [resReq({ token: 'nope' }), 401, 'unauthorized'], [resReq({ token: 'down' }), 503, 'sign-in'],
+    ...['no-right', 'self-made'].map((token) => [resReq({ token }), 403, 'this account may not publish']),
+    [resReq({ token: 'gio' }), 201], [resReq(F({ version: '1.1.0' })), 403, 'font/playfair-display belongs to publisher gio-mua-ha']],
+  common: [
+    [resReq({ meta: '{bad' }), 400, 'meta: invalid'], [resReq({ meta: [] }), 400, 'meta: object'],
+    ...['key', 'preview', 'versions', 'publisher', 'hash', 'used', 'files', 'recipe'].map((k) => [resReq(F({ [k]: 'x' })), 400, k + ': not accepted']),
+    ...fields(F, [['id', undefined], ['id', 'playfair-display'], ['id', 'border/playfair-display'], ['id', 'font/Bad'], ['id', 'font/a/b'], ['version', undefined], ['version', '1.0'],
+      ['kind', 'serif'], ['kind', 'toString'], ['kind', undefined], ['name', ''], ['name', ' ab'], ['name', 'n'.repeat(61)],
+      ['description', 'd'.repeat(18) + '.'], ['description', 'd'.repeat(200) + '.'], ['description', 'Câu này đủ dài nhưng thiếu dấu chấm cuối'],
+      ['description', 'Câu thứ nhất đủ dài rồi đó nhé. Câu thứ hai cũng đủ dài.'], ['tags', ['có dấu']], ['tags', Array.from({ length: 13 }, (_, i) => 't' + i)], ['tags', ['a', 'a']], ['tags', undefined],
+      ['tones', ['sang']], ['tones', ['co-dien', 'co-dien']], ['tones', Object.keys(RES_TONES).slice(0, 5)], ['tones', 'co-dien'],
+      ['industries', ['fnb']], ['industries', INDUSTRIES.slice(0, 7)], ['industries', undefined], ['scope', 'private']]),
+  ],
+  font: [
+    ...fields(F, [['name', '★★'], ['alias', undefined], ['alias', ['a b']], ['alias', ['a', 'a']], ['alias', 'abcdefghi'.split('')], ['class', 'gothic'], ['class', 'toString'], ['class', undefined],
+      ['tones', []], ['roles', []], ['roles', ['title']], ['use', 'Ngắn quá.'], ['use', 'u'.repeat(160) + '.'], ['use', 'Câu thứ nhất đó nhé. Câu thứ hai.'],
+      ['pairs', ['a', 'b', 'c', 'd', 'e'].map((x) => 'font/' + x)], ['pairs', ['font/playfair-display']], ['pairs', ['be-vietnam-pro']], ['pairs', ['border/trien']], ['vietnamese', false], ['vietnamese', undefined],
+      ['missing', ['A']], ['missing', undefined], ['width', 'wide'], ['styles', []], ['styles', undefined], ['styles', Array.from({ length: 13 }, () => ST())],
+      ['license', 'MIT'], ['license_url', 'http://x.org/a'], ['license_url', undefined], ['source', 'javascript:alert(1)'], ['source', 'https://x.org/"a'],
+      ['copyright', ''], ['designer', undefined], ['designer', 'd'.repeat(401)]]),
+    ...[[null, ''], [ST('700', { file: 'x' }), ''], [ST('750'), '.style'], [ST('700b'), '.style'], [ST('900i'), '.style: duplicate'], [ST('700', { cap: 0 }), '.cap'],
+      [ST('700', { advance: '1' }), '.advance'], [ST('700', { stem: 0 }), '.stem'], [ST('700', { stem: undefined }), '.stem']]
+      .map(([s, at]) => [resReq(F({ styles: [ST('900i'), s] })), 400, 'styles[1]' + at + (at.includes(':') ? '' : ':')]),
+  ],
+  recipe: [
+    ...fields(B, [...[undefined, [], {}, { put: 'x' }, { put: {}, ma: 1 }, { put: {}, khoi: [] }, { put: {}, tao: {} }, { put: { a: 'x'.repeat(128 * 1024) } }].map((v) => ['recipe', v]),
+      ['adjust', undefined], ['adjust', ['Mau']], ['adjust', ['mau', 'mau']], ['colors', undefined], ['colors', 17], ['colors', 1.5]]),
+    [resReq(B({ class: 'serif' })), 400, 'class: not accepted'],
+    [resReq({ ...B({}), files: { 'a.svg': TXT('<svg/>') } }), 400, 'a.svg: file not accepted'], [resReq({ ...B({}), files: { 'a.png': TXT('x') } }), 400, 'a.png: not a PNG'],
+    [resReq({ ...B({}), files: Object.fromEntries(Array.from({ length: 17 }, (_, i) => ['a' + i + '.png', png(8, 8, i)])) }), 400, 'files: at most 16'],
+  ],
+  image: [
+    ...fields(I, [['file', undefined], ['file', '../x.jpg'], ['file', 'x.gif'], ['file', 'preview.png'], ['w', 0], ['h', '480'], ['focus', '50'], ['focus', '50,101'], ['license', ''], ['author', undefined], ['source', undefined], ['source', ''],
+      ['license_url', 'x']]),
+    [resReq({ ...I({}), omit: ['pho.jpg'] }), 400, 'pho.jpg: required'], [resReq({ ...I({}), files: { 'b.jpg': bytes(9, [0xff, 0xd8, 0xff]) } }), 400, 'b.jpg: file not accepted'],
+  ],
+  files: [
+    [resReq({ omit: [P9] }), 400, P9 + ': required'], [resReq({ omit: ['preview.png'] }), 400, 'preview.webp: required'], [resReq({ omit: ['LICENSE.txt'] }), 400, 'LICENSE.txt: required'],
+    [resReq({ files: { 'preview.webp': webp() } }), 400, 'preview.webp: required (or preview.png, not both)'],
+    [resReq({ files: { 'PlayfairDisplay-500.ttf': TTF() } }), 400, 'PlayfairDisplay-500.ttf: file not accepted'], [resReq({ files: { 'OFL.txt': TXT('x') } }), 400, 'OFL.txt: file not accepted'],
+    [resReq({ files: { [P9]: TTF(64, 'wOF2') } }), 400, P9 + ': not a TrueType'], [resReq({ files: { [P9]: TTF(2 * MiB + 1) } }), 400, P9 + ': larger than 2 MiB'],
+    [resReq({ files: { 'LICENSE.txt': bytes(0) } }), 400, 'LICENSE.txt: empty'], [resReq({ files: { 'LICENSE.txt': 'text field' } }), 400, 'LICENSE.txt: must be a file'],
+    [resReq({ files: { 'preview.png': TXT('GIF89a') } }), 400, 'preview.png: not a PNG'], [resReq({ ...B({}), files: { 'preview.webp': TXT('RIFFxxxxWAVE') } }), 400, 'preview.webp: not a WebP'],
+  ],
+};
+for (const [name, cases] of Object.entries(RES_CASES)) {
+  test('resource push: ' + name, async () => {
+    const { env } = makeEnv();
+    for (const [req, want, prefix] of cases) {
+      const r = await call(env, req), e = (await r.json()).error;
+      assert.equal(r.status, want, prefix + ' <- ' + e);
+      if (prefix) assert.ok(e.startsWith(prefix), prefix + ' <- ' + e);
+    }
+    assert.equal(env.FILES.m.size, name === 'auth' ? 4 : 0);
+  });
+}
+
+test('font: push, get, files, versions, alias', async () => {
+  const { env } = makeEnv();
+  const f = await put(env), url = BASE + '/f/r/font/playfair-display/1.0.0/';
+  assert.deepEqual(Object.keys(f).sort(), ['created', 'files', 'hash', 'key', 'preview', 'publisher', 'scope', 'used', 'versions', ...Object.keys(FONT)].sort());
+  assert.deepEqual([f.key, f.scope, f.used, f.publisher, f.preview], ['PlayfairDisplay', 'shared', 0, { id: 'lumix', name: 'Lumix' }, url + 'preview.png']);
+  const { sha256, ...s } = f.styles[1];
+  assert.equal(sha256, sha(resFiles(FONT)[P9]));
+  assert.deepEqual(s, { style: '900i', weight: 900, italic: true, name: 'PlayfairDisplay-900i', file: P9, bytes: 64, cap: 0.7, advance: 1, stem: 0.03, min_px: 34, url: url + P9 });
+  assert.equal(f.styles[0].min_px, 10);
+  assert.deepEqual(f.files.map((x) => [x.path, x.url]), ['PlayfairDisplay-700.ttf', P9, 'preview.png', 'LICENSE.txt'].map((n) => [n, url + n]));
+  assert.deepEqual([...env.FILES.m.keys()].sort(), f.files.map((x) => 'blob/' + x.sha256).sort());
+  for (const [n, type] of [[P9, 'font/ttf'], ['preview.png', 'image/png'], ['LICENSE.txt', 'text/plain; charset=utf-8']]) {
+    const r = await call(env, url.slice(BASE.length) + n);
+    assert.deepEqual([r.status, r.headers.get('Content-Type'), r.headers.get('Access-Control-Allow-Origin'), r.headers.get('Cache-Control')], [200, type, '*', 'public, max-age=31536000, immutable']);
+  }
+  for (const p of ['/f/r/font/playfair-display/1.0.0/meta.json', '/f/r/font/playfair-display/1.0.1/preview.png', '/f/r/border/playfair-display/1.0.0/preview.png', '/f/r/font/playfair-display/1.0.0/..%2fx.ttf',
+    '/v1/resource/font/nope', '/v1/resource/font/playfair-display@2.0.0', '/v1/resource/font/%zz', '/v1/resource/font/Bad', '/v1/resource/playfair-display', '/v1/fonts', '/v1/font/playfair-display'])
+    assert.equal((await call(env, p)).status, 404, p);
+  await put(env, F({ version: '1.2.0', class: 'slab' })); // same TTFs, new words: a later version of its own id
+  assert.deepEqual((await put(env, F({ version: '1.1.0', class: 'mono' }))).versions, ['1.2.0', '1.1.0', '1.0.0']); // an older number does not become the latest
+  assert.equal((await body(await call(env, '/v1/resource/font/playfair-display'))).class, 'slab');
+  assert.equal((await body(await call(env, '/v1/resource/font/playfair-display@1.0.0'))).class, 'serif');
+  assert.equal((await body(await call(env, '/v1/resources'))).total, 1);
+  assert.equal(env.FILES.m.size, 4); // the same contents are kept once
+  // one name, one font: key or alias of another font, any case
+  for (const o of [{ id: 'font/x', name: 'Play Fair' }, { id: 'font/x', name: 'Xx', alias: ['playfairdisplay'] }, { id: 'font/x', name: 'Xx', alias: ['PLAYFAIRI'] }])
+    assert.match((await body(await call(env, resReq(F(o))))).error, /^alias: \w+ already names font\/playfair-display$/);
+});
+
+test('hash: same kind and recipe is the same thing; place, time, words and what may be adjusted do not count', async () => {
+  const { env } = makeEnv();
+  const a = await put(env, B({}));
+  assert.equal(a.hash, sha('{"put":{"vien":"triện"}}'));
+  assert.deepEqual(a.recipe, BORDER.recipe);
+  assert.deepEqual((await put(env, B({}), 200)).versions, ['1.0.0']); // pushed again
+  const twin = { put: { rect: '0,0,9,9', from: 0, to: 900, mau: ['#ffb400'], vien: 'triện' } };
+  assert.equal((await put(env, { ...B({ id: 'border/khac', recipe: twin }), token: 'gio' }, 200)).id, 'border/trien');
+  assert.equal((await put(env, { meta: { ...BORDER, id: 'motion/trien', kind: 'motion' } })).id, 'motion/trien'); // another kind
+  const red = { put: { ...BORDER.recipe.put, mau: ['#ff0000'] } };
+  assert.equal((await put(env, B({ id: 'border/do', recipe: red }), 200)).id, 'border/trien'); // mau is in adjust: another colour is the same border
+  const dots = { put: { ...BORDER.recipe.put, vien: 'bi đuổi' } };
+  assert.equal((await call(env, resReq(B({ recipe: dots })))).status, 409); // same id@version, other content
+  assert.equal((await put(env, B({ id: 'border/bi', recipe: dots }))).id, 'border/bi');
+  assert.equal((await put(env, B({ id: 'border/khoa', recipe: red, adjust: ['toc'] }))).id, 'border/khoa'); // mau not in adjust: it counts
+  assert.notEqual((await put(env, { ...B({ id: 'border/anh' }), files: { 'a.png': png(8, 8) } })).hash, a.hash); // a picture it brings counts
+  await put(env, I({}));
+  assert.equal((await put(env, I({ id: 'image/khac' }), 200)).id, 'image/pho-bo');
+});
+
+test('resources: q, filters, facets, since, pages, template scope', async () => {
+  const { env } = makeEnv();
+  await put(env);
+  await put(env, F({ id: 'font/anton', name: 'Anton', alias: [], class: 'sans', tones: ['manh-me'], roles: ['tieu-de', 'con-so'], industries: ['ban-le'], tags: ['hep'], pairs: [], width: 'hep', use: 'Hợp câu hô, giá sốc và Đêm hội.' }));
+  await put(env, F({ id: 'font/be-vietnam-pro', name: 'be Vietnam Pro', alias: ['BeVietnam'], class: 'sans', tones: ['hien-dai', 'toi-gian'], roles: ['cau-phu'], industries: [], tags: ['viet-nam'], pairs: [] }));
+  await put(env, { ...B({}), token: 'gio' });
+  await put(env, B({ id: 'border/rieng', scope: 'template', recipe: { put: { vien: 'riêng' } } }));
+  const get = async (q) => body(await call(env, '/v1/resources' + q)), ids = async (q) => (await get(q)).items.map((f) => f.id.split('/')[1]);
+  assert.deepEqual(await ids(''), ['anton', 'be-vietnam-pro', 'playfair-display', 'trien']); // by name, without case
+  for (const [q, want] of [['kind=border', ['trien']], ['kind=font&class=serif', ['playfair-display']], ['class=serif,sans', ['anton', 'be-vietnam-pro', 'playfair-display']], ['tone=manh-me,co-dien', ['anton', 'playfair-display', 'trien']],
+    ['role=cau-phu,con-so', ['anton', 'be-vietnam-pro']], ['industry=ban-le', ['anton']], ['width=hep', ['anton']], ['class=sans&tone=toi-gian', ['be-vietnam-pro']], ['kind=nope', []], ['publisher=gio-mua-ha', ['trien']],
+    ['q=' + encodeURIComponent('nghiêm'), []], ['q=' + encodeURIComponent('TINH TẾ có chân'), ['playfair-display']], ['q=dem+hoi', ['anton']], ['q=bevietnam', ['be-vietnam-pro']],
+    ['q=play', ['playfair-display']], ['q=vien+xua', ['trien']], ['q=%22%27*', ['anton', 'be-vietnam-pro', 'playfair-display', 'trien']]]) assert.deepEqual(await ids('?' + q), want, q);
+  const f = await get('?kind=font&class=sans');
+  assert.deepEqual(f.facets, { kinds: { font: 2 }, tones: { 'manh-me': 1, 'hien-dai': 1, 'toi-gian': 1 }, industries: { 'ban-le': 1 }, classes: { serif: 1, sans: 2 },
+    roles: { 'tieu-de': 1, 'con-so': 1, 'cau-phu': 1 }, widths: { hep: 1, vua: 1 } });
+  assert.deepEqual((await get('')).facets.kinds, { font: 3, border: 1 });
+  assert.deepEqual([f.total, f.page, f.per, f.items[0].key, f.items[0].styles.length], [2, 1, 48, 'Anton', 2]);
+  const b = (await get('?kind=border')).items[0];
+  assert.deepEqual([b.recipe, b.adjust, b.colors, b.preview], [undefined, ['mau', 'toc'], 1, BASE + '/f/r/border/trien/1.0.0/preview.webp']);
+  const p2 = await get('?per=2&page=2');
+  assert.deepEqual([p2.total, p2.page, p2.per, p2.items.length], [4, 2, 2, 2]);
+  assert.equal((await get('?per=9999')).per, 500);
+  assert.equal((await body(await call(env, '/v1/resource/border/rieng'))).scope, 'template');
+  env.DB.prepare("UPDATE resources SET created = '2026-01-01T00:00:00.000Z' WHERE id <> 'border/trien'").run();
+  assert.deepEqual(await ids('?since=2026-01-01T00:00:00Z'), ['trien']);
+  assert.equal((await call(env, '/v1/resources?since=x')).status, 400);
+});
+
+test('templates: compose.json, meta.uses, entry, search?uses=, used', async () => {
+  const { env } = makeEnv();
+  await put(env);
+  await put(env, B({}));
+  await put(env, B({ version: '1.1.0' }));
+  const USES = ['border/trien@1.0.0', 'font/playfair-display@1.0.0'], compose = (o) => ({ files: { 'compose.json': TXT(typeof o === 'string' ? o : JSON.stringify(o)) } });
+  const GOOD = { slides: [{ puts: [{ mon: USES[0], rect: '0,0,9,9' }, { chu: 'Xin chào', phong: 'PlayfairDisplay-900i' }] }] };
+  for (const [req, want] of [
+    ...[undefined, 'x', [USES[0], USES[0]], ['border/trien'], ['trien@1.0.0'], ['border/trien@1.0.0@x'], Array.from({ length: 129 }, (_, i) => 'border/a' + i + '@1.0.0')].map((uses) => [M({ uses }), 'H.uses: 0..128']),
+    [M({ uses: ['border/trien@9.0.0'] }), 'H.uses: no resource border/trien@9.0.0'], [M({ fonts: [] }), 'E.fonts'],
+    [{ omit: ['compose.json'] }, 'H.compose.json: required'], [compose('{bad'), 'H.compose.json: invalid JSON'], [compose('[]'), 'H.compose.json: object'],
+    [compose(' '.repeat(256 * 1024) + '{}'), 'H.compose.json: larger'], [compose(GOOD), 'H.compose.json: mon "border/trien@1.0.0" is not in meta.uses'],
+    ...[{ a: [{ svg: '<svg/>' }] }, { khoi: { a: '<block/>' } }, { tao: [] }, { tranh_o: {} }].map((o) => [compose(o), 'H.compose.json: ']),
+  ]) {
+    const r = await call(env, pushReq(req)), e = (await body(r)).error;
+    assert.equal(r.status, 400, want);
+    assert.ok(e.startsWith(want), want + ' <- ' + e);
+  }
+  const r = await call(env, pushReq({ ...M({ uses: USES }), ...compose(GOOD) }));
+  assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
+  await call(env, pushReq(M({ slug: 'plain' })));
+  const t = await body(await call(env, '/v1/t/demo-tet'));
+  assert.deepEqual(t.uses, [{ id: 'border/trien', version: '1.0.0', kind: 'border', name: 'Viền triện', preview: BASE + '/f/r/border/trien/1.0.0/preview.webp' },
+    { id: 'font/playfair-display', version: '1.0.0', kind: 'font', name: 'Playfair Display', preview: BASE + '/f/r/font/playfair-display/1.0.0/preview.png' }]);
+  assert.deepEqual((await body(await call(env, '/v1/t/plain'))).uses, []);
+  const c = await call(env, '/f/demo-tet/1.0.0/compose.json');
+  assert.deepEqual([c.headers.get('Content-Type'), await c.json()], ['application/json; charset=utf-8', GOOD]);
+  const slugs = async (q) => (await body(await call(env, '/v1/search' + q))).items.map((i) => i.slug).sort(), used = async () => (await body(await call(env, '/v1/resource/border/trien'))).used;
+  assert.deepEqual([await slugs('?uses=border/trien'), await slugs('?uses=border/nope'), await used()], [['demo-tet'], [], 1]);
+  assert.equal((await call(env, pushReq(M({ version: '2.0.0' })))).status, 201); // the latest version decides
+  assert.deepEqual([await slugs('?uses=border/trien'), await used()], [[], 0]);
+});
+
+test('assets: kept once by content, only the missing ones are sent', async () => {
+  const { env } = makeEnv();
+  const a = bytes(10, 'one'), b = bytes(20, 'two'), of = (v) => ({ sha256: sha(v), bytes: v.byteLength });
+  const check = async (o) => call(env, new Request(BASE + '/v1/blobs/check', { method: 'POST', body: typeof o === 'string' ? o : JSON.stringify(o) }));
+  assert.equal((await call(env, pushReq({ ...M({ slug: 'mot' }), files: { 'assets/a.bin': a } }))).status, 201);
+  assert.deepEqual(await body(await check({ sha256: [sha(a), sha(b), sha(b)] })), { missing: [sha(b)] });
+  for (const o of ['{', {}, { sha256: ['x'] }, { sha256: Array(1001).fill(sha(a)) }]) assert.equal((await check(o)).status, 400);
+  const n = env.FILES.m.size, both = { 'assets/x/a.bin': of(a), 'assets/b.bin': of(b), 'assets/b2.bin': of(b) };
+  for (const [o, want] of [[{ assets: both }, 'F.assets/b.bin: not in the store'], [{ assets: { 'assets/a.bin': { ...of(a), bytes: 9 } } }, 'F.assets/a.bin: not in the store'],
+    [{ assets: { 'assets/a.bin': of(b) }, files: { 'assets/a.bin': a } }, 'F.assets/a.bin: sha256 or bytes differ'], [{ assets: {}, files: { 'assets/a.bin': a } }, 'F.assets/a.bin: not listed'],
+    [{ assets: { 'assets/a.bin': { sha256: 'x', bytes: 1 } } }, 'F.assets/a.bin: {sha256, bytes}'], [{ assets: '[]' }, 'F.assets: JSON'], [{ assets: '{' }, 'F.assets: JSON']]) {
+    const e = (await body(await call(env, pushReq({ ...M({ slug: 'hai' }), ...o })))).error;
+    assert.ok(e?.startsWith(want), want + ' <- ' + e);
+  }
+  assert.equal(env.FILES.m.size, n);
+  const r = await call(env, pushReq({ ...M({ slug: 'hai' }), assets: both, files: { 'assets/b.bin': b } }));
+  assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
+  assert.equal(env.FILES.m.size, n + 1); // the scene files of the two templates are the same contents too
+  for (const [f, v] of [['x/a.bin', a], ['b.bin', b], ['b2.bin', b]]) assert.deepEqual(new Uint8Array(await (await call(env, '/f/hai/1.0.0/assets/' + f)).arrayBuffer()), v);
+});
+
+test('migrations/0004: twice, same tables as schema.sql', () => {
+  const db = new DatabaseSync(':memory:'), fresh = new DatabaseSync(':memory:');
+  db.exec(SCHEMA.slice(0, SCHEMA.indexOf('-- 0004')));
+  for (let i = 0; i < 2; i++) db.exec(readFileSync(join(HERE, '..', 'migrations', '0004_resources.sql'), 'utf8'));
+  fresh.exec(SCHEMA);
+  const all = (d) => d.prepare('SELECT type, name, sql FROM sqlite_schema ORDER BY name').all();
+  assert.deepEqual(all(db), all(fresh));
+});
+
+test('RESOURCES.md and FONTS.md list the same kinds, classes, tones, roles and widths as the Worker', () => {
+  const md = (f) => readFileSync(join(HERE, '..', '..', f), 'utf8');
+  for (const c of RES_KINDS) assert.ok(md('RESOURCES.md').includes('`' + c + '`'), c);
+  for (const c of [...Object.keys(FONT_CLASSES), ...Object.keys(RES_TONES), ...FONT_ROLES, ...FONT_WIDTHS]) assert.ok(md('FONTS.md').includes('`' + c + '`'), c);
 });

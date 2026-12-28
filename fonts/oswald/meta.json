@@ -1,0 +1,58 @@
+{
+ "kind": "font",
+ "id": "font/oswald",
+ "version": "1.0.0",
+ "name": "Oswald",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "manh-me",
+  "hien-dai"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "ban-le",
+  "thong-tin",
+  "su-kien"
+ ],
+ "description": "Gothic hẹp cổ điển chỉnh cho màn hình, thoáng hơn Anton nên đọc được câu dài hơn.",
+ "use": "Hợp tít tin, giá, câu khuyến mãi; dấu tiếng Việt ở chữ hoa cần chừa khoảng trên.",
+ "tags": [
+  "hep",
+  "tin-tuc",
+  "gothic"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/lora"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)",
+ "designer": "Vernon Adams, Kalapi Gajjar, Cyreal",
+ "source": "https://github.com/google/fonts/tree/main/ofl/oswald",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.81,
+   "advance": 0.631,
+   "stem": 0.1267
+  },
+  {
+   "style": "700",
+   "cap": 0.81,
+   "advance": 0.6572,
+   "stem": 0.1533
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "kind": "font",
+ "id": "font/aleo",
+ "version": "1.0.0",
+ "name": "Aleo",
+ "alias": [],
+ "class": "slab",
+ "tones": [
+  "hien-dai",
+  "am-ap"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "ban-le",
+  "cafe",
+  "giao-duc"
+ ],
+ "description": "Chân vuông bo nhẹ, nét đều và sạch, bản slab hiền nhất trong nhóm.",
+ "use": "Hợp giá và tiêu đề cửa hàng; muốn hô to thì chọn Alfa Slab One.",
+ "tags": [
+  "gon",
+  "chan-vuong",
+  "than-thien"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2013 The Aleo Project Authors (https://github.com/AlessioLaiso/aleo)",
+ "designer": "Alessio Laiso",
+ "source": "https://github.com/google/fonts/tree/main/ofl/aleo",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.719,
+   "advance": 0.9644,
+   "stem": 0.1
+  },
+  {
+   "style": "700",
+   "cap": 0.724,
+   "advance": 0.9737,
+   "stem": 0.12
+  },
+  {
+   "style": "900",
+   "cap": 0.729,
+   "advance": 0.9839,
+   "stem": 0.14
+  }
+ ]
+}

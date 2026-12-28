@@ -1,0 +1,67 @@
+{
+ "kind": "font",
+ "id": "font/baloo-2",
+ "version": "1.0.0",
+ "name": "Baloo 2",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "vui-nhon",
+  "tre-tho",
+  "am-ap"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so",
+  "cau-phu"
+ ],
+ "industries": [
+  "giao-duc",
+  "nha-hang",
+  "ban-le",
+  "cafe",
+  "le-tet"
+ ],
+ "description": "Tròn căng như bóng bay, đầu nét bo hết, bản đậm nhất vẫn giữ lỗ chữ thoáng.",
+ "use": "Hợp trẻ em, đồ ăn vặt, giá vui mắt; tránh ngành cần uy tín lạnh lùng.",
+ "tags": [
+  "tron-beo",
+  "tre-em",
+  "mem"
+ ],
+ "pairs": [
+  "font/nunito",
+  "font/quicksand"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)",
+ "designer": "Ek Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/baloo2",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.62,
+   "advance": 0.9547,
+   "stem": 0.1333
+  },
+  {
+   "style": "700",
+   "cap": 0.623,
+   "advance": 0.9681,
+   "stem": 0.1833
+  },
+  {
+   "style": "800",
+   "cap": 0.625,
+   "advance": 0.9735,
+   "stem": 0.2033
+  }
+ ]
+}

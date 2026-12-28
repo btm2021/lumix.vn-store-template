@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/oi",
+ "version": "1.0.0",
+ "name": "Oi",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "vui-nhon",
+  "hoai-co",
+  "le-hoi"
+ ],
+ "roles": [
+  "dien",
+  "tieu-de"
+ ],
+ "industries": [
+  "su-kien",
+  "nha-hang",
+  "thoi-trang"
+ ],
+ "description": "Slab béo quá cỡ, khe hở chỉ còn như sợi chỉ, tếu táo như cục bột biết đi.",
+ "use": "Chỉ một hai tiếng thật to; dấu và lỗ chữ bít hết khi chữ thấp.",
+ "tags": [
+  "sieu-beo",
+  "ky-quac",
+  "bong-gon"
+ ],
+ "pairs": [
+  "font/barlow",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2019 The Oi Project Authors (github.com/kosbarts/Oi)",
+ "designer": "Kostas Bartsokas",
+ "source": "https://github.com/google/fonts/tree/main/ofl/oi",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "rong",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.792,
+   "advance": 1.3004,
+   "stem": 0.25
+  }
+ ]
+}

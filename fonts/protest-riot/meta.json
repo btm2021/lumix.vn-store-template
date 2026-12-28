@@ -1,0 +1,53 @@
+{
+ "kind": "font",
+ "id": "font/protest-riot",
+ "version": "1.0.0",
+ "name": "Protest Riot",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "thu-cong",
+  "nang-dong",
+  "manh-me"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "su-kien",
+  "thoi-trang",
+  "nha-hang"
+ ],
+ "description": "Nét cọ quét nhanh trên bìa các tông, nghiêng và sắc, đầy khí thế đường phố.",
+ "use": "Hợp thời trang trẻ, đồ nướng, nhạc sống; không hợp phòng khám hay ngân hàng.",
+ "tags": [
+  "co-ve",
+  "duong-pho",
+  "bieu-tinh"
+ ],
+ "pairs": [
+  "font/barlow-condensed",
+  "font/patrick-hand"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Protest Project Authors (https://github.com/octaviopardo/Protest)",
+ "designer": "Octavio Pardo",
+ "source": "https://github.com/google/fonts/tree/main/ofl/protestriot",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.741,
+   "advance": 0.7482,
+   "stem": 0.1233
+  }
+ ]
+}

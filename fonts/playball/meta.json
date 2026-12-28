@@ -1,0 +1,54 @@
+{
+ "kind": "font",
+ "id": "font/playball",
+ "version": "1.0.0",
+ "name": "Playball",
+ "alias": [],
+ "class": "script",
+ "tones": [
+  "hoai-co",
+  "nang-dong",
+  "sang-trong"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "su-kien",
+  "nha-hang",
+  "thoi-trang"
+ ],
+ "description": "Chữ nối nghiêng nét thanh nét đậm, gợi ngực áo bóng chày và đuôi xe hơi cổ.",
+ "use": "Hợp tên riêng, tiêu đề ngắn ở cỡ lớn; chỗ nối mảnh nên không để làm câu phụ.",
+ "tags": [
+  "bong-chay",
+  "xe-co",
+  "nghieng"
+ ],
+ "pairs": [
+  "font/barlow-condensed",
+  "font/raleway"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2011 The Playball Project Authors (https://github.com/googlefonts/play-ball)",
+ "designer": "Robert Leuschke",
+ "source": "https://github.com/google/fonts/tree/main/ofl/playball",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.706,
+   "advance": 0.8774,
+   "stem": 0.0467
+  }
+ ]
+}

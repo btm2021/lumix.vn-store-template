@@ -1,0 +1,70 @@
+{
+ "kind": "font",
+ "id": "font/saira-stencil",
+ "version": "1.0.0",
+ "name": "Saira Stencil",
+ "alias": [],
+ "class": "stencil",
+ "tones": [
+  "ky-thuat",
+  "manh-me",
+  "nang-dong"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "dien-thoai",
+  "su-kien",
+  "ban-le"
+ ],
+ "description": "Khung chữ Saira cắt khe đứng mảnh, vuông và rộng, giống bảng số trên vỏ máy.",
+ "use": "Hợp xưởng xe, phòng gym, đồ nghề; bản nhẹ hầu như không thấy khe.",
+ "tags": [
+  "garage",
+  "xe",
+  "thep"
+ ],
+ "pairs": [
+  "font/saira-condensed",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Saira Project Authors (https://github.com/Omnibus-Type/Saira)",
+ "designer": "Hector Gatti, Omnibus-Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/sairastencil",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.688,
+   "advance": 0.9457,
+   "stem": 0.1233
+  },
+  {
+   "style": "700",
+   "cap": 0.688,
+   "advance": 0.9462,
+   "stem": 0.1667
+  },
+  {
+   "style": "800",
+   "cap": 0.688,
+   "advance": 0.9466,
+   "stem": 0.1867
+  },
+  {
+   "style": "900",
+   "cap": 0.688,
+   "advance": 0.947,
+   "stem": 0.2033
+  }
+ ]
+}

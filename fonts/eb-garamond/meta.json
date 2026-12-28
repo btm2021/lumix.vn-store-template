@@ -1,0 +1,69 @@
+{
+ "kind": "font",
+ "id": "font/eb-garamond",
+ "version": "1.0.0",
+ "name": "EB Garamond",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "co-dien",
+  "sang-trong"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu"
+ ],
+ "industries": [
+  "nha-hang",
+  "su-kien",
+  "giao-duc"
+ ],
+ "description": "Garamond thế kỷ mười sáu gần như nguyên bản, nét chuyển mềm và chữ nghiêng uốn như viết tay quý tộc.",
+ "use": "Hợp nhà hàng Âu, rượu vang, thư mời; cần cỡ lớn vì nét ngang khá mảnh.",
+ "tags": [
+  "phuc-hung",
+  "ruou-vang",
+  "sach-cu"
+ ],
+ "pairs": [
+  "font/raleway",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)",
+ "designer": "Georg Duffner, Octavio Pardo",
+ "source": "https://github.com/google/fonts/tree/main/ofl/ebgaramond",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.658,
+   "advance": 1.0158,
+   "stem": 0.0533
+  },
+  {
+   "style": "700",
+   "cap": 0.658,
+   "advance": 1.0415,
+   "stem": 0.0633
+  },
+  {
+   "style": "800",
+   "cap": 0.658,
+   "advance": 1.0503,
+   "stem": 0.0633
+  },
+  {
+   "style": "700i",
+   "cap": 0.658,
+   "advance": 1.0395,
+   "stem": 0.0567
+  }
+ ]
+}

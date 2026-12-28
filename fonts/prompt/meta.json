@@ -1,0 +1,65 @@
+{
+ "kind": "font",
+ "id": "font/prompt",
+ "version": "1.0.0",
+ "name": "Prompt",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "hien-dai",
+  "mem-mai"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "ban-le",
+  "giao-duc",
+  "dien-thoai",
+  "y-te"
+ ],
+ "description": "Vòng chữ rộng và đều, bản đen tròn trịa, hiện đại theo lối thân thiện của hàng tiêu dùng.",
+ "use": "Hợp mọi vai trong quảng cáo cửa hàng; chữ rộng nên câu dài phải xuống cỡ.",
+ "tags": [
+  "rong",
+  "khong-chan-vong",
+  "thai"
+ ],
+ "pairs": [
+  "font/taviraj",
+  "font/pridi"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright (c) 2015, Cadson Demak (info@cadsondemak.com)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/prompt",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.699,
+   "advance": 0.9539,
+   "stem": 0.14
+  },
+  {
+   "style": "700",
+   "cap": 0.699,
+   "advance": 0.96,
+   "stem": 0.1767
+  },
+  {
+   "style": "900",
+   "cap": 0.699,
+   "advance": 0.9796,
+   "stem": 0.2133
+  }
+ ]
+}

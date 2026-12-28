@@ -1,0 +1,59 @@
+{
+ "kind": "font",
+ "id": "font/rowdies",
+ "version": "1.0.0",
+ "name": "Rowdies",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "vui-nhon",
+  "manh-me",
+  "le-hoi"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "nha-hang",
+  "ban-le",
+  "su-kien"
+ ],
+ "description": "Nét béo cắt khấc bất ngờ, dấu chấm hình thoi, bụi bặm và phấn khích như trận bóng.",
+ "use": "Hợp đồ ăn nhanh, khuyến mãi, thể thao; tránh vẻ thanh lịch.",
+ "tags": [
+  "cam-can",
+  "dau-hinh-thoi",
+  "beo"
+ ],
+ "pairs": [
+  "font/nunito",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Rowdies Project Authors (https://github.com/magictype/rowdies)",
+ "designer": "Jaikishan Patel",
+ "source": "https://github.com/google/fonts/tree/main/ofl/rowdies",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.708,
+   "advance": 1.0204,
+   "stem": 0.1867
+  },
+  {
+   "style": "700",
+   "cap": 0.708,
+   "advance": 1.0688,
+   "stem": 0.22
+  }
+ ]
+}

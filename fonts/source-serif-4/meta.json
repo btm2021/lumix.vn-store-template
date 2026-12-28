@@ -1,0 +1,64 @@
+{
+ "kind": "font",
+ "id": "font/source-serif-4",
+ "version": "1.0.0",
+ "name": "Source Serif 4",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "nghiem-trang",
+  "co-dien"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "tai-chinh",
+  "giao-duc",
+  "thong-tin"
+ ],
+ "description": "Chân gọn, nét chuyển vừa phải, không một chi tiết thừa, giọng điềm tĩnh của báo cáo và luận văn.",
+ "use": "Hợp ngân hàng, trường học, văn phòng; không dành cho trẻ em hay lễ hội.",
+ "tags": [
+  "bao-chi",
+  "cong-so",
+  "ro"
+ ],
+ "pairs": [
+  "font/inter",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "© 2014 - 2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name ‘Source’.",
+ "designer": "Frank Grießhammer",
+ "source": "https://github.com/google/fonts/tree/main/ofl/sourceserif4",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.667,
+   "advance": 1.0243,
+   "stem": 0.0833
+  },
+  {
+   "style": "700",
+   "cap": 0.657,
+   "advance": 1.0532,
+   "stem": 0.0967
+  },
+  {
+   "style": "900",
+   "cap": 0.652,
+   "advance": 1.0685,
+   "stem": 0.1033
+  }
+ ]
+}

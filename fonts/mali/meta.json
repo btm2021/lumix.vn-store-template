@@ -1,0 +1,58 @@
+{
+ "kind": "font",
+ "id": "font/mali",
+ "version": "1.0.0",
+ "name": "Mali",
+ "alias": [],
+ "class": "handwriting",
+ "tones": [
+  "tre-tho",
+  "vui-nhon",
+  "thu-cong"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu"
+ ],
+ "industries": [
+  "giao-duc",
+  "cafe",
+  "nha-hang"
+ ],
+ "description": "Chữ em bé tập viết bằng bút dạ, nét run nhẹ và đầu tròn, ngây ngô đúng tuổi.",
+ "use": "Hợp mầm non, khu vui chơi, menu trẻ em; tránh cửa hàng đồ hiệu.",
+ "tags": [
+  "be-tap-viet",
+  "net-da",
+  "nghich"
+ ],
+ "pairs": [
+  "font/nunito",
+  "font/maitree"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Mali Project Authors (https://github.com/cadsondemak/Mali)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/mali",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.728,
+   "advance": 0.9209,
+   "stem": 0.11
+  },
+  {
+   "style": "700",
+   "cap": 0.73,
+   "advance": 0.9555,
+   "stem": 0.15
+  }
+ ]
+}

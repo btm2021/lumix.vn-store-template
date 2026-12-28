@@ -1,0 +1,65 @@
+{
+ "kind": "font",
+ "id": "font/merienda",
+ "version": "1.0.0",
+ "name": "Merienda",
+ "alias": [],
+ "class": "script",
+ "tones": [
+  "am-ap",
+  "thu-cong",
+  "vui-nhon"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu"
+ ],
+ "industries": [
+  "cafe",
+  "nha-hang",
+  "giao-duc"
+ ],
+ "description": "Nét cọ mềm nhưng các chữ đứng rời, hơi bay bổng, đọc dễ hơn chữ nối thật.",
+ "use": "Hợp thực đơn, lời mời thân mật; bản đậm nhất mới đủ dày cho bảng thấp.",
+ "tags": [
+  "bua-xe",
+  "co-mem",
+  "dung"
+ ],
+ "pairs": [
+  "font/nunito",
+  "font/quicksand"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2017 The Merienda Project Authors (https://github.com/etunni/merienda)",
+ "designer": "Eduardo Tunni",
+ "source": "https://github.com/google/fonts/tree/main/ofl/merienda",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.833,
+   "advance": 0.8075,
+   "stem": 0.0733
+  },
+  {
+   "style": "700",
+   "cap": 0.833,
+   "advance": 0.8103,
+   "stem": 0.08
+  },
+  {
+   "style": "900",
+   "cap": 0.833,
+   "advance": 0.8559,
+   "stem": 0.0867
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "kind": "font",
+ "id": "font/space-grotesk",
+ "version": "1.0.0",
+ "name": "Space Grotesk",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "ky-thuat",
+  "toi-gian",
+  "hien-dai"
+ ],
+ "roles": [
+  "tieu-de",
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "dien-thoai",
+  "tai-chinh",
+  "su-kien"
+ ],
+ "description": "Grotesque sinh ra từ phông mã máy, vài chữ gãy lạ mắt, chất công ty công nghệ trẻ.",
+ "use": "Hợp khởi nghiệp, đồ số, triển lãm; không gợi ấm cúng nên tránh quán ăn.",
+ "tags": [
+  "khoi-nghiep",
+  "crypto",
+  "la-mat"
+ ],
+ "pairs": [
+  "font/space-mono",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)",
+ "designer": "Florian Karsten",
+ "source": "https://github.com/google/fonts/tree/main/ofl/spacegrotesk",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 0.8991,
+   "stem": 0.13
+  },
+  {
+   "style": "600",
+   "cap": 0.7,
+   "advance": 0.9004,
+   "stem": 0.1433
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 0.9023,
+   "stem": 0.1567
+  }
+ ]
+}

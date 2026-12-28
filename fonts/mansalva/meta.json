@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/mansalva",
+ "version": "1.0.0",
+ "name": "Mansalva",
+ "alias": [],
+ "class": "handwriting",
+ "tones": [
+  "thu-cong",
+  "nang-dong"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "cafe",
+  "su-kien",
+  "thoi-trang"
+ ],
+ "description": "Nét bút lông viết vội, chữ rộng và lệch, như ghi chú nguệch ngoạc trên bản nháp.",
+ "use": "Hợp câu nói đời thường, quán trẻ; chữ q và số hơi lạ, tránh thông tin cần chính xác.",
+ "tags": [
+  "but-long",
+  "viet-voi",
+  "ghi-chu"
+ ],
+ "pairs": [
+  "font/patrick-hand",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2022 The Mansalva Project Authors (https://github.com/carolinashort/mansalva)",
+ "designer": "Carolina Short",
+ "source": "https://github.com/google/fonts/tree/main/ofl/mansalva",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.7003,
+   "advance": 1.034,
+   "stem": 0.1
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "kind": "font",
+ "id": "font/roboto",
+ "version": "1.0.0",
+ "name": "Roboto",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "toi-gian",
+  "nghiem-trang",
+  "hien-dai"
+ ],
+ "roles": [
+  "cau-phu",
+  "con-so"
+ ],
+ "industries": [
+  "thong-tin",
+  "dien-thoai",
+  "tai-chinh",
+  "y-te"
+ ],
+ "description": "Thân thẳng, cong gọn, mặt chữ quen thuộc của điện thoại nên đọc không phải nghĩ.",
+ "use": "Hợp thông tin, giờ, số điện thoại; không để lại ấn tượng nếu làm tiêu đề quảng cáo.",
+ "tags": [
+  "trung-tinh",
+  "he-thong",
+  "ro"
+ ],
+ "pairs": [
+  "font/roboto-slab",
+  "font/noto-serif"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)",
+ "designer": "Christian Robertson, ParaType, Font Bureau",
+ "source": "https://github.com/google/fonts/tree/main/ofl/roboto",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7109,
+   "advance": 0.8973,
+   "stem": 0.1333
+  },
+  {
+   "style": "700",
+   "cap": 0.7109,
+   "advance": 0.9018,
+   "stem": 0.1567
+  },
+  {
+   "style": "900",
+   "cap": 0.7109,
+   "advance": 0.9066,
+   "stem": 0.18
+  }
+ ]
+}

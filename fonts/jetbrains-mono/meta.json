@@ -1,0 +1,62 @@
+{
+ "kind": "font",
+ "id": "font/jetbrains-mono",
+ "version": "1.0.0",
+ "name": "JetBrains Mono",
+ "alias": [],
+ "class": "mono",
+ "tones": [
+  "ky-thuat",
+  "hien-dai"
+ ],
+ "roles": [
+  "con-so",
+  "cau-phu"
+ ],
+ "industries": [
+  "dien-thoai",
+  "tai-chinh",
+  "thong-tin"
+ ],
+ "description": "Chữ thường cao, nét đều, số 0 có chấm giữa để khỏi nhầm chữ O, vẽ cho người nhìn mã cả ngày.",
+ "use": "Hợp số chạy, giờ, giao diện giả màn hình mã; không hợp quán ăn hay thời trang.",
+ "tags": [
+  "lap-trinh",
+  "cao",
+  "ro-so"
+ ],
+ "pairs": [
+  "font/space-grotesk",
+  "font/inter"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)",
+ "designer": "JetBrains, Philipp Nurullin, Konstantin Bulenkov",
+ "source": "https://github.com/google/fonts/tree/main/ofl/jetbrainsmono",
+ "vietnamese": true,
+ "missing": [
+  "★"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.73,
+   "advance": 0.8219,
+   "stem": 0.1233
+  },
+  {
+   "style": "700",
+   "cap": 0.73,
+   "advance": 0.8219,
+   "stem": 0.14
+  },
+  {
+   "style": "800",
+   "cap": 0.73,
+   "advance": 0.8219,
+   "stem": 0.1633
+  }
+ ]
+}

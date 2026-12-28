@@ -1,0 +1,50 @@
+{
+ "kind": "font",
+ "id": "font/jaro",
+ "version": "1.0.0",
+ "name": "Jaro",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "manh-me",
+  "ky-thuat"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "su-kien",
+  "dien-thoai",
+  "ban-le"
+ ],
+ "description": "Khối vuông dày xén góc nhẹ, chữ a và e như lắp từ hộp, gợi trò chơi điện tử cổ điển.",
+ "use": "Hợp tiêu đề trò chơi, giải đấu; câu phụ dài sẽ thành mảng nặng.",
+ "tags": [
+  "khoi-vuong",
+  "game",
+  "goc-canh"
+ ],
+ "pairs": [
+  "font/barlow",
+  "font/chakra-petch"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2023 The Jaro Project Authors (https://github.com/agyeiarcher/Jaro)",
+ "designer": "Agyei Archer, Céline Hurka, Mirko Velimirović",
+ "source": "https://github.com/google/fonts/tree/main/ofl/jaro",
+ "vietnamese": true,
+ "missing": [
+  "★"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.6665,
+   "advance": 0.7854,
+   "stem": 0.19
+  }
+ ]
+}

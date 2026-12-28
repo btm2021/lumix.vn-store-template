@@ -1,0 +1,62 @@
+{
+ "kind": "font",
+ "id": "font/inter",
+ "version": "1.0.0",
+ "name": "Inter",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "toi-gian",
+  "hien-dai"
+ ],
+ "roles": [
+  "cau-phu",
+  "con-so",
+  "tieu-de"
+ ],
+ "industries": [
+  "tai-chinh",
+  "dien-thoai",
+  "y-te",
+  "thong-tin"
+ ],
+ "description": "Chữ thường cao, khoảng cách đều, vẽ cho màn hình nên từng con số đều rạch ròi.",
+ "use": "Hợp số liệu, câu phụ, bảng thông tin; không gợi không khí gì nên đừng giao vai chính.",
+ "tags": [
+  "giao-dien",
+  "man-hinh",
+  "ro-rang"
+ ],
+ "pairs": [
+  "font/source-serif-4",
+  "font/literata"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)",
+ "designer": "Rasmus Andersson",
+ "source": "https://github.com/google/fonts/tree/main/ofl/inter",
+ "vietnamese": true,
+ "missing": [],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7275,
+   "advance": 0.9457,
+   "stem": 0.1267
+  },
+  {
+   "style": "700",
+   "cap": 0.7275,
+   "advance": 0.9637,
+   "stem": 0.16
+  },
+  {
+   "style": "900",
+   "cap": 0.7275,
+   "advance": 0.9867,
+   "stem": 0.2
+  }
+ ]
+}

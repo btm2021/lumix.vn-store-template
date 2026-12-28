@@ -1,0 +1,58 @@
+{
+ "kind": "font",
+ "id": "font/comfortaa",
+ "version": "1.0.0",
+ "name": "Comfortaa",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "mem-mai",
+  "toi-gian",
+  "hien-dai"
+ ],
+ "roles": [
+  "cau-phu",
+  "tieu-de"
+ ],
+ "industries": [
+  "cafe",
+  "my-pham",
+  "y-te"
+ ],
+ "description": "Dựng từ những vòng tròn nối nhau, đầu nét bo, gọn gàng như giao diện máy nghe nhạc.",
+ "use": "Hợp câu phụ nhẹ, quán trà, nha khoa; bản đậm vẫn mảnh nên không để làm câu hô.",
+ "tags": [
+  "vong-tron",
+  "dau-bo",
+  "nhe"
+ ],
+ "pairs": [
+  "font/quicksand",
+  "font/yeseva-one"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2011 The Comfortaa Project Authors (https://github.com/alexeiva/comfortaa), with Reserved Font Name \"Comfortaa\".",
+ "designer": "Johan Aakerlund",
+ "source": "https://github.com/google/fonts/tree/main/ofl/comfortaa",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.781,
+   "advance": 0.9302,
+   "stem": 0.0967
+  },
+  {
+   "style": "700",
+   "cap": 0.781,
+   "advance": 0.9408,
+   "stem": 0.1133
+  }
+ ]
+}

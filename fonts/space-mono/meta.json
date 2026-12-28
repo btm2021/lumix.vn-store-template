@@ -1,0 +1,58 @@
+{
+ "kind": "font",
+ "id": "font/space-mono",
+ "version": "1.0.0",
+ "name": "Space Mono",
+ "alias": [],
+ "class": "mono",
+ "tones": [
+  "ky-thuat",
+  "hoai-co"
+ ],
+ "roles": [
+  "con-so",
+  "cau-phu",
+  "tieu-de"
+ ],
+ "industries": [
+  "dien-thoai",
+  "su-kien",
+  "cafe"
+ ],
+ "description": "Hình học đều bề rộng với đuôi chữ cong kiểu phim vũ trụ thập niên bảy mươi.",
+ "use": "Hợp nhãn phụ, ngày giờ, triển lãm; đọc đoạn dài mệt mắt.",
+ "tags": [
+  "vu-tru",
+  "retro-tuong-lai",
+  "la"
+ ],
+ "pairs": [
+  "font/space-grotesk",
+  "font/chakra-petch"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2016 The Space Mono Project Authors (https://github.com/googlefonts/spacemono)",
+ "designer": "Colophon Foundry",
+ "source": "https://github.com/google/fonts/tree/main/ofl/spacemono",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.7,
+   "advance": 0.8743,
+   "stem": 0.11
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 0.8743,
+   "stem": 0.17
+  }
+ ]
+}

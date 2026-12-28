@@ -1,0 +1,53 @@
+{
+ "kind": "font",
+ "id": "font/bangers",
+ "version": "1.0.0",
+ "name": "Bangers",
+ "alias": [],
+ "class": "display",
+ "tones": [
+  "vui-nhon",
+  "nang-dong",
+  "le-hoi"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "su-kien",
+  "ban-le",
+  "nha-hang"
+ ],
+ "description": "Chữ hoa nghiêng kiểu truyện tranh siêu anh hùng, cạnh cắt gấp, đọc lên như tiếng nổ.",
+ "use": "Hợp giảm giá sốc, trò chơi; không có chữ thường, tránh câu dài và chuyện nghiêm túc.",
+ "tags": [
+  "truyen-tranh",
+  "siro-anh-hung",
+  "on-ao"
+ ],
+ "pairs": [
+  "font/baloo-2",
+  "font/barlow-condensed"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2010 The Bangers Project Authors (https://github.com/googlefonts/bangers)",
+ "designer": "Vernon Adams",
+ "source": "https://github.com/google/fonts/tree/main/ofl/bangers",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.742,
+   "advance": 0.5656,
+   "stem": 0.15
+  }
+ ]
+}

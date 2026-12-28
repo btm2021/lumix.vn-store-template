@@ -1,0 +1,52 @@
+{
+ "kind": "font",
+ "id": "font/anton",
+ "version": "1.0.0",
+ "name": "Anton",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "manh-me",
+  "nang-dong"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "ban-le",
+  "su-kien",
+  "dien-thoai"
+ ],
+ "description": "Chữ cao, hẹp và đặc như áp phích bóng đá, nhét được nhiều chữ mà vẫn to.",
+ "use": "Hợp câu hô, giá sốc, tỉ số; tránh câu phụ vì chữ khít dễ dính.",
+ "tags": [
+  "hep",
+  "cao",
+  "ap-phich",
+  "giam-gia"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/barlow"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)",
+ "designer": "Vernon Adams",
+ "source": "https://github.com/google/fonts/tree/main/ofl/anton",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.8594,
+   "advance": 0.5511,
+   "stem": 0.1867
+  }
+ ]
+}

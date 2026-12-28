@@ -1,11 +1,8 @@
 # lumix.vn-store-template
 
-Mẫu scene cho card Lumix flux 1.7.5 (LPDP v5: `scene.pdp` + `scene.dpv`), tấm 192×64 (khổ `2x3`).
+Kho mẫu và kho tài nguyên của Lumix: Worker `template.lumix.vn` (D1 + R2), luật nhận bài, và bộ phông. `store.lumix.vn`, factory và app PC đọc thẳng từ đây.
 
-- Mỗi mẫu một thư mục `templates/<slug>/`: `scene.dom` (nguồn), `meta.json`, `scene.pdp`, `scene.dpv`, `scene-1..N.png` (một ảnh mỗi cảnh, 3:1), `assets/` (font `.ttf`, ảnh nướng `.bin`, giấy phép `.txt`; `push.py` gửi lên để Studio dịch lại được, luật mục F; `push.py --dry-run` liệt kê tệp sẽ gửi).
-- **Luật cứng của mẫu (meta, cảnh, ảnh, 4 khối): [`RULES.md`](RULES.md).** Server template.lumix.vn từ chối (400) mẫu sai luật.
-- File quản lí: `registry.json` ở gốc (mọi mẫu: slug, version, tag, tags, sha256 + bytes từng file, compiler).
-- Mỗi bản có git tag `<slug>@<version>`. Bản đã tag không sửa; đổi thì nâng `version` trong `meta.json`.
-- Build + kiểm bằng compiler và runtime card 1.7.5: `LUMIX_ROOT=~/Desktop python3 -I -B tools/build.py [slug ...]` (`--check` chỉ kiểm); kiểm cả luật `RULES.md`. Đẩy lên store: `python3 -I -B tools/push.py <slug> ...`, đăng nhập bằng `LUMIX_STORE_EMAIL` + `LUMIX_STORE_PASSWORD` (tài khoản store có quyền đăng, mục "Quyền đăng" của `RULES.md`). Ảnh cảnh sinh bằng MCP `lumix_gallery` (compiler-runtime `v2/mcp`).
-- Đọc: `https://raw.githubusercontent.com/btm2021/lumix.vn-store-template/main/registry.json`, file ở `.../main/templates/<slug>/<file>`.
-- **Hợp đồng 2 (21/12/2026):** kho nhận thêm, tuỳ chọn, ba layout (`vuong.*`, `doc.*`, `scene-<layout>-<i>.png`), `idea.yaml`, ảnh `.jpg` và tối đa 160 tệp / 16 MiB tài sản, cùng các khoá meta `layouts`, `dict_industry`, `also_for`, `style`, `purpose`, `tone`; kho tự rút `description_yaml` từ `scene.dom`. Luật ở mục G của [`RULES.md`](RULES.md). Client và mẫu một layout cũ không phải đổi gì. D1 cần chạy `worker/migrations/0003_layouts.sql` một lần trước khi triển khai Worker mới.
+- **Tài nguyên** (phông, viền, nền, hiệu ứng, hình, ảnh, chuyển động): [`RESOURCES.md`](RESOURCES.md). Phần riêng của phông: [`FONTS.md`](FONTS.md).
+- **Mẫu** là bản ghép các tài nguyên, chạy trên card Lumix flux 1.7.5 (LPDP v5). Luật cứng (meta, cảnh, ảnh, 4 khối, bản ghép): [`RULES.md`](RULES.md); sai luật thì Worker từ chối (400). Mẫu do factory (`lumix.ads-factory/dang_kho.py`) đẩy lên, không nằm trong git.
+- **Phông trong git:** người điền `fonts/fonts.json`; `fonts/<slug>/` có TTF tĩnh và `LICENSE.txt` (53 MB), `meta.json` + `preview.png` do `python3 -I -B tools/fonts.py build` sinh. `check` chỉ kiểm, `push [--dry-run] [slug…]` đăng lên kho, đăng nhập bằng `LUMIX_STORE_EMAIL` + `LUMIX_STORE_PASSWORD` (tài khoản có quyền đăng, mục "Quyền đăng" của `RULES.md`); bản đã có thì bỏ qua.
+- **Worker:** `cd worker && node --test`. D1 cần chạy `migrations/0004_resources.sql` trước khi triển khai Worker này.

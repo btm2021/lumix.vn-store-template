@@ -1,0 +1,63 @@
+{
+ "kind": "font",
+ "id": "font/charis-sil",
+ "version": "1.0.0",
+ "name": "Charis SIL",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "nghiem-trang",
+  "co-dien"
+ ],
+ "roles": [
+  "cau-phu",
+  "tieu-de"
+ ],
+ "industries": [
+  "giao-duc",
+  "thong-tin",
+  "y-te"
+ ],
+ "description": "Chân ngắn chắc, thân chữ rộng và đều như sách giáo khoa in kỹ, dấu tiếng Việt đặt rất cao ráo.",
+ "use": "Hợp thông báo, câu trích cần đọc rõ; không nổi khi làm tiêu đề quảng cáo sôi động.",
+ "tags": [
+  "sach-giao-khoa",
+  "de-doc",
+  "van-ban"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/roboto"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright (c) 1997-2022 SIL International",
+ "designer": "SIL International",
+ "source": "https://github.com/google/fonts/tree/main/ofl/charissil",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.6709,
+   "advance": 0.9578,
+   "stem": 0.07
+  },
+  {
+   "style": "700",
+   "cap": 0.6709,
+   "advance": 0.9958,
+   "stem": 0.0833
+  },
+  {
+   "style": "700i",
+   "cap": 0.6709,
+   "advance": 1.0051,
+   "stem": 0.0833
+  }
+ ]
+}

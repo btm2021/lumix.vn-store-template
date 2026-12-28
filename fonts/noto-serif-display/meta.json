@@ -1,0 +1,77 @@
+{
+ "kind": "font",
+ "id": "font/noto-serif-display",
+ "version": "1.0.0",
+ "name": "Noto Serif Display",
+ "alias": [],
+ "class": "serif",
+ "tones": [
+  "sang-trong",
+  "nghiem-trang"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "bat-dong-san",
+  "thoi-trang",
+  "tai-chinh",
+  "su-kien"
+ ],
+ "description": "Thân đậm bệ vệ đi với nét ngang mảnh như chỉ, vẻ tiêu đề tạp chí tài chính cao cấp.",
+ "use": "Chỉ để chữ rất to; gạch ngang của chữ Đ mảnh tới mức biến mất nếu chữ thấp.",
+ "tags": [
+  "tuong-phan",
+  "tap-chi",
+  "cao-cap"
+ ],
+ "pairs": [
+  "font/montserrat",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2016 Google Inc. All Rights Reserved.",
+ "designer": "Google",
+ "source": "https://github.com/google/fonts/tree/main/ofl/notoserifdisplay",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.714,
+   "advance": 0.9516,
+   "stem": 0.0133
+  },
+  {
+   "style": "700",
+   "cap": 0.714,
+   "advance": 0.9917,
+   "stem": 0.0133
+  },
+  {
+   "style": "800",
+   "cap": 0.714,
+   "advance": 1.0153,
+   "stem": 0.0133
+  },
+  {
+   "style": "900",
+   "cap": 0.714,
+   "advance": 1.035,
+   "stem": 0.0133
+  },
+  {
+   "style": "700i",
+   "cap": 0.714,
+   "advance": 0.9934,
+   "stem": 0.0133
+  }
+ ]
+}

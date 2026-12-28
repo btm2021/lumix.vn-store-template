@@ -1,0 +1,57 @@
+{
+ "kind": "font",
+ "id": "font/amatic-sc",
+ "version": "1.0.0",
+ "name": "Amatic SC",
+ "alias": [],
+ "class": "handwriting",
+ "tones": [
+  "thu-cong",
+  "toi-gian"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "cafe",
+  "su-kien"
+ ],
+ "description": "Chữ hoa viết tay cao lêu nghêu và rất hẹp, như phấn kẻ trên bảng quán cà phê.",
+ "use": "Hợp câu dài cần nén ngang; luôn dùng bản đậm và để thật cao.",
+ "tags": [
+  "bang-phan",
+  "cao-gay",
+  "moc"
+ ],
+ "pairs": [
+  "font/patrick-hand",
+  "font/quicksand"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2015 The Amatic SC Project Authors (https://github.com/googlefonts/AmaticSC)",
+ "designer": "Vernon Adams, Ben Nathan, Thomas Jockin",
+ "source": "https://github.com/google/fonts/tree/main/ofl/amaticsc",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.768,
+   "advance": 0.4186,
+   "stem": 0.0333
+  },
+  {
+   "style": "700",
+   "cap": 0.772,
+   "advance": 0.4282,
+   "stem": 0.0567
+  }
+ ]
+}

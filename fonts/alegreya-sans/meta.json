@@ -1,0 +1,63 @@
+{
+ "kind": "font",
+ "id": "font/alegreya-sans",
+ "version": "1.0.0",
+ "name": "Alegreya Sans",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "am-ap",
+  "thu-cong"
+ ],
+ "roles": [
+  "cau-phu",
+  "tieu-de"
+ ],
+ "industries": [
+  "cafe",
+  "nha-hang",
+  "giao-duc"
+ ],
+ "description": "Không chân nhưng đầu nét loe như viết bút dẹt, ấm hơn các phông không chân hình học.",
+ "use": "Rất hợp đi cùng phông có chân cổ điển; số tụt dòng nên tránh bảng giá.",
+ "tags": [
+  "nhan-van",
+  "net-but",
+  "mem"
+ ],
+ "pairs": [
+  "font/alegreya",
+  "font/vollkorn"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)",
+ "designer": "Juan Pablo del Peral, HT Fonts",
+ "source": "https://github.com/google/fonts/tree/main/ofl/alegreyasans",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.642,
+   "advance": 0.8835,
+   "stem": 0.1133
+  },
+  {
+   "style": "700",
+   "cap": 0.644,
+   "advance": 0.8983,
+   "stem": 0.14
+  },
+  {
+   "style": "900",
+   "cap": 0.647,
+   "advance": 0.9297,
+   "stem": 0.1933
+  }
+ ]
+}

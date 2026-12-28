@@ -1,0 +1,53 @@
+{
+ "kind": "font",
+ "id": "font/patrick-hand",
+ "version": "1.0.0",
+ "name": "Patrick Hand",
+ "alias": [],
+ "class": "handwriting",
+ "tones": [
+  "thu-cong",
+  "am-ap"
+ ],
+ "roles": [
+  "cau-phu",
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "cafe",
+  "giao-duc",
+  "nha-hang"
+ ],
+ "description": "Chữ viết tay gọn, hẹp vừa, đều như ghi chú của kiến trúc sư, dễ đọc nhất nhóm viết tay.",
+ "use": "Hợp câu phụ, chú thích, giá quán nhỏ; làm tiêu đề lớn thì hơi mỏng.",
+ "tags": [
+  "ghi-chu",
+  "gon",
+  "ro"
+ ],
+ "pairs": [
+  "font/phudu",
+  "font/merienda"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)",
+ "designer": "Patrick Wagesreiter",
+ "source": "https://github.com/google/fonts/tree/main/ofl/patrickhand",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.666,
+   "advance": 0.7369,
+   "stem": 0.11
+  }
+ ]
+}

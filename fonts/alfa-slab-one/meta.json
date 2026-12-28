@@ -1,0 +1,54 @@
+{
+ "kind": "font",
+ "id": "font/alfa-slab-one",
+ "version": "1.0.0",
+ "name": "Alfa Slab One",
+ "alias": [
+  "AlfaSlab"
+ ],
+ "class": "slab",
+ "tones": [
+  "manh-me",
+  "hoai-co"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "nha-hang",
+  "ban-le",
+  "su-kien"
+ ],
+ "description": "Slab siêu đậm, khoảng trắng trong chữ chỉ còn khe nhỏ, đập vào mắt như biển quán bò nướng.",
+ "use": "Hợp một từ hoặc con số giảm giá; câu dài thành một mảng đặc khó đọc.",
+ "tags": [
+  "sieu-dam",
+  "cao-boi",
+  "giam-gia"
+ ],
+ "pairs": [
+  "font/barlow-condensed",
+  "font/be-vietnam-pro"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2016 The Alfa Slab One Project Authors (http://www.jmsole.cl | info@jmsole.cl), with Reserved Font Name \"Alfa Slab\".",
+ "designer": "JM Solé",
+ "source": "https://github.com/google/fonts/tree/main/ofl/alfaslabone",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.778,
+   "advance": 1.0068,
+   "stem": 0.21
+  }
+ ]
+}

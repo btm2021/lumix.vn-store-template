@@ -1,0 +1,57 @@
+{
+ "kind": "font",
+ "id": "font/arsenal",
+ "version": "1.0.0",
+ "name": "Arsenal",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "toi-gian",
+  "sang-trong"
+ ],
+ "roles": [
+  "cau-phu",
+  "tieu-de"
+ ],
+ "industries": [
+  "my-pham",
+  "thoi-trang",
+  "giao-duc"
+ ],
+ "description": "Không chân thanh mảnh với tương phản nhẹ giữa các nét, dáng sách nghệ thuật Đông Âu.",
+ "use": "Hợp câu phụ dưới phông có chân sang; quá nhẹ để hô khuyến mãi.",
+ "tags": [
+  "thanh-mong",
+  "nhan-van"
+ ],
+ "pairs": [
+  "font/playfair-display",
+  "font/lora"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2012 The Arsenal Project Authors (andrij.design@gmail.com)",
+ "designer": "Andrij Shevchenko",
+ "source": "https://github.com/google/fonts/tree/main/ofl/arsenal",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "400",
+   "cap": 0.65,
+   "advance": 0.8634,
+   "stem": 0.07
+  },
+  {
+   "style": "700",
+   "cap": 0.65,
+   "advance": 0.8966,
+   "stem": 0.1067
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "kind": "font",
+ "id": "font/playfair-display",
+ "version": "1.0.0",
+ "name": "Playfair Display",
+ "alias": [
+  "Playfair",
+  "PlayfairI"
+ ],
+ "class": "serif",
+ "tones": [
+  "sang-trong",
+  "co-dien",
+  "lang-man"
+ ],
+ "roles": [
+  "tieu-de",
+  "dien"
+ ],
+ "industries": [
+  "my-pham",
+  "thoi-trang",
+  "nha-hang",
+  "su-kien",
+  "bat-dong-san",
+  "le-tet"
+ ],
+ "description": "Thân đậm chân mảnh, giọt mực tròn ở đầu nét, chữ nghiêng bay bướm, vẻ sang trọng ai cũng nhận ra.",
+ "use": "Hợp spa, thời trang, tiệc cưới ở cỡ lớn; số tụt dòng và nét ngang mảnh nên đừng ghi giá.",
+ "tags": [
+  "didone",
+  "tap-chi",
+  "spa",
+  "cuoi-hoi"
+ ],
+ "pairs": [
+  "font/be-vietnam-pro",
+  "font/raleway"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name \"Playfair Display\".",
+ "designer": "Claus Eggers Sørensen",
+ "source": "https://github.com/google/fonts/tree/main/ofl/playfairdisplay",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.708,
+   "advance": 0.9255,
+   "stem": 0.03
+  },
+  {
+   "style": "700",
+   "cap": 0.708,
+   "advance": 0.9619,
+   "stem": 0.03
+  },
+  {
+   "style": "800",
+   "cap": 0.708,
+   "advance": 0.9799,
+   "stem": 0.03
+  },
+  {
+   "style": "900",
+   "cap": 0.708,
+   "advance": 0.9983,
+   "stem": 0.03
+  },
+  {
+   "style": "700i",
+   "cap": 0.708,
+   "advance": 1.0006,
+   "stem": 0.03
+  },
+  {
+   "style": "900i",
+   "cap": 0.708,
+   "advance": 1.0379,
+   "stem": 0.03
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "kind": "font",
+ "id": "font/chakra-petch",
+ "version": "1.0.0",
+ "name": "Chakra Petch",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "ky-thuat",
+  "nang-dong"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so",
+  "cau-phu"
+ ],
+ "industries": [
+  "dien-thoai",
+  "su-kien",
+  "thong-tin"
+ ],
+ "description": "Góc chữ cắt vát như vỏ máy, thân vuông gọn, vừa chất game vừa vẫn đọc tốt.",
+ "use": "Hợp cửa hàng điện thoại, phòng máy, thể thao điện tử; tránh mỹ phẩm và quán ăn truyền thống.",
+ "tags": [
+  "game",
+  "cat-goc",
+  "dien-tu"
+ ],
+ "pairs": [
+  "font/barlow",
+  "font/space-mono"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)",
+ "designer": "Cadson Demak",
+ "source": "https://github.com/google/fonts/tree/main/ofl/chakrapetch",
+ "vietnamese": true,
+ "missing": [
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 0.8999,
+   "stem": 0.1167
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 0.9247,
+   "stem": 0.16
+  },
+  {
+   "style": "700i",
+   "cap": 0.7,
+   "advance": 0.9247,
+   "stem": 0.1533
+  }
+ ]
+}

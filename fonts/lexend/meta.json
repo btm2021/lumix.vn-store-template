@@ -1,0 +1,72 @@
+{
+ "kind": "font",
+ "id": "font/lexend",
+ "version": "1.0.0",
+ "name": "Lexend",
+ "alias": [],
+ "class": "sans",
+ "tones": [
+  "hien-dai",
+  "mem-mai"
+ ],
+ "roles": [
+  "cau-phu",
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "giao-duc",
+  "y-te",
+  "ban-le",
+  "dien-thoai"
+ ],
+ "description": "Chữ rộng và giãn, vẽ để người đọc yếu cũng theo kịp, tròn trịa mà không trẻ con.",
+ "use": "Hợp câu phụ và lời hướng dẫn trên bảng LED; tốn bề ngang với câu dài.",
+ "tags": [
+  "de-doc",
+  "rong",
+  "thoang"
+ ],
+ "pairs": [
+  "font/fraunces",
+  "font/lora"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2019 The Lexend Project Authors (https://github.com/googlefonts/lexend)",
+ "designer": "Bonnie Shaver-Troup, Thomas Jockin, Santiago Orozco, Héctor Gómez, Superunion",
+ "source": "https://github.com/google/fonts/tree/main/ofl/lexend",
+ "vietnamese": true,
+ "missing": [
+  "→",
+  "★",
+  "●"
+ ],
+ "width": "vua",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.7,
+   "advance": 1.0112,
+   "stem": 0.16
+  },
+  {
+   "style": "600",
+   "cap": 0.7,
+   "advance": 1.0209,
+   "stem": 0.1767
+  },
+  {
+   "style": "700",
+   "cap": 0.7,
+   "advance": 1.0309,
+   "stem": 0.1967
+  },
+  {
+   "style": "800",
+   "cap": 0.7,
+   "advance": 1.0445,
+   "stem": 0.22
+  }
+ ]
+}
