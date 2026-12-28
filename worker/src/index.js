@@ -348,7 +348,8 @@ async function checkBlobs(env, request) {
 async function keep(env, bufs, files) {
   const by = new Map(Object.keys(bufs).map((f) => [files[f].sha256, f])), have = await known(env, [...by.keys()]);
   const fresh = [...by].filter(([sha]) => !have.has(sha));
-  for (const [sha, f] of fresh) await env.FILES.put('blob/' + sha, bufs[f], { httpMetadata: { contentType: contentType(f) } });
+  // A template brings up to 140 files; one after another took over a minute.
+  await Promise.all(fresh.map(([sha, f]) => env.FILES.put('blob/' + sha, bufs[f], { httpMetadata: { contentType: contentType(f) } })));
   return env.DB.prepare("INSERT OR IGNORE INTO blobs (sha256, bytes) SELECT json_extract(value, '$[0]'), json_extract(value, '$[1]') FROM json_each(?)")
     .bind(JSON.stringify(fresh.map(([sha, f]) => [sha, bufs[f].byteLength])));
 }
