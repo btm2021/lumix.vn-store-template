@@ -11,6 +11,23 @@ import worker, { INDUSTRIES, SECTION_TITLES } from '../src/index.js';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SCHEMA = readFileSync(join(HERE, '..', 'schema.sql'), 'utf8');
 const TOKEN = 'test-token';
+const AUTH = { AUTH_URL: 'https://auth.test', AUTH_KEY: 'pub-key' };
+const GIO = { id: 'gio-mua-ha', name: 'Gió Mùa Hạ', bio: 'Team AI làm mẫu quảng cáo' };
+const may = (p) => ({ id: 'u', app_metadata: { provider: 'email', template_publisher: p }, user_metadata: {} });
+// token -> what GET /auth/v1/user answers: a user, an HTTP status, or an Error (network down)
+const USERS = {
+  [TOKEN]: may({ id: 'lumix', name: 'Lumix' }), gio: may(GIO),
+  'no-right': { id: 'u', app_metadata: { provider: 'email' }, user_metadata: {} },
+  'self-made': { id: 'u', app_metadata: { provider: 'email' }, user_metadata: { template_publisher: GIO } },
+  500: 500, 429: 429, down: new Error('network'),
+};
+globalThis.fetch = async (url, { headers }) => {
+  assert.equal(url, AUTH.AUTH_URL + '/auth/v1/user');
+  assert.equal(headers.apikey, AUTH.AUTH_KEY);
+  const u = USERS[headers.Authorization.slice(7)] ?? 401;
+  if (u instanceof Error) throw u;
+  return typeof u === 'number' ? new Response('{}', { status: u }) : Response.json(u);
+};
 const BASE = 'https://template.lumix.vn';
 
 function mockD1(db) {
@@ -42,7 +59,7 @@ function mockR2() {
 function makeEnv() {
   const db = new DatabaseSync(':memory:');
   db.exec(SCHEMA);
-  return { db, env: { DB: mockD1(db), FILES: mockR2(), PUSH_TOKEN: TOKEN } };
+  return { db, env: { DB: mockD1(db), FILES: mockR2(), ...AUTH } };
 }
 
 function pdp({ len = 256, magic = 'LPDP', ver = 5, hdr = 144, fsize = len } = {}) {
@@ -74,7 +91,7 @@ const META = {
   industry: 'le-tet', tags: ['tet', 'phao-hoa'], about: ABOUT, scenes: [SCENE(1), SCENE(2)], sections: SECTIONS,
 };
 const IMGS = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => ['scene-' + (i + 1) + '.png', png(768, 256, i)]));
-const SIGN = { publisher: 'lumix', compiler: 'abc1234' };
+const SIGN = { compiler: 'abc1234' };
 
 function pushReq({ meta = META, token = TOKEN, files = {}, omit = [], sign = {} } = {}) {
   const fd = new FormData();
@@ -101,10 +118,12 @@ const MiB = 1024 * 1024;
 
 // [request, status, error must start with]
 const CASES = {
-  auth: [[pushReq({ token: null }), 401, 'unauthorized'], [pushReq({ token: 'wrong' }), 401, 'unauthorized']],
+  auth: [[pushReq({ token: null }), 401, 'unauthorized'], [pushReq({ token: 'wrong' }), 401, 'unauthorized'],
+    [new Request(BASE + '/v1/push', { method: 'POST', body: 'x' }), 401, 'unauthorized'], // before the body is looked at
+    [pushReq({ token: 'no-right' }), 403, 'this account'], [pushReq({ token: 'self-made' }), 403, 'this account'],
+    ...['500', '429', 'down'].map((token) => [pushReq({ token }), 503, 'sign-in service'])],
   envelope: [
-    [pushReq({ sign: { publisher: undefined } }), 400, 'publisher'], [pushReq({ sign: { publisher: 'Bad Pub' } }), 400, 'publisher'],
-    [pushReq({ sign: { publisher: 'ghost' } }), 404, 'publisher ghost'], [pushReq({ sign: { compiler: undefined } }), 400, 'compiler'],
+    [pushReq({ sign: { publisher: 'gio-mua-ha' } }), 400, 'C.publisher'], [pushReq({ sign: { compiler: undefined } }), 400, 'compiler'],
     [pushReq({ sign: { compiler: 'not a sha' } }), 400, 'compiler'], [pushReq({ sign: { checked_at: 'yesterday' } }), 400, 'checked_at'],
     [pushReq({ meta: '{bad' }), 400, 'meta'], [pushReq({ meta: [] }), 400, 'meta'],
     [pushReq(M({ slug: 'Bad_Slug' })), 400, 'slug'], [pushReq(M({ slug: '-x' })), 400, 'slug'], [pushReq(M({ version: '1.0' })), 400, 'version'],
@@ -347,31 +366,17 @@ test('assets: push, files in /v1/t, /f/.../assets/..., limits that pass, absent 
   assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
 });
 
-const pubReq = (b, token = TOKEN) => new Request(BASE + '/v1/publishers', {
-  method: 'POST', body: typeof b === 'string' ? b : JSON.stringify(b), headers: token ? { Authorization: 'Bearer ' + token } : {},
-});
-
-test('publishers: create, list, get, push ownership, search filter, verified', async () => {
+test('publishers: from the account, list, get, push ownership, search filter, verified', async () => {
   const { env } = makeEnv();
-  const GIO = { id: 'gio-mua-ha', name: 'Gió Mùa Hạ', bio: 'Team AI làm mẫu quảng cáo' };
-  for (const [req, want] of [
-    [pubReq(GIO, null), 401], [pubReq(GIO, 'wrong'), 401], [pubReq('{bad'), 400],
-    [pubReq({ ...GIO, id: 'x' }), 400], [pubReq({ ...GIO, id: 'Gio' }), 400], [pubReq({ ...GIO, id: '-gio' }), 400],
-    [pubReq({ ...GIO, id: 'a'.repeat(33) }), 400], [pubReq({ ...GIO, name: '  ' }), 400],
-    [pubReq({ ...GIO, name: 'ạ'.repeat(49) }), 400], [pubReq({ ...GIO, bio: 'b'.repeat(281) }), 400],
-  ]) assert.equal((await call(env, req)).status, want);
-  let r = await call(env, pubReq({ ...GIO, name: 'ạ'.repeat(48), id: 'long-name' }));
-  assert.equal(r.status, 201);
-  r = await call(env, pubReq(GIO));
-  assert.equal(r.status, 201);
-  let p = await body(r);
-  assert.equal(p.name, 'Gió Mùa Hạ');
-  assert.equal(p.count, 0);
-  assert.equal((await call(env, pubReq({ ...GIO, name: 'Khác' }))).status, 409);
-  assert.equal((await call(env, pubReq({ ...GIO, id: 'gio-2', name: 'GIÓ MÙA HẠ' }))).status, 409);
-  assert.equal((await call(env, pubReq({ ...GIO, id: 'lumix-2', name: 'LUMIX' }))).status, 409);
+  const as = (p, o = {}) => { USERS.tmp = may(p); return call(env, pushReq({ token: 'tmp', ...o })); };
+  for (const p of [null, 'gio', { ...GIO, id: 'x' }, { ...GIO, id: 'Gio' }, { ...GIO, id: '-gio' }, { ...GIO, id: 'a'.repeat(33) }, { ...GIO, name: undefined },
+    { ...GIO, name: '  ' }, { ...GIO, name: 'ạ'.repeat(49) }, { ...GIO, bio: 'b'.repeat(281) }, { ...GIO, bio: 1 }]) assert.equal((await as(p)).status, 403, JSON.stringify(p));
+  assert.equal((await as({ id: 'lumix-2', name: 'LUMIX' })).status, 409);
+  assert.equal(env.FILES.m.size, 0);
+  assert.equal((await call(env, new Request(BASE + '/v1/publishers', { method: 'POST', body: '{}' }))).status, 405);
+  assert.equal((await as({ ...GIO, name: 'ạ'.repeat(48), id: 'long-name' }, M({ slug: 'long' }))).status, 201);
 
-  r = await call(env, pushReq({ sign: { publisher: 'gio-mua-ha', checked_at: '2026-12-17T01:02:03.000Z' } }));
+  let r = await call(env, pushReq({ token: 'gio', sign: { checked_at: '2026-12-17T01:02:03.000Z' } }));
   assert.equal(r.status, 201);
   let e = await body(r);
   assert.deepEqual(e.publisher, { id: 'gio-mua-ha', name: 'Gió Mùa Hạ' });
@@ -379,13 +384,13 @@ test('publishers: create, list, get, push ownership, search filter, verified', a
   // another publisher cannot take over the slug, the owner can push a new version
   assert.equal((await call(env, pushReq())).status, 403);
   assert.equal((await call(env, pushReq(M({ version: '9.0.0' })))).status, 403);
-  r = await call(env, pushReq({ sign: { publisher: 'gio-mua-ha' } }));
+  r = await call(env, pushReq({ token: 'gio' }));
   assert.equal(r.status, 201);
   e = await body(r);
   assert.equal(e.version, '1.0.1');
   assert.match(e.verified.checked_at, /^\d{4}-\d\d-\d\dT/);
   for (const slug of ['menu-cafe', 'gio-2']) {
-    assert.equal((await call(env, pushReq({ ...M({ slug }), sign: { publisher: 'gio-mua-ha' } }))).status, 201);
+    assert.equal((await call(env, pushReq({ ...M({ slug }), token: 'gio' }))).status, 201);
   }
   assert.equal((await call(env, pushReq(M({ slug: 'lumix-1' })))).status, 201);
 
@@ -402,12 +407,22 @@ test('publishers: create, list, get, push ownership, search filter, verified', a
   assert.equal((await body(await call(env, '/v1/search?publisher=nope'))).total, 0);
 
   const l = await body(await call(env, '/v1/publishers'));
-  assert.deepEqual(l.items.map((i) => [i.id, i.count]), [['gio-mua-ha', 3], ['lumix', 1], ['long-name', 0]]);
+  assert.deepEqual(l.items.map((i) => [i.id, i.count]), [['gio-mua-ha', 3], ['long-name', 1], ['lumix', 1]]);
   assert.equal(l.items[0].bio, GIO.bio);
   assert.ok(l.items[0].created);
-  p = await body(await call(env, '/v1/p/lumix'));
+  let p = await body(await call(env, '/v1/p/lumix'));
   assert.deepEqual([p.id, p.name, p.count], ['lumix', 'Lumix', 1]);
   for (const x of ['/v1/p/nope', '/v1/p/BAD', '/v1/p/x']) assert.equal((await call(env, x)).status, 404, x);
+
+  // the account's name and bio replace the old ones at the next push; a name in use by another id does not
+  assert.equal((await as({ ...GIO, name: 'Gió Mùa Đông', bio: 'mới' })).status, 201);
+  p = await body(await call(env, '/v1/p/gio-mua-ha'));
+  assert.deepEqual([p.name, p.bio, p.count, p.created], ['Gió Mùa Đông', 'mới', 3, l.items[0].created]);
+  assert.equal((await body(await call(env, '/v1/t/demo-tet@1.0.0'))).publisher.name, 'Gió Mùa Đông');
+  const n = env.FILES.m.size;
+  assert.equal((await as({ ...GIO, name: 'LUMIX' })).status, 409);
+  assert.equal(env.FILES.m.size, n);
+  assert.equal((await as({ id: 'gio-2', name: 'Gió Mùa Hạ' }, M({ slug: 'moi' }))).status, 201); // the old name is free again
 });
 
 // Schema before 0002 / before 0003, written out so the migration tests need no git history.
@@ -440,7 +455,7 @@ test('migrations/0003 on a DB with data: old rows keep working, schema.sql match
   const row = db.prepare('SELECT * FROM versions').get();
   assert.equal(row.layouts, '{"ngang":{"w":192,"h":64}}');
   assert.deepEqual([row.dict_industry, row.also_for, row.style, row.purpose, row.tone, row.description_yaml], ['', '[]', '', '', '', '']);
-  const env = { DB: mockD1(db), FILES: mockR2(), PUSH_TOKEN: TOKEN };
+  const env = { DB: mockD1(db), FILES: mockR2(), ...AUTH };
   const e = await body(await call(env, '/v1/t/a'));
   assert.deepEqual(e.layouts, { ngang: { w: 192, h: 64 } });
   assert.equal((await body(await call(env, '/v1/search?layout=ngang'))).total, 1);

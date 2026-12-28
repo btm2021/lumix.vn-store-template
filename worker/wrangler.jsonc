@@ -10,6 +10,10 @@
   ],
   "routes": [
     { "pattern": "template.lumix.vn", "custom_domain": true }
-  ]
-  // secret: PUSH_TOKEN (wrangler secret put PUSH_TOKEN)
+  ],
+  // Accounts that may push live in the store's Supabase Auth; the publishable key is public.
+  "vars": {
+    "AUTH_URL": "https://dmipwxcbmtqxtubdezqa.supabase.co",
+    "AUTH_KEY": "sb_publishable_96k5QPLJfbnybz4iOl8MMQ_iiYHrSp-"
+  }
 }

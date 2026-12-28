@@ -58,15 +58,23 @@ async function sha256hex(buf) {
   return Array.from(d, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-// Constant time: compare SHA-256 digests, so length differences leak nothing either.
-async function tokenOk(given, want) {
-  if (!want) return false;
-  const enc = new TextEncoder();
-  const [a, b] = await Promise.all([given, want].map((s) => crypto.subtle.digest('SHA-256', enc.encode(s))));
-  const x = new Uint8Array(a), y = new Uint8Array(b);
-  let diff = 0;
-  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
-  return diff === 0;
+// Who pushes: a store account (Supabase Auth) with app_metadata.template_publisher = {id, name, bio}, set by the owner only.
+// user_metadata is never read: users edit it themselves, and anyone can sign up. Returns {id, name, key, bio} or a Response.
+async function account(env, request) {
+  const auth = request.headers.get('Authorization') || '';
+  if (!/^Bearer \S+$/.test(auth)) return err(401, 'unauthorized', false);
+  let r, u;
+  try {
+    r = await fetch(env.AUTH_URL + '/auth/v1/user', { headers: { apikey: env.AUTH_KEY, Authorization: auth }, signal: AbortSignal.timeout(8000) });
+    if (r.ok) u = await r.json();
+  } catch { return err(503, 'sign-in service unavailable, try again', false); }
+  if (r.status >= 500 || r.status === 429) return err(503, 'sign-in service unavailable, try again', false);
+  if (!u?.id) return err(401, 'unauthorized', false);
+  const { id, name, bio = '' } = u.app_metadata?.template_publisher || {};
+  if (typeof id !== 'string' || !PUB.test(id) || typeof name !== 'string' || !name.trim() || nchars(name.trim()) > 48 ||
+    typeof bio !== 'string' || nchars(bio) > 280) return err(403, 'this account may not publish templates', false);
+  const nm = name.trim().normalize('NFC');
+  return { id, name: nm, key: nm.toLowerCase(), bio };
 }
 
 export function checkLpdp(buf, name = 'scene.pdp') {
@@ -289,14 +297,14 @@ async function getFile(env, slug, version, f) {
 }
 
 async function push(env, request, url) {
-  const auth = request.headers.get('Authorization') || '';
-  if (!(await tokenOk(auth.startsWith('Bearer ') ? auth.slice(7) : '', env.PUSH_TOKEN))) return err(401, 'unauthorized', false);
+  const pub = await account(env, request);
+  if (pub instanceof Response) return pub;
+  const publisher = pub.id;
   let form;
   try { form = await request.formData(); } catch { return err(400, 'body must be multipart/form-data', false); }
   const bad = (msg) => err(400, msg, false);
-  // Envelope (not meta): who pushes and the Lumix tool's signature (compiler sha, check time).
-  const publisher = form.get('publisher'), compiler = form.get('compiler'), checked = form.get('checked_at');
-  if (typeof publisher !== 'string' || !PUB.test(publisher)) return bad('publisher: a-z 0-9 -, 2..32');
+  // Envelope (not meta): the Lumix tool's signature (compiler sha, check time).
+  const compiler = form.get('compiler'), checked = form.get('checked_at');
   if (typeof compiler !== 'string' || !/^[0-9a-f]{7,40}$/.test(compiler)) return bad('compiler: git sha required');
   if (checked !== null && (typeof checked !== 'string' || isNaN(Date.parse(checked)))) return bad('checked_at: ISO date');
   let meta;
@@ -309,7 +317,7 @@ async function push(env, request, url) {
   const bufs = {};
   let nAssets = 0, assetBytes = 0;
   for (const [k, v] of form.entries()) {
-    if (['meta', 'publisher', 'compiler', 'checked_at'].includes(k)) continue;
+    if (['meta', 'compiler', 'checked_at'].includes(k)) continue;
     const asset = k.startsWith('assets/');
     if (asset) { const pe = assetPathErr(k); if (pe) return bad('F.' + k + ': ' + pe); }
     else if (!FILES.includes(k)) return bad('C.' + k + ': file not accepted (only scene.dom, scene.pdp, scene.dpv, scene-<i>.png, <vuong|doc>.dom/.pdp/.dpv, scene-<vuong|doc>-<i>.png, idea.yaml, assets/<path>)');
@@ -359,8 +367,8 @@ async function push(env, request, url) {
   const dm = /<description>([\s\S]*?)<\/description>/.exec(new TextDecoder().decode(bufs['scene.dom']));
   const descYaml = dm ? dm[1] : '';
   if (new TextEncoder().encode(descYaml).length > MAX_DESC_YAML) return bad('G.description_yaml: larger than 64 KiB');
-  if (!(await env.DB.prepare('SELECT 1 AS x FROM publishers WHERE id = ?').bind(publisher).first()))
-    return err(404, 'publisher ' + publisher + ' not found', false);
+  if (await env.DB.prepare('SELECT 1 AS x FROM publishers WHERE name_key = ? AND id <> ?').bind(pub.key, publisher).first())
+    return err(409, 'publisher name ' + pub.name + ' is taken', false);
 
   const cur = await env.DB.prepare('SELECT latest, created, publisher FROM templates WHERE slug = ?').bind(slug).first();
   if (cur && cur.publisher !== publisher) return err(403, slug + ' belongs to publisher ' + cur.publisher, false);
@@ -385,7 +393,9 @@ async function push(env, request, url) {
   // The Lumix server's signature: this version passed our compiler and the card runtime (verified by the pusher).
   const m = { title, description, industry, tags, about, scenes, sections, specs, verified: { compiler, runtime: RUNTIME, checked_at: checked || now } };
   const tagsJ = JSON.stringify(tags);
-  const stmts = [env.DB.prepare('INSERT INTO versions (slug, version, files, compiler, meta, created, publisher, layouts, dict_industry, also_for, style, purpose, tone, description_yaml) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+  const stmts = [env.DB.prepare('INSERT INTO publishers (id, name, name_key, bio, created) VALUES (?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, name_key = excluded.name_key, bio = excluded.bio')
+    .bind(publisher, pub.name, pub.key, pub.bio, now),
+  env.DB.prepare('INSERT INTO versions (slug, version, files, compiler, meta, created, publisher, layouts, dict_industry, also_for, style, purpose, tone, description_yaml) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(slug, version, JSON.stringify(files), compiler, JSON.stringify(m), now, publisher, JSON.stringify(layouts), meta.dict_industry || '',
       JSON.stringify(meta.also_for || []), meta.style || '', meta.purpose || '', meta.tone || '', descYaml)];
   if (!cur || cmpVer(version, cur.latest) > 0) {
@@ -412,23 +422,6 @@ async function getPublisher(env, id) {
   return r ? json(r) : err(404, 'not found');
 }
 
-async function createPublisher(env, request) {
-  const auth = request.headers.get('Authorization') || '';
-  if (!(await tokenOk(auth.startsWith('Bearer ') ? auth.slice(7) : '', env.PUSH_TOKEN))) return err(401, 'unauthorized', false);
-  let b;
-  try { b = await request.json(); } catch { return err(400, 'body: invalid JSON', false); }
-  const { id, name, bio = '' } = b || {};
-  if (typeof id !== 'string' || !PUB.test(id)) return err(400, 'id invalid (a-z 0-9 -, 2..32)', false);
-  if (typeof name !== 'string' || !name.trim() || [...name.trim()].length > 48) return err(400, 'name: 1..48 characters', false);
-  if (typeof bio !== 'string' || [...bio].length > 280) return err(400, 'bio: at most 280 characters', false);
-  const nm = name.trim().normalize('NFC'), key = nm.toLowerCase();
-  const dup = await env.DB.prepare('SELECT id FROM publishers WHERE id = ? OR name_key = ?').bind(id, key).first();
-  if (dup) return err(409, dup.id === id ? 'id ' + id + ' exists' : 'name exists', false);
-  const created = new Date().toISOString();
-  await env.DB.prepare('INSERT INTO publishers (id, name, name_key, bio, created) VALUES (?, ?, ?, ?, ?)').bind(id, nm, key, bio, created).run();
-  return json({ id, name: nm, bio, count: 0, created }, 201, false);
-}
-
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -436,7 +429,6 @@ export default {
     try {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
       if (request.method === 'POST' && path === '/v1/push') return await push(env, request, url);
-      if (request.method === 'POST' && path === '/v1/publishers') return await createPublisher(env, request);
       if (request.method !== 'GET' && request.method !== 'HEAD') return err(405, 'method not allowed');
       if (path === '/' || path === '/v1') {
         const c = await env.DB.prepare('SELECT (SELECT count(*) FROM templates) t, (SELECT count(*) FROM publishers) p').first();

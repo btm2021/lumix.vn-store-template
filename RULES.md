@@ -43,8 +43,8 @@ không nhận định dạng cũ, không clip. `tools/build.py` (repo này) ki�
 ## E. Server tự sinh (client gửi trong meta = 400)
 Khổ (`size`, `w`, `h`: `2x3` 192×64 khi meta không có `layouts`, nếu có thì lấy từ `layouts.ngang`, `size` là `2x3` cho 192×64, còn lại `<w>x<h>`), số cảnh, tổng thời lượng vòng (tổng `ms`), cỡ `.pdp`/`.dpv`, runtime (`flux-1.7.5`),
 compiler, nhà phát hành, `verified`. meta chỉ có các khoá: `slug`, `version` (tuỳ, x.y.z), `title`, `description`, `industry`,
-`tags`, `about`, `scenes`, `sections`, và (bản 2, tuỳ) `layouts`, `dict_industry`, `also_for`, `style`, `purpose`, `tone`. Khoá khác = `E.<khoá>: not accepted`. Nhà phát hành, sha compiler và `checked_at` đi kèm push thành trường riêng
-(`publisher`, `compiler`, `checked_at`), không nằm trong meta.
+`tags`, `about`, `scenes`, `sections`, và (bản 2, tuỳ) `layouts`, `dict_industry`, `also_for`, `style`, `purpose`, `tone`. Khoá khác = `E.<khoá>: not accepted`. Sha compiler và `checked_at` đi kèm push thành trường riêng
+(`compiler`, `checked_at`), không nằm trong meta. Nhà phát hành lấy từ tài khoản đăng nhập, gửi trường `publisher` = 400.
 
 ## F. Assets (tuỳ chọn)
 `scene.dom` nhắc tới font và ảnh nướng (`@font-face src="assets/fonts/X.ttf"`, `<img src="assets/tt1">`); compiler (Studio chạy dom2pdp trong trình duyệt) cần đủ chúng để dịch lại ra đúng `.pdp`. Mẫu không có assets vẫn hợp lệ. Gửi trong cùng `POST /v1/push`, mỗi tệp một trường multipart tên `assets/<đường dẫn>` (đường dẫn tương đối trong thư mục mẫu, vd `assets/fonts/coiny/Coiny-Regular.ttf`).
@@ -68,6 +68,11 @@ Một mẫu có thể có thêm layout vuông (`vuong`) và dọc (`doc`) bên c
 - `description_yaml`: server rút khối `<description> … </description>` đầu tiên trong `scene.dom` (nếu có) và lưu **nguyên văn** (không gồm hai thẻ, không phân tích YAML), ≤ 64 KiB tính theo byte
   (`G.description_yaml: larger than 64 KiB`). Không có khối hoặc thiếu thẻ đóng thì là chuỗi rỗng. Client không gửi trường này.
 - Lưu R2 ở `templates/<slug>/<version>/<tên>` như mọi tệp; `sha256`, `bytes`, `url` trong `files`.
+
+## Quyền đăng
+`POST /v1/push` cần `Authorization: Bearer <access_token>` của một tài khoản Supabase Auth trên store (`AUTH_URL` trong `worker/wrangler.jsonc`) có `app_metadata.template_publisher = {id, name, bio}`:
+`id` khớp `^[a-z0-9][a-z0-9-]{1,31}$`, `name` 1–48 ký tự (không trùng nhà khác, bất kể hoa thường), `bio` ≤ 280 ký tự. Mỗi lần đăng, tên và giới thiệu của nhà phát hành được cập nhật theo tài khoản.
+Lỗi: 401 chưa đăng nhập hoặc token hỏng; 403 tài khoản không có quyền, hoặc mẫu của nhà khác; 409 trùng tên nhà hoặc trùng phiên bản; 503 máy chủ đăng nhập không trả lời.
 
 ## API đọc
 - `GET /`: `industries`, `sections` (4 tiêu đề), đường dẫn API; bản 2 thêm `contract: 2`, `layouts`, `purposes`, `tones`, `search_params`.
