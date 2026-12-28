@@ -3,10 +3,10 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "d1_databases": [
-    { "binding": "DB", "database_name": "lumix-templates", "database_id": "adeb429c-99b2-4aa4-b8e0-5abd4a996106" }
+    { "binding": "DB", "database_name": "lumix-templates-apac", "database_id": "6d29e785-9f86-418d-a56b-03fff412eab5" }
   ],
   "r2_buckets": [
-    { "binding": "FILES", "bucket_name": "lumix-templates" }
+    { "binding": "FILES", "bucket_name": "lumix-templates-apac" }
   ],
   "routes": [
     { "pattern": "template.lumix.vn", "custom_domain": true }
