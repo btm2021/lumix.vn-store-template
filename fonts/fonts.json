@@ -305,7 +305,7 @@
  },
  {
   "id": "font/barlow-condensed",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Barlow Condensed",
   "alias": ["BarlowCond"],
   "class": "sans",
@@ -2033,6 +2033,25 @@
   "source": "https://github.com/google/fonts/tree/main/ofl/roboto"
  },
  {
+  "id": "font/roboto-condensed",
+  "version": "1.0.0",
+  "name": "Roboto Condensed",
+  "alias": ["RobotoCond"],
+  "class": "sans",
+  "tones": ["hien-dai", "toi-gian", "manh-me"],
+  "roles": ["tieu-de", "con-so", "cau-phu"],
+  "industries": ["ban-le", "thong-tin", "dien-thoai", "tai-chinh"],
+  "description": "Roboto ép hẹp, nét đứng đều và chắc, nhét được câu dài mà mặt chữ vẫn quen mắt.",
+  "use": "Hợp giá, câu khuyến mãi, thông tin dài trên bảng thấp; cần cá tính thì chọn phông khác.",
+  "tags": ["hep", "trung-tinh", "bang-gia"],
+  "pairs": ["font/roboto", "font/roboto-slab"],
+  "license": "OFL-1.1",
+  "license_url": "https://openfontlicense.org",
+  "copyright": "Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)",
+  "designer": "Christian Robertson",
+  "source": "https://github.com/google/fonts/tree/main/ofl/robotocondensed"
+ },
+ {
   "id": "font/roboto-slab",
   "version": "1.0.0",
   "name": "Roboto Slab",
@@ -2107,6 +2126,25 @@
   "copyright": "Copyright 2016 The Saira Project Authors (omnibus.type@gmail.com), with reserved font name \"Saira\".",
   "designer": "Omnibus-Type",
   "source": "https://github.com/google/fonts/tree/main/ofl/sairacondensed"
+ },
+ {
+  "id": "font/saira-extra-condensed",
+  "version": "1.0.0",
+  "name": "Saira Extra Condensed",
+  "alias": ["SairaExtraCond"],
+  "class": "sans",
+  "tones": ["nang-dong", "manh-me", "ky-thuat"],
+  "roles": ["tieu-de", "con-so"],
+  "industries": ["su-kien", "ban-le", "dien-thoai"],
+  "description": "Saira ép rất hẹp, thân vuông bo góc, cao và sát nhau như số áo cầu thủ.",
+  "use": "Hợp tiêu đề cao kín bảng, tỉ số, giá to; câu nhỏ thì chữ dính nhau, nên dùng phông rộng hơn.",
+  "tags": ["rat-hep", "the-thao", "ti-so"],
+  "pairs": ["font/barlow", "font/saira-condensed"],
+  "license": "OFL-1.1",
+  "license_url": "https://openfontlicense.org",
+  "copyright": "Copyright 2016 The Saira Project Authors (omnibus.type@gmail.com), with reserved font name \"Saira\".",
+  "designer": "Omnibus-Type",
+  "source": "https://github.com/google/fonts/tree/main/ofl/sairaextracondensed"
  },
  {
   "id": "font/saira-stencil",

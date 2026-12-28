@@ -1,7 +1,7 @@
 {
  "kind": "font",
  "id": "font/barlow-condensed",
- "version": "1.0.0",
+ "version": "1.1.0",
  "name": "Barlow Condensed",
  "alias": [
   "BarlowCond"
@@ -71,6 +71,12 @@
    "cap": 0.7,
    "advance": 0.6938,
    "stem": 0.23
+  },
+  {
+   "style": "900i",
+   "cap": 0.7,
+   "advance": 0.673,
+   "stem": 0.2267
   }
  ]
 }

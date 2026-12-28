@@ -1,0 +1,73 @@
+{
+ "kind": "font",
+ "id": "font/saira-extra-condensed",
+ "version": "1.0.0",
+ "name": "Saira Extra Condensed",
+ "alias": [
+  "SairaExtraCond"
+ ],
+ "class": "sans",
+ "tones": [
+  "nang-dong",
+  "manh-me",
+  "ky-thuat"
+ ],
+ "roles": [
+  "tieu-de",
+  "con-so"
+ ],
+ "industries": [
+  "su-kien",
+  "ban-le",
+  "dien-thoai"
+ ],
+ "description": "Saira ép rất hẹp, thân vuông bo góc, cao và sát nhau như số áo cầu thủ.",
+ "use": "Hợp tiêu đề cao kín bảng, tỉ số, giá to; câu nhỏ thì chữ dính nhau, nên dùng phông rộng hơn.",
+ "tags": [
+  "rat-hep",
+  "the-thao",
+  "ti-so"
+ ],
+ "pairs": [
+  "font/barlow",
+  "font/saira-condensed"
+ ],
+ "license": "OFL-1.1",
+ "license_url": "https://openfontlicense.org",
+ "copyright": "Copyright 2016 The Saira Project Authors (omnibus.type@gmail.com), with reserved font name \"Saira\".",
+ "designer": "Omnibus-Type",
+ "source": "https://github.com/google/fonts/tree/main/ofl/sairaextracondensed",
+ "vietnamese": true,
+ "missing": [
+  "₫",
+  "★",
+  "●"
+ ],
+ "width": "hep",
+ "styles": [
+  {
+   "style": "500",
+   "cap": 0.688,
+   "advance": 0.5638,
+   "stem": 0.1067
+  },
+  {
+   "style": "700",
+   "cap": 0.688,
+   "advance": 0.5776,
+   "stem": 0.1533
+  },
+  {
+   "style": "800",
+   "cap": 0.688,
+   "advance": 0.5821,
+   "stem": 0.1733
+  },
+  {
+   "style": "900",
+   "cap": 0.688,
+   "advance": 0.5846,
+   "stem": 0.1967
+  }
+ ]
+}
