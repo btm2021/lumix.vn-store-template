@@ -855,6 +855,35 @@ test('resources: q, filters, facets, since, pages, template scope', async () => 
   assert.equal((await call(env, '/v1/resources?since=x')).status, 400);
 });
 
+const gz = async (req) => new Request(req.url, { method: 'POST', duplex: 'half', body: req.body.pipeThrough(new CompressionStream('gzip')),
+  headers: { Authorization: req.headers.get('Authorization'), 'Content-Type': req.headers.get('Content-Type'), 'Content-Encoding': 'gzip' } });
+test('resources: many in one request, gzipped bodies, newest first', async () => {
+  const { env } = makeEnv(), one = (o) => B(o).meta;
+  const batch = (metas, { token = TOKEN, more = {} } = {}) => {
+    const fd = new FormData();
+    fd.set('items', typeof metas === 'string' ? metas : JSON.stringify(metas));
+    if (Array.isArray(metas)) metas.forEach((m, i) => Object.entries(resFiles(m)).forEach(([k, v]) => fd.set(i + '/' + k, new Blob([v]), k)));
+    for (const [k, v] of Object.entries(more)) fd.set(k, new Blob([v]), k);
+    return new Request(BASE + '/v1/resources/batch', { method: 'POST', body: fd, headers: { Authorization: 'Bearer ' + token } });
+  };
+  const send = async (req, want = 200) => { const r = await call(env, req), b = await body(r); assert.equal(r.status, want, JSON.stringify(b)); return b.items || b.error; };
+  await put(env, { ...B({}), token: 'gio' });
+  const la = one({ id: 'border/la', name: 'Viền lá', recipe: { put: { vien: 'lá' } } });
+  const got = await send(await gz(batch([la, { ...la, id: 'border/la-hai' }, one({ id: 'border/x', name: '' }), one({ recipe: { put: { vien: 'khác' } } }), FONT])));
+  assert.deepEqual(got.slice(0, 2), [{ id: 'border/la', version: '1.0.0' }, { id: 'border/la', version: '1.0.0' }]); // the same thing twice is one resource
+  assert.ok(got[2].error.startsWith('name:'));
+  assert.match(got[3].id, /^border\/trien-\d{3}$/); // border/trien is another publisher's
+  assert.deepEqual(got[4], { id: 'font/playfair-display', version: '1.0.0' });
+  assert.equal((await body(await call(env, '/v1/resource/' + got[3].id))).publisher.id, 'lumix');
+  assert.deepEqual(await send(batch([la])), [{ id: 'border/la', version: '1.0.0' }]); // sent again after a lost answer
+  for (const [req, want] of [[batch('{bad'), 'items: '], [batch([]), 'items: '], [batch(Array(41).fill(la)), 'items: '], [batch([la], { more: { '1/preview.webp': webp() } }), '1/preview.webp: name files']]) assert.ok((await send(req, 400)).startsWith(want), want);
+  assert.equal((await call(env, batch([la], { token: 'nope' }))).status, 401);
+  const r = await call(env, await gz(pushReq({ meta: { ...META, slug: 'nen' } })));
+  assert.equal(r.status, 201, JSON.stringify(await body(r)));
+  env.DB.prepare("UPDATE resources SET created = '2099-01-01T00:00:00.000Z' WHERE id = 'border/trien'").run();
+  assert.equal((await body(await call(env, '/v1/resources?sort=new'))).items[0].id, 'border/trien');
+});
+
 test('templates: compose.json, meta.uses, entry, search?uses=, used', async () => {
   const { env } = makeEnv();
   await put(env);

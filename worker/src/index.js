@@ -359,12 +359,17 @@ const nameTaken = async (env, pub) => (await env.DB.prepare('SELECT 1 AS x FROM 
 const savePublisher = (env, pub, now) => env.DB.prepare('INSERT INTO publishers (id, name, name_key, bio, created) VALUES (?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, name_key = excluded.name_key, bio = excluded.bio')
   .bind(pub.id, pub.name, pub.key, pub.bio, now);
 
+// The body of a publish; it may come gzipped (recipes and scenes shrink about three times).
+const formOf = (request) => request.headers.get('Content-Encoding') === 'gzip'
+  ? new Response(request.body.pipeThrough(new DecompressionStream('gzip')), { headers: { 'Content-Type': request.headers.get('Content-Type') || '' } }).formData()
+  : request.formData();
+
 async function push(env, request, url) {
   const pub = await account(env, request);
   if (pub instanceof Response) return pub;
   const publisher = pub.id;
   let form;
-  try { form = await request.formData(); } catch { return err(400, 'body must be multipart/form-data', false); }
+  try { form = await formOf(request); } catch { return err(400, 'body must be multipart/form-data', false); }
   const bad = (msg) => err(400, msg, false);
   // Envelope (not meta): the Lumix tool's signature (compiler sha, check time).
   const compiler = form.get('compiler'), checked = form.get('checked_at');
@@ -619,7 +624,7 @@ async function resources(env, url) {
   const per = Math.min(500, Math.max(1, parseInt(p.get('per'), 10) || 48));
   const since = new Date(p.get('since') || 0);
   if (isNaN(since)) return err(400, 'since: ISO date');
-  const { results } = await env.DB.prepare(RES_SQL + RES_FROM + " WHERE r.latest = 1 AND r.scope = 'shared' AND r.created > ? ORDER BY r.name COLLATE NOCASE, r.id").bind(since.toISOString()).all();
+  const { results } = await env.DB.prepare(RES_SQL + RES_FROM + " WHERE r.latest = 1 AND r.scope = 'shared' AND r.created > ? ORDER BY " + (p.get('sort') === 'new' ? 'r.created DESC, ' : '') + 'r.name COLLATE NOCASE, r.id').bind(since.toISOString()).all();
   const words = fold(p.get('q') || '').split(' ').filter(Boolean);
   const found = results.map((r) => resOut(url.origin, r)).filter((f) => {
     if (!words.length) return true;
@@ -660,15 +665,49 @@ async function pushResource(env, request, url) {
   const pub = await account(env, request);
   if (pub instanceof Response) return pub;
   let form, meta;
-  try { form = await request.formData(); } catch { return err(400, 'body must be multipart/form-data', false); }
+  try { form = await formOf(request); } catch { return err(400, 'body must be multipart/form-data', false); }
+  try { meta = JSON.parse(form.get('meta')); } catch { return err(400, 'meta: invalid JSON', false); }
+  return storeResource(env, url, pub, meta, [...form.entries()].filter(([k]) => k !== 'meta'));
+}
+
+// Many resources in one request: `items` = [meta, ...], the files of item i are named "<i>/<file>". Answers in the same order, {id, version} or {error}:
+// one that is refused does not stop the others. An id that is another thing's gets a new ending here, so always use the id that comes back.
+const MAX_BATCH = 40;
+async function pushResources(env, request, url) {
+  const pub = await account(env, request);
+  if (pub instanceof Response) return pub;
+  let form, metas;
+  try { form = await formOf(request); } catch { return err(400, 'body must be multipart/form-data', false); }
+  try { metas = JSON.parse(form.get('items')); } catch { metas = null; }
+  if (!Array.isArray(metas) || !metas.length || metas.length > MAX_BATCH) return err(400, 'items: JSON array of 1 to ' + MAX_BATCH + ' meta', false);
+  const files = metas.map(() => []);
+  for (const [k, v] of form.entries()) {
+    if (k === 'items') continue;
+    const [, i, f] = /^(\d{1,2})\/(.+)$/.exec(k) || [];
+    if (!files[i]) return err(400, k + ': name files "<index in items>/<file>"', false);
+    files[i].push([f, v]);
+  }
+  const out = [];
+  for (const [i, meta] of metas.entries()) { // in turn: the same thing twice in one batch must end as one resource
+    let r, b, m = meta;
+    for (let n = 0; n < 4; n++) {
+      r = await storeResource(env, url, pub, m, files[i]);
+      b = await r.json();
+      if (r.ok || !/^\S+ (exists|belongs to publisher \S+)$/.test(b.error)) break;
+      m = { ...meta, id: meta.id.slice(0, meta.id.indexOf('/') + 60).replace(/-+$/, '') + '-' + (100 + crypto.getRandomValues(new Uint32Array(1))[0] % 900) };
+    }
+    out.push(r.ok ? { id: b.id, version: b.version } : { error: b.error });
+  }
+  return json({ items: out }, 200, false);
+}
+
+async function storeResource(env, url, pub, meta, entries) {
   const bad = (msg) => err(400, msg, false);
-  try { meta = JSON.parse(form.get('meta')); } catch { return bad('meta: invalid JSON'); }
   const mErr = checkResource(meta);
   if (mErr) return bad(mErr);
   const { id, version, kind, name, scope = 'shared', recipe, ...rest } = meta, [, own] = KINDS[kind], names = own.files(meta);
   const bufs = {}, files = {};
-  for (const [k, v] of form.entries()) {
-    if (k === 'meta') continue;
+  for (const [k, v] of entries) {
     if (!names.includes(k) && !PREVIEWS.includes(k) && !(own.more && PICTURE.test(k)))
       return bad(k + ': file not accepted (only ' + [...names, PREVIEWS.join(' or '), ...(own.more ? ['pictures .png .jpg .webp'] : [])].join(', ') + ')');
     if (typeof v === 'string') return bad(k + ': must be a file');
@@ -733,6 +772,7 @@ export default {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
       if (request.method === 'POST' && path === '/v1/push') return await push(env, request, url);
       if (request.method === 'POST' && path === '/v1/resources') return await pushResource(env, request, url);
+      if (request.method === 'POST' && path === '/v1/resources/batch') return await pushResources(env, request, url);
       if (request.method === 'POST' && path === '/v1/blobs/check') return await checkBlobs(env, request);
       if (request.method !== 'GET' && request.method !== 'HEAD') return err(405, 'method not allowed');
       if (path === '/' || path === '/v1') {
@@ -742,7 +782,7 @@ export default {
           search_params: ['q', 'tags', 'industry', 'publisher', 'size', 'dict_industry', 'style', 'layout', 'uses', 'page', 'per'],
           industries: INDUSTRIES, sections: SECTION_TITLES, rules: 'https://github.com/btm2021/lumix.vn-store-template/blob/main/RULES.md',
           api: ['/v1/search?q=&tags=&industry=&publisher=&page=', '/v1/t/<slug>[@version]', '/v1/publishers', '/v1/p/<id>', '/f/<slug>/<version>/<file>', '/f/<slug>/<version>/assets/<path>',
-            '/v1/resources?kind=&q=&tone=&industry=&publisher=&since=&page=&per=', '/v1/resource/<kind>/<slug>[@version]', '/f/r/<kind>/<slug>/<version>/<file>'] });
+            '/v1/resources?kind=&q=&tone=&industry=&publisher=&since=&sort=new&page=&per=', '/v1/resource/<kind>/<slug>[@version]', '/f/r/<kind>/<slug>/<version>/<file>'] });
       }
       if (path === '/v1/search') return await search(env, url);
       if (path === '/v1/resources') return await resources(env, url);

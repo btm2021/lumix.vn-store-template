@@ -39,10 +39,12 @@ Riêng từng loại:
 
 ## API
 
-- `GET /v1/resources?kind=&q=&tone=&industry=&publisher=&since=&page=&per=`: `{total, page, per, items, facets}`, `per` tối đa 500, chỉ món `shared`. `since` = chỉ món đăng sau mốc ISO đó, để factory lấy dần. Phông thêm bộ lọc `class`, `role`, `width`. `facets` = `{kinds, tones, industries, classes, roles, widths}`. Danh sách không có `recipe`; `publisher` là `{id, name}`.
+- `GET /v1/resources?kind=&q=&tone=&industry=&publisher=&since=&sort=&page=&per=`: `{total, page, per, items, facets}`, `per` tối đa 500, chỉ món `shared`. Mặc định xếp theo tên; `sort=new` = món mới đăng trước. `since` = chỉ món đăng sau mốc ISO đó, để factory lấy dần. Phông thêm bộ lọc `class`, `role`, `width`. `facets` = `{kinds, tones, industries, classes, roles, widths}`. Danh sách không có `recipe`; `publisher` là `{id, name}`.
 - `GET /v1/resource/<kind>/<slug>[@version]`: một món, cả `template`, có `recipe`, thêm `versions`.
 - `GET /f/r/<kind>/<slug>/<version>/<tệp>`: giữ vĩnh viễn, CORS mở.
 - `POST /v1/resources` (multipart `meta` + tệp): tài khoản có `template_publisher`. Muốn biết món đã có chưa thì cứ gửi: 201 = mới, 200 = đã có (trùng `hash`, kể cả dưới id khác); luôn dùng `id` và `version` trong câu trả lời. Cùng id, bản mới, cùng `hash` thì vẫn nhận, để sửa tên hay mô tả. Trùng `id@version` khác nội dung: 409. Bản sau chỉ nhà đăng bản đầu.
+- `POST /v1/resources/batch` (multipart): `items` = mảng JSON 1 đến 40 meta, tệp của món thứ i tên `<i>/<tệp>`. Trả 200 `{items: [{id, version} | {error}]}` đúng thứ tự; món hỏng không chặn món khác, gửi lại cả gói thì ra đúng mã cũ. Mã đã thuộc món khác thì Worker tự thêm đuôi, nên luôn dùng `id` trả về.
+- Thân của `POST /v1/push`, `/v1/resources`, `/v1/resources/batch` được nén gzip, kèm `Content-Encoding: gzip`.
 - `POST /v1/blobs/check` `{sha256: [...]}` (tối đa 1000): `{missing: [...]}`, không cần đăng nhập.
 - `POST /v1/push` (multipart): `meta`, `compiler`, `checked_at`, các tệp cảnh, `compose.json`, và `assets` = chuỗi JSON `{"assets/x.ttf": {sha256, bytes}}` liệt kê đủ tài sản. Tệp còn thiếu gửi kèm, tên trường đúng bằng đường dẫn. Không có trường `assets` = mẫu không có tài sản.
 
