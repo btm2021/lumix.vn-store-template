@@ -886,6 +886,29 @@ test('resources: many in one request, gzipped bodies, newest first', async () =>
   assert.equal((await call({ ...env, FROZEN: '1' }, '/v1/resources')).status, 200);
 });
 
+test('sync: all of it, then only what is new, cut answers go on', async () => {
+  const { env } = makeEnv();
+  await put(env); await put(env, B({ id: 'border/rieng', scope: 'template', recipe: { put: { vien: 'riêng' } } })); await put(env, F({ version: '1.1.0', use: 'Hợp spa, thời trang ở cỡ lớn.' }));
+  assert.equal((await call(env, pushReq({ meta: { ...META, slug: 'mot' } }))).status, 201);
+  const get = async (q = '') => body(await call(env, '/v1/sync' + q)), ids = (a) => a.resources.map((r) => r.id + '@' + r.version);
+  const all = await get();
+  assert.deepEqual([all.more, all.counts, ids(all).sort(), all.templates.map((t) => t.slug)], [false, { resources: 2, templates: 1 }, ['border/rieng@1.0.0', 'font/playfair-display@1.1.0'], ['mot']]);
+  for (const r of all.resources) assert.deepEqual(r, await body(await call(env, '/v1/resource/' + r.id)));
+  const { updated, ...t } = all.templates[0];
+  assert.ok(updated); assert.deepEqual(t, await body(await call(env, '/v1/t/mot')));
+  assert.ok(all.now < new Date().toISOString());
+  env.DB.prepare("UPDATE resources SET created = '2026-01-01T00:00:00.000Z' WHERE id <> 'border/rieng'").run(); env.DB.prepare("UPDATE templates SET updated = '2026-01-01T00:00:00.000Z'").run();
+  const later = await get('?since=2026-02-01T00:00:00Z');
+  assert.deepEqual([ids(later), later.templates, later.counts], [['border/rieng@1.0.0'], [], all.counts]);
+  assert.equal((await call(env, '/v1/sync?since=x')).status, 400);
+  // 1005 more: the first answer is cut at 1000 and its cursor leads to the rest
+  const add = env.DB.prepare("INSERT INTO resources (id, version, kind, latest, scope, publisher, name, hash, meta, recipe, files, created) SELECT ?, version, kind, latest, scope, publisher, name, ?, meta, recipe, files, ? FROM resources WHERE id = 'border/rieng'");
+  for (let i = 0; i < 1005; i++) await add.bind('border/n' + i, 'h' + i, new Date(Date.UTC(2026, 2, 1, 0, 0, i)).toISOString()).run();
+  const a = await get(), b = await get('?since=' + a.now);
+  assert.deepEqual([a.more, a.resources.length, b.more], [true, 1000, false]);
+  assert.equal(new Set([...a.resources, ...b.resources].map((r) => r.hash)).size, 1007);
+});
+
 test('templates: compose.json, meta.uses, entry, search?uses=, used', async () => {
   const { env } = makeEnv();
   await put(env);

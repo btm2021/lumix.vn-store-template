@@ -651,7 +651,28 @@ async function resource(env, origin, id, version) {
   const r = await env.DB.prepare(RES_SQL + ', r.recipe' + RES_FROM + ' WHERE r.id = ? AND ' + (version ? 'r.version = ?' : 'r.latest = 1')).bind(...(version ? [id, version] : [id])).first();
   if (!r) return null;
   const { results } = await env.DB.prepare('SELECT version FROM resources WHERE id = ?').bind(id).all();
-  return { ...resOut(origin, r), ...(r.recipe ? { recipe: JSON.parse(r.recipe) } : {}), versions: results.map((x) => x.version).sort(cmpVer).reverse() };
+  return fullRes(origin, r, results.map((x) => x.version));
+}
+const fullRes = (origin, r, versions) => ({ ...resOut(origin, r), ...(r.recipe ? { recipe: JSON.parse(r.recipe) } : {}), versions: versions.sort(cmpVer).reverse() });
+
+// Everything a local copy lacks, in one answer: the newest version of each resource (every scope) and template since a cursor. Ask again with since=<now>;
+// more = the answer was cut, ask at once. counts other than what the copy holds = something was removed: start over without since.
+const SYNC_RES = 1000, SYNC_TPL = 100;
+async function sync(env, url) {
+  const since = new Date(url.searchParams.get('since') || 0);
+  if (isNaN(since)) return err(400, 'since: ISO date');
+  const at = since.toISOString(), DB = env.DB;
+  let now = new Date(Date.now() - 60000).toISOString(); // a publish stamps its time before its rows land: look one minute back
+  const [n, res, tpl] = await Promise.all([
+    DB.prepare('SELECT (SELECT COUNT(*) FROM resources WHERE latest = 1) AS resources, (SELECT COUNT(*) FROM templates) AS templates').first(),
+    DB.prepare(RES_SQL + ', r.recipe, (SELECT json_group_array(version) FROM resources x WHERE x.id = r.id) AS versions' + RES_FROM + ' WHERE r.latest = 1 AND r.created >= ? ORDER BY r.created, r.id LIMIT ?').bind(at, SYNC_RES).all(),
+    DB.prepare('SELECT slug, updated FROM templates WHERE updated >= ? ORDER BY updated, slug LIMIT ?').bind(at, SYNC_TPL).all(),
+  ]);
+  let more = false;
+  for (const [rows, max, k] of [[res.results, SYNC_RES, 'created'], [tpl.results, SYNC_TPL, 'updated']])
+    if (rows.length === max) { more = true; if (rows[max - 1][k] < now) now = rows[max - 1][k]; }
+  const templates = await Promise.all(tpl.results.map(async (t) => ({ ...await entry(env, url.origin, t.slug), updated: t.updated })));
+  return json({ now, more, counts: { resources: n.resources, templates: n.templates }, resources: res.results.map((r) => fullRes(url.origin, r, JSON.parse(r.versions))), templates });
 }
 
 async function getResource(env, url, ref) {
@@ -782,11 +803,12 @@ export default {
           contract: 2, layouts: LAYOUTS, purposes: PURPOSES, tones: TONES,
           search_params: ['q', 'tags', 'industry', 'publisher', 'size', 'dict_industry', 'style', 'layout', 'uses', 'page', 'per'],
           industries: INDUSTRIES, sections: SECTION_TITLES, rules: 'https://github.com/btm2021/lumix.vn-store-template/blob/main/RULES.md',
-          api: ['/v1/search?q=&tags=&industry=&publisher=&page=', '/v1/t/<slug>[@version]', '/v1/publishers', '/v1/p/<id>', '/f/<slug>/<version>/<file>', '/f/<slug>/<version>/assets/<path>',
+          api: ['/v1/sync?since=', '/v1/search?q=&tags=&industry=&publisher=&page=', '/v1/t/<slug>[@version]', '/v1/publishers', '/v1/p/<id>', '/f/<slug>/<version>/<file>', '/f/<slug>/<version>/assets/<path>',
             '/v1/resources?kind=&q=&tone=&industry=&publisher=&since=&sort=new&page=&per=', '/v1/resource/<kind>/<slug>[@version]', '/f/r/<kind>/<slug>/<version>/<file>'] });
       }
       if (path === '/v1/search') return await search(env, url);
       if (path === '/v1/resources') return await resources(env, url);
+      if (path === '/v1/sync') return await sync(env, url);
       if (path === '/v1/publishers') return await publishers(env);
       let p = /^\/v1\/p\/([^/]+)$/.exec(path);
       if (p) return await getPublisher(env, p[1]);
