@@ -882,6 +882,8 @@ test('resources: many in one request, gzipped bodies, newest first', async () =>
   assert.equal(r.status, 201, JSON.stringify(await body(r)));
   env.DB.prepare("UPDATE resources SET created = '2099-01-01T00:00:00.000Z' WHERE id = 'border/trien'").run();
   assert.equal((await body(await call(env, '/v1/resources?sort=new'))).items[0].id, 'border/trien');
+  assert.equal((await call({ ...env, FROZEN: '1' }, batch([la]))).status, 503);
+  assert.equal((await call({ ...env, FROZEN: '1' }, '/v1/resources')).status, 200);
 });
 
 test('templates: compose.json, meta.uses, entry, search?uses=, used', async () => {

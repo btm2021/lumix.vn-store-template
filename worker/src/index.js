@@ -770,6 +770,7 @@ export default {
     const path = url.pathname;
     try {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+      if (request.method === 'POST' && env.FROZEN) return err(503, 'the store is being moved, try again in a few minutes', false);
       if (request.method === 'POST' && path === '/v1/push') return await push(env, request, url);
       if (request.method === 'POST' && path === '/v1/resources') return await pushResource(env, request, url);
       if (request.method === 'POST' && path === '/v1/resources/batch') return await pushResources(env, request, url);
