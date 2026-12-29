@@ -36,13 +36,13 @@ function mockD1(db) {
     first: async () => db.prepare(sql).get(...args) ?? null,
     all: async () => ({ results: db.prepare(sql).all(...args) }),
     run: async () => (db.prepare(sql).run(...args), { success: true }),
-    exec: () => db.prepare(sql).run(...args),
+    exec: () => ({ results: db.prepare(sql).all(...args) }),
   });
   return {
     prepare: (sql) => stmt(sql),
     batch: async (ss) => {
       db.exec('BEGIN');
-      try { for (const s of ss) s.exec(); db.exec('COMMIT'); } catch (e) { db.exec('ROLLBACK'); throw e; }
+      try { const r = ss.map((s) => s.exec()); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; }
     },
   };
 }
@@ -52,6 +52,7 @@ function mockR2() {
   return {
     m,
     put: async (k, buf, opts) => { m.set(k, { buf: new Uint8Array(buf), opts }); },
+    delete: async (ks) => { for (const k of ks) m.delete(k); },
     get: async (k) => (m.has(k) ? { body: m.get(k).buf, httpEtag: '"e"' } : null),
   };
 }
@@ -909,6 +910,36 @@ test('sync: all of it, then only what is new, cut answers go on', async () => {
   assert.equal(new Set([...a.resources, ...b.resources].map((r) => r.hash)).size, 1007);
 });
 
+test('delete: own things only, a used resource stays, files nobody holds go, copies hear of it, old addresses never come back', async () => {
+  const { env, db } = makeEnv(), n = (t) => db.prepare('SELECT count(*) AS n FROM ' + t).get().n;
+  const del = (b, token = TOKEN) => call(env, new Request(BASE + '/v1/delete', { method: 'POST', headers: token ? { Authorization: 'Bearer ' + token } : {}, body: typeof b === 'string' ? b : JSON.stringify(b) }));
+  await put(env); await put(env, B({}));
+  const border = 'border/trien', uses = [border + '@1.0.0'];
+  for (const slug of ['mot', 'hai']) assert.equal((await call(env, pushReq({ meta: { ...META, slug, uses } }))).status, 201);
+  assert.equal((await del({ templates: ['mot'] }, '')).status, 401);
+  for (const b of ['x', { templates: 'mot' }, { templates: ['../x'] }, { resources: ['mot'] }, { resources: Array(101).fill(border) }]) assert.equal((await del(b)).status, 400);
+  assert.deepEqual(await body(await del({ templates: ['mot', 'khong-co'], resources: [border] }, 'gio')), { templates: [], resources: [], kept: [{ id: 'mot', error: 'belongs to publisher lumix' }, { id: 'khong-co', error: 'not found' }, { id: border, error: 'belongs to publisher lumix' }] });
+  assert.deepEqual([n('templates'), n('resources'), n('gone')], [2, 2, 0]);
+  const t0 = new Date(Date.now() - 1000).toISOString(), blobs = n('blobs');
+  assert.deepEqual(await body(await del({ templates: ['mot'], resources: [border] })), { templates: ['mot'], resources: [], kept: [{ id: border, error: 'used by templates', templates: ['hai'] }] });
+  assert.equal(n('blobs'), blobs); // 'hai' holds the same contents
+  for (const p of ['/v1/t/mot', '/f/mot/1.0.0/scene.pdp']) assert.equal((await call(env, p)).status, 404);
+  assert.equal((await call(env, '/f/hai/1.0.0/scene.pdp')).status, 200);
+  assert.deepEqual((await body(await call(env, '/v1/search'))).items.map((t) => t.slug), ['hai']);
+  assert.deepEqual(await body(await del({ templates: ['hai'], resources: [border] })), { templates: ['hai'], resources: [border], kept: [] });
+  assert.deepEqual([n('templates'), n('templates_fts'), n('versions'), n('uses'), n('resources')], [0, 0, 0, 0, 1]);
+  assert.ok(n('blobs') > 0 && n('blobs') < blobs && n('blobs') === env.FILES.m.size); // the font's own files are left
+  const s = await body(await call(env, '/v1/sync?since=' + t0));
+  assert.deepEqual([s.gone, s.counts, (await body(await call(env, '/v1/sync'))).gone], [[border, 'hai', 'mot'].sort(), { resources: 1, templates: 0 }, []]);
+  // back under its old name: only after the last version, and then no longer gone
+  await put(env, B({}), 409);
+  await put(env, B({ version: '1.0.1' }));
+  assert.equal((await call(env, pushReq({ meta: { ...META, slug: 'mot', version: '1.0.0' } }))).status, 409);
+  assert.equal((await call(env, pushReq({ meta: { ...META, slug: 'mot', version: '1.0.1' } }))).status, 201);
+  assert.deepEqual((await body(await call(env, '/v1/sync?since=' + t0))).gone, ['hai']);
+  assert.equal((await call({ ...env, FROZEN: '1' }, new Request(BASE + '/v1/delete', { method: 'POST' }))).status, 503);
+});
+
 test('templates: compose.json, meta.uses, entry, search?uses=, used', async () => {
   const { env } = makeEnv();
   await put(env);
@@ -963,10 +994,10 @@ test('assets: kept once by content, only the missing ones are sent', async () =>
   for (const [f, v] of [['x/a.bin', a], ['b.bin', b], ['b2.bin', b]]) assert.deepEqual(new Uint8Array(await (await call(env, '/f/hai/1.0.0/assets/' + f)).arrayBuffer()), v);
 });
 
-test('migrations/0004: twice, same tables as schema.sql', () => {
+test('migrations/0004 and later: twice, same tables as schema.sql', () => {
   const db = new DatabaseSync(':memory:'), fresh = new DatabaseSync(':memory:');
   db.exec(SCHEMA.slice(0, SCHEMA.indexOf('-- 0004')));
-  for (let i = 0; i < 2; i++) db.exec(readFileSync(join(HERE, '..', 'migrations', '0004_resources.sql'), 'utf8'));
+  for (const f of ['0004_resources.sql', '0005_gone.sql']) for (let i = 0; i < 2; i++) db.exec(readFileSync(join(HERE, '..', 'migrations', f), 'utf8'));
   fresh.exec(SCHEMA);
   const all = (d) => d.prepare('SELECT type, name, sql FROM sqlite_schema ORDER BY name').all();
   assert.deepEqual(all(db), all(fresh));

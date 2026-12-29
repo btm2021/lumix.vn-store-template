@@ -79,3 +79,10 @@ CREATE TABLE IF NOT EXISTS blobs (
   sha256 TEXT PRIMARY KEY,
   bytes INTEGER NOT NULL
 ) WITHOUT ROWID;
+-- templates and resources taken out of the store: the name, its last version, when (GET /v1/sync `gone`)
+CREATE TABLE IF NOT EXISTS gone (
+  id TEXT PRIMARY KEY,     -- <slug> | <kind>/<slug>
+  version TEXT NOT NULL,
+  at TEXT NOT NULL
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS gone_at ON gone (at);

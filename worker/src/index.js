@@ -466,7 +466,7 @@ async function push(env, request, url) {
   if (!version) {
     if (cur) { const [a, b, c] = semv(cur.latest); version = a + '.' + b + '.' + (c + 1); } else version = '1.0.0';
   }
-  if (await env.DB.prepare('SELECT 1 AS x FROM versions WHERE slug = ? AND version = ?').bind(slug, version).first())
+  if (await env.DB.prepare('SELECT 1 AS x FROM versions WHERE slug = ? AND version = ?').bind(slug, version).first() || await wasGone(env, slug, version))
     return err(409, slug + '@' + version + ' exists', false);
 
   const blobs = await keep(env, bufs, files);
@@ -479,7 +479,7 @@ async function push(env, request, url) {
   // The Lumix server's signature: this version passed our compiler and the card runtime (verified by the pusher).
   const m = { title, description, industry, tags, about, scenes, sections, specs, uses: meta.uses, verified: { compiler, runtime: RUNTIME, checked_at: checked || now } };
   const tagsJ = JSON.stringify(tags);
-  const stmts = [blobs, savePublisher(env, pub, now),
+  const stmts = [blobs, savePublisher(env, pub, now), env.DB.prepare('DELETE FROM gone WHERE id = ?').bind(slug),
   env.DB.prepare('INSERT INTO versions (slug, version, files, compiler, meta, created, publisher, layouts, dict_industry, also_for, style, purpose, tone, description_yaml) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(slug, version, JSON.stringify(files), compiler, JSON.stringify(m), now, publisher, JSON.stringify(layouts), meta.dict_industry || '',
       JSON.stringify(meta.also_for || []), meta.style || '', meta.purpose || '', meta.tone || '', descYaml)];
@@ -663,16 +663,17 @@ async function sync(env, url) {
   if (isNaN(since)) return err(400, 'since: ISO date');
   const at = since.toISOString(), DB = env.DB;
   let now = new Date(Date.now() - 60000).toISOString(); // a publish stamps its time before its rows land: look one minute back
-  const [n, res, tpl] = await Promise.all([
+  const [n, res, tpl, gone] = await Promise.all([
     DB.prepare('SELECT (SELECT COUNT(*) FROM resources WHERE latest = 1) AS resources, (SELECT COUNT(*) FROM templates) AS templates').first(),
     DB.prepare(RES_SQL + ', r.recipe, (SELECT json_group_array(version) FROM resources x WHERE x.id = r.id) AS versions' + RES_FROM + ' WHERE r.latest = 1 AND r.created >= ? ORDER BY r.created, r.id LIMIT ?').bind(at, SYNC_RES).all(),
     DB.prepare('SELECT slug, updated FROM templates WHERE updated >= ? ORDER BY updated, slug LIMIT ?').bind(at, SYNC_TPL).all(),
+    url.searchParams.get('since') ? DB.prepare('SELECT id FROM gone WHERE at >= ? ORDER BY id').bind(at).all() : { results: [] },
   ]);
   let more = false;
   for (const [rows, max, k] of [[res.results, SYNC_RES, 'created'], [tpl.results, SYNC_TPL, 'updated']])
     if (rows.length === max) { more = true; if (rows[max - 1][k] < now) now = rows[max - 1][k]; }
   const templates = await Promise.all(tpl.results.map(async (t) => ({ ...await entry(env, url.origin, t.slug), updated: t.updated })));
-  return json({ now, more, counts: { resources: n.resources, templates: n.templates }, resources: res.results.map((r) => fullRes(url.origin, r, JSON.parse(r.versions))), templates });
+  return json({ now, more, counts: { resources: n.resources, templates: n.templates }, gone: gone.results.map((r) => r.id), resources: res.results.map((r) => fullRes(url.origin, r, JSON.parse(r.versions))), templates });
 }
 
 async function getResource(env, url, ref) {
@@ -749,7 +750,7 @@ async function storeResource(env, url, pub, meta, entries) {
   if (same) return json(await resource(env, url.origin, same.id, same.version), 200, false);
   const { results: old } = await env.DB.prepare('SELECT version, publisher FROM resources WHERE id = ? ORDER BY created').bind(id).all();
   if (old.length && old[0].publisher !== pub.id) return err(403, id + ' belongs to publisher ' + old[0].publisher, false);
-  if (old.some((r) => r.version === version)) return err(409, id + '@' + version + ' exists', false);
+  if (old.some((r) => r.version === version) || await wasGone(env, id, version)) return err(409, id + '@' + version + ' exists', false);
   if (kind === 'font') {
     rest.key = fontKey(name);
     // A name must lead to one font only: key and aliases against those of every other font, without case.
@@ -765,13 +766,54 @@ async function storeResource(env, url, pub, meta, entries) {
 
   const blobs = await keep(env, bufs, files), now = new Date().toISOString(), newest = old.every((r) => cmpVer(version, r.version) > 0);
   await env.DB.batch([
-    blobs, savePublisher(env, pub, now),
+    blobs, savePublisher(env, pub, now), env.DB.prepare('DELETE FROM gone WHERE id = ?').bind(id),
     ...(newest ? [env.DB.prepare('UPDATE resources SET latest = 0 WHERE id = ?').bind(id)] : []),
     env.DB.prepare('INSERT INTO resources (id, version, kind, latest, scope, publisher, name, hash, meta, recipe, files, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
       .bind(id, version, kind, newest ? 1 : 0, scope, pub.id, name, hash, JSON.stringify({ id, version, kind, name, scope, ...rest }), recipe ? JSON.stringify(recipe) : '', JSON.stringify(Object.values(files)), now),
   ]);
   return json(await resource(env, url.origin, id, version), 201, false);
 }
+
+const MAX_DELETE = 100; // a template holds up to 140 files, and D1 takes 2 MB in one value
+// Takes the publisher's own templates and resources out for good, files too. A resource some remaining template uses stays: that template could not be
+// opened for editing any more. The name and last version stay in `gone`, so copies hear of it (sync) and no address ever leads to other bytes.
+async function remove(env, request) {
+  const pub = await account(env, request);
+  if (pub instanceof Response) return pub;
+  let b;
+  try { b = await request.json(); } catch { return err(400, 'body must be JSON', false); }
+  const { templates = [], resources = [] } = isObj(b) ? b : {};
+  for (const [k, l, ok] of [['templates', templates, (x) => SLUG.test(x)], ['resources', resources, isResId]])
+    if (!Array.isArray(l) || l.length > MAX_DELETE || !l.every((x) => typeof x === 'string' && ok(x))) return err(400, k + ': at most ' + MAX_DELETE + ' ids', false);
+  const DB = env.DB, all = async (sql, ...a) => (await DB.prepare(sql).bind(...a.map((x) => JSON.stringify(x))).all()).results;
+  const IN = ' IN (SELECT value FROM json_each(?))';
+  const kept = [], pick = (ids, rows) => [...new Set(ids)].filter((id) => {
+    const r = rows.find((x) => x.id === id), error = !r ? 'not found' : r.publisher !== pub.id ? 'belongs to publisher ' + r.publisher : '';
+    if (error) kept.push({ id, error });
+    return !error;
+  });
+  const ts = pick(templates, await all('SELECT slug AS id, publisher FROM templates WHERE slug' + IN, templates));
+  let rs = pick(resources, await all('SELECT id, publisher FROM resources WHERE latest = 1 AND id' + IN, resources));
+  const used = Map.groupBy(await all('SELECT resource, slug FROM uses WHERE resource' + IN + ' AND slug NOT' + IN, rs, ts), (r) => r.resource);
+  rs = rs.filter((id) => !used.has(id) || !kept.push({ id, error: 'used by templates', templates: used.get(id).map((r) => r.slug) }));
+  if (ts.length + rs.length) {
+    const T = JSON.stringify(ts), R = JSON.stringify(rs), now = new Date().toISOString(), SHA_T = "SELECT json_extract(f.value, '$.sha256') FROM versions v, json_each(v.files) f",
+      SHA_R = "SELECT json_extract(f.value, '$.sha256') FROM resources r, json_each(r.files) f";
+    const files = JSON.stringify((await all(SHA_T.replace('SELECT', 'SELECT DISTINCT').replace(') FROM', ') AS sha FROM') + ' WHERE v.slug' + IN + ' UNION ' + SHA_R + ' WHERE r.id' + IN, ts, rs)).map((r) => r.sha));
+    const done = await DB.batch([
+      DB.prepare('INSERT OR REPLACE INTO gone (id, version, at) SELECT slug, latest, ? FROM templates WHERE slug' + IN + ' UNION ALL SELECT id, version, ? FROM resources WHERE latest = 1 AND id' + IN).bind(now, T, now, R),
+      ...['templates', 'templates_fts', 'versions', 'uses'].map((t) => DB.prepare('DELETE FROM ' + t + ' WHERE slug' + IN).bind(T)),
+      DB.prepare('DELETE FROM resources WHERE id' + IN).bind(R),
+      // contents nothing else holds. A publish that checked for one of them a moment ago would miss it: the factory does not delete while it publishes
+      DB.prepare('DELETE FROM blobs WHERE sha256' + IN + ' AND sha256 NOT IN (' + SHA_T + ' UNION ' + SHA_R + ') RETURNING sha256').bind(files),
+    ]);
+    const dead = done.at(-1).results.map((r) => 'blob/' + r.sha256);
+    for (let i = 0; i < dead.length; i += 1000) await env.FILES.delete(dead.slice(i, i + 1000));
+  }
+  return json({ templates: ts, resources: rs, kept }, 200, false);
+}
+// A name that was taken out goes on after its last version, never over it.
+const wasGone = async (env, id, version) => { const g = await env.DB.prepare('SELECT version FROM gone WHERE id = ?').bind(id).first(); return !!g && cmpVer(version, g.version) <= 0; };
 
 const PUB_SQL = 'SELECT p.id, p.name, p.bio, p.created, (SELECT COUNT(*) FROM templates t WHERE t.publisher = p.id) AS count FROM publishers p';
 
@@ -795,6 +837,7 @@ export default {
       if (request.method === 'POST' && path === '/v1/push') return await push(env, request, url);
       if (request.method === 'POST' && path === '/v1/resources') return await pushResource(env, request, url);
       if (request.method === 'POST' && path === '/v1/resources/batch') return await pushResources(env, request, url);
+      if (request.method === 'POST' && path === '/v1/delete') return await remove(env, request);
       if (request.method === 'POST' && path === '/v1/blobs/check') return await checkBlobs(env, request);
       if (request.method !== 'GET' && request.method !== 'HEAD') return err(405, 'method not allowed');
       if (path === '/' || path === '/v1') {
