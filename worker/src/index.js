@@ -1,4 +1,4 @@
-// template.lumix.vn: template catalog (D1) + files (R2). Flux 1.8.3, LPDP v5 only.
+// template.lumix.vn: template catalog (D1) + files (R2). Flux 1.8.4, LPDP v5 only.
 // Hard rules for a template (RULES.md): A title/description/industry/tags (+ optional dict_industry, also_for, style, purpose, tone),
 // B about, C scenes + scene-<i>.png, D 4 sections, E specs made by the server, F assets/ (optional fonts, baked images, licences),
 // G three layouts (vuong, doc), idea.yaml, description_yaml (all optional: contract 2). Any rule broken = 400 naming the rule and field.
@@ -35,7 +35,7 @@ const TAG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
 const SHA = /^[0-9a-f]{64}$/;
 const PUB = /^[a-z0-9][a-z0-9-]{1,31}$/;
-const RUNTIME = 'flux-1.8.3';
+const RUNTIME = 'flux-1.8.4';
 const SIZE = { size: '2x3', w: 192, h: 64 }; // default panel when meta has no layouts (old clients)
 export const INDUSTRIES = ['cafe', 'nha-hang', 'ban-le', 'dien-thoai', 'thoi-trang', 'my-pham', 'y-te', 'giao-duc', 'tai-chinh',
   'bat-dong-san', 'su-kien', 'le-tet', 'thong-tin', 'khac'];

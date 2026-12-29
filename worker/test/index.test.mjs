@@ -237,7 +237,7 @@ test('push, versions, get, file, search', async () => {
   assert.equal(e.industry, 'le-tet');
   assert.deepEqual(e.sections, SECTIONS);
   assert.deepEqual(e.scenes, META.scenes.map((s, i) => { const u = BASE + '/f/demo-tet/1.0.0/scene-' + (i + 1) + '.png'; return { ...s, image: u, images: { ngang: u } }; }));
-  assert.deepEqual(e.specs, { size: '2x3', w: 192, h: 64, scenes: 2, loop_ms: 10000, pdp_bytes: 256, dpv_bytes: 0, runtime: 'flux-1.8.3', compiler: 'abc1234' });
+  assert.deepEqual(e.specs, { size: '2x3', w: 192, h: 64, scenes: 2, loop_ms: 10000, pdp_bytes: 256, dpv_bytes: 0, runtime: 'flux-1.8.4', compiler: 'abc1234' });
   assert.deepEqual(e.publisher, { id: 'lumix', name: 'Lumix' });
   assert.equal(e.verified.compiler, 'abc1234');
   for (const k of ['images', 'clip', 'preview', 'cover']) assert.equal(e[k], undefined, k);
@@ -387,7 +387,7 @@ test('publishers: from the account, list, get, push ownership, search filter, ve
   assert.equal(r.status, 201);
   let e = await body(r);
   assert.deepEqual(e.publisher, { id: 'gio-mua-ha', name: 'Gió Mùa Hạ' });
-  assert.deepEqual(e.verified, { compiler: 'abc1234', runtime: 'flux-1.8.3', checked_at: '2026-12-17T01:02:03.000Z' });
+  assert.deepEqual(e.verified, { compiler: 'abc1234', runtime: 'flux-1.8.4', checked_at: '2026-12-17T01:02:03.000Z' });
   // another publisher cannot take over the slug, the owner can push a new version
   assert.equal((await call(env, pushReq())).status, 403);
   assert.equal((await call(env, pushReq(M({ version: '9.0.0' })))).status, 403);
@@ -403,7 +403,7 @@ test('publishers: from the account, list, get, push ownership, search filter, ve
 
   e = await body(await call(env, '/v1/t/demo-tet@1.0.0'));
   assert.deepEqual(e.publisher, { id: 'gio-mua-ha', name: 'Gió Mùa Hạ' });
-  assert.equal(e.verified.runtime, 'flux-1.8.3');
+  assert.equal(e.verified.runtime, 'flux-1.8.4');
 
   let s = await body(await call(env, '/v1/search?publisher=gio-mua-ha'));
   assert.equal(s.total, 3);
@@ -550,7 +550,7 @@ test('old client: one layout, no new fields, response keeps every old key (and g
   assert.deepEqual(e.layouts, { ngang: { w: 192, h: 64 } });
   assert.deepEqual([e.dict_industry, e.also_for, e.style, e.purpose, e.tone, e.description_yaml], ['', [], '', '', '', '']);
   assert.deepEqual(e.scenes[1].images, { ngang: BASE + '/f/demo-tet/1.0.0/scene-2.png' });
-  assert.deepEqual(e.specs, { size: '2x3', w: 192, h: 64, scenes: 2, loop_ms: 10000, pdp_bytes: 256, dpv_bytes: 0, runtime: 'flux-1.8.3', compiler: 'abc1234' });
+  assert.deepEqual(e.specs, { size: '2x3', w: 192, h: 64, scenes: 2, loop_ms: 10000, pdp_bytes: 256, dpv_bytes: 0, runtime: 'flux-1.8.4', compiler: 'abc1234' });
   const it = (await body(await call(env, '/v1/search'))).items[0];
   const OLD_ITEM = ['slug', 'version', 'title', 'description', 'industry', 'tags', 'size', 'w', 'h', 'publisher', 'cover', 'images', 'scenes_n', 'loop_ms', 'created'];
   for (const k of OLD_ITEM) assert.ok(k in it, k);
@@ -577,7 +577,7 @@ test('three layouts: push, GET, files, content types, images map', async () => {
   for (const f of ['vuong.dom', 'vuong.pdp', 'vuong.dpv', 'doc.dom', 'doc.pdp', 'doc.dpv', 'scene-vuong-1.png', 'scene-doc-2.png', 'idea.yaml', 'assets/img/a.jpg'])
     assert.equal(e.files[f].url, u(f), f);
   assert.equal(e.files['idea.yaml'].bytes, IDEA.length);
-  assert.deepEqual(e.specs, { size: '2x3', w: 192, h: 64, scenes: 2, loop_ms: 10000, pdp_bytes: 256, dpv_bytes: 0, runtime: 'flux-1.8.3', compiler: 'abc1234' });
+  assert.deepEqual(e.specs, { size: '2x3', w: 192, h: 64, scenes: 2, loop_ms: 10000, pdp_bytes: 256, dpv_bytes: 0, runtime: 'flux-1.8.4', compiler: 'abc1234' });
   assert.deepEqual(await body(await call(env, '/v1/t/cafe-ba@1.0.0')), e);
   const CT = { 'idea.yaml': 'text/yaml; charset=utf-8', 'assets/img/a.jpg': 'image/jpeg', 'scene-doc-2.png': 'image/png', 'vuong.dom': 'text/plain; charset=utf-8',
     'doc.pdp': 'application/octet-stream', 'vuong.dpv': 'application/octet-stream' };
