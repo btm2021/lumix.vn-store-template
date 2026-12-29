@@ -85,8 +85,14 @@ async function account(env, request) {
   return { id, name: nm, key: nm.toLowerCase(), bio };
 }
 
+// Also takes LPSQ: 2 to 64 scenes in one file, each with its .dpv inside (compiler-runtime V2_SPEC section 13).
 export function checkLpdp(buf, name = 'scene.pdp') {
   const u = new Uint8Array(buf);
+  if (ascii(u, 0, 4) === 'LPSQ') {
+    const d = new DataView(u.buffer, u.byteOffset, u.byteLength), n = u.length >= 64 ? d.getUint16(6, true) : 0;
+    if (n < 2 || n > 64 || d.getUint16(4, true) !== 1 || d.getUint32(8, true) !== u.length || u.length <= 16 + 24 * n) return name + ': bad LPSQ header';
+    return null;
+  }
   if (u.length < 144) return name + ' too short';
   const dv = new DataView(u.buffer, u.byteOffset, u.byteLength);
   if (dv.getUint32(0, false) !== 0x4c504450) return name + ': bad magic (want LPDP)';

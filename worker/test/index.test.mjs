@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
-import worker, { INDUSTRIES, SECTION_TITLES, FONT_CLASSES, RES_KINDS, RES_TONES, FONT_ROLES, FONT_WIDTHS } from '../src/index.js';
+import worker, { checkLpdp, INDUSTRIES, SECTION_TITLES, FONT_CLASSES, RES_KINDS, RES_TONES, FONT_ROLES, FONT_WIDTHS } from '../src/index.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SCHEMA = readFileSync(join(HERE, '..', 'schema.sql'), 'utf8');
@@ -885,6 +885,12 @@ test('resources: many in one request, gzipped bodies, newest first', async () =>
   assert.equal((await body(await call(env, '/v1/resources?sort=new'))).items[0].id, 'border/trien');
   assert.equal((await call({ ...env, FROZEN: '1' }, batch([la]))).status, 503);
   assert.equal((await call({ ...env, FROZEN: '1' }, '/v1/resources')).status, 200);
+});
+
+test('scene file: LPSQ header', () => {
+  const seq = (n = 3, ver = 1, size = 4000) => { const b = new Uint8Array(4000), d = new DataView(b.buffer); b.set(TXT('LPSQ')); d.setUint16(4, ver, true); d.setUint16(6, n, true); d.setUint32(8, size, true); return b.buffer; };
+  assert.equal(checkLpdp(seq()), null);
+  for (const b of [seq(1), seq(65), seq(3, 2), seq(3, 1, 4004), TXT('LPSQ').buffer]) assert.match(checkLpdp(b), /bad LPSQ header/);
 });
 
 test('sync: all of it, then only what is new, cut answers go on', async () => {
