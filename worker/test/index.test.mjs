@@ -823,6 +823,9 @@ test('hash: same kind and recipe is the same thing; place, time, words and what 
   assert.equal((await put(env, B({ id: 'border/bi', recipe: dots }))).id, 'border/bi');
   assert.equal((await put(env, B({ id: 'border/khoa', recipe: red, adjust: ['toc'] }))).id, 'border/khoa'); // mau not in adjust: it counts
   assert.notEqual((await put(env, { ...B({ id: 'border/anh' }), files: { 'a.png': png(8, 8) } })).hash, a.hash); // a picture it brings counts
+  const keys = (n) => Array.from({ length: n }, (_, i) => 'k_' + String.fromCharCode(97 + (i / 26 | 0), 97 + (i % 26)));
+  assert.equal((await put(env, B({ id: 'border/nhieu', recipe: { put: { vien: 'nhiều khoá' } }, adjust: keys(64) }))).id, 'border/nhieu'); // the factory's text has 25
+  assert.equal((await call(env, resReq(B({ adjust: keys(65) })))).status, 400);
   await put(env, I({}));
   assert.equal((await put(env, I({ id: 'image/khac' }), 200)).id, 'image/pho-bo');
 });

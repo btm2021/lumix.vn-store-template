@@ -566,7 +566,7 @@ function checkRecipe(m) {
   if (!isObj(r) || !isObj(r.put) || Object.keys(r).some((k) => !['put', 'khoi', 'tao'].includes(k)) || (r.khoi !== undefined && !isObj(r.khoi)) ||
     (r.tao !== undefined && !Array.isArray(r.tao))) return 'recipe: {put: {}, khoi?: {}, tao?: []}';
   if (new TextEncoder().encode(JSON.stringify(r)).length > MAX_RECIPE) return 'recipe: larger than 128 KB';
-  if (!list(m.adjust, 0, 24, (x) => /^[a-z_]{1,24}$/.test(x))) return 'adjust: 0..24 keys of a-z _, no duplicate';
+  if (!list(m.adjust, 0, 64, (x) => /^[a-z_]{1,24}$/.test(x))) return 'adjust: 0..64 keys of a-z _, no duplicate';
   return isInt(m.colors) && between(m.colors, 0, 16) ? null : 'colors: integer 0..16';
 }
 const RECIPE = { keys: ['recipe', 'adjust', 'colors'], check: checkRecipe, files: () => [], more: 16 };

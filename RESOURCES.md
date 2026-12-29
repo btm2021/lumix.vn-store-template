@@ -33,7 +33,7 @@ Một kho cho mọi mảnh dùng lại được: phông, viền, nền, hiệu �
 
 Riêng từng loại:
 
-- `border`, `background`, `effect`, `shape`, `motion`: `recipe` = `{put, khoi?, tao?}`, JSON tối đa 128 KB, đúng dạng món của factory (`harness/kho.py`); `adjust` = khoá được chỉnh; `colors` = số màu đổi được. Cả ba bắt buộc. Kèm được tối đa 16 tệp `.png .jpg .webp` ngoài ảnh xem thử.
+- `border`, `background`, `effect`, `shape`, `motion`: `recipe` = `{put, khoi?, tao?}`, JSON tối đa 128 KB, đúng dạng món của factory (`harness/kho.py`); `adjust` = khoá được chỉnh (0 tới 64 khoá, món chữ của factory đang có 25); `colors` = số màu đổi được. Cả ba bắt buộc. Kèm được tối đa 16 tệp `.png .jpg .webp` ngoài ảnh xem thử.
 - `image`: `file`, `w`, `h`, `focus` (`"50,40"`), `license`, `license_url`, `author`, `source`. Thiếu nguồn thì không nhận.
 - `font`: theo FONTS.md. Khoá `kind` cũ của phông (serif, sans…) đổi tên thành `class`; `pairs` ghi id đầy đủ: `font/be-vietnam-pro`.
 
