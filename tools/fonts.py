@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / 'fonts'
-API = os.environ.get('LUMIX_TEMPLATE_API', 'https://template.lumix.vn')
+API = os.environ.get('LUMIX_TEMPLATE_API', 'https://store.lumix.vn')
 AUTH = os.environ.get('LUMIX_TEMPLATE_AUTH', 'https://dmipwxcbmtqxtubdezqa.supabase.co')
 AUTH_KEY = 'sb_publishable_96k5QPLJfbnybz4iOl8MMQ_iiYHrSp-'  # public
 VN = ''.join(unicodedata.normalize('NFC', v + chr(t)) for v in 'aăâeêioôơuưy' for t in (0x300, 0x301, 0x303, 0x309, 0x323)) + 'ăâêôơưđ'

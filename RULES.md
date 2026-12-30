@@ -2,14 +2,14 @@
 
 **Từ 28/12/2026 mẫu là bản ghép:** `compose.json` và `meta.uses` bắt buộc (mục H), tài sản chỉ gửi tệp kho còn thiếu (mục F), khoá `fonts` đã bỏ. Kho tài nguyên: [`RESOURCES.md`](RESOURCES.md).
 
-Mỗi mẫu trên store (template.lumix.vn) phải theo đúng luật dưới đây. Server kiểm khi push: **sai một mục = HTTP 400**, lỗi
+Mỗi mẫu trên store (store.lumix.vn) phải theo đúng luật dưới đây. Server kiểm khi push: **sai một mục = HTTP 400**, lỗi
 bắt đầu bằng tên mục (vd `A.description: ...`, `C.scene-3.png: ...`, `D.sections[2].title: ...`). Không có ngoại lệ,
 không nhận định dạng cũ, không clip.
 
 ## A. Tên, mô tả, ngành, tag
 - `title`: 4–60 ký tự.
 - `description`: **đúng 1 câu**, 20–160 ký tự, kết thúc bằng `.` `!` `?` hoặc `…`, không có dấu kết câu nào khác ở giữa (dấu chấm trong số như `1.250.000đ` thì được).
-- `industry`: đúng 1 mã trong danh sách cố định (server trả ở `GET /` → `industries`):
+- `industry`: đúng 1 mã trong danh sách cố định (server trả ở `GET /v1` → `industries`):
   `cafe`, `nha-hang`, `ban-le`, `dien-thoai`, `thoi-trang`, `my-pham`, `y-te`, `giao-duc`, `tai-chinh`, `bat-dong-san`, `su-kien`, `le-tet`, `thong-tin`, `khac`.
 - `tags`: 1–8 tag, không trùng, chữ thường không dấu, từ nối bằng `-` (`a-z 0-9`, vd `tra-gop`).
 - Mọi chuỗi không có khoảng trắng thừa ở đầu/cuối.
@@ -78,7 +78,7 @@ Lỗi mục này bắt đầu bằng `H.`. Hình dạng `compose.json` ở [`RES
 Lỗi: 401 chưa đăng nhập hoặc token hỏng; 403 tài khoản không có quyền, hoặc mẫu, tài nguyên của nhà khác; 409 trùng tên nhà hoặc trùng phiên bản; 503 máy chủ đăng nhập không trả lời.
 
 ## API đọc
-- `GET /`: `industries`, `sections` (4 tiêu đề), đường dẫn API; bản 2 thêm `contract: 2`, `layouts`, `purposes`, `tones`, `search_params`.
+- `GET /v1`: `industries`, `sections` (4 tiêu đề), đường dẫn API; bản 2 thêm `contract: 2`, `layouts`, `purposes`, `tones`, `search_params`.
 - `GET /v1/t/<slug>[@version]`: `title`, `description`, `industry`, `tags`, `about`, `scenes` `[{title, body, ms, image, images}]` (`images` = `{ngang, vuong?, doc?}`: URL ảnh cảnh theo layout; `image` vẫn là ảnh ngang), `sections`,
   `specs` `{size, w, h, scenes, loop_ms, pdp_bytes, dpv_bytes, runtime, compiler}`, `publisher` `{id, name}`, `verified`, `versions`, `files` (kể cả `assets/...`, mục F, và tệp mục G). Bản 2 thêm: `layouts` (mặc định `{"ngang":{"w":192,"h":64}}` cho mẫu cũ), `dict_industry`, `also_for`, `style`, `purpose`, `tone` (rỗng / `[]` nếu không gửi), `description_yaml`; và `uses` `[{id, version, kind, name, preview}]`.
 - `GET /f/<slug>/<version>/<file>` và `/f/<slug>/<version>/assets/<đường dẫn>`: nội dung tệp.

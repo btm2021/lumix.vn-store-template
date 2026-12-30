@@ -1,4 +1,4 @@
--- template.lumix.vn D1 schema. Apply: wrangler d1 execute lumix-templates --remote --file schema.sql
+-- The store's SQLite schema. server/main.mjs runs this file at every start, so everything here is IF NOT EXISTS.
 CREATE TABLE IF NOT EXISTS publishers (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
@@ -79,10 +79,50 @@ CREATE TABLE IF NOT EXISTS blobs (
   sha256 TEXT PRIMARY KEY,
   bytes INTEGER NOT NULL
 ) WITHOUT ROWID;
--- templates and resources taken out of the store: the name, its last version, when (GET /v1/sync `gone`)
+-- templates and resources taken out of the store: the name, its last version, when. A name comes back only after that version
 CREATE TABLE IF NOT EXISTS gone (
   id TEXT PRIMARY KEY,     -- <slug> | <kind>/<slug>
   version TEXT NOT NULL,
   at TEXT NOT NULL
 ) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS gone_at ON gone (at);
+CREATE INDEX IF NOT EXISTS resources_publisher ON resources (publisher);
+
+-- What changed last (GET /v1/rev, /v1/sync?rev=): one row for each resource and template, taken out ones too, moved to a new rev at every change.
+-- The store's rev = max(rev). DELETE + INSERT, not INSERT OR REPLACE: inside a trigger the statement that fired it decides what OR means.
+CREATE TABLE IF NOT EXISTS changes (
+  rev INTEGER PRIMARY KEY AUTOINCREMENT,
+  type TEXT NOT NULL,      -- resource | template
+  id TEXT NOT NULL,        -- <kind>/<slug> | <slug>
+  UNIQUE (type, id)
+);
+CREATE TRIGGER IF NOT EXISTS resources_insert AFTER INSERT ON resources BEGIN
+  DELETE FROM changes WHERE type = 'resource' AND id = new.id;
+  INSERT INTO changes (type, id) VALUES ('resource', new.id);
+END;
+CREATE TRIGGER IF NOT EXISTS resources_update AFTER UPDATE ON resources BEGIN
+  DELETE FROM changes WHERE type = 'resource' AND id = new.id;
+  INSERT INTO changes (type, id) VALUES ('resource', new.id);
+END;
+CREATE TRIGGER IF NOT EXISTS resources_delete AFTER DELETE ON resources BEGIN
+  DELETE FROM changes WHERE type = 'resource' AND id = old.id;
+  INSERT INTO changes (type, id) VALUES ('resource', old.id);
+END;
+CREATE TRIGGER IF NOT EXISTS templates_insert AFTER INSERT ON templates BEGIN
+  DELETE FROM changes WHERE type = 'template' AND id = new.slug;
+  INSERT INTO changes (type, id) VALUES ('template', new.slug);
+END;
+CREATE TRIGGER IF NOT EXISTS templates_update AFTER UPDATE ON templates BEGIN
+  DELETE FROM changes WHERE type = 'template' AND id = new.slug;
+  INSERT INTO changes (type, id) VALUES ('template', new.slug);
+END;
+CREATE TRIGGER IF NOT EXISTS templates_delete AFTER DELETE ON templates BEGIN
+  DELETE FROM changes WHERE type = 'template' AND id = old.slug;
+  INSERT INTO changes (type, id) VALUES ('template', old.slug);
+END;
+-- a publisher's name is part of each thing they published
+CREATE TRIGGER IF NOT EXISTS publishers_name AFTER UPDATE OF name ON publishers WHEN new.name <> old.name BEGIN
+  DELETE FROM changes WHERE (type = 'resource' AND id IN (SELECT id FROM resources WHERE publisher = new.id)) OR (type = 'template' AND id IN (SELECT slug FROM templates WHERE publisher = new.id));
+  INSERT INTO changes (type, id) SELECT DISTINCT 'resource', id FROM resources WHERE publisher = new.id;
+  INSERT INTO changes (type, id) SELECT 'template', slug FROM templates WHERE publisher = new.id;
+END;

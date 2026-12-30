@@ -39,16 +39,21 @@ Riêng từng loại:
 
 ## API
 
+Địa chỉ: `https://store.lumix.vn`. Hợp đồng đầy đủ: [`docs/STORE-HOP-DONG.md`](docs/STORE-HOP-DONG.md).
+
 - `GET /v1/resources?kind=&q=&tone=&industry=&publisher=&since=&sort=&page=&per=`: `{total, page, per, items, facets}`, `per` tối đa 500, chỉ món `shared`. Mặc định xếp theo tên; `sort=new` = món mới đăng trước. `since` = chỉ món đăng sau mốc ISO đó, để factory lấy dần. Phông thêm bộ lọc `class`, `role`, `width`. `facets` = `{kinds, tones, industries, classes, roles, widths}`. Danh sách không có `recipe`; `publisher` là `{id, name}`.
 - `GET /v1/resource/<kind>/<slug>[@version]`: một món, cả `template`, có `recipe`, thêm `versions`.
-- `GET /v1/sync?since=<con trỏ>`: một lượt cho bản chép trên máy. `{now, more, counts: {resources, templates}, gone: [id, …], resources: [đủ như /v1/resource/<id>, mọi scope], templates: [đủ như /v1/t/<slug>, thêm `updated`]}`, chỉ bản mới nhất, từ con trỏ trở đi; không có `since` = tất cả. Lần sau gửi `since=<now>` nguyên văn. `more: true` = còn nữa, hỏi tiếp ngay (tối đa 1000 món và 100 mẫu một lượt). Món có thể tới hai lần (con trỏ lùi 1 phút), ghi đè là được. Hết `more` mà `counts` khác số trên máy = có món bị gỡ: hỏi lại từ đầu. `gone` = mã món (`<kind>/<slug>`) và mẫu (`<slug>`) kho đã xoá từ con trỏ trở đi: bỏ bản chép trên máy; không gửi `since` thì `gone` rỗng, máy chỉ giữ đúng những gì nhận được.
-- `GET /f/r/<kind>/<slug>/<version>/<tệp>`: giữ vĩnh viễn, CORS mở.
+- `GET /v1/rev`: `{"rev": N}`, số hiệu thay đổi của kho. Hỏi câu này trước, khác bản trên máy mới hỏi `/v1/sync`.
+- `GET /v1/sync?rev=<bản đang có>`: mọi thứ bản chép trên máy còn thiếu, một lượt: `{rev, full, counts: {resources, templates}, resources: [đủ như /v1/resource/<id>, mọi scope], templates: [đủ như /v1/t/<slug>, thêm `updated` và các trường riêng của /v1/search], gone: [id | slug, …]}`, chỉ bản mới nhất. `rev=0` hoặc `full: true` = thay cả bản cũ; còn lại thì gộp, bỏ các món trong `gone`. Gộp xong mà số món khác `counts` thì hỏi lại `rev=0`.
+- Trả lời của `GET /v1/*` có `ETag` theo rev: gửi lại `If-None-Match` thì 304. Mọi trả lời, kể cả lỗi, mở CORS cho GET và POST. Trả lời của các lượt ghi có thêm `rev`.
+- `GET /b/<sha256>/<tên tệp>`: tệp theo nội dung, giữ vĩnh viễn; mọi `url`, `preview`, `cover` trong trả lời trỏ tới đây.
+- `GET /f/r/<kind>/<slug>/<version>/<tệp>`: địa chỉ tự ghép của cùng tệp đó, giữ vĩnh viễn.
 - `POST /v1/resources` (multipart `meta` + tệp): tài khoản có `template_publisher`. Muốn biết món đã có chưa thì cứ gửi: 201 = mới, 200 = đã có (trùng `hash`, kể cả dưới id khác); luôn dùng `id` và `version` trong câu trả lời. Cùng id, bản mới, cùng `hash` thì vẫn nhận, để sửa tên hay mô tả. Trùng `id@version` khác nội dung: 409. Bản sau chỉ nhà đăng bản đầu.
 - `POST /v1/resources/batch` (multipart): `items` = mảng JSON 1 đến 40 meta, tệp của món thứ i tên `<i>/<tệp>`. Trả 200 `{items: [{id, version} | {error}]}` đúng thứ tự; món hỏng không chặn món khác, gửi lại cả gói thì ra đúng mã cũ. Mã đã thuộc món khác thì Worker tự thêm đuôi, nên luôn dùng `id` trả về.
 - Thân của `POST /v1/push`, `/v1/resources`, `/v1/resources/batch` được nén gzip, kèm `Content-Encoding: gzip`.
 - `POST /v1/blobs/check` `{sha256: [...]}` (tối đa 1000): `{missing: [...]}`, không cần đăng nhập.
 - `POST /v1/push` (multipart): `meta`, `compiler`, `checked_at`, các tệp cảnh, `compose.json`, và `assets` = chuỗi JSON `{"assets/x.ttf": {sha256, bytes}}` liệt kê đủ tài sản. Tệp còn thiếu gửi kèm, tên trường đúng bằng đường dẫn. Không có trường `assets` = mẫu không có tài sản.
-- `POST /v1/delete` `{templates: [slug, …], resources: ["<kind>/<slug>", …]}` (mỗi loại tối đa 100): xoá hẳn mọi bản, kèm tệp không còn ai dùng. Chỉ nhà phát hành của món. Trả 200 `{templates: [đã xoá], resources: [đã xoá], kept: [{id, error, templates?}]}`; món còn mẫu khác dùng thì giữ lại và nêu tên mẫu. Tên đã xoá dùng lại được nhưng chỉ với bản mới hơn bản cuối. Địa chỉ `/f/…` đã nằm trong bộ nhớ đệm của Cloudflare có thể còn mở được một thời gian.
+- `POST /v1/delete` `{templates: [slug, …], resources: ["<kind>/<slug>", …]}` (mỗi loại tối đa 100): xoá hẳn mọi bản, kèm tệp không còn ai dùng. Chỉ nhà phát hành của món. Trả 200 `{templates: [đã xoá], resources: [đã xoá], kept: [{id, error, templates?}]}`; món còn mẫu khác dùng thì giữ lại và nêu tên mẫu. Tên đã xoá dùng lại được nhưng chỉ với bản mới hơn bản cuối. Địa chỉ `/b/…`, `/f/…` đã nằm trong bộ nhớ đệm của Cloudflare có thể còn mở được một thời gian.
 
 ## Mẫu là bản ghép
 

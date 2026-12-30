@@ -1,19 +1,22 @@
 {
-  "name": "lumix-templates",
+  "name": "lumix-store-api",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
-  "d1_databases": [
-    { "binding": "DB", "database_name": "lumix-templates-apac", "database_id": "6d29e785-9f86-418d-a56b-03fff412eab5" }
-  ],
   "r2_buckets": [
     { "binding": "FILES", "bucket_name": "lumix-templates-apac" }
   ],
+  // store.lumix.vn itself is the custom domain of lumix-vn-store. Routes take precedence over a custom domain on the same hostname:
+  // https://developers.cloudflare.com/workers/configuration/routing/custom-domains/#interaction-with-routes
   "routes": [
-    { "pattern": "template.lumix.vn", "custom_domain": true }
+    { "pattern": "store.lumix.vn/v1*", "zone_name": "lumix.vn" },
+    { "pattern": "store.lumix.vn/f/*", "zone_name": "lumix.vn" },
+    { "pattern": "store.lumix.vn/b/*", "zone_name": "lumix.vn" }
   ],
   // Accounts that may push live in the store's Supabase Auth; the publishable key is public.
+  // STOREDB_KEY is a secret: wrangler secret put STOREDB_KEY, the same value as on the VPS.
   "vars": {
     "AUTH_URL": "https://dmipwxcbmtqxtubdezqa.supabase.co",
-    "AUTH_KEY": "sb_publishable_96k5QPLJfbnybz4iOl8MMQ_iiYHrSp-"
+    "AUTH_KEY": "sb_publishable_96k5QPLJfbnybz4iOl8MMQ_iiYHrSp-",
+    "STOREDB_URL": "https://gw.lumix.vn/storedb"
   }
 }

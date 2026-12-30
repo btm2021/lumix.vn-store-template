@@ -1,5 +1,5 @@
 {
-  "name": "lumix-templates",
+  "name": "lumix-store-api",
   "private": true,
   "type": "module",
   "scripts": { "test": "node --test" }

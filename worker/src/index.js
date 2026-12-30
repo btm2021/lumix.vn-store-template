@@ -1,15 +1,16 @@
-// template.lumix.vn: template catalog (D1) + files (R2). Flux 1.8.4, LPDP v5 only.
+// store.lumix.vn/v1, /b, /f: takes what is published, keeps files (R2) and answers (edge cache). The catalogue is SQLite on the VPS: lumix-storedb
+// (server/main.mjs) reads it with read.js; this Worker passes those answers on and writes through POST /sql. Contract: docs/STORE-HOP-DONG.md.
+// Flux 1.8.4, LPDP v5 only.
 // Hard rules for a template (RULES.md): A title/description/industry/tags (+ optional dict_industry, also_for, style, purpose, tone),
 // B about, C scenes + scene-<i>.png, D 4 sections, E specs made by the server, F assets/ (optional fonts, baked images, licences),
 // G three layouts (vuong, doc), idea.yaml, description_yaml (all optional: contract 2). Any rule broken = 400 naming the rule and field.
 // H compose.json + meta.uses: a template is a composition of resources.
-// Resources (RESOURCES.md): fonts, borders, backgrounds, effects, shapes, images, motions in one table: /v1/resources, /v1/resource/<id>, /f/r/...
+// Resources (RESOURCES.md): fonts, borders, backgrounds, effects, shapes, images, motions in one table.
 // Every file, of a template or a resource, is kept once in R2 as blob/<sha256>; the rows map a path to its sha256.
+import { DEFAULT_LAYOUTS, INDUSTRIES, LAYOUTS, MAX_SCENES, PREVIEWS, PUB, PURPOSES, RES_KINDS, RES_TONES, FONT_CLASSES, RUNTIME, SCENE_PNGS, SECTION_TITLES, SEMVER, SLUG, TONES, USED,
+  cmpVer, d1, err, isResId, json, semv } from './read.js';
+
 const MAX_FILE = 2 * 1024 * 1024;
-const MAX_SCENES = 8;
-const SCENE_PNGS = Array.from({ length: MAX_SCENES }, (_, i) => 'scene-' + (i + 1) + '.png');
-// G: layouts besides the original ngang (scene.* / scene-<i>.png keep their names). Files of a layout come as a set.
-export const LAYOUTS = ['ngang', 'vuong', 'doc'];
 const EXTRA_LAYOUTS = ['vuong', 'doc'];
 const layoutPngs = (l) => Array.from({ length: MAX_SCENES }, (_, i) => 'scene-' + l + '-' + (i + 1) + '.png');
 const LAYOUT_FILES = Object.fromEntries(EXTRA_LAYOUTS.map((l) => [l, [l + '.dom', l + '.pdp', l + '.dpv', ...layoutPngs(l)]]));
@@ -20,9 +21,6 @@ const MAX_COMPOSE = 256 * 1024;
 const MAX_RECIPE = 128 * 1024;
 const MAX_USES = 128;
 const MAX_DESC_YAML = 64 * 1024;
-const DEFAULT_LAYOUTS = { ngang: { w: 192, h: 64 } };
-export const PURPOSES = ['gioi-thieu', 'khuyen-mai', 'bang-gia', 'thong-bao', 'su-kien', 'dat-lich'];
-export const TONES = ['than-mat', 'trang-trong', 'manh', 'vui'];
 const PNG_SIG = [137, 80, 78, 71, 13, 10, 26, 10];
 // F: assets/<path> (fonts, baked images, licences) that scene.dom refers to; the browser compiler needs them to rebuild the .pdp.
 const ASSET_PATH = /^assets\/([A-Za-z0-9._-]+\/){0,3}[A-Za-z0-9._-]+$/;
@@ -30,27 +28,12 @@ const ASSET_EXT = ['.ttf', '.bin', '.png', '.jpg', '.txt'];
 const MAX_ASSETS = 480;
 const MAX_ASSETS_TOTAL = 16 * 1024 * 1024;
 const TTF_MAGIC = ['\0\x01\0\0', 'true', 'OTTO'];
-const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const TAG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const SEMVER = /^(\d+)\.(\d+)\.(\d+)$/;
 const SHA = /^[0-9a-f]{64}$/;
-const PUB = /^[a-z0-9][a-z0-9-]{1,31}$/;
-const RUNTIME = 'flux-1.8.4';
 const SIZE = { size: '2x3', w: 192, h: 64 }; // default panel when meta has no layouts (old clients)
-export const INDUSTRIES = ['cafe', 'nha-hang', 'ban-le', 'dien-thoai', 'thoi-trang', 'my-pham', 'y-te', 'giao-duc', 'tai-chinh',
-  'bat-dong-san', 'su-kien', 'le-tet', 'thong-tin', 'khac'];
-export const SECTION_TITLES = ['Dùng cho ai', 'Tuỳ biến', 'Thông số kỹ thuật', 'Lưu ý khi dùng'];
 const META_KEYS = ['slug', 'version', 'title', 'description', 'industry', 'tags', 'about', 'scenes', 'sections',
   'layouts', 'dict_industry', 'also_for', 'style', 'purpose', 'tone', 'uses'];
 const DICT_SLUG = /^[a-z0-9][a-z0-9-]*$/;
-const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, OPTIONS', 'Access-Control-Allow-Headers': '*' };
-
-const json = (body, status = 200, cors = true) =>
-  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...(cors ? CORS : {}) } });
-const err = (status, msg, cors = true) => json({ error: msg }, status, cors);
-
-const semv = (v) => SEMVER.exec(v).slice(1).map(Number);
-const cmpVer = (a, b) => { const x = semv(a), y = semv(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; };
 const contentType = (f) => f.endsWith('.png') ? 'image/png' : f.endsWith('.jpg') ? 'image/jpeg' : f.endsWith('.ttf') ? 'font/ttf'
   : f.endsWith('.webp') ? 'image/webp' : f.endsWith('.json') ? 'application/json; charset=utf-8'
   : f.endsWith('.yaml') ? 'text/yaml; charset=utf-8'
@@ -59,8 +42,6 @@ const contentType = (f) => f.endsWith('.png') ? 'image/png' : f.endsWith('.jpg')
 const assetPathErr = (f) => !ASSET_PATH.test(f) || f.split('/').some((s) => s === '.' || s === '..')
   ? 'path must be assets/<up to 3 dirs>/<file>, characters A-Za-z0-9._-, no . or .. segment'
   : !ASSET_EXT.some((e) => f.endsWith(e)) ? 'extension must be ' + ASSET_EXT.join(' ') : null;
-const fileUrl = (origin, slug, version, f) => origin + '/f/' + slug + '/' + version + '/' + f;
-
 async function sha256hex(buf) {
   const d = new Uint8Array(await crypto.subtle.digest('SHA-256', buf));
   return Array.from(d, (b) => b.toString(16).padStart(2, '0')).join('');
@@ -70,17 +51,17 @@ async function sha256hex(buf) {
 // user_metadata is never read: users edit it themselves, and anyone can sign up. Returns {id, name, key, bio} or a Response.
 async function account(env, request) {
   const auth = request.headers.get('Authorization') || '';
-  if (!/^Bearer \S+$/.test(auth)) return err(401, 'unauthorized', false);
+  if (!/^Bearer \S+$/.test(auth)) return err(401, 'unauthorized');
   let r, u;
   try {
     r = await fetch(env.AUTH_URL + '/auth/v1/user', { headers: { apikey: env.AUTH_KEY, Authorization: auth }, signal: AbortSignal.timeout(8000) });
     if (r.ok) u = await r.json();
-  } catch { return err(503, 'sign-in service unavailable, try again', false); }
-  if (r.status >= 500 || r.status === 429) return err(503, 'sign-in service unavailable, try again', false);
-  if (!u?.id) return err(401, 'unauthorized', false);
+  } catch { return err(503, 'sign-in service unavailable, try again'); }
+  if (r.status >= 500 || r.status === 429) return err(503, 'sign-in service unavailable, try again');
+  if (!u?.id) return err(401, 'unauthorized');
   const { id, name, bio = '' } = u.app_metadata?.template_publisher || {};
   if (typeof id !== 'string' || !PUB.test(id) || typeof name !== 'string' || !name.trim() || nchars(name.trim()) > 48 ||
-    typeof bio !== 'string' || nchars(bio) > 280) return err(403, 'this account may not publish templates', false);
+    typeof bio !== 'string' || nchars(bio) > 280) return err(403, 'this account may not publish templates');
   const nm = name.trim().normalize('NFC');
   return { id, name: nm, key: nm.toLowerCase(), bio };
 }
@@ -95,7 +76,7 @@ export function checkLpdp(buf, name = 'scene.pdp') {
   }
   if (u.length < 144) return name + ' too short';
   const dv = new DataView(u.buffer, u.byteOffset, u.byteLength);
-  if (dv.getUint32(0, false) !== 0x4c504450) return name + ': bad magic (want LPDP)';
+  if (dv.getUint32(0) !== 0x4c504450) return name + ': bad magic (want LPDP)';
   if (dv.getUint16(8, true) !== 5) return name + ': version must be 5 (LPDP v5)';
   if (dv.getUint16(10, true) !== 144) return name + ': header size must be 144';
   const fs = dv.getUint32(12, true);
@@ -112,7 +93,7 @@ export function checkPng(buf, lw = 3, lh = 1) {
   if (u.length < 24 || !isPng(u)) return 'not a PNG';
   const dv = new DataView(u.buffer, u.byteOffset, u.byteLength);
   if (String.fromCharCode(...u.subarray(12, 16)) !== 'IHDR') return 'no IHDR';
-  const w = dv.getUint32(16, false), h = dv.getUint32(20, false);
+  const w = dv.getUint32(16), h = dv.getUint32(20);
   const g = gcd(lw, lh), rw = lw / g, rh = lh / g;
   let ok = false;
   if (w && h) {
@@ -226,160 +207,138 @@ function checkCompose(buf, uses) {
   return c && typeof c === 'object' && !Array.isArray(c) ? bad : 'object required';
 }
 
-const sceneUrls = (origin, slug, ver, n) => SCENE_PNGS.slice(0, n).map((f) => fileUrl(origin, slug, ver, f));
-const sceneName = (layout, i) => (layout === 'ngang' ? 'scene-' + (i + 1) + '.png' : 'scene-' + layout + '-' + (i + 1) + '.png');
-const parseLayouts = (j) => { try { return JSON.parse(j) || DEFAULT_LAYOUTS; } catch { return DEFAULT_LAYOUTS; } };
-const layoutNames = (L) => LAYOUTS.filter((k) => L[k]);
-const parseList = (j) => { try { const a = JSON.parse(j); return Array.isArray(a) ? a : []; } catch { return []; } };
-
-function ftsQuery(q) {
-  const toks = q.split(/\s+/).filter(Boolean).slice(0, 16);
-  return toks.length ? toks.map((t) => '"' + t.replace(/"/g, '""') + '"*').join(' ') : null;
+// ---------------------------------------------------------------- lumix-storedb and the edge cache
+const DAY = 'public, max-age=86400', REV_FRESH = 30e3;
+// On every answer: Studio, the PC app and localhost read and publish from a browser. "*" does not cover Authorization, so it is named.
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, HEAD, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, *',
+  'Access-Control-Expose-Headers': 'ETag', 'Access-Control-Max-Age': '86400' };
+// One question to the VPS. Every answer of lumix-storedb carries X-Rev: without it, somebody else answered or nobody did.
+async function storedb(env, path, origin, body) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 8000); // until the headers: a long body may take its time
+  let r, why;
+  try {
+    r = await fetch(env.STOREDB_URL + path, { method: body ? 'POST' : 'GET', body, headers: { Authorization: 'Bearer ' + env.STOREDB_KEY, 'X-Store-Origin': origin, 'Accept-Encoding': 'gzip' }, signal: stop.signal });
+  } catch (e) { why = e.message; } finally { clearTimeout(timer); }
+  if (r?.headers.has('X-Rev') && r.status < 500) return r;
+  throw Object.assign(new Error('storedb ' + path + ': ' + (why || r.status)), { down: true });
 }
-
-async function search(env, url) {
-  const p = url.searchParams;
-  const page = Math.max(1, parseInt(p.get('page'), 10) || 1);
-  const per = Math.min(100, Math.max(1, parseInt(p.get('per'), 10) || 48));
-  const where = [], args = [];
-  const q = ftsQuery(p.get('q') || '');
-  if (q) { where.push('t.slug IN (SELECT slug FROM templates_fts WHERE templates_fts MATCH ?)'); args.push(q); }
-  for (const tag of (p.get('tags') || '').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 8)) {
-    where.push('EXISTS (SELECT 1 FROM json_each(t.tags) WHERE value = ?)'); args.push(tag);
-  }
-  for (const [k, col] of [['size', 't.size'], ['publisher', 't.publisher'], ['industry', "json_extract(v.meta, '$.industry')"],
-    ['dict_industry', 'v.dict_industry'], ['style', 'v.style']]) {
-    const v = p.get(k);
-    if (v) { where.push(col + ' = ?'); args.push(v); }
-  }
-  if (p.get('uses')) { where.push('t.slug IN (SELECT slug FROM uses WHERE resource = ?)'); args.push(p.get('uses')); }
-  if (p.get('layout')) { where.push('EXISTS (SELECT 1 FROM json_each(v.layouts) WHERE key = ?)'); args.push(p.get('layout')); }
-  const w = where.length ? ' WHERE ' + where.join(' AND ') : '';
-  const from = ' FROM templates t JOIN versions v ON v.slug = t.slug AND v.version = t.latest JOIN publishers p ON p.id = t.publisher';
-  const total = (await env.DB.prepare('SELECT COUNT(*) AS n' + from + w).bind(...args).first()).n;
-  const { results } = await env.DB.prepare(
-    'SELECT t.slug, t.latest, t.title, t.description, t.tags, t.size, t.w, t.h, t.created, t.publisher, p.name AS pname, v.meta, v.layouts, v.dict_industry, v.style' + from + w +
-    ' ORDER BY t.updated DESC, t.slug LIMIT ? OFFSET ?').bind(...args, per, (page - 1) * per).all();
-  return json({
-    total, page, per,
-    items: results.map((r) => {
-      const m = JSON.parse(r.meta), imgs = sceneUrls(url.origin, r.slug, r.latest, m.specs.scenes);
-      return {
-        slug: r.slug, version: r.latest, title: r.title, description: r.description, industry: m.industry, tags: JSON.parse(r.tags),
-        size: r.size, w: r.w, h: r.h, publisher: { id: r.publisher, name: r.pname },
-        cover: imgs[0], images: imgs.slice(0, 4), scenes_n: m.specs.scenes, loop_ms: m.specs.loop_ms,
-        created: r.created,
-        layouts: layoutNames(parseLayouts(r.layouts)), dict_industry: r.dict_industry, style: r.style,
-      };
-    }),
+// env.DB for the publishing half; DB.rev = the store's rev after the last call.
+function remote(env, origin) {
+  const DB = d1(async (batch) => {
+    const r = await storedb(env, '/sql', origin, JSON.stringify({ batch })), b = await r.json();
+    if (!r.ok) throw new Error('sql: ' + b.error);
+    DB.rev = b.rev;
+    return b.results.map((x) => ({ results: x.rows }));
   });
+  return DB;
 }
 
-async function entry(env, origin, slug, version) {
-  const t = await env.DB.prepare('SELECT t.latest, t.publisher, p.name AS pname FROM templates t JOIN publishers p ON p.id = t.publisher WHERE t.slug = ?').bind(slug).first();
-  if (!t) return null;
-  const ver = version || t.latest;
-  const v = await env.DB.prepare('SELECT * FROM versions WHERE slug = ? AND version = ?').bind(slug, ver).first();
-  if (!v) return null;
-  const { results } = await env.DB.prepare('SELECT version FROM versions WHERE slug = ?').bind(slug).all();
-  const m = JSON.parse(v.meta), files = JSON.parse(v.files);
-  for (const f in files) files[f].url = fileUrl(origin, slug, ver, f);
-  const imgs = sceneUrls(origin, slug, ver, m.scenes.length);
-  const layouts = parseLayouts(v.layouts), names = layoutNames(layouts);
-  return {
-    slug, version: ver, title: m.title, description: m.description, industry: m.industry, tags: m.tags, about: m.about,
-    scenes: m.scenes.map((s, i) => ({ ...s, image: imgs[i],
-      images: Object.fromEntries(names.map((l) => [l, fileUrl(origin, slug, ver, sceneName(l, i))])) })),
-    sections: m.sections, specs: m.specs,
-    publisher: { id: t.publisher, name: t.pname }, verified: m.verified, created: v.created,
-    versions: results.map((r) => r.version).sort(cmpVer).reverse(),
-    files,
-    layouts, dict_industry: v.dict_industry, also_for: parseList(v.also_for), style: v.style, purpose: v.purpose, tone: v.tone,
-    description_yaml: v.description_yaml,
-    uses: m.uses.length ? await usedResources(env, origin, m.uses) : [],
+const revKey = (origin) => origin + '/v1/rev';
+const keepRev = (ctx, origin, rev) => ctx.waitUntil(caches.default.put(revKey(origin), new Response(null, { headers: { 'Cache-Control': DAY, 'X-Rev': rev, 'X-Read-At': String(Date.now()) } })));
+// The rev this location believes in: asked at most every 30 s. While the VPS is away the last one goes on.
+async function currentRev(env, ctx, origin) {
+  const kept = await caches.default.match(revKey(origin));
+  let rev = kept?.headers.get('X-Rev');
+  if (kept && Date.now() - kept.headers.get('X-Read-At') < REV_FRESH) return rev;
+  try { rev = (await storedb(env, '/v1/rev', origin)).headers.get('X-Rev'); } catch (e) { if (!kept) throw e; console.error(e); }
+  keepRev(ctx, origin, rev);
+  return rev;
+}
+// GET /v1/...: one answer kept a day for each address, good while its rev is the store's; an old one when the VPS is away.
+// Bodies go through as streams, still gzipped: parsing a whole catalogue here would not fit the 10 ms of CPU.
+async function catalog(request, env, ctx, url) {
+  url.searchParams.sort();
+  const asked = request.headers.get('If-None-Match') || '';
+  const reply = (body, res) => {
+    const tag = '"' + res.headers.get('X-Rev') + '"', zip = res.headers.get('Content-Encoding');
+    const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', ETag: tag };
+    return asked.includes(tag) ? new Response(null, { status: 304, headers }) : new Response(body, { headers: { ...headers, ...(zip ? { 'Content-Encoding': zip } : {}) } }); // W/"5" too: Cloudflare weakens tags
   };
+  const isRev = url.pathname === '/v1/rev', kept = isRev ? undefined : await caches.default.match(url.href);
+  try {
+    const rev = await currentRev(env, ctx, url.origin);
+    if (isRev || asked.includes('"' + rev + '"')) return reply('{"rev":' + rev + '}', new Response(null, { headers: { 'X-Rev': rev } }));
+    if (kept?.headers.get('X-Rev') === rev) return reply(kept.body, kept);
+    const res = await storedb(env, url.pathname + url.search, url.origin), now = res.headers.get('X-Rev');
+    if (now !== rev) keepRev(ctx, url.origin, now);
+    if (res.status !== 200) return new Response(res.body, { status: res.status, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+    const zip = res.headers.get('Content-Encoding'); // only what reply() reads: another header of the gateway could forbid keeping it
+    ctx.waitUntil(caches.default.put(url.href, new Response(res.clone().body, { headers: { 'Cache-Control': DAY, 'X-Rev': now, ...(zip ? { 'Content-Encoding': zip } : {}) } })));
+    return reply(res.body, res);
+  } catch (e) {
+    if (!kept) throw e;
+    console.error(e);
+    return reply(kept.body, kept);
+  }
 }
 
-async function getTemplate(env, url, ref) {
-  let slug, version;
-  try { [slug, version] = decodeURIComponent(ref).split('@'); } catch { return err(404, 'not found'); }
-  if (!SLUG.test(slug) || (version !== undefined && !SEMVER.test(version))) return err(404, 'not found');
-  const e = await entry(env, url.origin, slug, version);
-  return e ? json(e) : err(404, 'not found');
-}
-
-// Immutable files are kept in the Cloudflare edge cache too, so after the first request anywhere they never touch D1 / R2 again.
-// Clients keep them a year (immutable).
+// Files never change: after the first request in a location they touch neither the VPS nor R2 again. Clients keep them a year.
 async function edge(request, ctx, make) {
-  if (request.method !== 'GET' || !ctx || typeof caches === 'undefined') return make();
-  const key = new Request(request.url);
-  const hit = await caches.default.match(key);
+  if (request.method !== 'GET') return make();
+  const hit = await caches.default.match(request.url);
   if (hit) return hit;
   const res = await make();
-  if (res.status === 200) ctx.waitUntil(caches.default.put(key, res.clone()));
+  if (res.status === 200) ctx.waitUntil(caches.default.put(request.url, res.clone()));
   return res;
 }
-
-// Catalogue answers read the whole table (D1 bills rows read), so each edge location asks D1 at most once per LIST_FRESH for one address.
-// The kept answer lives a day: when D1 fails, an old list is better than a 500. Questions with a cursor (since=) are small and always go to D1.
-const LIST_FRESH = 600e3;
-async function catalog(request, ctx, url, make) {
-  if (request.method !== 'GET' || !ctx || typeof caches === 'undefined' || url.searchParams.has('since')) return make();
-  url.searchParams.sort();
-  const key = new Request(url), hit = await caches.default.match(key);
-  const out = (res) => { const r = new Response(res.body, res); r.headers.set('Cache-Control', 'no-cache'); return r; };
-  if (hit && Date.now() - Number(hit.headers.get('X-Read-At')) < LIST_FRESH) return out(hit);
-  let res;
-  try { res = await make(); } catch (e) { if (!hit) throw e; console.error(e); return out(hit); }
-  if (res.status !== 200) return res;
-  const copy = new Response(res.clone().body, res);
-  copy.headers.set('Cache-Control', 'public, max-age=86400'); copy.headers.set('X-Read-At', String(Date.now()));
-  ctx.waitUntil(caches.default.put(key, copy));
-  return out(res);
-}
-
 async function getFile(env, slug, version, f) {
   if (!SLUG.test(slug) || !SEMVER.test(version) || !(FILES.includes(f) || (f.startsWith('assets/') && !assetPathErr(f)))) return err(404, 'not found');
-  return serve(env, f, await env.DB.prepare("SELECT json_extract(f.value, '$.sha256') AS sha FROM versions v, json_each(v.files) f WHERE v.slug = ? AND v.version = ? AND f.key = ?")
-    .bind(slug, version, f).first());
+  return serve(env, f, (await env.DB.prepare("SELECT json_extract(f.value, '$.sha256') AS sha FROM versions v, json_each(v.files) f WHERE v.slug = ? AND v.version = ? AND f.key = ?")
+    .bind(slug, version, f).first())?.sha);
 }
 async function getResourceFile(env, id, version, f) {
   if (!isResId(id)) return err(404, 'not found');
-  return serve(env, f, await env.DB.prepare("SELECT json_extract(f.value, '$.sha256') AS sha FROM resources r, json_each(r.files) f WHERE r.id = ? AND r.version = ? AND json_extract(f.value, '$.path') = ?")
-    .bind(id, version, f).first());
+  return serve(env, f, (await env.DB.prepare("SELECT json_extract(f.value, '$.sha256') AS sha FROM resources r, json_each(r.files) f WHERE r.id = ? AND r.version = ? AND json_extract(f.value, '$.path') = ?")
+    .bind(id, version, f).first())?.sha);
 }
-async function serve(env, f, row) {
-  const obj = row && await env.FILES.get('blob/' + row.sha);
+async function serve(env, f, sha) {
+  const obj = sha && await env.FILES.get('blob/' + sha);
   if (!obj) return err(404, 'not found');
-  return new Response(obj.body, {
-    headers: { ...CORS, 'Content-Type': contentType(f), 'Cache-Control': 'public, max-age=31536000, immutable', ...(obj.httpEtag ? { ETag: obj.httpEtag } : {}) },
+  return new Response(obj.body, { // nosniff: published files share the host with the store's own pages
+    headers: { 'Content-Type': contentType(f), 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'public, max-age=31536000, immutable', ...(obj.httpEtag ? { ETag: obj.httpEtag } : {}) },
   });
 }
-
-// Which of these contents the store has: Map sha256 -> bytes.
-async function known(env, shas) {
-  const { results } = await env.DB.prepare('SELECT sha256, bytes FROM blobs WHERE sha256 IN (SELECT value FROM json_each(?))').bind(JSON.stringify(shas)).all();
-  return new Map(results.map((r) => [r.sha256, r.bytes]));
+// The nightly copy of the database (server/backup.mjs): one per weekday, so seven are kept.
+async function backup(env, request) {
+  if (!env.STOREDB_KEY || request.headers.get('Authorization') !== 'Bearer ' + env.STOREDB_KEY) return err(401, 'unauthorized');
+  const key = 'backup/store-' + new Date().getUTCDay() + '.db.gz';
+  await env.FILES.put(key, request.body);
+  return json({ key });
 }
+
+// ---------------------------------------------------------------- publishing
+// Everything a publish must know is asked in one call and written in one more: each is a round trip to the VPS, and a free Worker has 50 a request.
+const ask = async (env, ...qs) => (await env.DB.batch(qs.map(([sql, ...args]) => env.DB.prepare(sql).bind(...args.map((a) => (Array.isArray(a) ? JSON.stringify(a) : a)))))).map((r) => r.results);
+const IN = ' IN (SELECT value FROM json_each(?))';
+// Which of these contents the store has: known(rows) = Map sha256 -> bytes.
+const knownQ = (shas) => ['SELECT sha256, bytes FROM blobs WHERE sha256' + IN, shas];
+const known = (rows) => new Map(rows.map((r) => [r.sha256, r.bytes]));
+const nameQ = (pub) => ['SELECT 1 FROM publishers WHERE name_key = ? AND id <> ?', pub.key, pub.id];
+const nameTaken = (pub) => 'publisher name ' + pub.name + ' is taken';
+const goneQ = (ids) => ['SELECT id, version FROM gone WHERE id' + IN, ids];
+// A name that was taken out goes on after its last version, never over it.
+const wasGone = (rows, id, version) => rows.some((g) => g.id === id && cmpVer(version, g.version) <= 0);
 async function checkBlobs(env, request) {
   let b;
   try { b = await request.json(); } catch { return err(400, 'body must be JSON'); }
   if (!Array.isArray(b?.sha256) || b.sha256.length > 1000 || !b.sha256.every((x) => typeof x === 'string' && SHA.test(x))) return err(400, 'sha256: at most 1000 of 64 hex digits');
-  const have = await known(env, b.sha256);
-  return json({ missing: [...new Set(b.sha256)].filter((x) => !have.has(x)) });
+  const have = known((await ask(env, knownQ(b.sha256)))[0]);
+  return json({ missing: [...new Set(b.sha256)].filter((x) => !have.has(x)), rev: env.DB.rev });
 }
-// Store contents under their sha256, those already there are not written again. Returns the statement that records them.
-async function keep(env, bufs, files) {
-  const by = new Map(Object.keys(bufs).map((f) => [files[f].sha256, f])), have = await known(env, [...by.keys()]);
-  const fresh = [...by].filter(([sha]) => !have.has(sha));
+// Store contents [sha256, file name, bytes] under their sha256, those already there are not written again. Returns the statement that records them.
+async function keep(env, have, parts) {
+  const fresh = [...new Map(parts.filter(([sha]) => !have.has(sha)).map((p) => [p[0], p])).values()];
   // A template brings up to 140 files; one after another took over a minute.
-  await Promise.all(fresh.map(([sha, f]) => env.FILES.put('blob/' + sha, bufs[f], { httpMetadata: { contentType: contentType(f) } })));
+  await Promise.all(fresh.map(([sha, f, buf]) => env.FILES.put('blob/' + sha, buf, { httpMetadata: { contentType: contentType(f) } })));
   return env.DB.prepare("INSERT OR IGNORE INTO blobs (sha256, bytes) SELECT json_extract(value, '$[0]'), json_extract(value, '$[1]') FROM json_each(?)")
-    .bind(JSON.stringify(fresh.map(([sha, f]) => [sha, bufs[f].byteLength])));
+    .bind(JSON.stringify(fresh.map(([sha, , buf]) => [sha, buf.byteLength])));
 }
-
-const nameTaken = async (env, pub) => (await env.DB.prepare('SELECT 1 AS x FROM publishers WHERE name_key = ? AND id <> ?').bind(pub.key, pub.id).first())
-  ? err(409, 'publisher name ' + pub.name + ' is taken', false) : null;
+// What a publish answers: the thing as GET gives it, plus rev.
+async function published(env, url, path, status) {
+  const r = await storedb(env, path, url.origin), text = await r.text();
+  if (!r.ok) throw new Error(path + ': ' + text);
+  return new Response('{"rev":' + r.headers.get('X-Rev') + ',' + text.slice(1), { status, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+}
 const savePublisher = (env, pub, now) => env.DB.prepare('INSERT INTO publishers (id, name, name_key, bio, created) VALUES (?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name, name_key = excluded.name_key, bio = excluded.bio')
   .bind(pub.id, pub.name, pub.key, pub.bio, now);
 
@@ -393,8 +352,8 @@ async function push(env, request, url) {
   if (pub instanceof Response) return pub;
   const publisher = pub.id;
   let form;
-  try { form = await formOf(request); } catch { return err(400, 'body must be multipart/form-data', false); }
-  const bad = (msg) => err(400, msg, false);
+  try { form = await formOf(request); } catch { return err(400, 'body must be multipart/form-data'); }
+  const bad = (msg) => err(400, msg);
   // Envelope (not meta): the Lumix tool's signature (compiler sha, check time).
   const compiler = form.get('compiler'), checked = form.get('checked_at');
   if (typeof compiler !== 'string' || !/^[0-9a-f]{7,40}$/.test(compiler)) return bad('compiler: git sha required');
@@ -474,26 +433,25 @@ async function push(env, request, url) {
   if (!bufs['compose.json']) return bad('H.compose.json: required');
   const cErr = checkCompose(bufs['compose.json'], meta.uses);
   if (cErr) return bad('H.compose.json: ' + cErr);
-  const lost = await env.DB.prepare('SELECT u.value FROM json_each(?) u WHERE NOT EXISTS (SELECT 1 FROM resources r WHERE ' + USED + ')').bind(JSON.stringify(meta.uses)).first();
-  if (lost) return bad('H.uses: no resource ' + lost.value);
-  const sent = new Set(Object.values(files).map((f) => f.sha256)), have = await known(env, Object.values(assets).map((a) => a.sha256));
+  const shas = [...Object.values(files), ...Object.values(assets)].map((f) => f.sha256);
+  const [lost, blobRows, named, [cur], olds, gone] = await ask(env,
+    ['SELECT u.value FROM json_each(?) u WHERE NOT EXISTS (SELECT 1 FROM resources r WHERE ' + USED + ') LIMIT 1', meta.uses], knownQ(shas), nameQ(pub),
+    ['SELECT latest, created, publisher FROM templates WHERE slug = ?', slug], ['SELECT version FROM versions WHERE slug = ?', slug], goneQ([slug]));
+  if (lost.length) return bad('H.uses: no resource ' + lost[0].value);
+  const sent = new Set(Object.values(files).map((f) => f.sha256)), have = known(blobRows);
   for (const [k, { sha256, bytes }] of Object.entries(assets)) {
     if (!sent.has(sha256) && have.get(sha256) !== bytes) return bad('F.' + k + ': not in the store, send the file');
     files[k] = { sha256, bytes };
   }
-  const taken = await nameTaken(env, pub);
-  if (taken) return taken;
-
-  const cur = await env.DB.prepare('SELECT latest, created, publisher FROM templates WHERE slug = ?').bind(slug).first();
-  if (cur && cur.publisher !== publisher) return err(403, slug + ' belongs to publisher ' + cur.publisher, false);
+  if (named.length) return err(409, nameTaken(pub));
+  if (cur && cur.publisher !== publisher) return err(403, slug + ' belongs to publisher ' + cur.publisher);
   let version = meta.version;
   if (!version) {
     if (cur) { const [a, b, c] = semv(cur.latest); version = a + '.' + b + '.' + (c + 1); } else version = '1.0.0';
   }
-  if (await env.DB.prepare('SELECT 1 AS x FROM versions WHERE slug = ? AND version = ?').bind(slug, version).first() || await wasGone(env, slug, version))
-    return err(409, slug + '@' + version + ' exists', false);
+  if (olds.some((r) => r.version === version) || wasGone(gone, slug, version)) return err(409, slug + '@' + version + ' exists');
 
-  const blobs = await keep(env, bufs, files);
+  const blobs = await keep(env, have, Object.keys(bufs).map((f) => [files[f].sha256, f, bufs[f]]));
   const now = new Date().toISOString();
   // E: made here, never taken from meta.
   const nz = layouts.ngang;
@@ -516,20 +474,12 @@ async function push(env, request, url) {
       env.DB.prepare('DELETE FROM uses WHERE slug = ?').bind(slug),
       env.DB.prepare("INSERT OR IGNORE INTO uses (resource, slug) SELECT substr(value, 1, instr(value, '@') - 1), ? FROM json_each(?)").bind(slug, JSON.stringify(meta.uses)),
     );
-  }
+  } else stmts.push(env.DB.prepare('UPDATE templates SET latest = latest WHERE slug = ?').bind(slug)); // its list of versions changed: a new rev
   await env.DB.batch(stmts);
-  return json(await entry(env, url.origin, slug, version), 201, false);
+  return published(env, url, '/v1/t/' + slug + '@' + version, 201);
 }
 
 // ---------------------------------------------------------------- resources (RESOURCES.md). One table, one row per version, latest = 1 on the newest.
-// The words after a code are what a director says; q finds them.
-export const FONT_CLASSES = { serif: 'có chân', slab: 'chân vuông dày', sans: 'không chân', display: 'trưng bày', script: 'thư pháp, chữ nối',
-  handwriting: 'viết tay', mono: 'đều bề rộng', pixel: 'điểm ảnh', stencil: 'khuôn tô' };
-export const RES_TONES = { 'nghiem-trang': 'nghiêm túc, trang trọng, chỉn chu', 'sang-trong': 'sang, cao cấp, tinh tế', 'co-dien': 'cổ điển, sách vở, truyền thống',
-  'hoai-co': 'hoài cổ, biển hiệu xưa, retro', 'hien-dai': 'hiện đại, gọn', 'toi-gian': 'tối giản, trung tính', 'ky-thuat': 'công nghệ, máy móc',
-  'manh-me': 'mạnh, nặng, dứt khoát', 'nang-dong': 'nhanh, thể thao', 'vui-nhon': 'vui, tinh nghịch', 'tre-tho': 'trẻ em, ngây thơ',
-  'am-ap': 'ấm, gần gũi, gia đình', 'mem-mai': 'mềm, tròn, dịu', 'lang-man': 'lãng mạn, bay bổng', 'thu-cong': 'thủ công, viết tay, mộc',
-  'le-hoi': 'lễ hội, tưng bừng', 'ky-bi': 'huyền bí, kỳ ảo' };
 export const FONT_ROLES = ['tieu-de', 'con-so', 'cau-phu', 'dien'];
 export const FONT_WIDTHS = ['hep', 'vua', 'rong'];
 const FONT_LICENSES = ['OFL-1.1', 'Apache-2.0', 'UFL-1.0'];
@@ -543,7 +493,6 @@ const fontKey = (name) => name.replace(/[^A-Za-z0-9]/g, '');
 const isHttps = (v) => str(v, 9, 300) && /^https:\/\/[^\s"<>]+$/.test(v);
 const ttfName = (m, s) => fontKey(m.name) + '-' + s.style + '.ttf';
 const PICTURE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}\.(png|jpg|webp)$/;
-const PREVIEWS = ['preview.webp', 'preview.png'];
 
 // What each kind adds to the common keys: its keys, its rule, the files it must come with, how many more pictures it may bring.
 function checkFont(m) {
@@ -588,23 +537,20 @@ function checkRecipe(m) {
   return isInt(m.colors) && between(m.colors, 0, 16) ? null : 'colors: integer 0..16';
 }
 const RECIPE = { keys: ['recipe', 'adjust', 'colors'], check: checkRecipe, files: () => [], more: 16 };
-// kind -> [words q finds, rule]
+// kind -> its rule
 const KINDS = {
-  font: ['phông chữ', { keys: ['alias', 'class', 'roles', 'use', 'pairs', 'vietnamese', 'missing', 'width', 'styles', 'license', 'license_url', 'copyright', 'designer', 'source'],
-    check: checkFont, files: (m) => [...m.styles.map((s) => ttfName(m, s)), 'LICENSE.txt'], more: 0 }],
-  border: ['viền', RECIPE], background: ['nền', RECIPE], effect: ['hiệu ứng', RECIPE], shape: ['hình', RECIPE],
-  image: ['ảnh', { keys: ['file', 'w', 'h', 'focus', 'license', 'license_url', 'author', 'source'], check: checkImage, files: (m) => [m.file], more: 0 }],
-  motion: ['chuyển động', RECIPE],
+  font: { keys: ['alias', 'class', 'roles', 'use', 'pairs', 'vietnamese', 'missing', 'width', 'styles', 'license', 'license_url', 'copyright', 'designer', 'source'],
+    check: checkFont, files: (m) => [...m.styles.map((s) => ttfName(m, s)), 'LICENSE.txt'], more: 0 },
+  border: RECIPE, background: RECIPE, effect: RECIPE, shape: RECIPE, motion: RECIPE,
+  image: { keys: ['file', 'w', 'h', 'focus', 'license', 'license_url', 'author', 'source'], check: checkImage, files: (m) => [m.file], more: 0 },
 };
-export const RES_KINDS = Object.keys(KINDS);
 const RES_KEYS = ['id', 'version', 'kind', 'name', 'description', 'tags', 'tones', 'industries', 'scope'];
-const isResId = (x) => { const [kind, slug, more] = x.split('/'); return Object.hasOwn(KINDS, kind) && SLUG.test(slug) && more === undefined; };
 
 // The rules every kind shares, then those of its own.
 export function checkResource(m) {
   if (!isObj(m)) return 'meta: object required';
   if (!Object.hasOwn(KINDS, m.kind)) return 'kind: one of ' + RES_KINDS.join(', ');
-  const [, own] = KINDS[m.kind];
+  const own = KINDS[m.kind];
   for (const k of Object.keys(m)) if (!RES_KEYS.includes(k) && !own.keys.includes(k)) return k + ': not accepted (set by the server or unknown)';
   if (typeof m.id !== 'string' || !isResId(m.id) || !m.id.startsWith(m.kind + '/')) return 'id: ' + m.kind + '/<a-z 0-9 -, 1..64>';
   if (typeof m.version !== 'string' || !SEMVER.test(m.version)) return 'version: x.y.z';
@@ -624,135 +570,43 @@ const canonRecipe = ({ put, khoi, tao }, adjust) => '{' + [khoi && '"khoi":' + c
 const hashOf = (m, files) => sha256hex(new TextEncoder().encode([...(m.recipe ? [canonRecipe(m.recipe, m.adjust)] : []),
   ...files.filter((f) => !PREVIEWS.includes(f.path) && f.path !== 'LICENSE.txt').map((f) => f.sha256).sort()].join('\n')));
 
-const RES_SQL = 'SELECT r.id, r.version, r.latest, r.publisher, p.name AS pname, r.hash, r.meta, r.files, r.created, (SELECT COUNT(*) FROM uses u WHERE u.resource = r.id) AS used';
-const RES_FROM = ' FROM resources r JOIN publishers p ON p.id = r.publisher';
-const USED = "r.id = substr(u.value, 1, instr(u.value, '@') - 1) AND r.version = substr(u.value, instr(u.value, '@') + 1)"; // u.value = <id>@<version>
-function resOut(origin, r) {
-  const m = JSON.parse(r.meta), at = origin + '/f/r/' + r.id + '/' + r.version + '/', files = JSON.parse(r.files).map((f) => ({ ...f, url: at + f.path }));
-  if (m.styles) m.styles = m.styles.map((s) => ({ ...s, url: at + s.file }));
-  return { ...m, publisher: { id: r.publisher, name: r.pname }, created: r.created, used: r.used, hash: r.hash, preview: files.find((f) => PREVIEWS.includes(f.path)).url, files };
-}
-async function usedResources(env, origin, uses) {
-  const { results } = await env.DB.prepare(RES_SQL + ' FROM json_each(?) u JOIN resources r ON ' + USED + ' JOIN publishers p ON p.id = r.publisher ORDER BY u.key').bind(JSON.stringify(uses)).all();
-  return results.map((r) => resOut(origin, r)).map(({ id, version, kind, name, preview }) => ({ id, version, kind, name, preview }));
-}
-
-// Words without marks and case, one space before each: "Có chân" -> " co chan"
-const fold = (s) => ' ' + s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
-
-// Lists leave the recipe out: /v1/resource/<id> has it.
-// ponytail: filters in memory over every latest shared row; fine for a few thousand resources, move to SQL + FTS beyond that.
-async function resources(env, url) {
-  const p = url.searchParams;
-  const page = Math.max(1, parseInt(p.get('page'), 10) || 1);
-  const per = Math.min(500, Math.max(1, parseInt(p.get('per'), 10) || 48));
-  const since = new Date(p.get('since') || 0);
-  if (isNaN(since)) return err(400, 'since: ISO date');
-  const { results } = await env.DB.prepare(RES_SQL + RES_FROM + " WHERE r.latest = 1 AND r.scope = 'shared' AND r.created > ? ORDER BY " + (p.get('sort') === 'new' ? 'r.created DESC, ' : '') + 'r.name COLLATE NOCASE, r.id').bind(since.toISOString()).all();
-  const words = fold(p.get('q') || '').split(' ').filter(Boolean);
-  const found = results.map((r) => resOut(url.origin, r)).filter((f) => {
-    if (!words.length) return true;
-    const text = fold([f.name, f.key, ...(f.alias || []), f.description, f.use, ...f.tags, f.kind, KINDS[f.kind][0], f.class, FONT_CLASSES[f.class], ...f.tones, ...f.tones.map((t) => RES_TONES[t])].join(' '));
-    return words.every((w) => text.includes(' ' + w));
-  });
-  // parameter -> [name in facets, values of a resource]
-  const DIMS = { kind: ['kinds', (f) => [f.kind]], tone: ['tones', (f) => f.tones], industry: ['industries', (f) => f.industries], class: ['classes', (f) => [f.class]],
-    role: ['roles', (f) => f.roles], width: ['widths', (f) => [f.width]], publisher: [null, (f) => [f.publisher.id]] };
-  const want = Object.entries(DIMS).map(([k, [, get]]) => [k, get, (p.get(k) || '').split(',').map((s) => s.trim()).filter(Boolean)]);
-  const match = (f, skip) => want.every(([k, get, vs]) => k === skip || !vs.length || (get(f) || []).some((x) => vs.includes(x)));
-  // facets.kinds counts what each kind would give with the other filters kept
-  const facets = {};
-  for (const [k, [name, get]] of Object.entries(DIMS)) {
-    if (!name) continue;
-    const n = facets[name] = {};
-    for (const f of found) if (match(f, k)) for (const v of get(f) || []) if (v) n[v] = (n[v] || 0) + 1;
-  }
-  const items = found.filter((f) => match(f));
-  return json({ total: items.length, page, per, items: items.slice((page - 1) * per, page * per), facets });
-}
-
-async function resource(env, origin, id, version) {
-  const r = await env.DB.prepare(RES_SQL + ', r.recipe' + RES_FROM + ' WHERE r.id = ? AND ' + (version ? 'r.version = ?' : 'r.latest = 1')).bind(...(version ? [id, version] : [id])).first();
-  if (!r) return null;
-  const { results } = await env.DB.prepare('SELECT version FROM resources WHERE id = ?').bind(id).all();
-  return fullRes(origin, r, results.map((x) => x.version));
-}
-const fullRes = (origin, r, versions) => ({ ...resOut(origin, r), ...(r.recipe ? { recipe: JSON.parse(r.recipe) } : {}), versions: versions.sort(cmpVer).reverse() });
-
-// Everything a local copy lacks, in one answer: the newest version of each resource (every scope) and template since a cursor. Ask again with since=<now>;
-// more = the answer was cut, ask at once. counts other than what the copy holds = something was removed: start over without since.
-const SYNC_RES = 1000, SYNC_TPL = 100;
-async function sync(env, url) {
-  const since = new Date(url.searchParams.get('since') || 0);
-  if (isNaN(since)) return err(400, 'since: ISO date');
-  const at = since.toISOString(), DB = env.DB;
-  let now = new Date(Date.now() - 60000).toISOString(); // a publish stamps its time before its rows land: look one minute back
-  const [n, res, tpl, gone] = await Promise.all([
-    DB.prepare('SELECT (SELECT COUNT(*) FROM resources WHERE latest = 1) AS resources, (SELECT COUNT(*) FROM templates) AS templates').first(),
-    DB.prepare(RES_SQL + ', r.recipe, (SELECT json_group_array(version) FROM resources x WHERE x.id = r.id) AS versions' + RES_FROM + ' WHERE r.latest = 1 AND r.created >= ? ORDER BY r.created, r.id LIMIT ?').bind(at, SYNC_RES).all(),
-    DB.prepare('SELECT slug, updated FROM templates WHERE updated >= ? ORDER BY updated, slug LIMIT ?').bind(at, SYNC_TPL).all(),
-    url.searchParams.get('since') ? DB.prepare('SELECT id FROM gone WHERE at >= ? ORDER BY id').bind(at).all() : { results: [] },
-  ]);
-  let more = false;
-  for (const [rows, max, k] of [[res.results, SYNC_RES, 'created'], [tpl.results, SYNC_TPL, 'updated']])
-    if (rows.length === max) { more = true; if (rows[max - 1][k] < now) now = rows[max - 1][k]; }
-  const templates = await Promise.all(tpl.results.map(async (t) => ({ ...await entry(env, url.origin, t.slug), updated: t.updated })));
-  return json({ now, more, counts: { resources: n.resources, templates: n.templates }, gone: gone.results.map((r) => r.id), resources: res.results.map((r) => fullRes(url.origin, r, JSON.parse(r.versions))), templates });
-}
-
-async function getResource(env, url, ref) {
-  let id, version;
-  try { [id, version] = decodeURIComponent(ref).split('@'); } catch { return err(404, 'not found'); }
-  const f = isResId(id) && (version === undefined || SEMVER.test(version)) ? await resource(env, url.origin, id, version) : null;
-  return f ? json(f) : err(404, 'not found');
-}
-
 async function pushResource(env, request, url) {
   const pub = await account(env, request);
   if (pub instanceof Response) return pub;
   let form, meta;
-  try { form = await formOf(request); } catch { return err(400, 'body must be multipart/form-data', false); }
-  try { meta = JSON.parse(form.get('meta')); } catch { return err(400, 'meta: invalid JSON', false); }
-  return storeResource(env, url, pub, meta, [...form.entries()].filter(([k]) => k !== 'meta'));
+  try { form = await formOf(request); } catch { return err(400, 'body must be multipart/form-data'); }
+  try { meta = JSON.parse(form.get('meta')); } catch { return err(400, 'meta: invalid JSON'); }
+  const [r] = await storeResources(env, pub, [{ meta, entries: [...form.entries()].filter(([k]) => k !== 'meta') }]);
+  return r.error ? err(r.status, r.error) : published(env, url, '/v1/resource/' + r.id + '@' + r.version, r.status);
 }
 
 // Many resources in one request: `items` = [meta, ...], the files of item i are named "<i>/<file>". Answers in the same order, {id, version} or {error}:
 // one that is refused does not stop the others. An id that is another thing's gets a new ending here, so always use the id that comes back.
 const MAX_BATCH = 40;
-async function pushResources(env, request, url) {
+async function pushResources(env, request) {
   const pub = await account(env, request);
   if (pub instanceof Response) return pub;
   let form, metas;
-  try { form = await formOf(request); } catch { return err(400, 'body must be multipart/form-data', false); }
+  try { form = await formOf(request); } catch { return err(400, 'body must be multipart/form-data'); }
   try { metas = JSON.parse(form.get('items')); } catch { metas = null; }
-  if (!Array.isArray(metas) || !metas.length || metas.length > MAX_BATCH) return err(400, 'items: JSON array of 1 to ' + MAX_BATCH + ' meta', false);
-  const files = metas.map(() => []);
+  if (!Array.isArray(metas) || !metas.length || metas.length > MAX_BATCH) return err(400, 'items: JSON array of 1 to ' + MAX_BATCH + ' meta');
+  const items = metas.map((meta) => ({ meta, entries: [] }));
   for (const [k, v] of form.entries()) {
     if (k === 'items') continue;
     const [, i, f] = /^(\d{1,2})\/(.+)$/.exec(k) || [];
-    if (!files[i]) return err(400, k + ': name files "<index in items>/<file>"', false);
-    files[i].push([f, v]);
+    if (!items[i]) return err(400, k + ': name files "<index in items>/<file>"');
+    items[i].entries.push([f, v]);
   }
-  const out = [];
-  for (const [i, meta] of metas.entries()) { // in turn: the same thing twice in one batch must end as one resource
-    let r, b, m = meta;
-    for (let n = 0; n < 4; n++) {
-      r = await storeResource(env, url, pub, m, files[i]);
-      b = await r.json();
-      if (r.ok || !/^\S+ (exists|belongs to publisher \S+)$/.test(b.error)) break;
-      m = { ...meta, id: meta.id.slice(0, meta.id.indexOf('/') + 60).replace(/-+$/, '') + '-' + (100 + crypto.getRandomValues(new Uint32Array(1))[0] % 900) };
-    }
-    out.push(r.ok ? { id: b.id, version: b.version } : { error: b.error });
-  }
-  return json({ items: out }, 200, false);
+  const out = await storeResources(env, pub, items, 3);
+  return json({ items: out.map(({ id, version, error }) => (error ? { error } : { id, version })), rev: env.DB.rev });
 }
 
-async function storeResource(env, url, pub, meta, entries) {
-  const bad = (msg) => err(400, msg, false);
+// The rules one resource must pass by itself: {error}, or {meta, own, bufs, files, hash}.
+async function checkFiles({ meta, entries }) {
+  const bad = (error) => ({ status: 400, error });
   const mErr = checkResource(meta);
   if (mErr) return bad(mErr);
-  const { id, version, kind, name, scope = 'shared', recipe, ...rest } = meta, [, own] = KINDS[kind], names = own.files(meta);
-  const bufs = {}, files = {};
+  const own = KINDS[meta.kind], names = own.files(meta), bufs = {}, files = {};
   for (const [k, v] of entries) {
     if (!names.includes(k) && !PREVIEWS.includes(k) && !(own.more && PICTURE.test(k)))
       return bad(k + ': file not accepted (only ' + [...names, PREVIEWS.join(' or '), ...(own.more ? ['pictures .png .jpg .webp'] : [])].join(', ') + ')');
@@ -767,130 +621,131 @@ async function storeResource(env, url, pub, meta, entries) {
   for (const f of names) if (!files[f]) return bad(f + ': required');
   if (PREVIEWS.filter((f) => files[f]).length !== 1) return bad('preview.webp: required (or preview.png, not both)');
   if (Object.keys(files).length > names.length + 1 + own.more) return bad('files: at most ' + own.more + ' pictures besides the preview');
-
-  // The same thing under another name, or this very version again: answer with the one the store has. A later version of its own id may repeat it (new words, same thing).
-  const hash = await hashOf(meta, Object.values(files));
-  const same = await env.DB.prepare('SELECT id, version FROM resources WHERE kind = ? AND hash = ? AND (id <> ? OR version = ?) ORDER BY id = ? DESC, created LIMIT 1').bind(kind, hash, id, version, id).first();
-  if (same) return json(await resource(env, url.origin, same.id, same.version), 200, false);
-  const { results: old } = await env.DB.prepare('SELECT version, publisher FROM resources WHERE id = ? ORDER BY created').bind(id).all();
-  if (old.length && old[0].publisher !== pub.id) return err(403, id + ' belongs to publisher ' + old[0].publisher, false);
-  if (old.some((r) => r.version === version) || await wasGone(env, id, version)) return err(409, id + '@' + version + ' exists', false);
-  if (kind === 'font') {
-    rest.key = fontKey(name);
-    // A name must lead to one font only: key and aliases against those of every other font, without case.
-    const taken = await env.DB.prepare("SELECT f.id, n.value FROM resources f, json_each(json_insert(json_extract(f.meta, '$.alias'), '$[#]', json_extract(f.meta, '$.key'))) n " +
-      "WHERE f.kind = 'font' AND f.latest = 1 AND f.id <> ? AND lower(n.value) IN (SELECT lower(value) FROM json_each(?))").bind(id, JSON.stringify([rest.key, ...meta.alias])).first();
-    if (taken) return bad('alias: ' + taken.value + ' already names ' + taken.id);
-    rest.styles = meta.styles.map((s) => { const { path: file, sha256, bytes } = files[ttfName(meta, s)];
-      return { style: s.style, weight: parseInt(s.style, 10), italic: s.style.endsWith('i'), name: rest.key + '-' + s.style, file, sha256, bytes, cap: s.cap, advance: s.advance, stem: s.stem,
-        min_px: Math.max(6, Math.ceil(1 / s.stem)) }; });
-  }
-  const taken = await nameTaken(env, pub);
-  if (taken) return taken;
-
-  const blobs = await keep(env, bufs, files), now = new Date().toISOString(), newest = old.every((r) => cmpVer(version, r.version) > 0);
-  await env.DB.batch([
-    blobs, savePublisher(env, pub, now), env.DB.prepare('DELETE FROM gone WHERE id = ?').bind(id),
-    ...(newest ? [env.DB.prepare('UPDATE resources SET latest = 0 WHERE id = ?').bind(id)] : []),
-    env.DB.prepare('INSERT INTO resources (id, version, kind, latest, scope, publisher, name, hash, meta, recipe, files, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-      .bind(id, version, kind, newest ? 1 : 0, scope, pub.id, name, hash, JSON.stringify({ id, version, kind, name, scope, ...rest }), recipe ? JSON.stringify(recipe) : '', JSON.stringify(Object.values(files)), now),
-  ]);
-  return json(await resource(env, url.origin, id, version), 201, false);
+  return { meta, bufs, files, hash: await hashOf(meta, Object.values(files)) };
 }
 
-const MAX_DELETE = 100; // a template holds up to 140 files, and D1 takes 2 MB in one value
+// Stores them in turn, so the same thing twice ends as one: `rows` and `fontNames` are what the store has and follow what is taken in here. One call to ask, one to write.
+// Answers {status, id, version} or {status, error} for each. spare = how many other ids to try when the id is another thing's.
+async function storeResources(env, pub, items, spare = 0) {
+  const all = [];
+  for (const it of items) all.push(await checkFiles(it));
+  const good = all.filter((r) => !r.error);
+  for (const r of good) {
+    const { id, name, alias } = r.meta;
+    r.ids = [id, ...Array.from({ length: spare }, () => id.slice(0, id.indexOf('/') + 60).replace(/-+$/, '') + '-' + (100 + crypto.getRandomValues(new Uint32Array(1))[0] % 900))];
+    r.names = r.meta.kind === 'font' ? [fontKey(name), ...alias] : [];
+  }
+  const ids = good.flatMap((r) => r.ids), DB = env.DB;
+  const asked = await ask(env,
+    ['SELECT id, version, kind, hash, publisher FROM resources WHERE id' + IN + " OR (kind, hash) IN (SELECT json_extract(value, '$[0]'), json_extract(value, '$[1]') FROM json_each(?)) ORDER BY created", ids, good.map((r) => [r.meta.kind, r.hash])],
+    ["SELECT f.id, n.value AS name FROM resources f, json_each(json_insert(json_extract(f.meta, '$.alias'), '$[#]', json_extract(f.meta, '$.key'))) n " +
+      "WHERE f.kind = 'font' AND f.latest = 1 AND lower(n.value) IN (SELECT lower(value) FROM json_each(?))", good.flatMap((r) => r.names)],
+    goneQ(ids), nameQ(pub), knownQ(good.flatMap((r) => Object.values(r.files).map((f) => f.sha256))));
+  const [rows, , gone, named, blobRows] = asked, now = new Date().toISOString(), writes = [], parts = [];
+  let fontNames = asked[1];
+  const store = ({ meta, bufs, files, hash, names }, id) => {
+    const { id: _, version, kind, name, scope = 'shared', recipe, ...rest } = meta;
+    // The same thing under another name, or this very version again: answer with the one the store has. A later version of its own id may repeat it (new words, same thing).
+    const twins = rows.filter((r) => r.kind === kind && r.hash === hash && (r.id !== id || r.version === version)), same = twins.find((r) => r.id === id) || twins[0];
+    if (same) return { status: 200, id: same.id, version: same.version };
+    const old = rows.filter((r) => r.id === id);
+    if (old.length && old[0].publisher !== pub.id) return { status: 403, error: id + ' belongs to publisher ' + old[0].publisher };
+    if (old.some((r) => r.version === version) || wasGone(gone, id, version)) return { status: 409, error: id + '@' + version + ' exists' };
+    const newest = old.every((r) => cmpVer(version, r.version) > 0);
+    if (kind === 'font') {
+      rest.key = names[0];
+      // A name must lead to one font only: key and aliases against those of every other font, without case.
+      const taken = fontNames.find((f) => f.id !== id && names.some((n) => n.toLowerCase() === f.name.toLowerCase()));
+      if (taken) return { status: 400, error: 'alias: ' + taken.name + ' already names ' + taken.id };
+      rest.styles = meta.styles.map((s) => { const { path: file, sha256, bytes } = files[ttfName(meta, s)];
+        return { style: s.style, weight: parseInt(s.style, 10), italic: s.style.endsWith('i'), name: rest.key + '-' + s.style, file, sha256, bytes, cap: s.cap, advance: s.advance, stem: s.stem,
+          min_px: Math.max(6, Math.ceil(1 / s.stem)) }; });
+    }
+    if (named.length) return { status: 409, error: nameTaken(pub) };
+    if (newest && kind === 'font') fontNames = [...fontNames.filter((f) => f.id !== id), ...names.map((n) => ({ id, name: n }))];
+    rows.push({ id, version, kind, hash, publisher: pub.id });
+    parts.push(...Object.keys(bufs).map((f) => [files[f].sha256, f, bufs[f]]));
+    writes.push(DB.prepare('DELETE FROM gone WHERE id = ?').bind(id), ...(newest ? [DB.prepare('UPDATE resources SET latest = 0 WHERE id = ? AND latest = 1').bind(id)] : []),
+      DB.prepare('INSERT INTO resources (id, version, kind, latest, scope, publisher, name, hash, meta, recipe, files, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, version, kind, newest ? 1 : 0, scope, pub.id, name, hash, JSON.stringify({ id, version, kind, name, scope, ...rest }), recipe ? JSON.stringify(recipe) : '', JSON.stringify(Object.values(files)), now));
+    return { status: 201, id, version };
+  };
+  const out = all.map((r) => {
+    if (r.error) return r;
+    let done;
+    for (const id of r.ids) { done = store(r, id); if (!/^\S+ (exists|belongs to publisher \S+)$/.test(done.error)) break; }
+    return done;
+  });
+  if (writes.length) await DB.batch([await keep(env, known(blobRows), parts), savePublisher(env, pub, now), ...writes]);
+  return out;
+}
+
+const MAX_DELETE = 100;
 // Takes the publisher's own templates and resources out for good, files too. A resource some remaining template uses stays: that template could not be
 // opened for editing any more. The name and last version stay in `gone`, so copies hear of it (sync) and no address ever leads to other bytes.
 async function remove(env, request) {
   const pub = await account(env, request);
   if (pub instanceof Response) return pub;
   let b;
-  try { b = await request.json(); } catch { return err(400, 'body must be JSON', false); }
+  try { b = await request.json(); } catch { return err(400, 'body must be JSON'); }
   const { templates = [], resources = [] } = isObj(b) ? b : {};
   for (const [k, l, ok] of [['templates', templates, (x) => SLUG.test(x)], ['resources', resources, isResId]])
-    if (!Array.isArray(l) || l.length > MAX_DELETE || !l.every((x) => typeof x === 'string' && ok(x))) return err(400, k + ': at most ' + MAX_DELETE + ' ids', false);
-  const DB = env.DB, all = async (sql, ...a) => (await DB.prepare(sql).bind(...a.map((x) => JSON.stringify(x))).all()).results;
-  const IN = ' IN (SELECT value FROM json_each(?))';
+    if (!Array.isArray(l) || l.length > MAX_DELETE || !l.every((x) => typeof x === 'string' && ok(x))) return err(400, k + ': at most ' + MAX_DELETE + ' ids');
+  const DB = env.DB, SHA_T = "SELECT json_extract(f.value, '$.sha256') FROM versions v, json_each(v.files) f", SHA_R = "SELECT json_extract(f.value, '$.sha256') FROM resources r, json_each(r.files) f";
+  const [tRows, rRows, uses, files] = await ask(env, ['SELECT slug AS id, publisher FROM templates WHERE slug' + IN, templates], ['SELECT id, publisher FROM resources WHERE latest = 1 AND id' + IN, resources],
+    ['SELECT resource, slug FROM uses WHERE resource' + IN, resources], [SHA_T.replace(') FROM', ') AS sha FROM') + ' WHERE v.slug' + IN + ' UNION ' + SHA_R + ' WHERE r.id' + IN, templates, resources]);
   const kept = [], pick = (ids, rows) => [...new Set(ids)].filter((id) => {
     const r = rows.find((x) => x.id === id), error = !r ? 'not found' : r.publisher !== pub.id ? 'belongs to publisher ' + r.publisher : '';
     if (error) kept.push({ id, error });
     return !error;
   });
-  const ts = pick(templates, await all('SELECT slug AS id, publisher FROM templates WHERE slug' + IN, templates));
-  let rs = pick(resources, await all('SELECT id, publisher FROM resources WHERE latest = 1 AND id' + IN, resources));
-  const used = Map.groupBy(await all('SELECT resource, slug FROM uses WHERE resource' + IN + ' AND slug NOT' + IN, rs, ts), (r) => r.resource);
-  rs = rs.filter((id) => !used.has(id) || !kept.push({ id, error: 'used by templates', templates: used.get(id).map((r) => r.slug) }));
+  const ts = pick(templates, tRows), used = Map.groupBy(uses.filter((u) => !ts.includes(u.slug)), (r) => r.resource);
+  const rs = pick(resources, rRows).filter((id) => !used.has(id) || !kept.push({ id, error: 'used by templates', templates: used.get(id).map((r) => r.slug) }));
   if (ts.length + rs.length) {
-    const T = JSON.stringify(ts), R = JSON.stringify(rs), now = new Date().toISOString(), SHA_T = "SELECT json_extract(f.value, '$.sha256') FROM versions v, json_each(v.files) f",
-      SHA_R = "SELECT json_extract(f.value, '$.sha256') FROM resources r, json_each(r.files) f";
-    const files = JSON.stringify((await all(SHA_T.replace('SELECT', 'SELECT DISTINCT').replace(') FROM', ') AS sha FROM') + ' WHERE v.slug' + IN + ' UNION ' + SHA_R + ' WHERE r.id' + IN, ts, rs)).map((r) => r.sha));
+    const T = JSON.stringify(ts), R = JSON.stringify(rs), now = new Date().toISOString();
     const done = await DB.batch([
       DB.prepare('INSERT OR REPLACE INTO gone (id, version, at) SELECT slug, latest, ? FROM templates WHERE slug' + IN + ' UNION ALL SELECT id, version, ? FROM resources WHERE latest = 1 AND id' + IN).bind(now, T, now, R),
       ...['templates', 'templates_fts', 'versions', 'uses'].map((t) => DB.prepare('DELETE FROM ' + t + ' WHERE slug' + IN).bind(T)),
       DB.prepare('DELETE FROM resources WHERE id' + IN).bind(R),
       // contents nothing else holds. A publish that checked for one of them a moment ago would miss it: the factory does not delete while it publishes
-      DB.prepare('DELETE FROM blobs WHERE sha256' + IN + ' AND sha256 NOT IN (' + SHA_T + ' UNION ' + SHA_R + ') RETURNING sha256').bind(files),
+      DB.prepare('DELETE FROM blobs WHERE sha256' + IN + ' AND sha256 NOT IN (' + SHA_T + ' UNION ' + SHA_R + ') RETURNING sha256').bind(JSON.stringify(files.map((r) => r.sha))),
     ]);
     const dead = done.at(-1).results.map((r) => 'blob/' + r.sha256);
     for (let i = 0; i < dead.length; i += 1000) await env.FILES.delete(dead.slice(i, i + 1000));
   }
-  return json({ templates: ts, resources: rs, kept }, 200, false);
-}
-// A name that was taken out goes on after its last version, never over it.
-const wasGone = async (env, id, version) => { const g = await env.DB.prepare('SELECT version FROM gone WHERE id = ?').bind(id).first(); return !!g && cmpVer(version, g.version) <= 0; };
-
-const PUB_SQL = 'SELECT p.id, p.name, p.bio, p.created, (SELECT COUNT(*) FROM templates t WHERE t.publisher = p.id) AS count FROM publishers p';
-
-async function publishers(env) {
-  const { results } = await env.DB.prepare(PUB_SQL + ' ORDER BY count DESC, p.id').all();
-  return json({ items: results });
+  return json({ templates: ts, resources: rs, kept, rev: DB.rev });
 }
 
-async function getPublisher(env, id) {
-  const r = PUB.test(id) && await env.DB.prepare(PUB_SQL + ' WHERE p.id = ?').bind(id).first();
-  return r ? json(r) : err(404, 'not found');
+const WRITES = { '/v1/push': push, '/v1/resources': pushResource, '/v1/resources/batch': pushResources, '/v1/delete': remove, '/v1/blobs/check': checkBlobs };
+async function answer(request, env, ctx) {
+  const url = new URL(request.url), path = url.pathname;
+  try {
+    if (request.method === 'POST') {
+      if (path === '/v1/backup') return await backup(env, request);
+      if (!Object.hasOwn(WRITES, path)) return err(405, 'method not allowed');
+      const res = await WRITES[path]({ ...env, DB: remote(env, url.origin) }, request, url);
+      if (res.ok) await caches.default.delete(revKey(url.origin)); // the publisher sees it at once
+      return res;
+    }
+    if (request.method !== 'GET' && request.method !== 'HEAD') return err(405, 'method not allowed');
+    if (/^\/v1(\/|$)/.test(path)) return await catalog(request, env, ctx, url);
+    let m = /^\/b\/([0-9a-f]{64})\/([A-Za-z0-9._-]+)$/.exec(path);
+    if (m) return await edge(request, ctx, () => serve(env, m[2], m[1]));
+    const db = { ...env, DB: remote(env, url.origin) };
+    m = /^\/f\/r\/([a-z]+\/[a-z0-9-]+)\/(\d+\.\d+\.\d+)\/([^/]+)$/.exec(path);
+    if (m) return await edge(request, ctx, () => getResourceFile(db, m[1], m[2], m[3]));
+    m = /^\/f\/([^/]+)\/([^/]+)\/([^/]+|assets\/.+)$/.exec(path);
+    if (m) return await edge(request, ctx, () => getFile(db, m[1], m[2], m[3]));
+    return err(404, 'not found');
+  } catch (e) {
+    console.error(e);
+    return e.down ? err(503, 'the store is out of reach, try again in a minute') : err(500, 'internal error');
+  }
 }
-
 export default {
   async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    const path = url.pathname;
-    try {
-      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-      if (request.method === 'POST' && env.FROZEN) return err(503, 'the store is being moved, try again in a few minutes', false);
-      if (request.method === 'POST' && path === '/v1/push') return await push(env, request, url);
-      if (request.method === 'POST' && path === '/v1/resources') return await pushResource(env, request, url);
-      if (request.method === 'POST' && path === '/v1/resources/batch') return await pushResources(env, request, url);
-      if (request.method === 'POST' && path === '/v1/delete') return await remove(env, request);
-      if (request.method === 'POST' && path === '/v1/blobs/check') return await checkBlobs(env, request);
-      if (request.method !== 'GET' && request.method !== 'HEAD') return err(405, 'method not allowed');
-      if (path === '/' || path === '/v1') {
-        const c = await env.DB.prepare('SELECT (SELECT count(*) FROM templates) t, (SELECT count(*) FROM publishers) p, (SELECT count(*) FROM resources WHERE latest = 1 AND scope = \'shared\') r').first();
-        return json({ service: 'Lumix templates', runtime: RUNTIME, templates: c.t, publishers: c.p, resources: c.r, kinds: RES_KINDS,
-          contract: 2, layouts: LAYOUTS, purposes: PURPOSES, tones: TONES,
-          search_params: ['q', 'tags', 'industry', 'publisher', 'size', 'dict_industry', 'style', 'layout', 'uses', 'page', 'per'],
-          industries: INDUSTRIES, sections: SECTION_TITLES, rules: 'https://github.com/btm2021/lumix.vn-store-template/blob/main/RULES.md',
-          api: ['/v1/sync?since=', '/v1/search?q=&tags=&industry=&publisher=&page=', '/v1/t/<slug>[@version]', '/v1/publishers', '/v1/p/<id>', '/f/<slug>/<version>/<file>', '/f/<slug>/<version>/assets/<path>',
-            '/v1/resources?kind=&q=&tone=&industry=&publisher=&since=&sort=new&page=&per=', '/v1/resource/<kind>/<slug>[@version]', '/f/r/<kind>/<slug>/<version>/<file>'] });
-      }
-      if (path === '/v1/search') return await catalog(request, ctx, url, () => search(env, url));
-      if (path === '/v1/resources') return await catalog(request, ctx, url, () => resources(env, url));
-      if (path === '/v1/sync') return await catalog(request, ctx, url, () => sync(env, url));
-      if (path === '/v1/publishers') return await publishers(env);
-      let p = /^\/v1\/p\/([^/]+)$/.exec(path);
-      if (p) return await getPublisher(env, p[1]);
-      let m = /^\/v1\/t\/([^/]+)$/.exec(path);
-      if (m) return await getTemplate(env, url, m[1]);
-      m = /^\/v1\/resource\/(.+)$/.exec(path);
-      if (m) return await getResource(env, url, m[1]);
-      m = /^\/f\/r\/([a-z]+\/[a-z0-9-]+)\/(\d+\.\d+\.\d+)\/([^/]+)$/.exec(path);
-      if (m) return await edge(request, ctx, () => getResourceFile(env, m[1], m[2], m[3]));
-      m = /^\/f\/([^/]+)\/([^/]+)\/([^/]+|assets\/.+)$/.exec(path);
-      if (m) return await edge(request, ctx, () => getFile(env, m[1], m[2], m[3]));
-      return err(404, 'not found');
-    } catch (e) {
-      console.error(e);
-      return err(500, 'internal error');
-    }
+    const res = request.method === 'OPTIONS' ? new Response(null, { status: 204 }) : await answer(request, env, ctx), out = new Response(res.body, res);
+    for (const k in CORS) out.headers.set(k, CORS[k]);
+    return out;
   },
 };

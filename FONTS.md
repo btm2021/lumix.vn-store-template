@@ -2,7 +2,7 @@
 
 Phông là một loại trong kho tài nguyên chung. Khoá chung, API, quyền đăng và luật trùng món ở [RESOURCES.md](RESOURCES.md); trang này chỉ ghi phần riêng của phông.
 
-Phông mã nguồn mở, chọn tay, đủ dấu tiếng Việt, có mô tả và số đo để người và AI cùng tìm được. `template.lumix.vn` là nguồn duy nhất: factory tìm và tải ở đây; phông kho chưa có thì factory tải một lần từ Google Fonts, đo, phân loại rồi đăng vào đây (`phong_google.py` của lumix.ads-factory, thẻ `google-fonts`), `store.lumix.vn` trưng bày từ đây.
+Phông mã nguồn mở, chọn tay, đủ dấu tiếng Việt, có mô tả và số đo để người và AI cùng tìm được. `store.lumix.vn` là nguồn duy nhất: factory tìm và tải ở đây; phông kho chưa có thì factory tải một lần từ Google Fonts, đo, phân loại rồi đăng vào đây (`phong_google.py` của lumix.ads-factory, thẻ `google-fonts`).
 
 Một phông = một họ (Playfair Display). Mỗi kiểu (độ đậm, nghiêng) là một tệp TTF tĩnh.
 

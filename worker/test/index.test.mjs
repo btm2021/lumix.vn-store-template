@@ -1,15 +1,21 @@
-// node --test worker/test  (Node >= 22.5 for node:sqlite)
-import { test } from 'node:test';
+// node --test worker/test  (Node >= 22.13 for node:sqlite). The Worker talks to a real lumix-storedb over HTTP on 127.0.0.1; sign-in, R2 and the edge cache are fakes.
+import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DatabaseSync } from 'node:sqlite';
-import worker, { checkLpdp, INDUSTRIES, SECTION_TITLES, FONT_CLASSES, RES_KINDS, RES_TONES, FONT_ROLES, FONT_WIDTHS } from '../src/index.js';
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { gunzipSync } from 'node:zlib';
+import { createServer } from 'node:http';
+import worker, { checkLpdp, FONT_ROLES, FONT_WIDTHS } from '../src/index.js';
+import { INDUSTRIES, SECTION_TITLES, FONT_CLASSES, RES_KINDS, RES_TONES } from '../src/read.js';
+import { openDb, serve } from '../../server/main.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const SCHEMA = readFileSync(join(HERE, '..', 'schema.sql'), 'utf8');
 const TOKEN = 'test-token';
 const AUTH = { AUTH_URL: 'https://auth.test', AUTH_KEY: 'pub-key' };
 const GIO = { id: 'gio-mua-ha', name: 'Gió Mùa Hạ', bio: 'Team AI làm mẫu quảng cáo' };
@@ -21,46 +27,41 @@ const USERS = {
   'self-made': { id: 'u', app_metadata: { provider: 'email' }, user_metadata: { template_publisher: GIO } },
   500: 500, 429: 429, down: new Error('network'),
 };
-globalThis.fetch = async (url, { headers }) => {
+const realFetch = globalThis.fetch;
+globalThis.fetch = async (url, init) => {
+  if (url.startsWith('http://127.0.0.1:')) return realFetch(url, init);
+  const { headers } = init;
   assert.equal(url, AUTH.AUTH_URL + '/auth/v1/user');
   assert.equal(headers.apikey, AUTH.AUTH_KEY);
   const u = USERS[headers.Authorization.slice(7)] ?? 401;
   if (u instanceof Error) throw u;
   return typeof u === 'number' ? new Response('{}', { status: u }) : Response.json(u);
 };
-const BASE = 'https://template.lumix.vn';
-
-function mockD1(db) {
-  const stmt = (sql, args = []) => ({
-    bind: (...a) => stmt(sql, a),
-    first: async () => db.prepare(sql).get(...args) ?? null,
-    all: async () => ({ results: db.prepare(sql).all(...args) }),
-    run: async () => (db.prepare(sql).run(...args), { success: true }),
-    exec: () => ({ results: db.prepare(sql).all(...args) }),
-  });
-  return {
-    prepare: (sql) => stmt(sql),
-    batch: async (ss) => {
-      db.exec('BEGIN');
-      try { const r = ss.map((s) => s.exec()); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; }
-    },
-  };
-}
+const BASE = 'https://store.lumix.vn';
 
 function mockR2() {
   const m = new Map();
   return {
     m,
-    put: async (k, buf, opts) => { m.set(k, { buf: new Uint8Array(buf), opts }); },
+    put: async (k, v, opts) => { m.set(k, { buf: new Uint8Array(await new Response(v).arrayBuffer()), opts }); },
     delete: async (ks) => { for (const k of ks) m.delete(k); },
     get: async (k) => (m.has(k) ? { body: m.get(k).buf, httpEtag: '"e"' } : null),
   };
 }
 
-function makeEnv() {
-  const db = new DatabaseSync(':memory:');
-  db.exec(SCHEMA);
-  return { db, env: { DB: mockD1(db), FILES: mockR2(), ...AUTH } };
+// The edge cache: forgets everything unless a test turns it on.
+const edgeCache = { on: false, m: new Map(),
+  match: async (k) => edgeCache.on ? edgeCache.m.get(k)?.clone() : undefined, delete: async (k) => edgeCache.m.delete(k),
+  put: async (k, r) => { const b = r.body && await r.arrayBuffer(); if (edgeCache.on) edgeCache.m.set(k, new Response(b, r)); } };
+globalThis.caches = { default: edgeCache };
+const jobs = [], CTX = { waitUntil: (p) => jobs.push(p) };
+
+const KEY = 'k'.repeat(40), TMP = mkdtempSync(join(tmpdir(), 'storedb-')), open = [];
+after(() => { for (const s of open) s.close(); rmSync(TMP, { recursive: true }); });
+async function makeEnv() {
+  const file = join(TMP, open.length + '.db'), s = await serve({ file, key: KEY });
+  open.push(s);
+  return { s, db: s.db, file, env: { STOREDB_URL: 'http://127.0.0.1:' + s.port, STOREDB_KEY: KEY, FILES: mockR2(), ...AUTH } };
 }
 
 function pdp({ len = 256, magic = 'LPDP', ver = 5, hdr = 144, fsize = len } = {}) {
@@ -111,7 +112,8 @@ function pushReq({ meta = META, token = TOKEN, files = {}, omit = [], sign = {},
   return new Request(BASE + '/v1/push', { method: 'POST', body: fd, headers });
 }
 
-const call = (env, req) => worker.fetch(typeof req === 'string' ? new Request(BASE + req) : req, env);
+const call = async (env, req) => { const r = await worker.fetch(typeof req === 'string' ? new Request(BASE + req) : req, env, CTX); await Promise.all(jobs.splice(0)); return r; };
+const B_ = (data, name) => BASE + '/b/' + sha(data) + '/' + name;
 const body = async (r) => r.json();
 const M = (o) => ({ meta: { ...META, ...o } });
 const sec = (i, o) => SECTIONS.map((s, j) => (j === i ? { ...s, ...o } : s));
@@ -200,7 +202,7 @@ const CASES = {
 
 for (const [rule, cases] of Object.entries(CASES)) {
   test('push rule ' + rule, async () => {
-    const { env } = makeEnv();
+    const { env } = await makeEnv();
     for (const [req, want, prefix] of cases) {
       const r = await call(env, req);
       const e = (await r.json()).error;
@@ -212,7 +214,7 @@ for (const [rule, cases] of Object.entries(CASES)) {
 }
 
 test('rule edges that pass: 1 scene, 8 tags, 4 paragraphs, limits', async () => {
-  const { env } = makeEnv();
+  const { env } = await makeEnv();
   const ok = [
     { scenes: [SCENE(1)] }, { tags: 'a b c d e f g h'.split(' ') }, { title: 'Tết!' }, { description: 'Hai mươi ký tự đúng!' }, { description: 'Một câu có số 1.250.000đ và 192×64 vẫn là một câu…' },
     { about: [1, 2, 3, 4].map(P).join('\n\n') }, { scenes: scn(0, { ms: 1000 }) }, { scenes: scn(1, { ms: 60000 }) },
@@ -225,18 +227,18 @@ test('rule edges that pass: 1 scene, 8 tags, 4 paragraphs, limits', async () => 
 });
 
 test('push, versions, get, file, search', async () => {
-  const { env } = makeEnv();
+  const { env } = await makeEnv();
   let r = await call(env, pushReq());
   assert.equal(r.status, 201);
   let e = await body(r);
   assert.equal(e.version, '1.0.0');
   assert.equal(e.files['scene.pdp'].bytes, 256);
   assert.match(e.files['scene.pdp'].sha256, /^[0-9a-f]{64}$/);
-  assert.equal(e.files['scene.pdp'].url, BASE + '/f/demo-tet/1.0.0/scene.pdp');
+  assert.equal(e.files['scene.pdp'].url, B_(pdp(), 'scene.pdp'));
   assert.equal(e.about, META.about);
   assert.equal(e.industry, 'le-tet');
   assert.deepEqual(e.sections, SECTIONS);
-  assert.deepEqual(e.scenes, META.scenes.map((s, i) => { const u = BASE + '/f/demo-tet/1.0.0/scene-' + (i + 1) + '.png'; return { ...s, image: u, images: { ngang: u } }; }));
+  assert.deepEqual(e.scenes, META.scenes.map((s, i) => { const u = B_(png(768, 256, i), 'scene-' + (i + 1) + '.png'); return { ...s, image: u, images: { ngang: u } }; }));
   assert.deepEqual(e.specs, { size: '2x3', w: 192, h: 64, scenes: 2, loop_ms: 10000, pdp_bytes: 256, dpv_bytes: 0, runtime: 'flux-1.8.4', compiler: 'abc1234' });
   assert.deepEqual(e.publisher, { id: 'lumix', name: 'Lumix' });
   assert.equal(e.verified.compiler, 'abc1234');
@@ -253,8 +255,10 @@ test('push, versions, get, file, search', async () => {
   assert.equal(r.status, 409);
   r = await call(env, pushReq(M({ version: '2.0.0', title: 'Tết mới đến' })));
   assert.equal(r.status, 201);
+  const two = (await body(r)).rev;
   r = await call(env, pushReq(M({ version: '1.5.0', title: 'Older' })));
   assert.equal(r.status, 201);
+  assert.ok((await body(r)).rev > two); // the list of versions is part of /v1/t: kept answers must go
   r = await call(env, pushReq(M({ slug: 'menu-cafe', title: 'Menu cà phê', description: 'Bảng giá cà phê, trà và bánh cho quầy gọi món.', industry: 'cafe', tags: ['menu'] })));
   assert.equal(r.status, 201);
 
@@ -267,7 +271,7 @@ test('push, versions, get, file, search', async () => {
   assert.deepEqual(e.versions, ['2.0.0', '1.5.0', '1.0.1', '1.0.0']);
   e = await body(await call(env, '/v1/t/demo-tet@1.0.1'));
   assert.equal(e.scenes.length, 6);
-  assert.equal(e.scenes[5].image, BASE + '/f/demo-tet/1.0.1/scene-6.png');
+  assert.equal(e.scenes[5].image, B_(png(768, 256, 5), 'scene-6.png'));
   for (const p of ['/v1/t/nope', '/v1/t/demo-tet@9.9.9', '/v1/t/demo-tet@x', '/v1/t/BAD']) {
     r = await call(env, p);
     assert.equal(r.status, 404, p);
@@ -290,8 +294,8 @@ test('push, versions, get, file, search', async () => {
   assert.equal(s.per, 48);
   assert.deepEqual(s.items.map((i) => i.slug), ['menu-cafe', 'demo-tet']);
   const it = s.items[0];
-  assert.equal(it.cover, BASE + '/f/menu-cafe/1.0.0/scene-1.png');
-  assert.deepEqual(it.images, [1, 2].map((i) => BASE + '/f/menu-cafe/1.0.0/scene-' + i + '.png'));
+  assert.equal(it.cover, B_(png(), 'scene-1.png'));
+  assert.deepEqual(it.images, [1, 2].map((i) => B_(png(768, 256, i - 1), 'scene-' + i + '.png')));
   assert.deepEqual([it.scenes_n, it.loop_ms, it.industry, it.size, it.w, it.h], [2, 10000, 'cafe', '2x3', 192, 64]);
   for (const k of ['about', 'clip', 'preview', 'scenes', 'sections']) assert.equal(it[k], undefined, k);
   s = await body(await call(env, '/v1/search?q=tet'));
@@ -317,18 +321,18 @@ test('push, versions, get, file, search', async () => {
   // search follows the latest version; images capped at 4
   assert.equal((await call(env, pushReq({ meta: { ...SIX, version: '2.1.0' } }))).status, 201);
   s = await body(await call(env, '/v1/search?q=tet'));
-  assert.equal(s.items[0].cover, BASE + '/f/demo-tet/2.1.0/scene-1.png');
+  assert.equal(s.items[0].cover, B_(png(), 'scene-1.png'));
   assert.equal(s.items[0].images.length, 4);
   assert.deepEqual([s.items[0].scenes_n, s.items[0].loop_ms], [6, 30000]);
 
-  const root = await body(await call(env, '/'));
+  const root = await body(await call(env, '/v1'));
   assert.deepEqual(root.industries, INDUSTRIES);
   assert.deepEqual(root.sections, SECTION_TITLES);
   assert.equal(INDUSTRIES.length, 14);
 });
 
 test('assets: push, files in /v1/t, /f/.../assets/..., limits that pass, absent assets', async () => {
-  const { env } = makeEnv();
+  const { env } = await makeEnv();
   const ASSETS = {
     'assets/fonts/coiny/Coiny-Regular.ttf': TTF(300), 'assets/fonts/a/b/c.ttf': TTF(10, 'true'), 'assets/o.ttf': TTF(10, 'OTTO'),
     'assets/hai-ly.bin': bytes(1000, 'LBIN'), 'assets/img/x.png': png(10, 7), 'assets/fonts/coiny/OFL.txt': new TextEncoder().encode('SIL Open Font License'),
@@ -341,7 +345,7 @@ test('assets: push, files in /v1/t, /f/.../assets/..., limits that pass, absent 
   for (const [k, v] of Object.entries(ASSETS)) {
     const f = e.files[k];
     assert.equal(f.bytes, v.byteLength, k);
-    assert.equal(f.url, BASE + '/f/demo-tet/1.0.0/' + k);
+    assert.equal(f.url, B_(v, k.split('/').pop()));
     assert.match(f.sha256, /^[0-9a-f]{64}$/);
     assert.ok(env.FILES.m.has('blob/' + sha(v)), k);
   }
@@ -364,7 +368,7 @@ test('assets: push, files in /v1/t, /f/.../assets/..., limits that pass, absent 
     '/f/demo-tet/1.0.0/xassets/hai-ly.bin'])
     assert.equal((await call(env, p)).status, 404, p);
   assert.equal((await call(env, '/f/no-assets/1.0.0/assets/hai-ly.bin')).status, 404);
-  assert.ok((await body(await call(env, '/'))).api.includes('/f/<slug>/<version>/assets/<path>'));
+  assert.ok((await body(await call(env, '/v1'))).api.includes('/f/<slug>/<version>/assets/<path>'));
 
   // limits that pass: 40 files (cap is now 480, see the contract 2 test), 3 dirs deep, 3 x 2 MiB
   r = await call(env, pushReq({ ...M({ slug: 'many' }), files: Object.fromEntries(Array.from({ length: 40 }, (_, i) => ['assets/a/b/c/f' + i + '.bin', bytes(1)])) }));
@@ -374,7 +378,7 @@ test('assets: push, files in /v1/t, /f/.../assets/..., limits that pass, absent 
 });
 
 test('publishers: from the account, list, get, push ownership, search filter, verified', async () => {
-  const { env } = makeEnv();
+  const { env } = await makeEnv();
   const as = (p, o = {}) => { USERS.tmp = may(p); return call(env, pushReq({ token: 'tmp', ...o })); };
   for (const p of [null, 'gio', { ...GIO, id: 'x' }, { ...GIO, id: 'Gio' }, { ...GIO, id: '-gio' }, { ...GIO, id: 'a'.repeat(33) }, { ...GIO, name: undefined },
     { ...GIO, name: '  ' }, { ...GIO, name: 'ạ'.repeat(49) }, { ...GIO, bio: 'b'.repeat(281) }, { ...GIO, bio: 1 }]) assert.equal((await as(p)).status, 403, JSON.stringify(p));
@@ -432,48 +436,6 @@ test('publishers: from the account, list, get, push ownership, search filter, ve
   assert.equal((await as({ id: 'gio-2', name: 'Gió Mùa Hạ' }, M({ slug: 'moi' }))).status, 201); // the old name is free again
 });
 
-// Schema before 0002 / before 0003, written out so the migration tests need no git history.
-const SCHEMA_0001 = `
-CREATE TABLE templates (slug TEXT PRIMARY KEY, latest TEXT NOT NULL, title TEXT NOT NULL, description TEXT NOT NULL DEFAULT '',
-  tags TEXT NOT NULL DEFAULT '[]', size TEXT NOT NULL, w INTEGER NOT NULL, h INTEGER NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL);
-CREATE TABLE versions (slug TEXT NOT NULL, version TEXT NOT NULL, files TEXT NOT NULL, compiler TEXT NOT NULL, meta TEXT NOT NULL,
-  created TEXT NOT NULL, PRIMARY KEY (slug, version));`;
-
-test('migrations/0002 on a DB with data from the old schema', () => {
-  const db = new DatabaseSync(':memory:');
-  db.exec(SCHEMA_0001);
-  db.exec("INSERT INTO templates VALUES ('a', '1.0.0', 'A', '', '[]', '2x3', 192, 64, 'c', 'u')");
-  db.exec("INSERT INTO versions VALUES ('a', '1.0.0', '{}', 'sha', '{}', 'c')");
-  db.exec(readFileSync(join(HERE, '..', 'migrations', '0002_publishers.sql'), 'utf8'));
-  assert.equal(db.prepare('SELECT publisher FROM templates').get().publisher, 'lumix');
-  assert.equal(db.prepare('SELECT publisher FROM versions').get().publisher, 'lumix');
-  assert.equal(db.prepare("SELECT name FROM publishers WHERE id = 'lumix'").get().name, 'Lumix');
-});
-
-test('migrations/0003 on a DB with data: old rows keep working, schema.sql matches', async () => {
-  const db = new DatabaseSync(':memory:');
-  db.exec(SCHEMA_0001);
-  db.exec("INSERT INTO templates VALUES ('a', '1.0.0', 'A', 'd', '[\"x\"]', '2x3', 192, 64, 'c', 'u')");
-  const meta = { title: 'A', description: 'd', industry: 'cafe', uses: [], tags: ['x'], about: 'x', scenes: [SCENE(1)], sections: SECTIONS,
-    specs: { scenes: 1, loop_ms: 5000 }, verified: {} };
-  db.prepare("INSERT INTO versions VALUES ('a', '1.0.0', '{}', 'sha', ?, 'c')").run(JSON.stringify(meta));
-  db.exec(readFileSync(join(HERE, '..', 'migrations', '0002_publishers.sql'), 'utf8'));
-  db.exec(readFileSync(join(HERE, '..', 'migrations', '0003_layouts.sql'), 'utf8'));
-  const row = db.prepare('SELECT * FROM versions').get();
-  assert.equal(row.layouts, '{"ngang":{"w":192,"h":64}}');
-  assert.deepEqual([row.dict_industry, row.also_for, row.style, row.purpose, row.tone, row.description_yaml], ['', '[]', '', '', '', '']);
-  db.exec(readFileSync(join(HERE, '..', 'migrations', '0004_resources.sql'), 'utf8'));
-  const env = { DB: mockD1(db), FILES: mockR2(), ...AUTH };
-  const e = await body(await call(env, '/v1/t/a'));
-  assert.deepEqual(e.layouts, { ngang: { w: 192, h: 64 } });
-  assert.equal((await body(await call(env, '/v1/search?layout=ngang'))).total, 1);
-  // a DB migrated this way and a DB made from schema.sql have the same versions columns
-  const fresh = new DatabaseSync(':memory:');
-  fresh.exec(SCHEMA);
-  const cols = (d) => d.prepare("SELECT name, type, \"notnull\", dflt_value FROM pragma_table_info('versions') ORDER BY name").all();
-  assert.deepEqual(cols(db), cols(fresh));
-});
-
 // ---------------------------------------------------------------- contract 2: three layouts
 const L3 = { ngang: { w: 192, h: 64 }, vuong: { w: 128, h: 128 }, doc: { w: 64, h: 192 } };
 const OPT = { dict_industry: 'ca-phe', also_for: ['nha-hang', 'banh-ngot'], style: 'neon-street', purpose: 'khuyen-mai', tone: 'vui' };
@@ -529,7 +491,7 @@ const CASES2 = {
 };
 for (const [rule, cases] of Object.entries(CASES2)) {
   test('push rule ' + rule, async () => {
-    const { env } = makeEnv();
+    const { env } = await makeEnv();
     for (const [req, want, prefix] of cases) {
       const r = await call(env, req);
       const e = (await r.json()).error;
@@ -541,7 +503,7 @@ for (const [rule, cases] of Object.entries(CASES2)) {
 }
 
 test('old client: one layout, no new fields, response keeps every old key (and gains the new ones)', async () => {
-  const { env } = makeEnv();
+  const { env } = await makeEnv();
   const e = await body(await call(env, pushReq()));
   const OLD_ENTRY = ['slug', 'version', 'title', 'description', 'industry', 'tags', 'about', 'scenes', 'sections', 'specs', 'publisher', 'verified', 'created', 'versions', 'files'];
   for (const k of OLD_ENTRY) assert.ok(k in e, k);
@@ -549,13 +511,13 @@ test('old client: one layout, no new fields, response keeps every old key (and g
   assert.deepEqual(Object.keys(e.scenes[0]).sort(), ['body', 'image', 'images', 'ms', 'title']);
   assert.deepEqual(e.layouts, { ngang: { w: 192, h: 64 } });
   assert.deepEqual([e.dict_industry, e.also_for, e.style, e.purpose, e.tone, e.description_yaml], ['', [], '', '', '', '']);
-  assert.deepEqual(e.scenes[1].images, { ngang: BASE + '/f/demo-tet/1.0.0/scene-2.png' });
+  assert.deepEqual(e.scenes[1].images, { ngang: B_(png(768, 256, 1), 'scene-2.png') });
   assert.deepEqual(e.specs, { size: '2x3', w: 192, h: 64, scenes: 2, loop_ms: 10000, pdp_bytes: 256, dpv_bytes: 0, runtime: 'flux-1.8.4', compiler: 'abc1234' });
   const it = (await body(await call(env, '/v1/search'))).items[0];
   const OLD_ITEM = ['slug', 'version', 'title', 'description', 'industry', 'tags', 'size', 'w', 'h', 'publisher', 'cover', 'images', 'scenes_n', 'loop_ms', 'created'];
   for (const k of OLD_ITEM) assert.ok(k in it, k);
   assert.deepEqual([it.layouts, it.dict_industry, it.style], [['ngang'], '', '']);
-  const root = await body(await call(env, '/'));
+  const root = await body(await call(env, '/v1'));
   for (const k of ['service', 'runtime', 'templates', 'publishers', 'industries', 'sections', 'rules', 'api']) assert.ok(k in root, k);
   assert.equal(root.contract, 2);
   assert.deepEqual(root.layouts, ['ngang', 'vuong', 'doc']);
@@ -564,21 +526,21 @@ test('old client: one layout, no new fields, response keeps every old key (and g
 });
 
 test('three layouts: push, GET, files, content types, images map', async () => {
-  const { env } = makeEnv();
+  const { env } = await makeEnv();
   const r = await call(env, push3({ files: { 'idea.yaml': IDEA, 'assets/img/a.jpg': bytes(100, [0xff, 0xd8, 0xff, 0xe0]) } }));
   assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
   const e = await body(r);
   assert.deepEqual(e.layouts, L3);
   assert.deepEqual([e.dict_industry, e.also_for, e.style, e.purpose, e.tone], ['ca-phe', ['nha-hang', 'banh-ngot'], 'neon-street', 'khuyen-mai', 'vui']);
   assert.equal(e.description_yaml, '\n' + DESC); // verbatim, first block only
-  const u = (f) => BASE + '/f/cafe-ba/1.0.0/' + f;
+  const sent = { ...IMGS(2), ...F3(), 'idea.yaml': IDEA, 'assets/img/a.jpg': bytes(100, [0xff, 0xd8, 0xff, 0xe0]) }, u = (f) => B_(sent[f], f.split('/').pop());
   assert.deepEqual(e.scenes[1].images, { ngang: u('scene-2.png'), vuong: u('scene-vuong-2.png'), doc: u('scene-doc-2.png') });
   assert.equal(e.scenes[1].image, u('scene-2.png'));
   for (const f of ['vuong.dom', 'vuong.pdp', 'vuong.dpv', 'doc.dom', 'doc.pdp', 'doc.dpv', 'scene-vuong-1.png', 'scene-doc-2.png', 'idea.yaml', 'assets/img/a.jpg'])
     assert.equal(e.files[f].url, u(f), f);
   assert.equal(e.files['idea.yaml'].bytes, IDEA.length);
   assert.deepEqual(e.specs, { size: '2x3', w: 192, h: 64, scenes: 2, loop_ms: 10000, pdp_bytes: 256, dpv_bytes: 0, runtime: 'flux-1.8.4', compiler: 'abc1234' });
-  assert.deepEqual(await body(await call(env, '/v1/t/cafe-ba@1.0.0')), e);
+  assert.deepEqual({ rev: e.rev, ...await body(await call(env, '/v1/t/cafe-ba@1.0.0')) }, e);
   const CT = { 'idea.yaml': 'text/yaml; charset=utf-8', 'assets/img/a.jpg': 'image/jpeg', 'scene-doc-2.png': 'image/png', 'vuong.dom': 'text/plain; charset=utf-8',
     'doc.pdp': 'application/octet-stream', 'vuong.dpv': 'application/octet-stream' };
   for (const [f, ct] of Object.entries(CT)) {
@@ -596,7 +558,7 @@ test('three layouts: push, GET, files, content types, images map', async () => {
 });
 
 test('layouts: ngang of another size, vuong only, description_yaml rules', async () => {
-  const { env } = makeEnv();
+  const { env } = await makeEnv();
   // ngang 8:3: ratio per layouts.ngang, long side may be 1 px off
   let r = await call(env, pushReq({ meta: { ...META, slug: 'wide', layouts: { ngang: { w: 128, h: 48 } } }, files: { 'scene-1.png': png(267, 100), 'scene-2.png': png(266, 100, 1) } }));
   assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
@@ -635,7 +597,7 @@ test('layouts: ngang of another size, vuong only, description_yaml rules', async
 });
 
 test('idea.yaml, .jpg and the new limits', async () => {
-  const { env } = makeEnv();
+  const { env } = await makeEnv();
   const bad = [
     [{ 'idea.yaml': new Uint8Array(64 * 1024 + 1).fill(97) }, 'G.idea.yaml: larger than 64 KiB'], [{ 'idea.yaml': new Uint8Array(0) }, 'G.idea.yaml: empty'],
     [{ 'idea.yaml': new Uint8Array([0x61, 0xff, 0xfe, 0x62]) }, 'G.idea.yaml: not valid UTF-8'],
@@ -664,7 +626,7 @@ test('idea.yaml, .jpg and the new limits', async () => {
 });
 
 test('search: layout, style, dict_industry; old one-layout templates stay findable', async () => {
-  const { env } = makeEnv();
+  const { env } = await makeEnv();
   const t3 = (slug, o) => push3({ meta: { ...META3, slug, ...o } });
   for (const req of [
     t3('a-ba', { style: 'neon-street', dict_industry: 'ca-phe' }),
@@ -768,7 +730,7 @@ const RES_CASES = {
 };
 for (const [name, cases] of Object.entries(RES_CASES)) {
   test('resource push: ' + name, async () => {
-    const { env } = makeEnv();
+    const { env } = await makeEnv();
     for (const [req, want, prefix] of cases) {
       const r = await call(env, req), e = (await r.json()).error;
       assert.equal(r.status, want, prefix + ' <- ' + e);
@@ -779,15 +741,15 @@ for (const [name, cases] of Object.entries(RES_CASES)) {
 }
 
 test('font: push, get, files, versions, alias', async () => {
-  const { env } = makeEnv();
-  const f = await put(env), url = BASE + '/f/r/font/playfair-display/1.0.0/';
-  assert.deepEqual(Object.keys(f).sort(), ['created', 'files', 'hash', 'key', 'preview', 'publisher', 'scope', 'used', 'versions', ...Object.keys(FONT)].sort());
-  assert.deepEqual([f.key, f.scope, f.used, f.publisher, f.preview], ['PlayfairDisplay', 'shared', 0, { id: 'lumix', name: 'Lumix' }, url + 'preview.png']);
+  const { env } = await makeEnv();
+  const f = await put(env), url = BASE + '/f/r/font/playfair-display/1.0.0/', at = (n) => B_(resFiles(FONT)[n], n);
+  assert.deepEqual(Object.keys(f).sort(), ['created', 'files', 'hash', 'key', 'preview', 'publisher', 'rev', 'scope', 'used', 'versions', ...Object.keys(FONT)].sort());
+  assert.deepEqual([f.key, f.scope, f.used, f.publisher, f.preview], ['PlayfairDisplay', 'shared', 0, { id: 'lumix', name: 'Lumix' }, at('preview.png')]);
   const { sha256, ...s } = f.styles[1];
   assert.equal(sha256, sha(resFiles(FONT)[P9]));
-  assert.deepEqual(s, { style: '900i', weight: 900, italic: true, name: 'PlayfairDisplay-900i', file: P9, bytes: 64, cap: 0.7, advance: 1, stem: 0.03, min_px: 34, url: url + P9 });
+  assert.deepEqual(s, { style: '900i', weight: 900, italic: true, name: 'PlayfairDisplay-900i', file: P9, bytes: 64, cap: 0.7, advance: 1, stem: 0.03, min_px: 34, url: at(P9) });
   assert.equal(f.styles[0].min_px, 10);
-  assert.deepEqual(f.files.map((x) => [x.path, x.url]), ['PlayfairDisplay-700.ttf', P9, 'preview.png', 'LICENSE.txt'].map((n) => [n, url + n]));
+  assert.deepEqual(f.files.map((x) => [x.path, x.url]), ['PlayfairDisplay-700.ttf', P9, 'preview.png', 'LICENSE.txt'].map((n) => [n, at(n)]));
   assert.deepEqual([...env.FILES.m.keys()].sort(), f.files.map((x) => 'blob/' + x.sha256).sort());
   for (const [n, type] of [[P9, 'font/ttf'], ['preview.png', 'image/png'], ['LICENSE.txt', 'text/plain; charset=utf-8']]) {
     const r = await call(env, url.slice(BASE.length) + n);
@@ -808,7 +770,7 @@ test('font: push, get, files, versions, alias', async () => {
 });
 
 test('hash: same kind and recipe is the same thing; place, time, words and what may be adjusted do not count', async () => {
-  const { env } = makeEnv();
+  const { env } = await makeEnv();
   const a = await put(env, B({}));
   assert.equal(a.hash, sha('{"put":{"vien":"triện"}}'));
   assert.deepEqual(a.recipe, BORDER.recipe);
@@ -831,7 +793,7 @@ test('hash: same kind and recipe is the same thing; place, time, words and what 
 });
 
 test('resources: q, filters, facets, since, pages, template scope', async () => {
-  const { env } = makeEnv();
+  const { env, db } = await makeEnv();
   await put(env);
   await put(env, F({ id: 'font/anton', name: 'Anton', alias: [], class: 'sans', tones: ['manh-me'], roles: ['tieu-de', 'con-so'], industries: ['ban-le'], tags: ['hep'], pairs: [], width: 'hep', use: 'Hợp câu hô, giá sốc và Đêm hội.' }));
   await put(env, F({ id: 'font/be-vietnam-pro', name: 'be Vietnam Pro', alias: ['BeVietnam'], class: 'sans', tones: ['hien-dai', 'toi-gian'], roles: ['cau-phu'], industries: [], tags: ['viet-nam'], pairs: [] }));
@@ -849,12 +811,12 @@ test('resources: q, filters, facets, since, pages, template scope', async () => 
   assert.deepEqual((await get('')).facets.kinds, { font: 3, border: 1 });
   assert.deepEqual([f.total, f.page, f.per, f.items[0].key, f.items[0].styles.length], [2, 1, 48, 'Anton', 2]);
   const b = (await get('?kind=border')).items[0];
-  assert.deepEqual([b.recipe, b.adjust, b.colors, b.preview], [undefined, ['mau', 'toc'], 1, BASE + '/f/r/border/trien/1.0.0/preview.webp']);
+  assert.deepEqual([b.recipe, b.adjust, b.colors, b.preview], [undefined, ['mau', 'toc'], 1, B_(webp(), 'preview.webp')]);
   const p2 = await get('?per=2&page=2');
   assert.deepEqual([p2.total, p2.page, p2.per, p2.items.length], [4, 2, 2, 2]);
   assert.equal((await get('?per=9999')).per, 500);
   assert.equal((await body(await call(env, '/v1/resource/border/rieng'))).scope, 'template');
-  env.DB.prepare("UPDATE resources SET created = '2026-01-01T00:00:00.000Z' WHERE id <> 'border/trien'").run();
+  db.prepare("UPDATE resources SET created = '2026-01-01T00:00:00.000Z' WHERE id <> 'border/trien'").run();
   assert.deepEqual(await ids('?since=2026-01-01T00:00:00Z'), ['trien']);
   assert.equal((await call(env, '/v1/resources?since=x')).status, 400);
 });
@@ -862,7 +824,7 @@ test('resources: q, filters, facets, since, pages, template scope', async () => 
 const gz = async (req) => new Request(req.url, { method: 'POST', duplex: 'half', body: req.body.pipeThrough(new CompressionStream('gzip')),
   headers: { Authorization: req.headers.get('Authorization'), 'Content-Type': req.headers.get('Content-Type'), 'Content-Encoding': 'gzip' } });
 test('resources: many in one request, gzipped bodies, newest first', async () => {
-  const { env } = makeEnv(), one = (o) => B(o).meta;
+  const { env, db } = await makeEnv(), one = (o) => B(o).meta;
   const batch = (metas, { token = TOKEN, more = {} } = {}) => {
     const fd = new FormData();
     fd.set('items', typeof metas === 'string' ? metas : JSON.stringify(metas));
@@ -884,10 +846,8 @@ test('resources: many in one request, gzipped bodies, newest first', async () =>
   assert.equal((await call(env, batch([la], { token: 'nope' }))).status, 401);
   const r = await call(env, await gz(pushReq({ meta: { ...META, slug: 'nen' } })));
   assert.equal(r.status, 201, JSON.stringify(await body(r)));
-  env.DB.prepare("UPDATE resources SET created = '2099-01-01T00:00:00.000Z' WHERE id = 'border/trien'").run();
+  db.prepare("UPDATE resources SET created = '2099-01-01T00:00:00.000Z' WHERE id = 'border/trien'").run();
   assert.equal((await body(await call(env, '/v1/resources?sort=new'))).items[0].id, 'border/trien');
-  assert.equal((await call({ ...env, FROZEN: '1' }, batch([la]))).status, 503);
-  assert.equal((await call({ ...env, FROZEN: '1' }, '/v1/resources')).status, 200);
 });
 
 test('scene file: LPSQ header', () => {
@@ -896,61 +856,72 @@ test('scene file: LPSQ header', () => {
   for (const b of [seq(1), seq(65), seq(3, 2), seq(3, 1, 4004), TXT('LPSQ').buffer]) assert.match(checkLpdp(b), /bad LPSQ header/);
 });
 
-test('sync: all of it, then only what is new, cut answers go on', async () => {
-  const { env } = makeEnv();
-  await put(env); await put(env, B({ id: 'border/rieng', scope: 'template', recipe: { put: { vien: 'riêng' } } })); await put(env, F({ version: '1.1.0', use: 'Hợp spa, thời trang ở cỡ lớn.' }));
-  assert.equal((await call(env, pushReq({ meta: { ...META, slug: 'mot' } }))).status, 201);
-  const get = async (q = '') => body(await call(env, '/v1/sync' + q)), ids = (a) => a.resources.map((r) => r.id + '@' + r.version);
+test('sync: all of it, then only what changed since a rev', async () => {
+  const { env, db } = await makeEnv();
+  const get = async (q = '') => body(await call(env, '/v1/sync' + q)), ids = (a) => a.resources.map((r) => r.id + '@' + r.version), rev = async () => (await body(await call(env, '/v1/rev'))).rev;
+  assert.deepEqual(await get(), { rev: 0, full: true, counts: { resources: 0, templates: 0 }, resources: [], templates: [], gone: [] });
+  const first = await put(env); assert.equal(first.rev, await rev());
+  await put(env, B({ id: 'border/rieng', scope: 'template', recipe: { put: { vien: 'riêng' } } })); await put(env, F({ version: '1.1.0', use: 'Hợp spa, thời trang ở cỡ lớn.' }));
+  const pushed = await body(await call(env, pushReq({ meta: { ...META, slug: 'mot' } }))), r0 = await rev();
+  assert.equal(pushed.rev, r0);
   const all = await get();
-  assert.deepEqual([all.more, all.counts, ids(all).sort(), all.templates.map((t) => t.slug)], [false, { resources: 2, templates: 1 }, ['border/rieng@1.0.0', 'font/playfair-display@1.1.0'], ['mot']]);
+  assert.deepEqual([all.rev, all.full, all.counts, ids(all), all.templates.map((t) => t.slug), all.gone], [r0, true, { resources: 2, templates: 1 }, ['border/rieng@1.0.0', 'font/playfair-display@1.1.0'], ['mot'], []]);
   for (const r of all.resources) assert.deepEqual(r, await body(await call(env, '/v1/resource/' + r.id)));
-  const { updated, ...t } = all.templates[0];
-  assert.ok(updated); assert.deepEqual(t, await body(await call(env, '/v1/t/mot')));
-  assert.ok(all.now < new Date().toISOString());
-  env.DB.prepare("UPDATE resources SET created = '2026-01-01T00:00:00.000Z' WHERE id <> 'border/rieng'").run(); env.DB.prepare("UPDATE templates SET updated = '2026-01-01T00:00:00.000Z'").run();
-  const later = await get('?since=2026-02-01T00:00:00Z');
-  assert.deepEqual([ids(later), later.templates, later.counts], [['border/rieng@1.0.0'], [], all.counts]);
-  assert.equal((await call(env, '/v1/sync?since=x')).status, 400);
-  // 1005 more: the first answer is cut at 1000 and its cursor leads to the rest
-  const add = env.DB.prepare("INSERT INTO resources (id, version, kind, latest, scope, publisher, name, hash, meta, recipe, files, created) SELECT ?, version, kind, latest, scope, publisher, name, ?, meta, recipe, files, ? FROM resources WHERE id = 'border/rieng'");
-  for (let i = 0; i < 1005; i++) await add.bind('border/n' + i, 'h' + i, new Date(Date.UTC(2026, 2, 1, 0, 0, i)).toISOString()).run();
-  const a = await get(), b = await get('?since=' + a.now);
-  assert.deepEqual([a.more, a.resources.length, b.more], [true, 1000, false]);
-  assert.equal(new Set([...a.resources, ...b.resources].map((r) => r.hash)).size, 1007);
+  // a template = /v1/t/<slug>, updated, and what else a line of /v1/search has; for a key both have (created, layouts) /v1/t decides
+  const line = (await body(await call(env, '/v1/search'))).items[0], one = await body(await call(env, '/v1/t/mot'));
+  assert.deepEqual(all.templates[0], { ...line, ...one, updated: db.prepare('SELECT updated FROM templates').get().updated });
+  assert.deepEqual([await get('?rev=0'), await get('?rev=' + (r0 + 1))], [all, all]); // a rev the store never reached
+  assert.deepEqual(await get('?rev=' + r0), { rev: r0, full: false, counts: all.counts, resources: [], templates: [], gone: [] });
+  for (const q of ['x', '-1', '1.5']) assert.equal((await call(env, '/v1/sync?rev=' + q)).status, 400);
+  // the same thing pushed again changes nothing; a new version, a deletion and a publisher's new name do
+  await put(env, B({ id: 'border/khac', recipe: { put: { vien: 'riêng' } } }), 200); assert.equal(await rev(), r0);
+  await put(env, B({ id: 'border/moi', recipe: { put: { vien: 'mới' } } }));
+  let d = await get('?rev=' + r0); assert.deepEqual([d.full, ids(d), d.templates, d.gone, d.counts], [false, ['border/moi@1.0.0'], [], [], { resources: 3, templates: 1 }]);
+  await call(env, new Request(BASE + '/v1/delete', { method: 'POST', headers: { Authorization: 'Bearer ' + TOKEN }, body: JSON.stringify({ templates: ['mot'], resources: ['border/moi'] }) }));
+  d = await get('?rev=' + r0); assert.deepEqual([ids(d), d.templates, d.gone, d.counts], [[], [], ['border/moi', 'mot'], { resources: 2, templates: 0 }]);
+  USERS.tmp = may({ id: 'lumix', name: 'Lumix Mới' });
+  await put(env, { ...B({ id: 'border/moi', version: '1.0.1' }), token: 'tmp' });
+  const d2 = await get('?rev=' + d.rev); assert.deepEqual([ids(d2), d2.resources.map((r) => r.publisher.name), d2.gone], [['border/moi@1.0.1', 'border/rieng@1.0.0', 'font/playfair-display@1.1.0'], Array(3).fill('Lumix Mới'), []]);
+  // one row a thing, rev only grows
+  assert.equal(db.prepare('SELECT count(*) AS n FROM changes').get().n, 4);
+  // more than a page of each
+  const add = db.prepare("INSERT INTO resources (id, version, kind, latest, scope, publisher, name, hash, meta, recipe, files, created) SELECT ?, version, kind, latest, scope, publisher, name, ?, meta, recipe, files, created FROM resources WHERE id = 'border/rieng'");
+  for (let i = 0; i < 1005; i++) add.run('border/n' + i, 'h' + i);
+  const a = await get(), b = await get('?rev=' + d2.rev);
+  assert.deepEqual([a.full, new Set(a.resources.map((r) => r.hash)).size, b.full, b.resources.length, b.rev], [true, 1008, false, 1005, a.rev]);
 });
 
 test('delete: own things only, a used resource stays, files nobody holds go, copies hear of it, old addresses never come back', async () => {
-  const { env, db } = makeEnv(), n = (t) => db.prepare('SELECT count(*) AS n FROM ' + t).get().n;
+  const { env, db } = await makeEnv(), rest = async (r) => { const { rev, ...o } = await r.json(); assert.equal(typeof rev, 'number'); return o; }, n = (t) => db.prepare('SELECT count(*) AS n FROM ' + t).get().n;
   const del = (b, token = TOKEN) => call(env, new Request(BASE + '/v1/delete', { method: 'POST', headers: token ? { Authorization: 'Bearer ' + token } : {}, body: typeof b === 'string' ? b : JSON.stringify(b) }));
   await put(env); await put(env, B({}));
   const border = 'border/trien', uses = [border + '@1.0.0'];
   for (const slug of ['mot', 'hai']) assert.equal((await call(env, pushReq({ meta: { ...META, slug, uses } }))).status, 201);
   assert.equal((await del({ templates: ['mot'] }, '')).status, 401);
   for (const b of ['x', { templates: 'mot' }, { templates: ['../x'] }, { resources: ['mot'] }, { resources: Array(101).fill(border) }]) assert.equal((await del(b)).status, 400);
-  assert.deepEqual(await body(await del({ templates: ['mot', 'khong-co'], resources: [border] }, 'gio')), { templates: [], resources: [], kept: [{ id: 'mot', error: 'belongs to publisher lumix' }, { id: 'khong-co', error: 'not found' }, { id: border, error: 'belongs to publisher lumix' }] });
+  assert.deepEqual(await rest(await del({ templates: ['mot', 'khong-co'], resources: [border] }, 'gio')), { templates: [], resources: [], kept: [{ id: 'mot', error: 'belongs to publisher lumix' }, { id: 'khong-co', error: 'not found' }, { id: border, error: 'belongs to publisher lumix' }] });
   assert.deepEqual([n('templates'), n('resources'), n('gone')], [2, 2, 0]);
-  const t0 = new Date(Date.now() - 1000).toISOString(), blobs = n('blobs');
-  assert.deepEqual(await body(await del({ templates: ['mot'], resources: [border] })), { templates: ['mot'], resources: [], kept: [{ id: border, error: 'used by templates', templates: ['hai'] }] });
+  const t0 = (await body(await call(env, '/v1/rev'))).rev, blobs = n('blobs');
+  assert.deepEqual(await rest(await del({ templates: ['mot'], resources: [border] })), { templates: ['mot'], resources: [], kept: [{ id: border, error: 'used by templates', templates: ['hai'] }] });
   assert.equal(n('blobs'), blobs); // 'hai' holds the same contents
   for (const p of ['/v1/t/mot', '/f/mot/1.0.0/scene.pdp']) assert.equal((await call(env, p)).status, 404);
   assert.equal((await call(env, '/f/hai/1.0.0/scene.pdp')).status, 200);
   assert.deepEqual((await body(await call(env, '/v1/search'))).items.map((t) => t.slug), ['hai']);
-  assert.deepEqual(await body(await del({ templates: ['hai'], resources: [border] })), { templates: ['hai'], resources: [border], kept: [] });
+  assert.deepEqual(await rest(await del({ templates: ['hai'], resources: [border] })), { templates: ['hai'], resources: [border], kept: [] });
   assert.deepEqual([n('templates'), n('templates_fts'), n('versions'), n('uses'), n('resources')], [0, 0, 0, 0, 1]);
   assert.ok(n('blobs') > 0 && n('blobs') < blobs && n('blobs') === env.FILES.m.size); // the font's own files are left
-  const s = await body(await call(env, '/v1/sync?since=' + t0));
+  const s = await body(await call(env, '/v1/sync?rev=' + t0));
   assert.deepEqual([s.gone, s.counts, (await body(await call(env, '/v1/sync'))).gone], [[border, 'hai', 'mot'].sort(), { resources: 1, templates: 0 }, []]);
   // back under its old name: only after the last version, and then no longer gone
   await put(env, B({}), 409);
   await put(env, B({ version: '1.0.1' }));
   assert.equal((await call(env, pushReq({ meta: { ...META, slug: 'mot', version: '1.0.0' } }))).status, 409);
   assert.equal((await call(env, pushReq({ meta: { ...META, slug: 'mot', version: '1.0.1' } }))).status, 201);
-  assert.deepEqual((await body(await call(env, '/v1/sync?since=' + t0))).gone, ['hai']);
-  assert.equal((await call({ ...env, FROZEN: '1' }, new Request(BASE + '/v1/delete', { method: 'POST' }))).status, 503);
+  assert.deepEqual((await body(await call(env, '/v1/sync?rev=' + t0))).gone, ['hai']);
 });
 
 test('templates: compose.json, meta.uses, entry, search?uses=, used', async () => {
-  const { env } = makeEnv();
+  const { env } = await makeEnv();
   await put(env);
   await put(env, B({}));
   await put(env, B({ version: '1.1.0' }));
@@ -971,8 +942,8 @@ test('templates: compose.json, meta.uses, entry, search?uses=, used', async () =
   assert.equal(r.status, 201, JSON.stringify(await r.clone().json()));
   await call(env, pushReq(M({ slug: 'plain' })));
   const t = await body(await call(env, '/v1/t/demo-tet'));
-  assert.deepEqual(t.uses, [{ id: 'border/trien', version: '1.0.0', kind: 'border', name: 'Viền triện', preview: BASE + '/f/r/border/trien/1.0.0/preview.webp' },
-    { id: 'font/playfair-display', version: '1.0.0', kind: 'font', name: 'Playfair Display', preview: BASE + '/f/r/font/playfair-display/1.0.0/preview.png' }]);
+  assert.deepEqual(t.uses, [{ id: 'border/trien', version: '1.0.0', kind: 'border', name: 'Viền triện', preview: B_(webp(), 'preview.webp') },
+    { id: 'font/playfair-display', version: '1.0.0', kind: 'font', name: 'Playfair Display', preview: B_(resFiles(FONT)['preview.png'], 'preview.png') }]);
   assert.deepEqual((await body(await call(env, '/v1/t/plain'))).uses, []);
   const c = await call(env, '/f/demo-tet/1.0.0/compose.json');
   assert.deepEqual([c.headers.get('Content-Type'), await c.json()], ['application/json; charset=utf-8', GOOD]);
@@ -983,11 +954,11 @@ test('templates: compose.json, meta.uses, entry, search?uses=, used', async () =
 });
 
 test('assets: kept once by content, only the missing ones are sent', async () => {
-  const { env } = makeEnv();
+  const { env } = await makeEnv();
   const a = bytes(10, 'one'), b = bytes(20, 'two'), of = (v) => ({ sha256: sha(v), bytes: v.byteLength });
   const check = async (o) => call(env, new Request(BASE + '/v1/blobs/check', { method: 'POST', body: typeof o === 'string' ? o : JSON.stringify(o) }));
   assert.equal((await call(env, pushReq({ ...M({ slug: 'mot' }), files: { 'assets/a.bin': a } }))).status, 201);
-  assert.deepEqual(await body(await check({ sha256: [sha(a), sha(b), sha(b)] })), { missing: [sha(b)] });
+  assert.deepEqual((await body(await check({ sha256: [sha(a), sha(b), sha(b)] }))).missing, [sha(b)]);
   for (const o of ['{', {}, { sha256: ['x'] }, { sha256: Array(1001).fill(sha(a)) }]) assert.equal((await check(o)).status, 400);
   const n = env.FILES.m.size, both = { 'assets/x/a.bin': of(a), 'assets/b.bin': of(b), 'assets/b2.bin': of(b) };
   for (const [o, want] of [[{ assets: both }, 'F.assets/b.bin: not in the store'], [{ assets: { 'assets/a.bin': { ...of(a), bytes: 9 } } }, 'F.assets/a.bin: not in the store'],
@@ -1003,39 +974,137 @@ test('assets: kept once by content, only the missing ones are sent', async () =>
   for (const [f, v] of [['x/a.bin', a], ['b.bin', b], ['b2.bin', b]]) assert.deepEqual(new Uint8Array(await (await call(env, '/f/hai/1.0.0/assets/' + f)).arrayBuffer()), v);
 });
 
-test('migrations/0004 and later: twice, same tables as schema.sql', () => {
-  const db = new DatabaseSync(':memory:'), fresh = new DatabaseSync(':memory:');
-  db.exec(SCHEMA.slice(0, SCHEMA.indexOf('-- 0004')));
-  for (const f of ['0004_resources.sql', '0005_gone.sql']) for (let i = 0; i < 2; i++) db.exec(readFileSync(join(HERE, '..', 'migrations', f), 'utf8'));
-  fresh.exec(SCHEMA);
-  const all = (d) => d.prepare('SELECT type, name, sql FROM sqlite_schema ORDER BY name').all();
-  assert.deepEqual(all(db), all(fresh));
-});
-
 test('RESOURCES.md and FONTS.md list the same kinds, classes, tones, roles and widths as the Worker', () => {
   const md = (f) => readFileSync(join(HERE, '..', '..', f), 'utf8');
   for (const c of RES_KINDS) assert.ok(md('RESOURCES.md').includes('`' + c + '`'), c);
   for (const c of [...Object.keys(FONT_CLASSES), ...Object.keys(RES_TONES), ...FONT_ROLES, ...FONT_WIDTHS]) assert.ok(md('FONTS.md').includes('`' + c + '`'), c);
 });
 
-test('lists: one D1 read per 10 minutes, an old list when D1 fails, a cursor always asks D1', async () => {
-  const kept = new Map(), jobs = [], ctx = { waitUntil: (p) => jobs.push(p) }, now = Date.now;
-  globalThis.caches = { default: { match: async (k) => kept.get(k.url)?.clone(), put: async (k, r) => { kept.set(k.url, r); } } };
+test('edge cache: one question a rev, a kept answer while the VPS is away, tags', async () => {
+  const { env } = await makeEnv(), now = Date.now, fetch = globalThis.fetch; let asked = [], down = false;
+  globalThis.fetch = async (url, o) => { if (url.startsWith(env.STOREDB_URL)) { asked.push(url.slice(env.STOREDB_URL.length)); if (down) throw new Error('no route to the VPS'); } return fetch(url, o); };
+  edgeCache.on = true; edgeCache.m.clear();
+  const get = async (p, h = {}) => { asked = []; const r = await call(env, new Request(BASE + p, { headers: h })); return { status: r.status, text: await r.text(), tag: r.headers.get('ETag'), cc: r.headers.get('Cache-Control'), cors: r.headers.get('Access-Control-Allow-Origin') }; };
   try {
-    const { env } = makeEnv(), prepare = env.DB.prepare; let reads = 0, down = false;
-    env.DB.prepare = (sql) => { reads++; if (down) throw new Error('D1 daily limit'); return prepare(sql); };
-    const get = async (p) => { const r = await worker.fetch(new Request(BASE + p), env, ctx); await Promise.all(jobs.splice(0)); return r; };
-    for (const p of ['/v1/resources?per=5&page=1', '/v1/search?q=a', '/v1/sync']) {
-      down = false; Date.now = now;
-      const a = await get(p), text = await a.text(), n = reads;
-      assert.deepEqual([a.status, a.headers.get('Cache-Control'), a.headers.get('Access-Control-Allow-Origin')], [200, 'no-cache', '*'], p);
-      assert.equal(await (await get(p)).text(), text); assert.equal(reads, n, p);
-      Date.now = () => now() + 601e3; down = true;
-      const old = await get(p); assert.deepEqual([old.status, await old.text()], [200, text], p); assert.ok(reads > n, p);
-      down = false; assert.equal((await get(p)).status, 200);
+    assert.equal((await call(env, pushReq())).status, 201);
+    const P = ['/v1/sync?rev=0', '/v1/resources?per=5&page=1', '/v1/search?q=tet', '/v1/t/demo-tet'], old = {};
+    const rev = await get('/v1/rev'); assert.deepEqual([rev.status, rev.cc, rev.cors, asked], [200, 'no-cache', '*', ['/v1/rev']]);
+    assert.equal(rev.tag, '"' + JSON.parse(rev.text).rev + '"');
+    for (const p of P) {
+      old[p] = await get(p); assert.deepEqual([old[p].status, old[p].tag, asked.length], [200, rev.tag, 1], p);
+      assert.deepEqual(await get(p), old[p]); assert.deepEqual(asked, [], p);
+      for (const t of [rev.tag, 'W/' + rev.tag]) { const r = await get(p, { 'If-None-Match': t }); assert.deepEqual([r.status, r.text, r.tag], [304, '', rev.tag]); }
     }
-    Date.now = now; const n = reads; await get('/v1/resources?page=1&per=5'); assert.equal(reads, n);
-    for (let i = 1; i < 3; i++) { const m = reads; await get('/v1/sync?since=2026-01-01'); assert.ok(reads > m); }
-    down = true; assert.equal((await get('/v1/resources?kind=font')).status, 500);
-  } finally { Date.now = now; delete globalThis.caches; }
+    assert.equal((await get('/v1/resources?page=1&per=5')).status, 200); assert.deepEqual(asked, []); // the order of the parameters does not matter
+    Date.now = () => now() + 31e3; await get(P[0]); assert.deepEqual(asked, ['/v1/rev']); // same rev: only that question
+    assert.equal((await call(env, pushReq(M({ slug: 'hai' })))).status, 201); // the publisher's location sees it at once
+    const two = await get(P[0]); assert.deepEqual([JSON.parse(two.text).templates.length, asked], [2, ['/v1/rev', P[0]]]);
+    assert.notEqual(two.tag, rev.tag);
+    // away: the last answers go on, what was never asked is a 503, a file by content needs no VPS, publishing says so
+    down = true; Date.now = () => now() + 90e3;
+    assert.deepEqual(await get(P[0]), two); assert.deepEqual(asked, ['/v1/rev']);
+    assert.deepEqual([(await get(P[2])).text, asked], [old[P[2]].text, [P[2]]]); // of the rev before, better than nothing
+    const no = await get('/v1/publishers'); assert.equal(no.status, 503); assert.ok(JSON.parse(no.text).error);
+    assert.equal((await get('/b/' + sha(pdp()) + '/scene.pdp')).status, 200); assert.deepEqual(asked, []);
+    assert.equal((await get('/f/demo-tet/1.0.0/scene.pdp')).status, 503);
+    assert.equal((await call(env, pushReq(M({ slug: 'ba' })))).status, 503);
+    // back: a file under its old address asks once
+    down = false; assert.equal((await get('/f/demo-tet/1.0.0/scene.pdp')).status, 200); assert.deepEqual(asked, ['/sql']);
+    down = true; assert.equal((await get('/f/demo-tet/1.0.0/scene.pdp')).status, 200); assert.deepEqual(asked, []);
+    down = false; edgeCache.m.clear(); assert.equal((await get('/v1/nope')).status, 404); // an answer, not an outage
+  } finally { Date.now = now; globalThis.fetch = fetch; edgeCache.on = false; edgeCache.m.clear(); }
+});
+
+test('/b: by content only, type from the name', async () => {
+  const { env } = await makeEnv(); await put(env);
+  const at = '/b/' + sha(resFiles(FONT)[P9]) + '/', r = await call(env, at + P9);
+  assert.deepEqual([r.status, r.headers.get('Content-Type'), r.headers.get('Cache-Control'), r.headers.get('X-Content-Type-Options')], [200, 'font/ttf', 'public, max-age=31536000, immutable', 'nosniff']);
+  for (const p of ['/b/' + 'a'.repeat(64) + '/x.png', '/b/x/x.png', at, at + 'a/b.png', '/b/' + sha('x').toUpperCase() + '/x.png']) assert.equal((await call(env, p)).status, 404, p);
+});
+
+test('publishing asks the VPS at most three times', async () => {
+  const { env } = await makeEnv(), fetch = globalThis.fetch; let n = 0;
+  globalThis.fetch = (url, o) => { if (url.startsWith(env.STOREDB_URL)) n++; return fetch(url, o); };
+  try {
+    const metas = Array.from({ length: 40 }, (_, i) => B({ id: 'border/v' + i, recipe: { put: { vien: 'v' + i } } }).meta), fd = new FormData();
+    fd.set('items', JSON.stringify(metas)); metas.forEach((m, i) => fd.set(i + '/preview.webp', new Blob([webp()]), 'x'));
+    const r = await body(await call(env, new Request(BASE + '/v1/resources/batch', { method: 'POST', body: fd, headers: { Authorization: 'Bearer ' + TOKEN } })));
+    assert.deepEqual([r.items.filter((x) => x.id).length, n], [40, 2]);
+    n = 0; assert.equal((await call(env, pushReq(M({ uses: ['border/v1@1.0.0'] })))).status, 201); assert.equal(n, 3);
+  } finally { globalThis.fetch = fetch; }
+});
+
+test('lumix-storedb: key, /healthz, /sql in one transaction, gzip', async () => {
+  const { s, db } = await makeEnv(), at = 'http://127.0.0.1:' + s.port, auth = { Authorization: 'Bearer ' + KEY };
+  assert.deepEqual(await body(await realFetch(at + '/healthz')), { ok: true, rev: 0, resources: 0, templates: 0 });
+  for (const h of [{}, { Authorization: 'Bearer ' + KEY + 'x' }]) for (const p of ['/v1/rev', '/sql', '/nope']) assert.equal((await realFetch(at + p, { headers: h })).status, 401);
+  const sql = async (...batch) => { const r = await realFetch(at + '/sql', { method: 'POST', headers: auth, body: JSON.stringify({ batch: batch.map(([sql, ...args]) => ({ sql, args })) }) }); return [r.status, await r.json()]; };
+  const ins = ['INSERT INTO publishers (id, name, name_key, created) VALUES (?, ?, ?, ?)', 'gio', 'Gió', 'gió', 'c'];
+  assert.deepEqual(await sql(ins, ['SELECT name FROM publishers WHERE id = ?', 'gio']), [200, { rev: 0, results: [{ rows: [] }, { rows: [{ name: 'Gió' }] }] }]);
+  const [st, e] = await sql(['DELETE FROM publishers'], ['SELECT nope']); assert.equal(st, 400); assert.match(e.error, /nope/);
+  assert.equal(db.prepare('SELECT count(*) AS n FROM publishers').get().n, 2); // nothing of a failed batch stays
+  assert.equal((await sql(['SELECT 1']))[0], 200);
+  assert.equal((await realFetch(at + '/sql', { method: 'POST', headers: auth, body: '{' })).status, 400);
+  assert.equal((await realFetch(at + '/sql', { method: 'POST', headers: auth, body: new Uint8Array(17 * MiB) }).catch(() => ({ status: 413 }))).status, 413);
+  for (const [enc, want] of [['gzip', 'gzip'], ['identity', null]]) {
+    const r = await realFetch(at + '/v1/sync', { headers: { ...auth, 'Accept-Encoding': enc, 'X-Store-Origin': BASE } });
+    assert.deepEqual([r.headers.get('Content-Encoding'), r.headers.get('X-Rev'), (await r.json()).full], [want, '0', true]);
+  }
+});
+
+const sh = promisify(execFile);
+test('tools/nap-blobs.mjs: contents R2 already has are not sent again', async () => {
+  const { env, db } = await makeEnv(), list = join(TMP, 'r2.json'), a = bytes(9, 'nine');
+  const run = (l, key = KEY) => { writeFileSync(list, JSON.stringify(l)); return sh(process.execPath, [join(HERE, '..', '..', 'tools', 'nap-blobs.mjs'), list], { env: { STOREDB_KEY: key, STOREDB_URL: env.STOREDB_URL } }); };
+  const many = Array.from({ length: 6000 }, (_, i) => ({ key: 'blob/' + sha('x' + i), size: i })), other = [{ key: 'backup/store-1.db.gz', size: 5 }, { key: 'blob/short', size: 1 }, { key: 'blob/' + sha(a).toUpperCase(), size: 1 }];
+  for (let i = 0; i < 2; i++) assert.equal((await run([{ key: 'blob/' + sha(a), size: 9, etag: 'e' }, ...many, ...other])).stdout, '6001 contents, 3 other keys left out\n');
+  assert.deepEqual({ ...db.prepare('SELECT count(*) AS n, max(bytes) AS top FROM blobs').get() }, { n: 6001, top: 5999 });
+  await assert.rejects(run([{ key: 'blob/' + sha(a) }]), /size must be/); await assert.rejects(run(many, 'z'.repeat(40)), /\/sql 401/);
+  const r = await call(env, pushReq({ assets: { 'assets/a.bin': { sha256: sha(a), bytes: 9 } } })); assert.equal(r.status, 201, JSON.stringify(await r.json()));
+});
+
+test('an empty store answers every address', async () => {
+  const { env, db } = await makeEnv(), get = async (p) => { const r = await call(env, p); return [r.status, await body(r)]; };
+  const page = { total: 0, page: 1, per: 48, items: [] };
+  assert.deepEqual(await get('/v1/rev'), [200, { rev: 0 }]);
+  for (const q of ['', '?rev=0', '?rev=7']) assert.deepEqual(await get('/v1/sync' + q), [200, { rev: 0, full: true, counts: { resources: 0, templates: 0 }, resources: [], templates: [], gone: [] }]);
+  for (const q of ['', '?q=cafe&tags=a&uses=border/x&layout=doc']) assert.deepEqual(await get('/v1/search' + q), [200, page]);
+  const [st, { facets, ...list }] = await get('/v1/resources?q=x&kind=font'); assert.deepEqual([st, list, facets.kinds], [200, page, {}]);
+  assert.deepEqual((await get('/v1/publishers'))[1].items.map((p) => [p.id, p.count]), [['lumix', 0]]);
+  const [, home] = await get('/v1'); assert.deepEqual([home.templates, home.resources], [0, 0]);
+  for (const p of ['/v1/t/x', '/v1/resource/font/x', '/v1/p/x', '/f/x/1.0.0/scene.pdp', '/f/r/font/x/1.0.0/preview.png', '/b/' + sha('x') + '/x.png', '/v1/x', '/x']) assert.equal((await get(p))[0], 404, p);
+  const post = (p, b) => call(env, new Request(BASE + p, { method: 'POST', body: JSON.stringify(b), headers: { Authorization: 'Bearer ' + TOKEN } }));
+  assert.deepEqual(await body(await post('/v1/blobs/check', { sha256: [sha('x')] })), { missing: [sha('x')], rev: 0 });
+  assert.deepEqual(await body(await post('/v1/delete', { templates: ['x'], resources: [] })), { templates: [], resources: [], kept: [{ id: 'x', error: 'not found' }] , rev: 0 });
+  assert.equal(db.prepare('SELECT count(*) AS n FROM changes').get().n, 0);
+});
+
+test('a browser of any origin may read every answer', async () => {
+  const { env } = await makeEnv(), off = { ...env, STOREDB_URL: 'http://127.0.0.1:1' };
+  const pre = await call(env, new Request(BASE + '/v1/push', { method: 'OPTIONS' })); assert.equal(pre.status, 204);
+  assert.match(pre.headers.get('Access-Control-Allow-Methods'), /POST/); assert.match(pre.headers.get('Access-Control-Allow-Headers'), /Authorization/); // "*" leaves that one out
+  for (const [e, req, want] of [[env, pushReq(), 201], [env, pushReq({ token: 'x' }), 401], [env, pushReq({ token: 'no-right' }), 403], [env, pushReq({ meta: '{' }), 400], [env, pushReq(M({ version: '1.0.0' })), 409],
+    [env, '/v1/rev', 200], [env, '/v1/sync', 200], [env, '/v1/sync?rev=x', 400], [env, '/v1/nope', 404], [env, '/f/demo-tet/1.0.0/scene.pdp', 200], [env, '/b/x', 404],
+    [env, new Request(BASE + '/v1/x', { method: 'PUT' }), 405], [off, '/v1/sync', 503], [off, pushReq(), 503]]) {
+    const r = await call(e, req); assert.deepEqual([r.status, r.headers.get('Access-Control-Allow-Origin'), r.headers.get('Access-Control-Expose-Headers')], [want, '*', 'ETag'], req.url || req);
+  }
+  const r = await call(env, new Request(BASE + '/v1/rev', { headers: { 'If-None-Match': (await call(env, '/v1/rev')).headers.get('ETag') } })); assert.deepEqual([r.status, r.headers.get('Access-Control-Allow-Origin')], [304, '*']);
+});
+
+test('server/backup.mjs: 14 files here, one in R2 through the Worker', async () => {
+  const { env, file } = await makeEnv(), dir = join(TMP, 'backup'); await put(env);
+  const web = createServer(async (q, a) => { const parts = []; for await (const c of q) parts.push(c); assert.ok(q.headers['content-length']); // R2 needs the length
+    const r = await call(env, new Request(BASE + q.url, { method: q.method, headers: { Authorization: q.headers.authorization }, body: Buffer.concat(parts) })); a.writeHead(r.status).end(await r.text()); });
+  await new Promise((ok) => web.listen(0, '127.0.0.1', ok));
+  const run = (key) => sh(process.execPath, ['--no-warnings', join(HERE, '..', '..', 'server', 'backup.mjs')], { env: { STOREDB_KEY: key, STOREDB_FILE: file, STORE_URL: 'http://127.0.0.1:' + web.address().port } });
+  try {
+    await run(KEY);
+    for (let i = 10; i < 30; i++) writeFileSync(join(dir, 'store-2020-01-' + i + '.db.gz'), '');
+    await run(KEY);
+    const all = readdirSync(dir).sort(); assert.deepEqual([all.length, all[0], all.at(-1)], [14, 'store-2020-01-17.db.gz', 'store-' + new Date().toISOString().slice(0, 10) + '.db.gz']);
+    const key = 'backup/store-' + new Date().getUTCDay() + '.db.gz', copy = env.FILES.m.get(key).buf; assert.deepEqual(Buffer.from(copy), readFileSync(join(dir, all.at(-1))));
+    writeFileSync(join(dir, 'back.db'), gunzipSync(copy)); const db = openDb(join(dir, 'back.db')); assert.equal(db.prepare('SELECT count(*) AS n FROM resources').get().n, 1); db.close();
+    await assert.rejects(run('z'.repeat(40)), /copy to R2: 401/); // the copy on the VPS is still made
+    assert.equal((await call({ ...env, STOREDB_KEY: undefined }, new Request(BASE + '/v1/backup', { method: 'POST', body: 'x', headers: { Authorization: 'Bearer undefined' } }))).status, 401);
+  } finally { web.close(); web.closeAllConnections(); }
 });
