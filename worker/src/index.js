@@ -320,6 +320,24 @@ async function edge(request, ctx, make) {
   return res;
 }
 
+// Catalogue answers read the whole table (D1 bills rows read), so each edge location asks D1 at most once per LIST_FRESH for one address.
+// The kept answer lives a day: when D1 fails, an old list is better than a 500. Questions with a cursor (since=) are small and always go to D1.
+const LIST_FRESH = 600e3;
+async function catalog(request, ctx, url, make) {
+  if (request.method !== 'GET' || !ctx || typeof caches === 'undefined' || url.searchParams.has('since')) return make();
+  url.searchParams.sort();
+  const key = new Request(url), hit = await caches.default.match(key);
+  const out = (res) => { const r = new Response(res.body, res); r.headers.set('Cache-Control', 'no-cache'); return r; };
+  if (hit && Date.now() - Number(hit.headers.get('X-Read-At')) < LIST_FRESH) return out(hit);
+  let res;
+  try { res = await make(); } catch (e) { if (!hit) throw e; console.error(e); return out(hit); }
+  if (res.status !== 200) return res;
+  const copy = new Response(res.clone().body, res);
+  copy.headers.set('Cache-Control', 'public, max-age=86400'); copy.headers.set('X-Read-At', String(Date.now()));
+  ctx.waitUntil(caches.default.put(key, copy));
+  return out(res);
+}
+
 async function getFile(env, slug, version, f) {
   if (!SLUG.test(slug) || !SEMVER.test(version) || !(FILES.includes(f) || (f.startsWith('assets/') && !assetPathErr(f)))) return err(404, 'not found');
   return serve(env, f, await env.DB.prepare("SELECT json_extract(f.value, '$.sha256') AS sha FROM versions v, json_each(v.files) f WHERE v.slug = ? AND v.version = ? AND f.key = ?")
@@ -855,9 +873,9 @@ export default {
           api: ['/v1/sync?since=', '/v1/search?q=&tags=&industry=&publisher=&page=', '/v1/t/<slug>[@version]', '/v1/publishers', '/v1/p/<id>', '/f/<slug>/<version>/<file>', '/f/<slug>/<version>/assets/<path>',
             '/v1/resources?kind=&q=&tone=&industry=&publisher=&since=&sort=new&page=&per=', '/v1/resource/<kind>/<slug>[@version]', '/f/r/<kind>/<slug>/<version>/<file>'] });
       }
-      if (path === '/v1/search') return await search(env, url);
-      if (path === '/v1/resources') return await resources(env, url);
-      if (path === '/v1/sync') return await sync(env, url);
+      if (path === '/v1/search') return await catalog(request, ctx, url, () => search(env, url));
+      if (path === '/v1/resources') return await catalog(request, ctx, url, () => resources(env, url));
+      if (path === '/v1/sync') return await catalog(request, ctx, url, () => sync(env, url));
       if (path === '/v1/publishers') return await publishers(env);
       let p = /^\/v1\/p\/([^/]+)$/.exec(path);
       if (p) return await getPublisher(env, p[1]);

@@ -1017,3 +1017,25 @@ test('RESOURCES.md and FONTS.md list the same kinds, classes, tones, roles and w
   for (const c of RES_KINDS) assert.ok(md('RESOURCES.md').includes('`' + c + '`'), c);
   for (const c of [...Object.keys(FONT_CLASSES), ...Object.keys(RES_TONES), ...FONT_ROLES, ...FONT_WIDTHS]) assert.ok(md('FONTS.md').includes('`' + c + '`'), c);
 });
+
+test('lists: one D1 read per 10 minutes, an old list when D1 fails, a cursor always asks D1', async () => {
+  const kept = new Map(), jobs = [], ctx = { waitUntil: (p) => jobs.push(p) }, now = Date.now;
+  globalThis.caches = { default: { match: async (k) => kept.get(k.url)?.clone(), put: async (k, r) => { kept.set(k.url, r); } } };
+  try {
+    const { env } = makeEnv(), prepare = env.DB.prepare; let reads = 0, down = false;
+    env.DB.prepare = (sql) => { reads++; if (down) throw new Error('D1 daily limit'); return prepare(sql); };
+    const get = async (p) => { const r = await worker.fetch(new Request(BASE + p), env, ctx); await Promise.all(jobs.splice(0)); return r; };
+    for (const p of ['/v1/resources?per=5&page=1', '/v1/search?q=a', '/v1/sync']) {
+      down = false; Date.now = now;
+      const a = await get(p), text = await a.text(), n = reads;
+      assert.deepEqual([a.status, a.headers.get('Cache-Control'), a.headers.get('Access-Control-Allow-Origin')], [200, 'no-cache', '*'], p);
+      assert.equal(await (await get(p)).text(), text); assert.equal(reads, n, p);
+      Date.now = () => now() + 601e3; down = true;
+      const old = await get(p); assert.deepEqual([old.status, await old.text()], [200, text], p); assert.ok(reads > n, p);
+      down = false; assert.equal((await get(p)).status, 200);
+    }
+    Date.now = now; const n = reads; await get('/v1/resources?page=1&per=5'); assert.equal(reads, n);
+    for (let i = 1; i < 3; i++) { const m = reads; await get('/v1/sync?since=2026-01-01'); assert.ok(reads > m); }
+    down = true; assert.equal((await get('/v1/resources?kind=font')).status, 500);
+  } finally { Date.now = now; delete globalThis.caches; }
+});
