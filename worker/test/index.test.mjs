@@ -61,7 +61,7 @@ after(() => { for (const s of open) s.close(); rmSync(TMP, { recursive: true });
 async function makeEnv() {
   const file = join(TMP, open.length + '.db'), s = await serve({ file, key: KEY });
   open.push(s);
-  return { s, db: s.db, file, env: { STOREDB_URL: 'http://127.0.0.1:' + s.port, STOREDB_KEY: KEY, FILES: mockR2(), ...AUTH } };
+  return { s, db: s.db, file, env: { STOREDB_URL: 'http://127.0.0.1:' + s.port, STOREDB_KEY: KEY, FILES: mockR2(), BACKUP: mockR2(), ...AUTH } };
 }
 
 function pdp({ len = 256, magic = 'LPDP', ver = 5, hdr = 144, fsize = len } = {}) {
@@ -113,7 +113,7 @@ function pushReq({ meta = META, token = TOKEN, files = {}, omit = [], sign = {},
 }
 
 const call = async (env, req) => { const r = await worker.fetch(typeof req === 'string' ? new Request(BASE + req) : req, env, CTX); await Promise.all(jobs.splice(0)); return r; };
-const B_ = (data, name) => BASE + '/b/' + sha(data) + '/' + name;
+const B_ = (data) => 'https://store-cdn.lumix.vn/blob/' + sha(data); // files come straight from R2 (contract section 5)
 const body = async (r) => r.json();
 const M = (o) => ({ meta: { ...META, ...o } });
 const sec = (i, o) => SECTIONS.map((s, j) => (j === i ? { ...s, ...o } : s));
@@ -1102,7 +1102,7 @@ test('server/backup.mjs: 14 files here, one in R2 through the Worker', async () 
     for (let i = 10; i < 30; i++) writeFileSync(join(dir, 'store-2020-01-' + i + '.db.gz'), '');
     await run(KEY);
     const all = readdirSync(dir).sort(); assert.deepEqual([all.length, all[0], all.at(-1)], [14, 'store-2020-01-17.db.gz', 'store-' + new Date().toISOString().slice(0, 10) + '.db.gz']);
-    const key = 'backup/store-' + new Date().getUTCDay() + '.db.gz', copy = env.FILES.m.get(key).buf; assert.deepEqual(Buffer.from(copy), readFileSync(join(dir, all.at(-1))));
+    const key = 'store-' + new Date().getUTCDay() + '.db.gz', copy = env.BACKUP.m.get(key).buf; assert.ok(![...env.FILES.m.keys()].some((k) => k.includes('store-'))); assert.deepEqual(Buffer.from(copy), readFileSync(join(dir, all.at(-1))));
     writeFileSync(join(dir, 'back.db'), gunzipSync(copy)); const db = openDb(join(dir, 'back.db')); assert.equal(db.prepare('SELECT count(*) AS n FROM resources').get().n, 1); db.close();
     await assert.rejects(run('z'.repeat(40)), /copy to R2: 401/); // the copy on the VPS is still made
     assert.equal((await call({ ...env, STOREDB_KEY: undefined }, new Request(BASE + '/v1/backup', { method: 'POST', body: 'x', headers: { Authorization: 'Bearer undefined' } }))).status, 401);

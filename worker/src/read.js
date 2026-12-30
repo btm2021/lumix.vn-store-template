@@ -42,8 +42,10 @@ export function d1(exec) {
   return { prepare: (sql) => stmt(sql), batch: exec };
 }
 
-// Files are named by content: /b/<sha256>/<file name>. The name only tells the type.
-const blobUrl = (origin, sha, path) => origin + '/b/' + sha + '/' + path.split('/').pop();
+// Files are named by content and come straight from R2 through the CDN: no Worker request, no VPS. Off the real host (tests, server/dev.mjs)
+// the Worker gives them: /b/<sha256>/<file name>, the name only tells the type.
+const CDN = 'https://store-cdn.lumix.vn/blob/';
+const blobUrl = (origin, sha, path) => (origin === 'https://store.lumix.vn' ? CDN + sha : origin + '/b/' + sha + '/' + path.split('/').pop());
 const sceneUrls = (origin, files, n) => SCENE_PNGS.slice(0, n).map((f) => blobUrl(origin, files[f].sha256, f));
 const sceneName = (layout, i) => (layout === 'ngang' ? 'scene-' + (i + 1) + '.png' : 'scene-' + layout + '-' + (i + 1) + '.png');
 const parseLayouts = (j) => { try { return JSON.parse(j) || DEFAULT_LAYOUTS; } catch { return DEFAULT_LAYOUTS; } };

@@ -34,13 +34,14 @@ Bảng `changes(rev INTEGER PRIMARY KEY AUTOINCREMENT, type, id, UNIQUE(type,id)
   - `resources[]`: đúng dạng `/v1/resource/<id>` hiện nay (có `recipe`, `versions`). `templates[]`: đúng dạng `/v1/t/<slug>` cộng `updated` và mọi trường mà một dòng của `/v1/search` có, để client tự lọc, tìm, xếp mà không gọi `/v1/search`. Riêng `layouts` là đối tượng như ở `/v1/t` (tên bố cục là các khoá), không phải mảng tên như ở `/v1/search`.
   - Bản đầy đủ (gzip) dựng khi có người hỏi, giữ trong bộ nhớ theo rev.
 - `/v1/search`, `/v1/resources`, `/v1/resource/<id>[@v]`, `/v1/t/<slug>[@v]`, `/v1/publishers`, `/v1/p/<id>`, `/v1`: giữ tham số và dạng trả lời.
-- Mọi `files[…].url`, `styles[].url` của phông, `preview`, `cover` trong trả lời là địa chỉ theo nội dung: `https://store.lumix.vn/b/<sha256>/<tên tệp>`. Tên tệp chỉ để biết kiểu nội dung.
+- Mọi `files[…].url`, `styles[].url` của phông, `preview`, `cover` trong trả lời là địa chỉ theo nội dung: `https://store-cdn.lumix.vn/blob/<sha256>`, đi thẳng từ R2 qua CDN: không tốn lượt Worker, không hỏi VPS, giữ 1 năm. Client coi url là địa chỉ mờ, sha lấy ở trường `sha256`.
 
 - `used` của tài nguyên không làm đổi rev: client muốn số đúng thì đếm từ `uses` của các mẫu.
 - Worker khác trong zone lumix.vn không gọi được store.lumix.vn/v1 bằng fetch (không đi vào route), phải dùng service binding.
 
 ## 5. Tệp
-- `GET /b/<sha256>/<tên>`: Worker đọc thẳng R2 `blob/<sha256>`, không hỏi DB, giữ mãi (`immutable`).
+- `https://store-cdn.lumix.vn/blob/<sha256>`: tên miền riêng của bucket R2 `lumix-templates-apac`, có luật bộ đệm và `Access-Control-Allow-Origin: *`. Bucket này công khai: không để gì riêng tư vào đó (bản sao lưu nằm ở bucket `lumix-store-backup`).
+- `GET /b/<sha256>/<tên>`: chỉ cho máy thử (`server/dev.mjs`); Worker đọc thẳng R2 `blob/<sha256>`, không hỏi DB, giữ mãi (`immutable`).
 - `GET /f/<slug>/<version>/<đường>` và `/f/r/<kind>/<slug>/<version>/<tệp>`: vẫn có cho địa chỉ tự ghép; Worker hỏi sha qua storedb một lần rồi giữ mãi.
 
 ## 6. Bộ đệm ở Worker
@@ -51,9 +52,9 @@ Bảng `changes(rev INTEGER PRIMARY KEY AUTOINCREMENT, type, id, UNIQUE(type,id)
 
 ## 8. Client giữ gì
 - Địa chỉ `https://store.lumix.vn/v1/sync` (không tham số) trên máy = bản danh mục đã gộp: `{rev, resources:[…], templates:[…]}`, thứ tự: resources theo id, templates theo `updated` giảm dần. App PC ghi, Studio nhúng trong app PC đọc đúng chỗ đó; Studio trên web tự ghi, tự đọc.
-- Cập nhật: hỏi `/v1/rev`; khác thì `/v1/sync?rev=<bản đang có>`; gộp; ghi. Sau khi gộp, số món phải khớp `counts`, lệch thì hỏi lại `rev=0`.
+- Cập nhật: đúng MỘT lượt gọi `/v1/sync?rev=<bản đang có>`; không đổi thì trả lời rỗng cùng rev; có đổi thì gộp, ghi. Không hỏi `/v1/rev` trước. Sau khi gộp, số món phải khớp `counts`, lệch thì hỏi lại `rev=0`.
 - Lọc, tìm, đọc công thức, chi tiết: làm trên bản danh mục, không gọi mạng. Hỏi `/v1/resource/<id>@<v>` chỉ khi mẫu cần phiên bản cũ.
-- Hai lần hỏi `/v1/rev` cách nhau ít nhất 5 phút, trừ khi người dùng bấm Làm mới.
+- Hai lần cập nhật cách nhau ít nhất 5 phút, trừ khi người dùng bấm Làm mới.
 - App PC giữ `rev` cũ (hoặc 0) khi chưa tải đủ tệp; Studio nhúng trong app chỉ đọc bản này, không ghi.
 - Mất mạng hay kho lỗi: dùng bản trên máy, không báo lỗi nếu đã có bản.
 

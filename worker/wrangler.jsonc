@@ -3,7 +3,8 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "r2_buckets": [
-    { "binding": "FILES", "bucket_name": "lumix-templates-apac" }
+    { "binding": "FILES", "bucket_name": "lumix-templates-apac" },
+    { "binding": "BACKUP", "bucket_name": "lumix-store-backup" }
   ],
   // store.lumix.vn itself is the custom domain of lumix-vn-store. Routes take precedence over a custom domain on the same hostname:
   // https://developers.cloudflare.com/workers/configuration/routing/custom-domains/#interaction-with-routes

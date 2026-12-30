@@ -301,8 +301,8 @@ async function serve(env, f, sha) {
 // The nightly copy of the database (server/backup.mjs): one per weekday, so seven are kept.
 async function backup(env, request) {
   if (!env.STOREDB_KEY || request.headers.get('Authorization') !== 'Bearer ' + env.STOREDB_KEY) return err(401, 'unauthorized');
-  const key = 'backup/store-' + new Date().getUTCDay() + '.db.gz';
-  await env.FILES.put(key, request.body);
+  const key = 'store-' + new Date().getUTCDay() + '.db.gz';
+  await env.BACKUP.put(key, request.body); // its own bucket: the one with the files is public
   return json({ key });
 }
 
