@@ -63,7 +63,7 @@ Cả kho 413 MB, 16 803 tệp; một mẫu giữa khoảng 2 MB. Không client n
 - Bỏ `description_yaml` khỏi store.db; trang store không hiện và không hỏi phần đó.
 - Nén brotli 7, cửa sổ 1 MB, một lần cho mỗi rev: 1,52 MB, đỉnh RAM storedb 127–138 MB (đo trên Mac với `--max-semi-space-size=2`). Brotli 9 nhỏ hơn 3% nhưng đỉnh 170–174 MB, vượt trần 160 MB. Client không nhận brotli thì gzip.
 - KHÔNG làm: sha dạng nhị phân (nén xong không nhỏ hơn), trang 16 KB (không đổi), bỏ FTS (chỉ bớt 0,03 MB).
-- Tệp gửi đi không kèm chỉ mục; client/ tạo chỉ mục trong bộ nhớ mỗi lần mở (đo bằng Node: 14.0 ms, kho gấp 10: 177.5 ms), không ghi lại tệp.
+- Tệp gửi đi không kèm chỉ mục; client/ tạo chỉ mục trong bộ nhớ mỗi lần mở (chỉ hai cái có ích: `templates(updated, slug)` và `templates(publisher)`; 0,15 ms, kho gấp 10 là 1,1 ms), không ghi lại tệp.
 - Danh sách mẫu: chọn slug của trang trước (chỉ mục `updated`), rồi mới nối lấy `meta`, `files` của đúng các dòng đó.
 - Tài nguyên: danh mục không đổi trong một rev, nên đọc và phân tích JSON một lần, giữ trong Worker của trình duyệt; lọc, đếm nhóm, tìm chạy trên bản đó. `used` đếm gộp một lần, không đếm từng dòng. Danh sách không đọc `recipe`.
 - Mốc phải đạt với kho gấp 10 (đo bằng Node, trước khi sửa): `/v1/resources?kind=motion&per=500` 1 904 ms, `?q=hoa` 1 664 ms, `/v1/search` trang 3 101 ms. Đích: từ lần thứ hai dưới 50 ms.
