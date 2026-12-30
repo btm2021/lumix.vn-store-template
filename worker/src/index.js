@@ -213,11 +213,11 @@ const DAY = 'public, max-age=86400', REV_FRESH = 30e3;
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, HEAD, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, *',
   'Access-Control-Expose-Headers': 'ETag', 'Access-Control-Max-Age': '86400' };
 // One question to the VPS. Every answer of lumix-storedb carries X-Rev: without it, somebody else answered or nobody did.
-async function storedb(env, path, origin, body) {
+async function storedb(env, path, origin, body, opts) {
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 8000); // until the headers: a long body may take its time
   let r, why;
   try {
-    r = await fetch(env.STOREDB_URL + path, { method: body ? 'POST' : 'GET', body, headers: { Authorization: 'Bearer ' + env.STOREDB_KEY, 'X-Store-Origin': origin, 'Accept-Encoding': 'gzip' }, signal: stop.signal });
+    r = await fetch(env.STOREDB_URL + path, { method: body ? 'POST' : 'GET', body, headers: { Authorization: 'Bearer ' + env.STOREDB_KEY, 'X-Store-Origin': origin, 'Accept-Encoding': path.endsWith('?br') ? 'br' : 'gzip' }, signal: stop.signal, ...opts });
   } catch (e) { why = e.message; } finally { clearTimeout(timer); }
   if (r?.headers.has('X-Rev') && r.status < 500) return r;
   throw Object.assign(new Error('storedb ' + path + ': ' + (why || r.status)), { down: true });
@@ -245,25 +245,32 @@ async function currentRev(env, ctx, origin) {
   return rev;
 }
 // GET /v1/...: one answer kept a day for each address, good while its rev is the store's; an old one when the VPS is away.
-// Bodies go through as streams, still gzipped: parsing a whole catalogue here would not fit the 10 ms of CPU.
+// Bodies go through as streams, still gzipped: parsing a whole catalogue here would not fit the 10 ms of CPU. "manual" on both sides, and X-Zip instead of
+// Content-Encoding on the kept copy: runtimes do not agree on whether a body out of the cache is gzipped once more (test/workerd.test.mjs).
+// /v1/store.db goes as brotli to those who take it, kept apart from the gzipped one. ?rev=N = the rev the client has: 204 when it is still that one. Said in
+// the address because If-None-Match makes a browser on another origin ask twice (OPTIONS).
 async function catalog(request, env, ctx, url) {
-  url.searchParams.sort();
+  const file = url.pathname === '/v1/store.db', has = file && url.searchParams.get('rev');
+  const br = file && /\bbr\b/.test(request.cf?.clientAcceptEncoding ?? request.headers.get('Accept-Encoding') ?? ''); // Cloudflare rewrites the header itself
+  if (file) url.search = br ? '?br' : ''; // said to the VPS in the address too: gateways rewrite Accept-Encoding
+  else url.searchParams.sort();
   const asked = request.headers.get('If-None-Match') || '';
   const reply = (body, res) => {
-    const tag = '"' + res.headers.get('X-Rev') + '"', zip = res.headers.get('Content-Encoding');
-    const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', ETag: tag };
-    return asked.includes(tag) ? new Response(null, { status: 304, headers }) : new Response(body, { headers: { ...headers, ...(zip ? { 'Content-Encoding': zip } : {}) } }); // W/"5" too: Cloudflare weakens tags
+    const tag = '"' + res.headers.get('X-Rev') + '"', zip = res.headers.get('X-Zip') || res.headers.get('Content-Encoding');
+    const headers = { 'Content-Type': file ? 'application/vnd.sqlite3' : 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', ETag: tag };
+    if (has && tag === '"' + has + '"') return new Response(null, { status: 204, headers: { ETag: tag, 'Cache-Control': 'no-cache' } });
+    return asked.includes(tag) ? new Response(null, { status: 304, headers }) : new Response(body, zip ? { headers: { ...headers, 'Content-Encoding': zip }, encodeBody: 'manual' } : { headers }); // W/"5" too: Cloudflare weakens tags
   };
   const isRev = url.pathname === '/v1/rev', kept = isRev ? undefined : await caches.default.match(url.href);
   try {
     const rev = await currentRev(env, ctx, url.origin);
-    if (isRev || asked.includes('"' + rev + '"')) return reply('{"rev":' + rev + '}', new Response(null, { headers: { 'X-Rev': rev } }));
+    if (isRev || has === rev || asked.includes('"' + rev + '"')) return reply('{"rev":' + rev + '}', new Response(null, { headers: { 'X-Rev': rev } }));
     if (kept?.headers.get('X-Rev') === rev) return reply(kept.body, kept);
-    const res = await storedb(env, url.pathname + url.search, url.origin), now = res.headers.get('X-Rev');
+    const res = await storedb(env, url.pathname + url.search, url.origin, undefined, { encodeResponseBody: 'manual' }), now = res.headers.get('X-Rev');
     if (now !== rev) keepRev(ctx, url.origin, now);
     if (res.status !== 200) return new Response(res.body, { status: res.status, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
     const zip = res.headers.get('Content-Encoding'); // only what reply() reads: another header of the gateway could forbid keeping it
-    ctx.waitUntil(caches.default.put(url.href, new Response(res.clone().body, { headers: { 'Cache-Control': DAY, 'X-Rev': now, ...(zip ? { 'Content-Encoding': zip } : {}) } })));
+    ctx.waitUntil(caches.default.put(url.href, new Response(res.clone().body, { headers: { 'Cache-Control': DAY, 'X-Rev': now, ...(zip ? { 'X-Zip': zip } : {}) } })));
     return reply(res.body, res);
   } catch (e) {
     if (!kept) throw e;

@@ -63,6 +63,7 @@ function line(origin, t, m, files) {
   return { size: t.size, w: t.w, h: t.h, cover: imgs[0], images: imgs.slice(0, 4), scenes_n: m.specs.scenes, loop_ms: m.specs.loop_ms };
 }
 
+// The page is chosen first, by the small columns; only its rows have meta and files read.
 async function search(env, url) {
   const p = url.searchParams;
   const page = Math.max(1, parseInt(p.get('page'), 10) || 1);
@@ -84,8 +85,8 @@ async function search(env, url) {
   const from = ' FROM templates t JOIN versions v ON v.slug = t.slug AND v.version = t.latest JOIN publishers p ON p.id = t.publisher';
   const total = (await env.DB.prepare('SELECT COUNT(*) AS n' + from + w).bind(...args).first()).n;
   const { results } = await env.DB.prepare(
-    'SELECT t.slug, t.latest, t.title, t.description, t.tags, t.size, t.w, t.h, t.created, t.publisher, p.name AS pname, v.meta, v.files, v.layouts, v.dict_industry, v.style' + from + w +
-    ' ORDER BY t.updated DESC, t.slug LIMIT ? OFFSET ?').bind(...args, per, (page - 1) * per).all();
+    'SELECT t.slug, t.latest, t.title, t.description, t.tags, t.size, t.w, t.h, t.created, t.publisher, p.name AS pname, v.meta, v.files, v.layouts, v.dict_industry, v.style' + from +
+    ' WHERE t.slug IN (SELECT t.slug' + from + w + ' ORDER BY t.updated DESC, t.slug LIMIT ? OFFSET ?) ORDER BY t.updated DESC, t.slug').bind(...args, per, (page - 1) * per).all();
   return json({
     total, page, per,
     items: results.map((r) => {
@@ -95,6 +96,7 @@ async function search(env, url) {
         publisher: { id: r.publisher, name: r.pname }, ...line(url.origin, r, m, files),
         created: r.created,
         layouts: layoutNames(parseLayouts(r.layouts)), dict_industry: r.dict_industry, style: r.style,
+        ...(p.has('files') ? { files: Object.fromEntries(Object.entries(files).filter(([f]) => !f.startsWith('assets/')).map(([f, x]) => [f, blobUrl(url.origin, x.sha256, f)])) } : {}),
       };
     }),
   });
@@ -120,9 +122,8 @@ async function entry(env, origin, slug, version, more) {
     versions: results.map((r) => r.version).sort(cmpVer).reverse(),
     files,
     layouts, dict_industry: v.dict_industry, also_for: parseList(v.also_for), style: v.style, purpose: v.purpose, tone: v.tone,
-    description_yaml: v.description_yaml,
     uses: m.uses.length ? await usedResources(env, origin, m.uses) : [],
-    ...(more ? { updated: t.updated, ...line(origin, t, m, files) } : {}),
+    ...(more ? { updated: t.updated, ...line(origin, t, m, files) } : { description_yaml: v.description_yaml }), // a third of /v1/sync, and only the store's own pages show it
   };
 }
 
@@ -135,7 +136,8 @@ async function getTemplate(env, url, ref) {
 }
 
 // ---------------------------------------------------------------- resources (RESOURCES.md)
-const RES_SQL = 'SELECT r.id, r.version, r.latest, r.publisher, p.name AS pname, r.hash, r.meta, r.files, r.created, (SELECT COUNT(*) FROM uses u WHERE u.resource = r.id) AS used';
+const USED_N = '(SELECT COUNT(*) FROM uses u WHERE u.resource = r.id) AS used';
+const RES_SQL = 'SELECT r.id, r.version, r.latest, r.publisher, p.name AS pname, r.hash, r.meta, r.files, r.created, ' + USED_N;
 const RES_FROM = ' FROM resources r JOIN publishers p ON p.id = r.publisher';
 export const USED = "r.id = substr(u.value, 1, instr(u.value, '@') - 1) AND r.version = substr(u.value, instr(u.value, '@') + 1)"; // u.value = <id>@<version>
 function resOut(origin, r) {
@@ -151,21 +153,25 @@ async function usedResources(env, origin, uses) {
 // Words without marks and case, one space before each: "Có chân" -> " co chan"
 const fold = (s) => ' ' + s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, ' ').trim();
 
+// Every latest shared resource by name, parsed. A caller whose database never changes gives env.memo = {} and pays for it once (client/); lumix-storedb has no memory to spare for it.
+async function shared(env, origin) {
+  const { results } = await env.DB.prepare(RES_SQL.replace(USED_N, 'coalesce(n.n, 0) AS used') + RES_FROM +
+    " LEFT JOIN (SELECT resource, count(*) AS n FROM uses GROUP BY resource) n ON n.resource = r.id WHERE r.latest = 1 AND r.scope = 'shared' ORDER BY r.name COLLATE NOCASE, r.id").all();
+  return results.map((r) => ({ f: resOut(origin, r) }));
+}
+const wordsOf = (f) => fold([f.name, f.key, ...(f.alias || []), f.description, f.use, ...f.tags, f.kind, KIND_WORDS[f.kind], f.class, FONT_CLASSES[f.class], ...f.tones, ...f.tones.map((t) => RES_TONES[t])].join(' '));
+
 // Lists leave the recipe out: /v1/resource/<id> has it.
-// ponytail: filters in memory over every latest shared row; fine for a few thousand resources, move to SQL + FTS beyond that.
 async function resources(env, url) {
   const p = url.searchParams;
   const page = Math.max(1, parseInt(p.get('page'), 10) || 1);
   const per = Math.min(500, Math.max(1, parseInt(p.get('per'), 10) || 48));
   const since = new Date(p.get('since') || 0);
   if (isNaN(since)) return err(400, 'since: ISO date');
-  const { results } = await env.DB.prepare(RES_SQL + RES_FROM + " WHERE r.latest = 1 AND r.scope = 'shared' AND r.created > ? ORDER BY " + (p.get('sort') === 'new' ? 'r.created DESC, ' : '') + 'r.name COLLATE NOCASE, r.id').bind(since.toISOString()).all();
+  const all = await (env.memo ? (env.memo[url.origin] ??= shared(env, url.origin)) : shared(env, url.origin)), after = since.toISOString();
   const words = fold(p.get('q') || '').split(' ').filter(Boolean);
-  const found = results.map((r) => resOut(url.origin, r)).filter((f) => {
-    if (!words.length) return true;
-    const text = fold([f.name, f.key, ...(f.alias || []), f.description, f.use, ...f.tags, f.kind, KIND_WORDS[f.kind], f.class, FONT_CLASSES[f.class], ...f.tones, ...f.tones.map((t) => RES_TONES[t])].join(' '));
-    return words.every((w) => text.includes(' ' + w));
-  });
+  const found = all.filter((r) => r.f.created > after && (!words.length || ((r.text ??= wordsOf(r.f)), words.every((w) => r.text.includes(' ' + w))))).map((r) => r.f);
+  if (p.get('sort') === 'new') found.sort((a, b) => (a.created < b.created ? 1 : a.created > b.created ? -1 : 0)); // the same moment: by name, as they come
   // parameter -> [name in facets, values of a resource]
   const DIMS = { kind: ['kinds', (f) => [f.kind]], tone: ['tones', (f) => f.tones], industry: ['industries', (f) => f.industries], class: ['classes', (f) => [f.class]],
     role: ['roles', (f) => f.roles], width: ['widths', (f) => [f.width]], publisher: [null, (f) => [f.publisher.id]] };

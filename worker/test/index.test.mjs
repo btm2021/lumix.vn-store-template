@@ -12,7 +12,8 @@ import { promisify } from 'node:util';
 import { gunzipSync } from 'node:zlib';
 import { createServer } from 'node:http';
 import worker, { checkLpdp, FONT_ROLES, FONT_WIDTHS } from '../src/index.js';
-import { INDUSTRIES, SECTION_TITLES, FONT_CLASSES, RES_KINDS, RES_TONES } from '../src/read.js';
+import { INDUSTRIES, SECTION_TITLES, FONT_CLASSES, RES_KINDS, RES_TONES, d1, read } from '../src/read.js';
+import { DatabaseSync } from 'node:sqlite';
 import { openDb, serve } from '../../server/main.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -867,8 +868,9 @@ test('sync: all of it, then only what changed since a rev', async () => {
   const all = await get();
   assert.deepEqual([all.rev, all.full, all.counts, ids(all), all.templates.map((t) => t.slug), all.gone], [r0, true, { resources: 2, templates: 1 }, ['border/rieng@1.0.0', 'font/playfair-display@1.1.0'], ['mot'], []]);
   for (const r of all.resources) assert.deepEqual(r, await body(await call(env, '/v1/resource/' + r.id)));
-  // a template = /v1/t/<slug>, updated, and what else a line of /v1/search has; for a key both have (created, layouts) /v1/t decides
-  const line = (await body(await call(env, '/v1/search'))).items[0], one = await body(await call(env, '/v1/t/mot'));
+  // a template = /v1/t/<slug> without description_yaml, updated, and what else a line of /v1/search has; for a key both have (created, layouts) /v1/t decides
+  const line = (await body(await call(env, '/v1/search'))).items[0], { description_yaml, ...one } = await body(await call(env, '/v1/t/mot'));
+  assert.equal(description_yaml, '');
   assert.deepEqual(all.templates[0], { ...line, ...one, updated: db.prepare('SELECT updated FROM templates').get().updated });
   assert.deepEqual([await get('?rev=0'), await get('?rev=' + (r0 + 1))], [all, all]); // a rev the store never reached
   assert.deepEqual(await get('?rev=' + r0), { rev: r0, full: false, counts: all.counts, resources: [], templates: [], gone: [] });
@@ -1089,6 +1091,38 @@ test('a browser of any origin may read every answer', async () => {
     const r = await call(e, req); assert.deepEqual([r.status, r.headers.get('Access-Control-Allow-Origin'), r.headers.get('Access-Control-Expose-Headers')], [want, '*', 'ETag'], req.url || req);
   }
   const r = await call(env, new Request(BASE + '/v1/rev', { headers: { 'If-None-Match': (await call(env, '/v1/rev')).headers.get('ETag') } })); assert.deepEqual([r.status, r.headers.get('Access-Control-Allow-Origin')], [304, '*']);
+});
+
+test('store.db: a file of its own that answers as the server does', async () => {
+  const { env, db } = await makeEnv(), at = join(TMP, 'web.db');
+  const both = async (paths) => {
+    const r = await call(env, '/v1/store.db'), rev = (await body(await call(env, '/v1/rev'))).rev;
+    assert.deepEqual([r.status, r.headers.get('Content-Type'), r.headers.get('ETag')], [200, 'application/vnd.sqlite3', '"' + rev + '"']);
+    assert.equal((await call(env, new Request(BASE + '/v1/store.db', { headers: { 'If-None-Match': '"' + rev + '"' } }))).status, 304);
+    const same = await call(env, '/v1/store.db?rev=' + rev); assert.deepEqual([same.status, await same.text()], [204, '']); // for browsers on another origin: no header, no OPTIONS
+    const file = Buffer.from(await r.arrayBuffer()); writeFileSync(at, file);
+    const br = await call(env, new Request(BASE + '/v1/store.db?rev=' + (rev + 1), { headers: { 'Accept-Encoding': 'gzip, br' } }));
+    assert.deepEqual([br.status, br.headers.get('Content-Encoding'), Buffer.from(await br.arrayBuffer()).equals(file)], [200, 'br', true]);
+    const web = new DatabaseSync(at), DB = d1(async (batch) => batch.map(({ sql, args }) => ({ results: web.prepare(sql).all(...args) })));
+    try {
+      for (const p of paths) {
+        const [a, b] = await Promise.all([read({ DB }, new URL(BASE + p)), call(env, p)]), [x, y] = [await body(a), await body(b)];
+        if (y.description_yaml) { assert.equal(x.description_yaml, ''); y.description_yaml = ''; } // left out of the file: /v1/t of the server has it
+        assert.deepEqual([a.status, x], [b.status, y], p);
+      }
+      return web.prepare('SELECT count(*) AS n FROM sqlite_master WHERE name = ?').get('blobs').n;
+    } finally { web.close(); }
+  };
+  const P = ['/v1', '/v1/rev', '/v1/search?q=chuc', '/v1/search?files=1&tags=tet&per=5', '/v1/resources?per=60&sort=new&q=trien', '/v1/publishers', '/v1/p/lumix', '/v1/t/demo-tet', '/v1/t/khong-co', '/v1/resource/border/trien', '/v1/resource/border/trien@1.0.0', '/v1/t/demo-tet@1.0.0'];
+  assert.equal(await both(P), 0); // an empty store too
+  await put(env, B()); await put(env, B({ recipe: { put: { vien: 'khac' } }, version: '2.0.0' }));
+  const v1 = { ...META, uses: ['border/trien@1.0.0'] };
+  assert.equal((await call(env, pushReq({ meta: v1, ...A('a.bin') }))).status, 201);
+  assert.equal((await call(env, pushReq({ meta: { ...v1, version: '1.1.0', title: 'Chúc xuân mới' } }))).status, 201);
+  db.exec("UPDATE versions SET description_yaml = 'a: 1'");
+  await both(P); assert.equal((await body(await call(env, '/v1/t/demo-tet'))).description_yaml, 'a: 1');
+  const one = (await body(await call(env, '/v1/search?files=1'))).items[0]; assert.equal(one.files['scene.pdp'], B_(pdp()));
+  assert.deepEqual(readdirSync(TMP).filter((f) => f.endsWith('.web')), []);
 });
 
 test('server/backup.mjs: 14 files here, one in R2 through the Worker', async () => {

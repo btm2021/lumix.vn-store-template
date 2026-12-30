@@ -2,18 +2,23 @@
 // STOREDB_KEY=... [STOREDB_FILE=/var/lib/lumix-storedb/store.db] [PORT=7098] node server/main.mjs   (Node >= 22.13)
 import { createServer } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
-import { readFileSync } from 'node:fs';
+import { createReadStream, readFileSync, rmSync } from 'node:fs';
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { createGzip, createGunzip, gzip } from 'node:zlib';
+import { constants, createBrotliCompress, createGzip, createGunzip, gzip } from 'node:zlib';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { promisify } from 'node:util';
+import { setImmediate as turn } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { d1, read, rev, sync } from '../worker/src/read.js';
 
 const STORE = 'https://store.lumix.vn';
 const MAX_SQL = 16 * 1024 * 1024; // 40 resources with a 128 KB recipe each, twice quoted
 const zip = promisify(gzip);
+// The tables of /v1/store.db: all that read.js reads.
+const WEB = ['publishers', 'templates', 'templates_fts', 'versions', 'resources', 'uses', 'changes'];
+// 7 and a window of 1 MB: 9 with 4 MB gives 3 % less and takes 40 MB more memory while it works, over what this service may take.
+const brotli = () => createBrotliCompress({ params: { [constants.BROTLI_PARAM_QUALITY]: 7, [constants.BROTLI_PARAM_LGWIN]: 20 } });
 
 export function openDb(file) {
   const db = new DatabaseSync(file);
@@ -30,24 +35,44 @@ export async function serve({ file, key, port = 0 }) {
   // An answer of /v1/sync, gzipped. Its own connection in one read transaction: writes may go on meanwhile and it still tells of one moment.
   // One at a time: several at once do not fit the memory this service may take.
   let last;
-  const pack = (...a) => (last = Promise.resolve(last).catch(() => {}).then(() => make(...a)));
-  async function make(from, origin) {
+  const queue = (job) => (last = Promise.resolve(last).catch(() => {}).then(job));
+  const packed = async (from, zipper = createGzip()) => { const out = []; await pipeline(from, zipper, async (src) => { for await (const c of src) out.push(c); }); return Buffer.concat(out); };
+  async function changesSince(from, origin) {
     const own = new DatabaseSync(file, { readOnly: true });
     try {
       own.exec('PRAGMA busy_timeout = 5000; BEGIN');
-      const at = await rev(envOf(own)), out = [];
-      await pipeline(Readable.from(sync(envOf(own), origin, from)), createGzip(), async (src) => { for await (const c of src) out.push(c); });
-      return { at, body: Buffer.concat(out) };
+      return { at: await rev(envOf(own)), body: await packed(Readable.from(sync(envOf(own), origin, from))) };
     } finally { own.close(); }
   }
-  // The whole catalogue stays packed in memory for its rev. Made when somebody asks, so thousands of publishes in a row do not make it once each.
-  let full = {};
-  function whole(at, origin) {
-    if (full.at !== at || full.origin !== origin) {
-      const made = full = { at, origin, pack: pack(0, origin) };
-      made.pack.catch(() => { if (full === made) full = {}; });
+  // GET /v1/store.db: the catalogue as a SQLite file of its own, for every page and app (client/). Without description_yaml, a third of it: /v1/t has it.
+  async function webDb(zipper) {
+    const tmp = file + '.web';
+    rmSync(tmp, { force: true });
+    const own = new DatabaseSync(tmp);
+    try {
+      own.exec('PRAGMA journal_mode = OFF; PRAGMA synchronous = OFF; PRAGMA busy_timeout = 5000');
+      own.prepare('ATTACH ? AS s').run(file);
+      own.exec('BEGIN');
+      for (const table of WEB) {
+        own.exec(own.prepare('SELECT sql FROM s.sqlite_master WHERE name = ?').get(table).sql); // tables only: without indexes and triggers
+        const cols = own.prepare('SELECT name FROM s.pragma_table_info(?)').all(table).map((c) => c.name);
+        own.exec('INSERT INTO main.' + table + ' SELECT ' + cols.map((c) => (c === 'description_yaml' ? "''" : c)) + ' FROM s.' + table);
+        await turn(); // other requests go in between
+      }
+      own.exec('COMMIT');
+      const at = await rev(envOf(own));
+      own.close();
+      return { at, body: await packed(createReadStream(tmp), zipper()) };
+    } finally { if (own.isOpen) own.close(); rmSync(tmp, { force: true }); }
+  }
+  // That file stays packed in memory for its rev. Made when somebody asks, so thousands of publishes in a row do not make it once each.
+  const kept = {};
+  function whole(zip, at) {
+    if (kept[zip]?.at !== at) {
+      const made = kept[zip] = { at, pack: queue(() => webDb(zip === 'br' ? brotli : createGzip)) };
+      made.pack.catch(() => { if (kept[zip] === made) delete kept[zip]; });
     }
-    return full.pack;
+    return kept[zip].pack;
   }
 
   async function answer(req, res) {
@@ -77,13 +102,22 @@ export async function serve({ file, key, port = 0 }) {
     }
     if (req.method !== 'GET') return send(405, await rev(env), '{"error":"method not allowed"}');
     const now = await rev(env);
+    const big = async (pack, headers = {}) => {
+      const { at, body } = await pack;
+      if (gz) return send(200, at, body, { 'Content-Encoding': 'gzip', ...headers });
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'X-Rev': at, ...headers });
+      return pipeline(Readable.from([body]), createGunzip(), res);
+    };
+    if (url.pathname === '/v1/store.db') {
+      const zip = url.search === '?br' ? 'br' : 'gzip', type = { 'Content-Type': 'application/vnd.sqlite3' };
+      if (zip === 'gzip') return big(whole(zip, now), type);
+      const { at, body } = await whole(zip, now);
+      return send(200, at, body, { ...type, 'Content-Encoding': zip });
+    }
     if (url.pathname === '/v1/sync') {
       const q = url.searchParams.get('rev') || '0', from = Number(q);
       if (!/^\d{1,15}$/.test(q)) return send(400, now, '{"error":"rev: a whole number"}');
-      const { at, body } = await (!from || from > now ? whole(now, url.origin) : pack(from, url.origin));
-      if (gz) return send(200, at, body, { 'Content-Encoding': 'gzip' });
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'X-Rev': at });
-      return pipeline(Readable.from([body]), createGunzip(), res);
+      return big(queue(() => changesSince(from > now ? 0 : from, url.origin)));
     }
     const r = await read(env, url); // nothing in there waits for I/O, so no write comes between now and this answer
     return text(r.status, now, await r.text());
