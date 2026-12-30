@@ -48,7 +48,7 @@ Trang store.lumix.vn tải `/v1/store.db` một lần, mở bằng SQLite WASM t
 Store, Studio (web và nhúng trong app PC), app PC và app sau này giữ cùng một tệp `https://store.lumix.vn/v1/store.db` trên máy, mở bằng SQLite WASM trong Web Worker, đọc tại chỗ, mất mạng vẫn dùng. Cập nhật: một lượt gọi `?rev=N`; đổi thì tải lại cả tệp (kho chỉ đổi theo đợt khi Bao bấm đồng bộ ở xưởng). Mô-đun WASM + `read.js` có một nguồn, các repo giữ bản chép có lệnh kiểm lệch. Không viết API hỏi từng dòng. `/v1/sync` chỉ còn cho xưởng; mục 8 áp dụng cho tệp .db thay bản JSON.
 
 ## 4d. Xưởng đăng vào kho trên máy trước (Bao chốt 30/12/2026)
-Nút đăng ở xưởng ghi mẫu và món vào kho trên máy xưởng (`data/kho`), KHÔNG gọi mạng. Khi đủ hàng, Bao bấm "Đồng bộ lên store": đẩy mọi thứ máy có mà store.lumix.vn chưa có, theo đợt.
+Nút đăng ở xưởng ghi mẫu và món vào kho trên máy xưởng (`data/kho`), KHÔNG gọi mạng. Khi đủ hàng, Bao bấm "Đồng bộ lên store": đẩy mọi thứ máy có mà store.lumix.vn chưa có, theo đợt. Xoá, loại hay rút mẫu chưa lên store thì bỏ khỏi kho trên máy; món dùng chung ở lại.
 
 ## 4e. Tệp ảnh, phông, cảnh: tải khi cần (30/12/2026)
 Cả kho 413 MB, 16 803 tệp; một mẫu giữa khoảng 2 MB. Không client nào tự tải cả kho. Trình tự: `store.db` → ảnh bìa đang nhìn → trọn tệp của một mẫu khi khách mở hay chọn nó, rồi giữ vĩnh viễn (địa chỉ theo nội dung, không bao giờ đổi). App PC: bộ giữ tệp là đệm đọc xuyên (có trên đĩa thì dùng, chưa có thì tải rồi giữ), thêm nút "Tải hết để dùng khi không có mạng". Mất mạng: mẫu chưa tải chỉ xem được thông tin và bìa đã có.
