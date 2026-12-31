@@ -91,5 +91,5 @@ Cả kho 413 MB, 16 803 tệp; một mẫu giữa khoảng 2 MB. Không client n
 
 ## 9. Thứ tự chuyển (Bao chốt 30/12/2026: KHÔNG chép dữ liệu cũ)
 Kho mới bắt đầu trống. Xưởng đánh dấu mọi mẫu và tài nguyên là chưa đăng, Bao bấm đăng lại.
-1. Cài lumix-storedb trên VPS. 2. Nạp sẵn bảng `blobs` từ danh sách tệp đang có trong R2 (`blob/<sha256>`, cỡ tệp), để đăng lại không phải gửi lại nội dung đã có. 3. Đưa Worker mới lên với route store.lumix.vn. 4. Xưởng đổi địa chỉ, đặt lại dấu đã đăng, đăng thử một mẫu và vài tài nguyên. 5. Chuyển các client khác. 6. Bỏ template.lumix.vn và D1 khi Bao đồng ý.
+1. Cài lumix-storedb trên VPS. 2. Nạp sẵn bảng `blobs` từ danh sách tệp đang có trong R2 (`blob/<sha256>`, cỡ tệp), để đăng lại không phải gửi lại nội dung đã có. 3. Đưa Worker mới lên với route store.lumix.vn. 4. Xưởng đổi địa chỉ, đặt lại dấu đã đăng, đăng thử một mẫu và vài tài nguyên. 5. Chuyển các client khác. 6. Bỏ template.lumix.vn và D1: đã xoá 31/12/2026.
 Sao lưu: mỗi đêm một bản `VACUUM INTO` nén, giữ 14 bản trên VPS, chép một bản sang R2 qua Worker (`POST /v1/backup`, khoá STOREDB_KEY).
