@@ -1,6 +1,6 @@
 # Kho chung store.lumix.vn: hợp đồng (Bao giao 30/12/2026)
 
-Một địa chỉ duy nhất cho mẫu và tài nguyên: `https://store.lumix.vn`. Không tương thích ngược: `template.lumix.vn`, D1 và `?since=` bị bỏ sau khi chuyển xong; client mới không giữ nhánh cũ.
+Một địa chỉ duy nhất cho mẫu và tài nguyên: `https://store.lumix.vn`. Không tương thích ngược: `template.lumix.vn`, D1 và `?since=` đã bỏ (xoá ngày 31/12/2026); client không giữ nhánh cũ.
 
 ```
 client ──► Cloudflare Worker lumix-store-api (store.lumix.vn/v1/*, /f/*, /b/*) ──► VPS: gw.lumix.vn/storedb/* ──► lumix-storedb 127.0.0.1:7098 ──► SQLite
@@ -8,7 +8,7 @@ client ──► Cloudflare Worker lumix-store-api (store.lumix.vn/v1/*, /f/*, /
         các đường khác của store.lumix.vn: trang store (Worker lumix-vn-store, Next.js) như cũ
 ```
 
-Worker mới tên `lumix-store-api`. Worker cũ `lumix-templates` (template.lumix.vn, D1) để nguyên, chỉ bỏ khi Bao đồng ý; hai bên dùng chung R2: xoá một món ở kho mới thì tệp của nó cũng mất ở kho cũ.
+Worker mới tên `lumix-store-api`. Worker cũ `lumix-templates`, tên miền template.lumix.vn, hai D1 và R2 `lumix-templates` đã xoá ngày 31/12/2026. R2 `lumix-templates-apac` là kho tệp đang dùng, không được xoá.
 
 ## 1. Phân vai
 - **Worker**: định tuyến, bộ đệm, đọc ghi R2, kiểm và nhận đăng (POST). Không tính toán danh mục.
